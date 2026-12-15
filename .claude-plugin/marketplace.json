@@ -1,0 +1,8 @@
+{
+  "name": "academic-poster",
+  "owner": { "name": "Dekun Sun", "url": "https://ai4s.fyi/about" },
+  "metadata": { "description": "The academic-poster Claude plugin. Not listed in any plugin directory yet." },
+  "plugins": [
+    { "name": "academic-poster", "source": "./", "description": "Turn a paper into a print-ready academic poster, checked against the paper and measured before printing." }
+  ]
+}

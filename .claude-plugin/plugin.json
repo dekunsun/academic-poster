@@ -1,0 +1,8 @@
+{
+  "name": "academic-poster",
+  "version": "0.1.0",
+  "description": "Turn a paper into a print-ready academic poster: one HTML file with a source-checked brief, a labelled mockup, a browser editor, and a render script that exports the PDF and checks overflow, empty boxes, small type, image resolution and unsourced numbers.",
+  "author": { "name": "Dekun Sun", "url": "https://ai4s.fyi/about" },
+  "homepage": "https://ai4s.fyi",
+  "keywords": ["poster", "academic", "conference", "paper", "pdf", "research"]
+}
