@@ -36,7 +36,8 @@ content changed after layout means relaying out.
 ## 2. Mockup: the layout as labelled boxes
 
 Copy `assets/template.html` next to the figures (`poster.html`, with figures in `fig/`) and set `data-size` on
-`<body>`. Lay out rows and boxes for the brief: each `.row` sets its box widths in `--cols`, and `<main>` sets
+`<body>`. For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
+glyph forms are chosen; the check fails if the machine that renders has no font for some characters. Lay out rows and boxes for the brief: each `.row` sets its box widths in `--cols`, and `<main>` sets
 the row heights in `--rows`. Give each box a `data-plan` naming its content and word budget. Open it with
 `#mock` (or press **Mock**) and show the person the render: they see the grid with each box's plan and no text yet.
 

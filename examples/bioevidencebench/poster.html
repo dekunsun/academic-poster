@@ -27,7 +27,9 @@ body[data-size="A0-landscape"]{--pw:4494px;--ph:3179px;--pmw:1189mm;--pmh:841mm;
 body{--t-title:calc(80px*var(--base)*var(--k));--t-num:calc(52px*var(--base)*var(--k));--t-head:calc(32px*var(--base)*var(--k));--t-body:calc(24px*var(--base)*var(--k));--t-note:calc(20px*var(--base)*var(--k));--gap:calc(24px*var(--base))}
 *{box-sizing:border-box}
 html,body{margin:0;background:#e9ebef}
-body{font-family:Inter,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Latin faces first, then a CJK face for each system: macOS, Windows, Linux (Noto/Source Han, then WenQuanYi).
+   Chinese text with none of these installed prints as empty boxes; check() reports it as missingGlyphs. */
+body{font-family:Inter,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","Source Han Sans CN","WenQuanYi Micro Hei","WenQuanYi Zen Hei",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .poster{width:var(--pw);height:var(--ph);background:#fff;display:flex;flex-direction:column;overflow:hidden;margin:0 auto;transform-origin:top left}
 /* ---- Header band ---- */
 .band{background:var(--band);color:var(--band-ink);padding:calc(var(--gap)*1.4) calc(var(--gap)*1.6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap)}
@@ -76,7 +78,7 @@ body.editing [contenteditable]{outline:2px dashed #f59e0b;outline-offset:2px}
 body.editing .grip{background:rgba(37,99,235,.35)}
 .grip.v{width:10px;cursor:col-resize}.grip.h{height:10px;cursor:row-resize}
 @media screen{body{padding:20px 0}}
-/* Keep in step with data-size (A1 portrait here). render.mjs passes the size itself either way. */
+/* A1 portrait until the script below replaces it with the size on <body>, so the browser's Print matches. */
 @page{size:594mm 841mm;margin:0}
 @media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}}
 </style>
@@ -200,6 +202,21 @@ body.editing .grip{background:rgba(37,99,235,.35)}
   const fr = (list) => list.trim().split(/\s+/).map((x) => parseFloat(x) || 1);
   const toFr = (nums) => nums.map((n) => `${Math.max(.15, n).toFixed(2)}fr`).join(" ");
   if (location.hash === "#mock") body.classList.add("mock");
+  const pageRule = document.head.appendChild(document.createElement("style"));
+  const syncPage = () => { const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
+  syncPage(); new MutationObserver(syncPage).observe(body, { attributes: true, attributeFilter: ["data-size"] });
+  /* Characters no installed font can draw come out as the same empty box, so draw each CJK character and
+     compare it with a code point no font has. */
+  const missingGlyphs = () => {
+    const chars = [...new Set(poster.innerText.match(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/g) || [])].slice(0, 400);
+    if (!chars.length) return [];
+    const c = document.createElement("canvas"); c.width = c.height = 40;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.font = `32px ${getComputedStyle(body).fontFamily}`; g.textBaseline = "top";
+    const draw = (ch) => { g.clearRect(0, 0, 40, 40); g.fillText(ch, 2, 2); return g.getImageData(0, 0, 40, 40).data.join(","); };
+    const none = draw("\u{10FFFD}");
+    return chars.filter((ch) => draw(ch) === none);
+  };
 
   const api = {
     getLayout() {
@@ -250,12 +267,13 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       });
       const numbers = [...poster.querySelectorAll(".kpi .v, [data-num]")].filter((el) => !el.closest("[data-src]")).map((el) => el.textContent.trim());
       const mainOver = Math.max(0, main.scrollHeight - main.clientHeight);
+      const noGlyph = missingGlyphs();
       return {
         size: body.dataset.size, poster: [poster.offsetWidth, poster.offsetHeight], mainOverflowPx: mainOver,
         overflow: boxes.filter((b) => b.overflowPx > 2), sparse: boxes.filter((b) => b.fill < minFill),
         smallText: small.slice(0, 12), lowResImages: images.filter((i) => i.loaded && i.dpi < minDpi), letterboxed: images.filter((i) => i.loaded && i.inFig && i.fill < 0.7), missingImages: images.filter((i) => !i.loaded),
-        unsourcedNumbers: numbers, boxes,
-        ok: mainOver <= 2 && boxes.every((b) => b.overflowPx <= 2) && !small.length && images.every((i) => i.loaded),
+        unsourcedNumbers: numbers, missingGlyphs: noGlyph, boxes,
+        ok: mainOver <= 2 && boxes.every((b) => b.overflowPx <= 2) && !small.length && images.every((i) => i.loaded) && !noGlyph.length,
       };
     },
     /* Row heights that leave no box half empty: each row as tall as its fullest text box needs, figures

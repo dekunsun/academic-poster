@@ -8,7 +8,7 @@
 // it falls back to a Chrome or Chromium on the machine, run headless from the command line: that
 // prints the PDF and the preview but cannot measure, so the checks are skipped and it says so.
 // --fit-type also reports the largest type scale (all five sizes together) that still fits, with its rows.
-// Exit code: 0 when the checks pass (or were skipped), 1 when they fail, 2 when nothing could render.
+// Exit code: 0 when the checks pass (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -42,7 +42,9 @@ const html = resolve(file);
 const name = basename(html).replace(/\.html?$/, "");
 const outDir = resolve(opt("out") ?? dirname(html));
 mkdirSync(outDir, { recursive: true });
-const declared = readFileSync(html, "utf8").match(/data-size="([^"]+)"/)?.[1];
+// The size is the one on <body>; the template's CSS also names every size, so match the tag, not the first hit.
+const BODY_SIZE = /(<body\b[^>]*?\bdata-size=")([^"]+)(")/i;
+const declared = readFileSync(html, "utf8").match(BODY_SIZE)?.[2];
 const sizeName = opt("size") ?? declared ?? "A1-portrait";
 const size = SIZES[sizeName];
 if (!size) { console.error(`unknown size ${sizeName}; one of ${Object.keys(SIZES).join(", ")}`); process.exit(2); }
@@ -123,13 +125,22 @@ function withChromeCli(chrome) {
   // Chrome's command line prints with the page's own @page rule, so a copy carries the size.
   const tmp = join(tmpdir(), `poster-${process.pid}`); mkdirSync(tmp, { recursive: true });
   const copy = join(dirname(html), `.${name}.print.html`);
-  const src = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`).replace(/data-size="[^"]+"/, `data-size="${sizeName}"`);
+  const src = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`).replace(BODY_SIZE, `$1${sizeName}$3`);
   writeFileSync(copy, src);
   const base = ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${tmp}`, "--virtual-time-budget=4000"];
   try {
     if (!flag("no-pdf")) execFileSync(chrome, [...base, "--no-pdf-header-footer", `--print-to-pdf=${pdfPath}`, pathToFileURL(copy).href], { stdio: "ignore" });
     if (!flag("no-png")) execFileSync(chrome, [...base, `--window-size=${size.px[0]},${size.px[1]}`, "--force-device-scale-factor=0.5", `--screenshot=${pngPath}`, pathToFileURL(copy).href], { stdio: "ignore" });
   } finally { rmSync(copy, { force: true }); rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// Chinese, Japanese or Korean text needs a CJK font on the machine that prints, or it comes out as boxes.
+const CJK_FONT_HINT = "install one (Linux: apt install fonts-noto-cjk, or fonts-wqy-microhei; macOS and Windows ship one)";
+function cjkFontWarning() {
+  if (!/[\u2e80-\u9fff\uf900-\ufaff]/.test(readFileSync(html, "utf8").replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, ""))) return null;
+  if (platform() === "darwin" || platform() === "win32") return null;
+  try { return execFileSync("fc-list", [":lang=zh", "family"], { encoding: "utf8" }).trim() ? null : `the poster has CJK text and this machine has no CJK font: ${CJK_FONT_HINT}`; }
+  catch { return null; } // no fontconfig to ask; the Playwright check still draws each character
 }
 
 const pw = process.env.POSTER_NO_PLAYWRIGHT ? null : loadPlaywright();
@@ -144,29 +155,33 @@ else {
   engine = `chrome-cli (${chrome})`;
   withChromeCli(chrome);
 }
+const fontWarning = report ? null : cjkFontWarning();
 
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report }, null, 2)); process.exit(report && !report.ok ? 1 : 0); }
+const failed = (report && !report.ok) || !!fontWarning;
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
 for (const f of made) console.log(`wrote ${f}`);
+if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {
   console.log(pw ? "the page has no posterAPI.check(); it was not built from the template, so nothing was measured" : "checks skipped: the command-line fallback cannot measure the page. Open the poster and press Check, or install Playwright.");
-  process.exit(0);
+  process.exit(failed ? 1 : 0);
 }
 const line = (label, items, show) => console.log(`${items.length ? "✗" : "✓"} ${label}${items.length ? `: ${items.map(show).join("; ")}` : ""}`);
 console.log(`${report.mainOverflowPx > 2 ? "✗" : "✓"} body fits the page${report.mainOverflowPx > 2 ? ` (rows overflow by ${report.mainOverflowPx}px: the bottom is cut)` : ""}`);
 line("no box overflows", report.overflow, (b) => `${b.box} +${b.overflowPx}px`);
 line("no type under the note size", report.smallText, (t) => `"${t.text}" ${t.px}px`);
 line("every image loads", report.missingImages, (i) => i.src);
+if (report.missingGlyphs) line("every character has a font", report.missingGlyphs.length ? [report.missingGlyphs.join("")] : [], (t) => `no installed font draws ${report.missingGlyphs.length} characters (${t.slice(0, 20)}${report.missingGlyphs.length > 20 ? "…" : ""}); ${CJK_FONT_HINT}`);
 console.log(`${report.sparse.length ? "!" : "✓"} no sparse box (content under 55% of its height)${report.sparse.length ? `: ${report.sparse.map((b) => `${b.box} ${Math.round(b.fill * 100)}%`).join("; ")}` : ""}`);
 console.log(`${report.lowResImages.length ? "!" : "✓"} images print at 150 dpi or more${report.lowResImages.length ? `: ${report.lowResImages.map((i) => `${i.src} ${i.dpi} dpi`).join("; ")}` : ""}`);
 console.log(`${report.unsourcedNumbers.length ? "!" : "✓"} every headline number names its source (data-src)${report.unsourcedNumbers.length ? `: ${report.unsourcedNumbers.join("; ")}` : ""}`);
 console.log(`${report.letterboxed.length ? "!" : "✓"} figures fill their frames (image over 70% of its frame)${report.letterboxed.length ? `: ${report.letterboxed.map((i) => `${i.src} ${Math.round(i.fill * 100)}%`).join("; ")}` : ""}`);
 if (report.qr === null) console.log("- QR codes not decoded (npm i -D jsqr pngjs to decode them here); decode them from the preview before printing");
 else for (const q of report.qr ?? []) console.log(`${q.data ? "✓" : "✗"} QR ${q.src}: ${q.data ?? "does not decode at print size"}`);
-if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  the content is ${-report.suggest.spare}px taller than the page`);
+if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  showing every figure at its full width would need ${-report.suggest.spare}px more than the page has; the figures are drawn smaller instead (see the frames line above)`);
 if (report.fitType) console.log(report.fitType.fits ? `  type that fills the page: <body style="--k:${report.fitType.fontScale}"> with <main style="--rows:${report.fitType.rows}">` : "  the content does not fit even at type scale 0.8");
 console.log(report.ok ? "PASS (warnings marked ! are for you to judge)" : "FAIL");
 process.exit(report.ok ? 0 : 1);
