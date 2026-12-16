@@ -212,7 +212,7 @@ the files' paths; do not call the poster done without having looked at the rende
 ### Without Playwright
 
 `render.mjs` uses Playwright when it can import it (from the project, the poster's folder or a global
-install). Without it, it falls back to a Chrome, Chromium or Edge on the machine (or `CHROME_PATH`), which
+install). Without it, it falls back to a Chrome, Chromium or Edge on the machine (or `--chrome <path>`), which
 prints the PDF and the preview but cannot measure, so the checks are skipped and the script says so. In that
 case open the poster in a browser and press **Check**: the page runs the same checks itself. With no browser
 binary at all (some sandboxes), the person can open the HTML and print it (margins none, background graphics

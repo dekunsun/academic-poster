@@ -43,7 +43,7 @@ A1 and A0, portrait or landscape: set `data-size` on `<body>` (`A1-portrait`, `A
 ## Requirements
 
 Node 18 or later for the render script. It uses Playwright when it can import it; otherwise it falls back to a
-Chrome, Chromium or Edge on the machine (or `CHROME_PATH`), which makes the PDF and the preview but cannot
+Chrome, Chromium or Edge on the machine (or `--chrome <path>`), which makes the PDF and the preview but cannot
 measure, so the checks then run from the poster's own **Check** button in a browser.
 
 ## Install
