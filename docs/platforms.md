@@ -1,0 +1,67 @@
+# One plugin, three agents
+
+How `academic-poster` packages for Claude Code, OpenAI Codex and Google Antigravity from one set of files, what
+was tested, and what got in the way. Checked December 2026 against the vendors' docs and, where a CLI could be
+run, against the CLI itself.
+
+## Layout
+
+```
+.claude-plugin/plugin.json        Claude Code manifest
+.claude-plugin/marketplace.json   Claude Code marketplace; Codex reads it too
+plugin.json                       Agent Plugins 1.0.0 manifest (Codex, Antigravity), OpenAI settings under extensions.com.openai
+skills/make-poster/SKILL.md       the one skill; every platform discovers skills/<name>/SKILL.md
+skills/make-poster/scripts/       render.mjs (Node 18+)
+skills/make-poster/assets/        template.html
+skills/make-poster/references/    checklist.md
+```
+
+## Compatibility
+
+| | Claude Code | OpenAI Codex | Google Antigravity |
+|---|---|---|---|
+| Manifest it reads | `.claude-plugin/plugin.json` | root `plugin.json` (Agent Plugins); legacy `.codex-plugin/plugin.json`; "Claude-compatible" manifests | `.antigravity-plugin/plugin.json`, else root `plugin.json` (native or Agent Plugins 1.0.0/1.1.0) |
+| Marketplace file | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json`; also `.claude-plugin/marketplace.json` | partner intake form; `agy plugin install <github url>` |
+| Skill location | `skills/<name>/SKILL.md` | same | same; frontmatter `name` must equal the folder name |
+| Skill folder variable | `${CLAUDE_SKILL_DIR}` | none (unset; tested) | none documented |
+| Hook/MCP root variable | `${CLAUDE_PLUGIN_ROOT}` | `PLUGIN_ROOT`, plus `CLAUDE_PLUGIN_ROOT` for compatibility | `PLUGIN_ROOT` |
+| SKILL.md size | not stated | not stated | body over 24,000 bytes flagged |
+| Validator | `claude plugin validate .` | none documented | `agy plugin validate --strict .` |
+| Directory listing needs | license, icon | submission portal; no lifecycle hooks | logo (square, 128 px+), author, version, README, zero validation errors |
+| Command sandbox | permission prompts | bubblewrap sandbox by default | terminal permission |
+
+## What was tested
+
+| Test | Result |
+|---|---|
+| `claude plugin validate .` | passes |
+| Root `plugin.json` against the Agent Plugins 1.0.0 JSON schema | valid |
+| `codex plugin marketplace add ./` then `codex plugin add academic-poster@academic-poster` (0.178.0) | installs; the skill appears as `academic-poster:make-poster` |
+| Codex agent: `--init` a poster, set A0 landscape, render | finds the skill folder and the script, edits the size; the render stops in Codex's sandbox (Chrome cannot start) and the script now says why and what to do |
+| Render outside Codex's sandbox | not run under Codex; the same script renders on this machine with Playwright and with the Chrome command line |
+| Antigravity | not run: installing the `agy` CLI was not permitted in this environment |
+
+## Friction found, and what changed
+
+1. **`${CLAUDE_SKILL_DIR}` is Claude-only.** Codex leaves it unset, and its skill list gives the agent a short
+   alias path; the first model run guessed a wrong absolute path. SKILL.md now states every path relative to its
+   own folder, and `render.mjs --init` copies the template, so the agent needs only the script's path.
+2. **Agents edit comments too.** Asked to set the size "on `<body>`", one Codex run also rewrote the template's
+   comment that mentioned `<body>`, leaving a second `<body data-size=...>` inside a comment. The size parser
+   now ignores comments, and the template's comments no longer contain the literal tag.
+3. **Sandboxes stop the browser.** Playwright's launch failure used to surface as a stack trace. The script now
+   falls back to the Chrome command line, and if that fails too it exits 2 with one paragraph naming the sandbox.
+4. **Codex copies the whole repository into its plugin cache**, `.git` and `examples/` included (about 2.5 MB
+   for an 80 KB skill). Moving the plugin into a subfolder would fix this for every platform; not done yet.
+5. **`.agents/plugins/` means two things.** For Codex it holds a repository's marketplace file; for Antigravity
+   it is the workspace's installed-plugins folder. This repository uses `.claude-plugin/marketplace.json`,
+   which Codex also reads, rather than risk Antigravity reading a marketplace file as a plugin.
+6. **Docs that disagree.** Antigravity's build-plugins page uses `disable-model-invocation` and makes `name`
+   required; its skills page uses `disable-slash-command` and makes `name` optional. Its docs cite the Agent
+   Plugins 1.1.0 schema, whose URL returned 404 when checked; 1.0.0 resolves, so the manifest uses 1.0.0.
+
+## Still open
+
+- Run `agy plugin validate --strict .` and an Antigravity session end to end.
+- Render inside Codex with the sandbox lifted for the one command.
+- License and logo: both directories require them; the license is the author's decision.

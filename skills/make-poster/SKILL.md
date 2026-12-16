@@ -9,7 +9,11 @@ A poster is the paper's argument compressed to what a reader takes in standing u
 done, how far the evidence goes, and what to take away. Every number on it comes from the paper, and the
 poster says where.
 
-The output is one HTML file built from `${CLAUDE_SKILL_DIR}/assets/template.html`, rendered and checked by `scripts/render.mjs`.
+The output is one HTML file built from `assets/template.html`, rendered and checked by `scripts/render.mjs`.
+
+**Paths in this skill** are relative to the folder that holds this SKILL.md (`${CLAUDE_SKILL_DIR}` in Claude
+Code; in Codex, Antigravity and other agents, the folder your skill list gives for this file). Work out its
+absolute path once, from the skill list rather than by guessing, and call it `SKILL_DIR` below.
 Work in four passes and show the person the result of each before the next: **brief, mockup, build, check**.
 
 ## 1. Brief: read the source and write down what the poster will claim
@@ -35,7 +39,7 @@ content changed after layout means relaying out.
 
 ## 2. Mockup: the layout as labelled boxes
 
-Copy `assets/template.html` next to the figures (`poster.html`, with figures in `fig/`) and set `data-size` on
+Copy `assets/template.html` next to the figures (`poster.html`, with figures in `fig/`; `node "$SKILL_DIR/scripts/render.mjs" --init poster.html` makes the copy) and set `data-size` on
 `<body>`. For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
 glyph forms are chosen; the check fails if the machine that renders has no font for some characters. Lay out rows and boxes for the brief: each `.row` sets its box widths in `--cols`, and `<main>` sets
 the row heights in `--rows`. Give each box a `data-plan` naming its content and word budget. Open it with
@@ -71,10 +75,10 @@ Fill the boxes from the brief. The template's conventions:
 
 ## 4. Check: render, measure, look
 
-Run the script that sits beside this file (Node 18 or later; `${CLAUDE_SKILL_DIR}` is this skill's folder):
+Run the script that sits beside this file (Node 18 or later):
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/render.mjs" poster.html
+node "$SKILL_DIR/scripts/render.mjs" poster.html
 ```
 
 It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (half scale), and reports:
@@ -106,6 +110,10 @@ prints the PDF and the preview but cannot measure, so the checks are skipped and
 case open the poster in a browser and press **Check**: the page runs the same checks itself. With no browser
 binary at all (some sandboxes), the person can open the HTML and print it (margins none, background graphics
 on) at the poster's paper size.
+
+Agents that run commands in a sandbox (Codex's default, for one) usually stop the browser from starting; the
+script then exits 2 and says so. Ask for that one command to run outside the sandbox rather than working
+around it, and keep working on the HTML meanwhile.
 
 ## Editing in the browser
 

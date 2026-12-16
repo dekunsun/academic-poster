@@ -1,6 +1,7 @@
 # academic-poster
 
-A Claude plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`.
+An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
+Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
 The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude builds it in four passes and
 shows you each one:
@@ -41,7 +42,24 @@ or, once you have access to the repository, as a marketplace:
 /plugin install academic-poster@academic-poster
 ```
 
-then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
+**Codex** (tested with codex-cli 0.178): Codex reads this repository's marketplace and the root `plugin.json`.
+
+```bash
+codex plugin marketplace add dekunsun/academic-poster   # or a local clone: codex plugin marketplace add ./
+codex plugin add academic-poster@academic-poster
+```
+
+**Antigravity** (not yet tested): the root `plugin.json` follows the Agent Plugins format Antigravity documents.
+
+```bash
+agy plugin validate --strict .
+agy plugin install https://github.com/dekunsun/academic-poster
+```
+
+Codex and Antigravity run commands in a sandbox that usually stops the browser from starting; allow the render
+command to run outside it when the agent asks.
+
+Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
 
 ## Credits
 
