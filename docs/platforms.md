@@ -7,14 +7,18 @@ run, against the CLI itself.
 ## Layout
 
 ```
-.claude-plugin/plugin.json        Claude Code manifest
-.claude-plugin/marketplace.json   Claude Code marketplace; Codex reads it too
-plugin.json                       Agent Plugins 1.0.0 manifest (Codex, Antigravity), OpenAI settings under extensions.com.openai
-skills/make-poster/SKILL.md       the one skill; every platform discovers skills/<name>/SKILL.md
-skills/make-poster/scripts/       render.mjs (Node 18+)
-skills/make-poster/assets/        template.html
-skills/make-poster/references/    checklist.md
+.claude-plugin/marketplace.json                      marketplace for Claude Code and Codex: one plugin, ./plugins/academic-poster
+plugins/academic-poster/                             the plugin: all that gets installed (about 260 KB)
+  .claude-plugin/plugin.json                         Claude Code manifest (+ icon.png)
+  plugin.json                                        Agent Plugins 1.0.0 manifest (Codex), OpenAI settings under extensions.com.openai
+  .antigravity-plugin/plugin.json                    Antigravity's own manifest (display name, logo, prompts); it takes precedence there
+  assets/icon.png, icon.svg                          the icon
+  skills/make-poster/                                SKILL.md, scripts/, assets/template.html, references/
+examples/, docs/, PRIVACY.md, TERMS.md               not installed
 ```
+
+Moving the plugin into a subfolder fixed item 4 below: installs used to copy the whole repository, `.git` included
+(about 18 MB).
 
 ## Compatibility
 

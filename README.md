@@ -23,6 +23,15 @@ own computer. Then you choose by looking rather than by reading:
 
 ![Three drafts of the BioEvidenceBench poster side by side](examples/bioevidencebench/drafts/gallery.png)
 
+## Every number traced to the paper
+
+![A headline number on the poster linked to the table row it comes from](docs/img/evidence-traceability.png)
+
+Before any layout, the agent writes a fact sheet: each number the poster may use, with where it is in the paper.
+On the poster every headline number carries that place (`data-src="Table 2"`), and the check lists any number
+without one. Numbers edited by hand afterwards are flagged until someone checks them against the paper, and a
+draft may leave a fact out but never adds one, rounds it differently or drops the paper's hedges.
+
 In the browser you can switch between seven preset layouts in one click, edit any text, swap boxes, drag row and
 column dividers, scale the type, set your colour, run the same checks, copy the layout back to the agent, or save
 the edited HTML. The empty space is re-laid out after each of these by itself; Undo goes back.
@@ -37,37 +46,42 @@ Node 18 or later for the render script. It uses Playwright when it can import it
 Chrome, Chromium or Edge on the machine (or `CHROME_PATH`), which makes the PDF and the preview but cannot
 measure, so the checks then run from the poster's own **Check** button in a browser.
 
-## Try it
+## Install
 
-From a clone of this repository:
-
-```bash
-claude --plugin-dir .
-```
-
-or, once you have access to the repository, as a marketplace:
+**Claude Code**
 
 ```
 /plugin marketplace add dekunsun/academic-poster
 /plugin install academic-poster@academic-poster
 ```
 
-**Codex** (tested with codex-cli 0.178): Codex reads this repository's marketplace and the root `plugin.json`.
+(or, from a clone of this repository, `claude --plugin-dir plugins/academic-poster`)
+
+**OpenAI Codex**
 
 ```bash
-codex plugin marketplace add dekunsun/academic-poster   # or a local clone: codex plugin marketplace add ./
+codex plugin marketplace add dekunsun/academic-poster
 codex plugin add academic-poster@academic-poster
 ```
 
-**Antigravity** (validated and installed with agy 1.5.31; no agent session run yet): Antigravity reads the root
-`plugin.json`. Install from the repository URL, not the marketplace file.
+**Google Antigravity**
 
 ```bash
-agy plugin validate --strict .
-agy plugin install https://github.com/dekunsun/academic-poster
+agy plugin install https://github.com/dekunsun/academic-poster/tree/main/plugins/academic-poster
 ```
+
+The plugin itself is `plugins/academic-poster/`; the rest of this repository (examples, notes) is not installed.
 
 Codex and Antigravity run commands in a sandbox that usually stops the browser from starting; allow the render
 command to run outside it when the agent asks.
 
 Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
+
+## Privacy and terms
+
+The plugin collects no data and sends nothing anywhere: see [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md)
+(also at https://ai4s.fyi/academic-poster).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

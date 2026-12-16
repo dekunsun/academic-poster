@@ -1,0 +1,20 @@
+{
+  "name": "academic-poster",
+  "version": "1.0.0",
+  "description": "Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export.",
+  "author": {
+    "name": "Dekun Sun",
+    "url": "https://ai4s.fyi/about"
+  },
+  "homepage": "https://ai4s.fyi/academic-poster",
+  "keywords": [
+    "poster",
+    "academic",
+    "conference",
+    "paper",
+    "pdf",
+    "research"
+  ],
+  "repository": "https://github.com/dekunsun/academic-poster",
+  "license": "MIT"
+}

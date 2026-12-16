@@ -16,7 +16,7 @@ The first test of `make-poster`: the BioEvidenceBench poster rebuilt from its ow
 `poster-preview.png` is the half-scale render. Render it again with
 
 ```bash
-node ../../skills/make-poster/scripts/render.mjs poster.html
+node ../../plugins/academic-poster/skills/make-poster/scripts/render.mjs poster.html
 ```
 
 ## Drafts
@@ -26,7 +26,7 @@ layout above), B · Results first and C · Hero figure, each passing the checks.
 shows them side by side; build it again with
 
 ```bash
-node ../../../skills/make-poster/scripts/gallery.mjs a-story.html b-results-first.html c-hero-scan.html --out gallery.html
+node ../../../plugins/academic-poster/skills/make-poster/scripts/gallery.mjs a-story.html b-results-first.html c-hero-scan.html --out gallery.html
 ```
 
 (run from `drafts/`).
