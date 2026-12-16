@@ -3,7 +3,7 @@
   Example built with the academic-poster plugin from dekunsun/BioEvidenceBench (README, poster/fig).
   Academic poster template (academic-poster plugin, ai4s.fyi).
   One self-contained file: no build step, no CDN, works from file://.
-  Size: set data-size on <body> to A0-portrait, A0-landscape, A1-portrait or A1-landscape.
+  Size: set data-size on the body tag to A0-portrait, A0-landscape, A1-portrait or A1-landscape.
   Layout: <main> holds .row elements; each row holds .box elements. Row heights are the
   --rows list on <main> (fr units); box widths are the --cols list on each .row.
   Evidence: every number a reader could quote carries data-src="where in the paper"
@@ -78,7 +78,7 @@ body.editing [contenteditable]{outline:2px dashed #f59e0b;outline-offset:2px}
 body.editing .grip{background:rgba(37,99,235,.35)}
 .grip.v{width:10px;cursor:col-resize}.grip.h{height:10px;cursor:row-resize}
 @media screen{body{padding:20px 0}}
-/* A1 portrait until the script below replaces it with the size on <body>, so the browser's Print matches. */
+/* A1 portrait until the script below replaces it with the body tag's size, so the browser's Print matches. */
 @page{size:594mm 841mm;margin:0}
 @media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}}
 </style>

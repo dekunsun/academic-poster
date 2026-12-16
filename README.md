@@ -1,9 +1,11 @@
 # academic-poster
 
-A Claude plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`.
+An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
+Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
-The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude builds it in four passes and
-shows you each one:
+The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude first asks the board size and
+orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now), then builds it
+in four passes and shows you each one:
 
 1. **Brief.** Claude reads the paper and writes down the title (as a finding), the key-finding sentence, the
    boxes in reading order, every number with where it is in the paper, the figures and the stated limits. You
@@ -41,13 +43,22 @@ or, once you have access to the repository, as a marketplace:
 /plugin install academic-poster@academic-poster
 ```
 
-then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
+**Codex** (tested with codex-cli 0.178): Codex reads this repository's marketplace and the root `plugin.json`.
 
-## Credits
+```bash
+codex plugin marketplace add dekunsun/academic-poster   # or a local clone: codex plugin marketplace add ./
+codex plugin add academic-poster@academic-poster
+```
 
-Two projects showed the way, and this plugin is written new rather than copied from either:
+**Antigravity** (validated and installed with agy 1.5.31; no agent session run yet): Antigravity reads the root
+`plugin.json`. Install from the repository URL, not the marketplace file.
 
-- [posterskill](https://github.com/ethanweber/posterskill) by Ethan Weber: the poster as a live editor, a
-  programmatic API the checks run through, and measuring the render to remove empty space.
-- [Skill2Poster](https://github.com/LEON-gittech/Skill2Poster) by LEON-gittech: settle the content and a layout
-  mockup before building, rebuild from the paper's own text, and a QA checklist for source fidelity and layout.
+```bash
+agy plugin validate --strict .
+agy plugin install https://github.com/dekunsun/academic-poster
+```
+
+Codex and Antigravity run commands in a sandbox that usually stops the browser from starting; allow the render
+command to run outside it when the agent asks.
+
+Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.

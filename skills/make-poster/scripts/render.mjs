@@ -3,6 +3,7 @@
 // low-resolution images and numbers with no source. Part of the academic-poster plugin.
 //
 //   node render.mjs <poster.html> [--size A1-portrait] [--out <dir>] [--no-pdf] [--no-png] [--json]
+//   node render.mjs --init <poster.html>   (copy the template there to start a poster)
 //
 // It uses Playwright when it can be imported (the project's, or a global install). Without it,
 // it falls back to a Chrome or Chromium on the machine, run headless from the command line: that
@@ -13,7 +14,7 @@ import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { basename, dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir, platform } from "node:os";
 
 const SIZES = {
@@ -24,6 +25,16 @@ const SIZES = {
 };
 
 const args = process.argv.slice(2);
+// --init <poster.html>: copy the template there, so an agent needs only this script's path to start.
+if (args[0] === "--init") {
+  const dest = resolve(args[1] ?? "poster.html");
+  const template = join(dirname(fileURLToPath(import.meta.url)), "..", "assets", "template.html");
+  if (existsSync(dest)) { console.error(`${dest} exists; not overwriting it`); process.exit(2); }
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, readFileSync(template));
+  console.log(`wrote ${dest} from ${resolve(template)}`);
+  process.exit(0);
+}
 const takesValue = new Set(["--size", "--out"]);
 const opts = {}, flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
@@ -43,9 +54,17 @@ const name = basename(html).replace(/\.html?$/, "");
 const outDir = resolve(opt("out") ?? dirname(html));
 mkdirSync(outDir, { recursive: true });
 // The size is the one on <body>; the template's CSS also names every size, so match the tag, not the first hit.
+// Comments are blanked first (same length, so indexes hold): an agent editing the file can leave a <body ...> in one.
 const BODY_SIZE = /(<body\b[^>]*?\bdata-size=")([^"]+)(")/i;
-const declared = readFileSync(html, "utf8").match(BODY_SIZE)?.[2];
+const bodySizeMatch = (src) => BODY_SIZE.exec(src.replace(/<!--[\s\S]*?-->/g, (c) => " ".repeat(c.length)));
+const withBodySize = (src, value) => {
+  const m = bodySizeMatch(src); if (!m) return src;
+  const at = m.index + m[1].length;
+  return src.slice(0, at) + value + src.slice(at + m[2].length);
+};
+const declared = bodySizeMatch(readFileSync(html, "utf8"))?.[2];
 const sizeName = opt("size") ?? declared ?? "A1-portrait";
+const sizeNote = opt("size") || declared ? null : "the body tag sets no data-size, so this rendered at A1 portrait: set the board's size there (or pass --size) before printing";
 const size = SIZES[sizeName];
 if (!size) { console.error(`unknown size ${sizeName}; one of ${Object.keys(SIZES).join(", ")}`); process.exit(2); }
 const pdfPath = join(outDir, `${name}.pdf`);
@@ -96,8 +115,13 @@ async function decodeQr(page) {
   return out;
 }
 
+// A browser that cannot start is usually an agent's sandbox (Codex, Antigravity and others run commands in one):
+// say so plainly instead of printing a stack trace.
+const SANDBOX_HINT = "The browser could not start. Inside an agent's sandbox this is expected: run this command again with the sandbox lifted for it (Codex: approve it when asked, or allow it for this command; Antigravity and other agents: allow the terminal command), or run it yourself in a terminal. The poster's own Check button and the browser's Print (margins none, background graphics on) work without this script.";
 async function withPlaywright(pw) {
-  const browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  let browser;
+  try { browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); }
+  catch (e) { const err = new Error(String(e.message).split("\n")[0]); err.launch = true; throw err; }
   try {
     const page = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] } });
     await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
@@ -123,9 +147,11 @@ async function withPlaywright(pw) {
 
 function withChromeCli(chrome) {
   // Chrome's command line prints with the page's own @page rule, so a copy carries the size.
+  rmSync(pdfPath, { force: true });
   const tmp = join(tmpdir(), `poster-${process.pid}`); mkdirSync(tmp, { recursive: true });
   const copy = join(dirname(html), `.${name}.print.html`);
-  const src = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`).replace(BODY_SIZE, `$1${sizeName}$3`);
+  const head = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`);
+  const src = withBodySize(head, sizeName);
   writeFileSync(copy, src);
   const base = ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${tmp}`, "--virtual-time-budget=4000"];
   try {
@@ -145,24 +171,32 @@ function cjkFontWarning() {
 
 const pw = process.env.POSTER_NO_PLAYWRIGHT ? null : loadPlaywright();
 let report = null, engine;
-if (pw) { engine = "playwright"; report = await withPlaywright(pw); }
-else {
+let launchError = null;
+if (pw) {
+  try { engine = "playwright"; report = await withPlaywright(pw); }
+  catch (e) { if (!e.launch) throw e; launchError = e.message; }
+}
+if (!pw || launchError) {
   const chrome = findChrome();
+  if (launchError && !chrome) { console.error(`Playwright: ${launchError}\n${SANDBOX_HINT}`); process.exit(2); }
   if (!chrome) {
     console.error("No Playwright and no Chrome or Chromium found. Either install Playwright (npm i -D playwright && npx playwright install chromium) or set CHROME_PATH to a Chrome binary. In a browser, the poster's own Check button runs the same checks, and the browser's Print (margins none, background graphics on) makes the PDF.");
     process.exit(2);
   }
   engine = `chrome-cli (${chrome})`;
-  withChromeCli(chrome);
+  try { withChromeCli(chrome); }
+  catch { console.error(`${launchError ? `Playwright: ${launchError}\n` : ""}${chrome} exited with an error.\n${SANDBOX_HINT}`); process.exit(2); }
+  if (!flag("no-pdf") && !existsSync(pdfPath)) { console.error(`${chrome} wrote no PDF.\n${SANDBOX_HINT}`); process.exit(2); }
 }
 const fontWarning = report ? null : cjkFontWarning();
 
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
 const failed = (report && !report.ok) || !!fontWarning;
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }) }, null, 2)); process.exit(failed ? 1 : 0); }
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
+if (sizeNote) console.log(`! ${sizeNote}`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {
