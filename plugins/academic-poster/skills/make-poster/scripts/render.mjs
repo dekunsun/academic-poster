@@ -41,14 +41,14 @@ if (args[0] === "--init") {
   process.exit(0);
 }
 const takesValue = new Set(["--size", "--out", "--palette", "--preset", "--chrome"]);
-const opts = {}, flags = new Set(), positional = [];
+const values = new Map(), flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
-  if (takesValue.has(args[i])) opts[args[i].slice(2)] = args[++i];
+  if (takesValue.has(args[i])) values.set(args[i].slice(2), args[++i]);
   else if (args[i].startsWith("--")) flags.add(args[i].slice(2));
   else positional.push(args[i]);
 }
 const flag = (name) => flags.has(name);
-const opt = (name) => opts[name];
+const opt = (name) => values.get(name);
 const file = positional[0];
 if (!file || !existsSync(file)) {
   console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
@@ -93,10 +93,10 @@ function loadPlaywright() {
 function findChrome() {
   const given = opt("chrome");
   if (given && existsSync(given)) return given;
-  const known = {
-    darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"],
-    win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"],
-  }[platform()] ?? [];
+  const os = platform();
+  const mac = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"];
+  const windows = ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"];
+  const known = os === "darwin" ? mac : os === "win32" ? windows : [];
   for (const p of known) if (p && existsSync(p)) return p;
   for (const cmd of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "/opt/pw-browsers/chromium/chrome-linux/chrome"]) {
     try { const p = cmd.startsWith("/") ? (existsSync(cmd) ? cmd : "") : execFileSync("which", [cmd], { encoding: "utf8" }).trim(); if (p) return p; } catch {}
