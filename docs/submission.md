@@ -49,3 +49,4 @@ the author submits.
 | Antigravity agy 1.5.31: validate + install from the GitHub subfolder URL | passes, installs 1.0.0 (276 KB), skill found |
 | Shared `plugin.json` against the Agent Plugins 1.0.0 schema | valid |
 | Every script from the new path (init, render with colour, preset, gallery, style-from, prefs) | pass |
+| Codex agent session, render allowed outside the sandbox: init, set A0 landscape, render | PDF 1189 x 841 mm, checks pass |
