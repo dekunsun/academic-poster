@@ -73,6 +73,7 @@ body.mock .box::after{content:attr(data-plan);position:absolute;inset:auto 0 0 0
 .tools{position:fixed;top:10px;right:10px;z-index:9;display:flex;gap:6px;flex-wrap:wrap;max-width:560px;justify-content:flex-end;font:13px/1 system-ui,sans-serif}
 .tools button{border:1px solid #b8bec8;background:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}
 .tools button[aria-pressed="true"]{background:#14161a;color:#fff}
+.tools select{border:1px solid #b8bec8;background:#fff;border-radius:6px;padding:6px 8px;font:inherit}
 .tools .swatches{display:flex;gap:4px;align-items:center;background:#fff;border:1px solid #b8bec8;border-radius:6px;padding:3px 6px}
 .tools .sw{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b8bec8}
 .tools .brand{display:flex;align-items:center;gap:4px;margin-left:4px}.tools .brand input{width:26px;height:22px;padding:0;border:0;background:none}
@@ -190,7 +191,9 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   <button type="button" data-act="smaller">A−</button>
   <button type="button" data-act="larger">A+</button>
   <button type="button" data-act="fit">Fit</button>
+  <select data-act="preset" aria-label="Layout"><option value="">Layout…</option></select>
   <button type="button" data-act="auto">Auto layout</button>
+  <button type="button" data-act="undo">Undo</button>
   <button type="button" data-act="swap" aria-pressed="false">Swap boxes</button>
   <span class="swatches" aria-label="Colours"><button type="button" class="sw" data-act="palette" data-p="navy" title="Navy" style="background:#0b2a63"></button><button type="button" class="sw" data-act="palette" data-p="teal" title="Teal" style="background:#0f4c5c"></button><button type="button" class="sw" data-act="palette" data-p="plum" title="Plum" style="background:#3b1f4a"></button><button type="button" class="sw" data-act="palette" data-p="crimson" title="Crimson" style="background:#7a1712"></button><button type="button" class="sw" data-act="palette" data-p="forest" title="Forest" style="background:#1d3b2a"></button><button type="button" class="sw" data-act="palette" data-p="charcoal" title="Charcoal and orange" style="background:linear-gradient(135deg,#1f2328 50%,#b54708 50%)"></button><label class="brand" title="Your school's or lab's colour">Brand <input type="color" value="#0b2a63"></label></span>
   <button type="button" data-act="balance">Balance rows</button>
@@ -244,6 +247,10 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
     return chars.filter((ch) => draw(ch) === none);
   };
 
+  const chunk = (xs, n) => { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; };
+  const hasFig = (b) => !!b.querySelector(".fig img");
+  const undoStack = [];
+  const snapshot = () => ({ html: main.innerHTML, mainStyle: main.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" });
   const api = {
     getLayout() {
       const pal = ["--band", "--accent", "--soft", "--band-ink"].map((v) => body.style.getPropertyValue(v).trim());
@@ -381,7 +388,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
        drawn area, which a layout should keep large, and any overflow, which rules a layout out. */
     measureSpace() {
       const scale = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
-      let blank = 0, bands = 0, figArea = 0, rootSum = 0, nFig = 0, titleExcess = 0, over = Math.max(0, main.scrollHeight - main.clientHeight);
+      let blank = 0, bands = 0, figArea = 0, rootSum = 0, nFig = 0, titleExcess = 0, tooSmall = 0, over = Math.max(0, main.scrollHeight - main.clientHeight);
       for (const box of poster.querySelectorAll(".box")) {
         const b = box.querySelector(".box-body") || box;
         over += Math.max(0, b.scrollHeight - b.clientHeight, box.scrollHeight - box.clientHeight);
@@ -392,9 +399,13 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         if (imgs.length) {
           for (const img of imgs) {
             const fw = img.clientWidth, fh = img.clientHeight;
-            if (!img.naturalWidth || !fw || !fh) continue;
+            if (!img.naturalWidth) continue;
+            // A figure squeezed to nothing must cost the most, not drop out of the count.
+            if (!fw || !fh) { tooSmall += 0.08 * poster.offsetHeight * (fw || b.clientWidth); nFig++; continue; }
             const r = Math.min(fw / img.naturalWidth, fh / img.naturalHeight), drawn = img.naturalWidth * img.naturalHeight * r * r;
             bands += fw * fh - drawn; figArea += drawn; rootSum += Math.sqrt(drawn); nFig++;
+            // A figure drawn under 8% of the poster's height is too small to read from a step back.
+            tooSmall += Math.max(0, 0.08 * poster.offsetHeight - img.naturalHeight * r) * fw;
           }
         } else {
           const kids = [...b.children].filter((k) => getComputedStyle(k).display !== "none");
@@ -407,14 +418,14 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
       // Figure area as if shared evenly ((Σ√a)²/n): equal to the total when the figures are the same size, smaller
       // when one figure grows at the others' expense, so no figure is squeezed to feed another.
       const figEven = nFig ? rootSum * rootSum / nFig : 0;
-      return { blank: blank + bands, textBlank: blank, bands, figArea, figEven, titleExcess, over, blankPct: +(100 * (blank + bands) / area).toFixed(1), figPct: +(100 * figArea / area).toFixed(1) };
+      return { blank: blank + bands, textBlank: blank, bands, figArea, figEven, titleExcess, tooSmall, over, blankPct: +(100 * (blank + bands) / area).toFixed(1), figPct: +(100 * figArea / area).toFixed(1) };
     },
     /* The score a layout is judged by (lower is better): empty box space, the bands around figures (weighted,
        they look worse), minus the figures' evenly shared area, plus box titles wrapped past two lines; any
        overflow puts a layout out of the running. */
     layoutScore({ figWeight = 0.35, bandWeight = 1.5 } = {}) {
       const m = api.measureSpace();
-      return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figEven + 3 * m.titleExcess;
+      return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figEven + 3 * m.titleExcess + 4 * m.tooSmall;
     },
     /* Row heights, box widths and type scale (from 1, the five sizes, up to `maxK`) for the best layoutScore,
        found by trying small changes one at a time and keeping each that helps. Applies the best seen. */
@@ -436,7 +447,14 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         for (const f of steps) {
           for (let i = 0; i < R.length; i++) for (const m of [f, 1 / f]) { const o = R[i]; if (R.length > 1 && tryIt(() => { R[i] = o * m; }, () => { R[i] = o; })) moved = true; }
           for (const c of C) for (let j = 0; j < c.length; j++) for (const m of [f, 1 / f]) { const o = c[j]; if (c.length > 1 && tryIt(() => { c[j] = o * m; }, () => { c[j] = o; })) moved = true; }
-          for (const d of [0.1, -0.1, 0.05, -0.05]) { const o = K, n = Math.min(maxK, Math.max(1, +(o + d).toFixed(2))); if (n !== o && tryIt(() => { K = n; }, () => { K = o; })) moved = true; }
+          // A new type scale only pays once the rows are re-shared for it (smaller type frees height for a figure
+          // only if the text rows shrink too), so each one is tried with a quick re-share of the row heights.
+          for (const d of [0.1, -0.1, 0.05, -0.05]) {
+            const o = K, oR = [...R], n = Math.min(maxK, Math.max(1, +(o + d).toFixed(2))); if (n === o) continue;
+            K = n; let s = score();
+            for (let pass = 0; pass < 2 && R.length > 1; pass++) for (const f2 of [1.5, 1.2]) for (let i = 0; i < R.length; i++) for (const m of [f2, 1 / f2]) { const x = R[i]; R[i] = x * m; const t = score(); if (t < s - 1) s = t; else R[i] = x; }
+            if (s < best - 1) { best = s; bestAt = snap(); moved = true; } else { K = o; R = oR; }
+          }
         }
         R = norm(R); C.forEach((c, i) => { C[i] = norm(c); });
         const s = score(); if (s < best - 1) { best = s; bestAt = snap(); }
@@ -467,6 +485,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
        tried with a quick re-size and kept only when it saves at least `minGain` of the page; then a full re-size.
        `reorder: false` keeps the boxes in place. */
     autoLayout({ reorder = true, maxSwaps = 2, minGain = 0.02, ...opts } = {}) {
+      if (!opts.noHistory) undoStack.push(snapshot());
       const before = api.measureSpace();
       let best = api.fitSizes(opts);
       const swaps = [];
@@ -491,6 +510,46 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
       api.placeGrips();
       const after = api.measureSpace();
       return { ...api.getLayout(), fits: after.over <= 2, swaps, emptyBefore: before.blankPct, emptyAfter: after.blankPct, figuresBefore: before.figPct, figuresAfter: after.figPct };
+    },
+    /* Preset layouts: the same boxes, in their reading order, put into a different grid in one step, then sized
+       by fitSizes. "results" is the box titled as results (else the one with the most figures and numbers); the
+       opener is the first box. A preset may move
+       the results box up the order; numbers follow. Each is a function of the boxes and the board's orientation
+       that returns rows of boxes and, per row, starting widths. */
+    presets: {
+      "two-columns": { label: "Two columns", rows: (bx) => chunk(bx, 2) },
+      "three-columns": { label: "Three columns", rows: (bx) => chunk(bx, 3) },
+      story: { label: "Story", rows: (bx, L, res) => res > 1 ? [bx.slice(0, 2), [bx[res]], ...chunk(bx.filter((_, i) => i > 1 && i !== res), L ? 3 : 2)] : chunk(bx, L ? 3 : 2) },
+      "results-first": { label: "Results first", rows: (bx, L, res) => [[bx[res]], ...chunk(bx.filter((_, i) => i !== res), L ? 3 : 2)] },
+      hero: { label: "Hero figure", rows: (bx, L, res) => L ? [[bx[res], ...bx.filter((_, i) => i !== res).slice(0, 2)], ...chunk(bx.filter((_, i) => i !== res).slice(2), 3)] : [[bx[res]], ...chunk(bx.filter((_, i) => i !== res), 3)] },
+      zigzag: { label: "Zigzag (figure beside text)", rows: (bx) => { const f = bx.filter(hasFig), t = bx.filter((b) => !hasFig(b)), out = []; while (f.length || t.length) { const pair = [f.shift(), t.shift()].filter(Boolean); out.push(out.length % 2 ? pair.reverse() : pair); } return out; } },
+      "full-width": { label: "Full width rows", rows: (bx) => bx.map((b) => [b]) },
+    },
+    applyPreset(name) {
+      const preset = api.presets[name]; if (!preset) return null;
+      undoStack.push(snapshot());
+      const bx = api.boxes(), L = poster.offsetWidth > poster.offsetHeight;
+      // The results box: titled as results or findings, else the one with the most figures and headline numbers.
+      const weight = (b) => (/result|finding|结果|发现|結果/i.test(b.querySelector(":scope>h2")?.textContent || "") ? 100 : 0) + 10 * b.querySelectorAll(".fig img").length + 3 * b.querySelectorAll(".kpi").length;
+      const res = bx.reduce((best, b, i) => (weight(b) > weight(bx[best]) ? i : best), 0);
+      const groups = preset.rows(bx, L, res).filter((r) => r.length);
+      main.querySelectorAll(":scope>.row").forEach((r) => r.remove());
+      for (const g of groups) {
+        const row = document.createElement("div"); row.className = "row";
+        g.forEach((b) => row.appendChild(b));
+        row.style.setProperty("--cols", toFr(g.map((b) => (hasFig(b) ? 1.6 : 1))));
+        main.appendChild(row);
+      }
+      main.style.setProperty("--rows", toFr(groups.map((g) => (g.some(hasFig) ? 1.5 : 1))));
+      api.renumber();
+      const r = api.autoLayout({ reorder: false, noHistory: true });
+      return { preset: name, label: preset.label, ...r };
+    },
+    /* Undo for preset and auto layout: the whole grid as it was. */
+    undo() {
+      const s = undoStack.pop(); if (!s) return false;
+      main.innerHTML = s.html; main.setAttribute("style", s.mainStyle); body.setAttribute("style", s.bodyStyle);
+      api.placeGrips(); return true;
     },
     fit() {
       // A window as wide as the poster (a headless render) shows it at full size, with no margin.
@@ -548,6 +607,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
       case "fit": api.fit(); break;
       case "fittype": { const r = api.fitType(); say(r.fits ? `Type scale ${r.fontScale}, rows ${r.rows}` : "The content does not fit even at the smallest type: cut words or a figure."); break; }
       case "palette": api.setPalette(b.dataset.p); say(`Colours: ${b.title}. Copy layout or Save HTML to keep them.`); break;
+      case "undo": say(api.undo() ? "Undone." : "Nothing to undo."); break;
       case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}%, figures ${r.figuresBefore}% → ${r.figuresAfter}% of the page.${r.swaps.length ? ` Swapped: ${r.swaps.map(([a, c]) => `${a} ↔ ${c}`).join("; ")}.` : ""} Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
       case "swap": { const on = body.classList.toggle("swapping"); b.setAttribute("aria-pressed", on); picked?.classList.remove("picked"); picked = null; say(on ? "Click a box, then the box to swap it with." : ""); break; }
       case "balance": { const r = api.suggestRows({ apply: true }); say(r.fits ? `Rows: ${r.rows}` : `The content is ${-r.spare}px taller than the page: cut words or shrink a figure.`); break; }
@@ -557,8 +617,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         body.classList.remove("editing"); editable().forEach((el) => el.removeAttribute("contenteditable"));
         document.querySelectorAll(".grip").forEach((g) => g.remove()); poster.style.transform = ""; say("");
         const html = "<!doctype html>\n" + document.documentElement.outerHTML;
-        const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: location.pathname.split("/").pop() || "poster.html" });
-        a.click(); api.fit(); break;
+        saveFile(html).then(say); api.fit(); break;
       }
     }
   });
@@ -587,6 +646,30 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
     picked.classList.remove("picked"); picked = null;
     say("Swapped. Auto layout re-sizes for the new order; Copy layout keeps it.");
   }, true);
+  /* Save: where the browser can write files (Chrome, Edge), the first save asks once for the file (pick this
+     poster's own file to overwrite it) and later saves write there directly, so the agent reads the edits from the
+     project. Elsewhere the page downloads a copy. */
+  let fileHandle = null;
+  async function saveFile(html) {
+    const name = decodeURIComponent(location.pathname.split("/").pop() || "poster.html");
+    if (window.showSaveFilePicker) {
+      try {
+        fileHandle ??= await showSaveFilePicker({ suggestedName: name, types: [{ description: "Poster", accept: { "text/html": [".html"] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        return `Saved to ${fileHandle.name}. Tell the agent the poster changed.`;
+      } catch (e) { if (e.name === "AbortError") return "Not saved."; }
+    }
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: name });
+    a.click();
+    return `Downloaded ${name} to your downloads folder. Put it back in the poster's folder, or tell the agent where it is.`;
+  }
+  const presetSelect = document.querySelector('.tools select[data-act="preset"]');
+  for (const [k, v] of Object.entries(api.presets)) presetSelect.add(new Option(v.label, k));
+  presetSelect.addEventListener("change", () => {
+    const name = presetSelect.value; presetSelect.value = ""; if (!name) return;
+    say("Laying out…");
+    setTimeout(() => { const r = api.applyPreset(name); say(r.fits ? `${r.label}: empty space ${r.emptyAfter}% of the page. Undo goes back; Save HTML keeps it.` : `${r.label}: the content does not fit this grid; Undo goes back.`); }, 30);
+  });
   document.querySelector(".tools .brand input").addEventListener("input", (e) => { const p = api.setPalette(e.target.value); say(`Colours from ${e.target.value}: band ${p.band}, titles ${p.accent}. Copy layout or Save HTML to keep them.`); });
   addEventListener("load", () => { if (!navigator.webdriver) api.fit(); });
   addEventListener("resize", () => { if (!navigator.webdriver) api.fit(); });

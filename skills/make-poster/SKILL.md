@@ -91,7 +91,19 @@ Build three to five complete drafts from the fact sheet, each from a different r
 beside `fig/`, named by letter and recipe (`drafts/a-story.html`, `drafts/b-results-first.html`), each started
 from the template (`node "$SKILL_DIR/scripts/render.mjs" --init drafts/a-story.html`), with `data-size` set on the
 body tag and figures referenced as `../fig/...`. Give each a `poster-variant` and a `poster-pitch` meta tag. Build
-each draft to pass the checks (step 4's rules apply to every draft), then put them side by side:
+each draft to pass the checks (step 4's rules apply to every draft), then put them side by side.
+
+The quick way to more drafts: build one complete draft, copy it, and give each copy a preset layout and colours;
+each preset regrids the same boxes and sizes them in one step:
+
+```bash
+cp drafts/a-story.html drafts/b-results-first.html
+node "$SKILL_DIR/scripts/render.mjs" drafts/b-results-first.html --preset results-first --palette teal --write --no-pdf --no-png
+```
+
+Presets: `two-columns`, `three-columns`, `story`, `results-first`, `hero` (the results figure large), `zigzag`
+(each figure beside a text box), `full-width` (one box a row, for text-heavy posters). Different content per draft
+(what it leads with, which numbers are large) still needs its own edits. Then:
 
 ```bash
 node "$SKILL_DIR/scripts/gallery.mjs" drafts/a-story.html drafts/b-results-first.html drafts/c-hero-figure.html --out drafts/gallery.html
@@ -207,12 +219,18 @@ The page has a small toolbar (hidden in print):
 - **Edit text**: every title, sentence, list item, caption, number and table cell becomes editable, and drag
   handles appear between rows and between boxes. In a list, Enter starts a new item and Backspace in an empty
   item removes it; elsewhere Enter finishes the edit (Shift+Enter breaks the line).
+- **Layout…** (a menu) regrids the boxes to a preset in one click and sizes them; **Undo** goes back.
 - **Auto layout** does what `--auto-layout` does; **Swap boxes** swaps the next two boxes clicked; **Balance
   rows** and **Fit type** are the older, partial versions; **A− / A+** scale all type; **Fit** fits the poster
   to the window; **Mock** toggles the plan view.
 - The colour dots apply a preset; **Brand** takes a school's or lab's colour and derives the rest.
 - **Check** runs the checks; **Copy layout** copies sizes, order and colours as JSON (not text edits);
-  **Save HTML** downloads the edited page, text included.
+  **Save HTML** saves the edited page, text included: in Chrome and Edge the first save asks for the file
+  (pick the poster's own file and later saves overwrite it, so the edits land in the project); elsewhere it
+  downloads a copy to the downloads folder, which the person moves back or points you to.
+
+If your platform has a browser you can drive (Antigravity's browser agent, a built-in browser or a Chrome
+extension), you can open the poster and use these controls yourself, then read the result with `render.mjs`.
 
 Tell the person: after editing text, press **Auto layout** and **Check**; to keep text edits, use **Save HTML**
 and send the file; for layout and colours alone, **Copy layout** is enough.

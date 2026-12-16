@@ -10,6 +10,10 @@ the band and accent `style-from.mjs` printed), its header height and density, wi
 other drafts keep their own layouts but may take the reference's colours, so the person compares layouts in
 their own style.
 
+Most recipes have a matching layout preset (`render.mjs --preset story|results-first|hero|two-columns|
+three-columns|zigzag|full-width`): build one draft fully, copy it, and regrid each copy with a preset and a
+palette; then edit what each copy leads with.
+
 Pick three to five recipes that suit the paper (a benchmark has numbers for a dashboard; a method paper has a
 pipeline figure for a hero), and name each draft by letter and recipe: `A · Story`, `B · Results first`.
 

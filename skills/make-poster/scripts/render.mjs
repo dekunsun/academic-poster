@@ -38,7 +38,7 @@ if (args[0] === "--init") {
   console.log(`wrote ${dest} from ${resolve(template)}`);
   process.exit(0);
 }
-const takesValue = new Set(["--size", "--out", "--palette"]);
+const takesValue = new Set(["--size", "--out", "--palette", "--preset"]);
 const opts = {}, flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
   if (takesValue.has(args[i])) opts[args[i].slice(2)] = args[++i];
@@ -49,7 +49,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => opts[name];
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--auto-layout [--no-reorder]] [--palette name|#hex] [--write] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--auto-layout [--no-reorder]] [--palette name|#hex] [--write] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -121,7 +121,16 @@ async function decodeQr(page) {
 // A browser that cannot start is usually an agent's sandbox (Codex, Antigravity and others run commands in one):
 // say so plainly instead of printing a stack trace.
 const SANDBOX_HINT = "The browser could not start. Inside an agent's sandbox this is expected: run this command again with the sandbox lifted for it (Codex: approve it when asked, or allow it for this command; Antigravity and other agents: allow the terminal command), or run it yourself in a terminal. The poster's own Check button and the browser's Print (margins none, background graphics on) work without this script.";
-let autoResult = null, paletteResult = null, layoutToWrite = null;
+let autoResult = null, paletteResult = null, layoutToWrite = null, presetResult = null, presetMain = null;
+// A preset changes the grid itself (rows and which boxes are in each), so the whole <main> is written back.
+function writeMain(file, mainHtml) {
+  const src = readFileSync(file, "utf8");
+  const blank = src.replace(/<!--[\s\S]*?-->/g, (c) => " ".repeat(c.length));
+  const a = /<main\b[^>]*>/i.exec(blank), b = a && blank.indexOf("</main>", a.index);
+  if (!a || b < 0) return false;
+  writeFileSync(file, src.slice(0, a.index) + mainHtml + src.slice(b + "</main>".length));
+  return true;
+}
 // Write a layout (type scale, row heights, each row's box widths) into the poster's own tags, leaving the rest of
 // the file as it is. Comments are blanked first, as for the size.
 function setVar(tag, name, value) {
@@ -166,6 +175,10 @@ async function withPlaywright(pw) {
     await page.waitForTimeout(500);
     await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
     if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(...c.split(",")) ?? null, opt("palette"));
+    if (opt("preset")) {
+      presetResult = await page.evaluate((n) => window.posterAPI?.applyPreset?.(n) ?? null, opt("preset"));
+      if (presetResult) presetMain = await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); m.querySelectorAll("[data-i],[data-nums]").forEach((e) => { e.removeAttribute("data-i"); e.removeAttribute("data-nums"); }); return m.outerHTML; });
+    }
     if (flag("auto-layout")) autoResult = await page.evaluate((reorder) => window.posterAPI?.autoLayout?.({ reorder }) ?? null, !flag("no-reorder"));
     if (flag("write")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
@@ -230,7 +243,8 @@ if (!pw || launchError) {
 }
 const fontWarning = report ? null : cjkFontWarning();
 let wroteLayout = false;
-if (layoutToWrite && (autoResult ? autoResult.fits : paletteResult)) wroteLayout = writeLayout(html, layoutToWrite);
+if (presetResult && flag("write") && presetResult.fits) writeMain(html, presetMain);
+if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult.fits : paletteResult)) wroteLayout = writeLayout(html, presetResult ? { ...layoutToWrite, order: null } : layoutToWrite);
 
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
@@ -239,6 +253,7 @@ if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: 
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
 if (sizeNote) console.log(`! ${sizeNote}`);
+if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${flag("write") ? `; written to ${basename(html)}` : "; pass --write to keep it"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
 if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : "; pass --write to keep them"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb) or a preset (navy, teal, plum, crimson, forest, charcoal)`);
 if (flag("auto-layout") && !autoResult) console.log("! --auto-layout: this page has no posterAPI.autoLayout (built from an older template?)");
 if (autoResult) console.log(autoResult.fits
