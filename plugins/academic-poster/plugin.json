@@ -21,15 +21,30 @@
     "com.openai": {
       "interface": {
         "displayName": "Academic Poster",
-        "shortDescription": "Turn a paper into a print-ready poster, every number traced to the paper.",
+        "shortDescription": "Paper to print-ready poster",
         "developerName": "Dekun Sun",
         "websiteURL": "https://ai4s.fyi/academic-poster",
         "longDescription": "Reads your paper and lists every number with its place in the paper, then shows three to five finished drafts side by side to pick from. Lays out the empty space automatically, lets you edit, swap boxes and switch layouts in the browser, can follow a poster you made before, and exports a PDF at the board's exact size. Runs on your machine and sends nothing anywhere.",
         "privacyPolicyURL": "https://ai4s.fyi/academic-poster#privacy",
         "termsOfServiceURL": "https://ai4s.fyi/academic-poster#terms",
         "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png"
-      }
+        "composerIcon": "./assets/icon.png",
+        "category": "Education & Research",
+        "capabilities": [
+          "Academic poster generation",
+          "Evidence traceability",
+          "Automatic layout",
+          "PDF export"
+        ],
+        "brandColor": "#0B2A63",
+        "supportURL": "https://github.com/dekunsun/academic-poster/issues",
+        "defaultPrompt": [
+          "Make an A0 academic poster from my paper.",
+          "Turn my research paper into three poster drafts.",
+          "Create a poster in my university's colours."
+        ]
+      },
+      "requires_local_executor": true
     }
   },
   "license": "MIT"
