@@ -14,7 +14,23 @@ The output is one HTML file built from `assets/template.html`, rendered and chec
 **Paths in this skill** are relative to the folder that holds this SKILL.md (`${CLAUDE_SKILL_DIR}` in Claude
 Code; in Codex, Antigravity and other agents, the folder your skill list gives for this file). Work out its
 absolute path once, from the skill list rather than by guessing, and call it `SKILL_DIR` below.
-Work in four passes and show the person the result of each before the next: **brief, mockup, build, check**.
+Settle the board first (step 0), then work in four passes and show the person the result of each before the
+next: **brief, mockup, build, check**.
+
+## 0. Board: size and orientation, before anything else
+
+The board sets the word budget and the grid (landscape suits three or four columns, portrait two columns and a
+tall results box), so ask before reading the paper, unless the person has already said. Offer these choices:
+
+- **A0 portrait** (841 x 1189 mm) or **A0 landscape** (1189 x 841 mm)
+- **A1 portrait** (594 x 841 mm) or **A1 landscape** (841 x 594 mm)
+- **The venue's own size**: ask them to check the call for posters, since a wrong guess wastes a print. The
+  template has only the four sizes above; for any other (48 x 36 in, say), tell the person so and use the one
+  with the same orientation and the closest shape
+- **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
+  but the rows and columns then need laying out again
+
+Write the answer into `data-size` on the body tag and repeat it at the top of the brief.
 
 ## 1. Brief: read the source and write down what the poster will claim
 
@@ -31,8 +47,7 @@ Then write a short brief in the chat:
 - **The figures**, each with its file, its aspect ratio and the box it goes in. Use the paper's own figures;
   redraw a chart only from the paper's printed numbers, and say so in its caption.
 - **What is not shown**: the scope and the limits the paper itself states. One line on the poster carries them.
-- **Venue, size and orientation.** Ask if they are not given: A1 portrait (594 x 841 mm) and A0 portrait
-  (841 x 1189 mm) are the common boards, and a wrong guess wastes a print.
+- **The board** from step 0, and whether it is the venue's size or a placeholder still to confirm.
 
 Ask the person to confirm the brief before laying anything out. Content decided here is cheap to change;
 content changed after layout means relaying out.

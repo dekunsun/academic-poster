@@ -3,8 +3,9 @@
 An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
 Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
-The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude builds it in four passes and
-shows you each one:
+The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude first asks the board size and
+orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now), then builds it
+in four passes and shows you each one:
 
 1. **Brief.** Claude reads the paper and writes down the title (as a finding), the key-finding sentence, the
    boxes in reading order, every number with where it is in the paper, the figures and the stated limits. You

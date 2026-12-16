@@ -64,6 +64,7 @@ const withBodySize = (src, value) => {
 };
 const declared = bodySizeMatch(readFileSync(html, "utf8"))?.[2];
 const sizeName = opt("size") ?? declared ?? "A1-portrait";
+const sizeNote = opt("size") || declared ? null : "the body tag sets no data-size, so this rendered at A1 portrait: set the board's size there (or pass --size) before printing";
 const size = SIZES[sizeName];
 if (!size) { console.error(`unknown size ${sizeName}; one of ${Object.keys(SIZES).join(", ")}`); process.exit(2); }
 const pdfPath = join(outDir, `${name}.pdf`);
@@ -192,9 +193,10 @@ const fontWarning = report ? null : cjkFontWarning();
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
 const failed = (report && !report.ok) || !!fontWarning;
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }) }, null, 2)); process.exit(failed ? 1 : 0); }
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
+if (sizeNote) console.log(`! ${sizeNote}`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {
