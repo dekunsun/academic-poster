@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node
 import { execFileSync } from "node:child_process";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { tmpdir, platform } from "node:os";
+import { homedir, tmpdir, platform } from "node:os";
 
 const SIZES = {
   "A1-portrait": { mm: [594, 841], px: [2245, 3179] },
@@ -41,7 +41,7 @@ if (args[0] === "--init") {
   console.log(`wrote ${dest} from ${resolve(template)}`);
   process.exit(0);
 }
-const takesValue = new Set(["--size", "--out", "--palette", "--preset"]);
+const takesValue = new Set(["--size", "--out", "--palette", "--preset", "--chrome"]);
 const opts = {}, flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
   if (takesValue.has(args[i])) opts[args[i].slice(2)] = args[++i];
@@ -90,12 +90,14 @@ function loadPlaywright() {
   return null;
 }
 
+// A browser binary given with --chrome, else the usual install places. No environment variable is read.
 function findChrome() {
-  const env = process.env.CHROME_PATH;
-  if (env && existsSync(env)) return env;
+  const given = opt("chrome");
+  if (given && existsSync(given)) return given;
+  const local = join(homedir(), "AppData", "Local");
   const known = {
     darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"],
-    win32: [`${process.env["PROGRAMFILES"]}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env["PROGRAMFILES(X86)"]}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env["PROGRAMFILES(X86)"]}\\Microsoft\\Edge\\Application\\msedge.exe`],
+    win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", join(local, "Google", "Chrome", "Application", "chrome.exe"), "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"],
   }[platform()] ?? [];
   for (const p of known) if (p && existsSync(p)) return p;
   for (const cmd of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "/opt/pw-browsers/chromium/chrome-linux/chrome"]) {
@@ -169,7 +171,7 @@ function writeLayout(file, l) {
 
 async function withPlaywright(pw) {
   let browser;
-  try { browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); }
+  try { browser = await pw.chromium.launch(opt("chrome") ? { executablePath: opt("chrome") } : {}); }
   catch (e) { const err = new Error(String(e.message).split("\n")[0]); err.launch = true; throw err; }
   try {
     const page = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] } });
@@ -225,7 +227,7 @@ function cjkFontWarning() {
   catch { return null; } // no fontconfig to ask; the Playwright check still draws each character
 }
 
-const pw = process.env.POSTER_NO_PLAYWRIGHT ? null : loadPlaywright();
+const pw = flag("no-playwright") ? null : loadPlaywright();
 let report = null, engine;
 let launchError = null;
 if (pw) {
@@ -236,7 +238,7 @@ if (!pw || launchError) {
   const chrome = findChrome();
   if (launchError && !chrome) { console.error(`Playwright: ${launchError}\n${SANDBOX_HINT}`); process.exit(2); }
   if (!chrome) {
-    console.error("No Playwright and no Chrome or Chromium found. Either install Playwright (npm i -D playwright && npx playwright install chromium) or set CHROME_PATH to a Chrome binary. In a browser, the poster's own Check button runs the same checks, and the browser's Print (margins none, background graphics on) makes the PDF.");
+    console.error("No Playwright and no Chrome or Chromium found. Either install Playwright (npm i -D playwright && npx playwright install chromium) or pass --chrome with the path to a Chrome binary. In a browser, the poster's own Check button runs the same checks, and the browser's Print (margins none, background graphics on) makes the PDF.");
     process.exit(2);
   }
   engine = `chrome-cli (${chrome})`;

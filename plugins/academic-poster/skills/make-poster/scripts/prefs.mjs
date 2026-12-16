@@ -12,19 +12,21 @@
 // Save only what the person agreed to save. The file stays on this computer: it is never put in a poster's
 // folder, a repository or a request to any service.
 //
-// Location: $ACADEMIC_POSTER_PREFS if set; on Windows %APPDATA%\academic-poster\style.json; elsewhere
-// $XDG_CONFIG_HOME/academic-poster/style.json, or ~/.config/academic-poster/style.json.
+// Location: on Windows <home>\AppData\Roaming\academic-poster\style.json, elsewhere
+// ~/.config/academic-poster/style.json; --file <path> uses another file (for tests). No environment variable is read.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { homedir, platform } from "node:os";
 
-const file = process.env.ACADEMIC_POSTER_PREFS
-  || (platform() === "win32" && process.env.APPDATA ? join(process.env.APPDATA, "academic-poster", "style.json")
-    : join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "academic-poster", "style.json"));
+const argv = process.argv.slice(2);
+const fileAt = argv.indexOf("--file");
+const file = fileAt >= 0 ? resolve(argv.splice(fileAt, 2)[1])
+  : platform() === "win32" ? join(homedir(), "AppData", "Roaming", "academic-poster", "style.json")
+    : join(homedir(), ".config", "academic-poster", "style.json");
 const SIZES = ["A0-portrait", "A0-landscape", "A1-portrait", "A1-landscape"];
 const HEX = /^#[0-9a-f]{6}$/i;
 
-const [cmd = "show", ...rest] = process.argv.slice(2);
+const [cmd = "show", ...rest] = argv;
 const read = () => { try { return JSON.parse(readFileSync(file, "utf8")); } catch { return null; } };
 
 if (cmd === "path") { console.log(file); process.exit(0); }

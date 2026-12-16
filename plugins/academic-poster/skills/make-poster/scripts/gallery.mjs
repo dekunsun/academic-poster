@@ -20,9 +20,11 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const files = [];
-let outArg = "gallery.html", keepLayout = false;
+let outArg = "gallery.html", keepLayout = false, chrome = null, noPlaywright = false;
 for (let i = 2; i < process.argv.length; i++) {
   if (process.argv[i] === "--out") outArg = process.argv[++i];
+  else if (process.argv[i] === "--chrome") chrome = process.argv[++i];
+  else if (process.argv[i] === "--no-playwright") noPlaywright = true;
   else if (process.argv[i] === "--keep-layout") keepLayout = true;
   else files.push(process.argv[i]);
 }
@@ -38,7 +40,7 @@ const cards = [];
 for (const f of files) {
   const html = resolve(f);
   const src = readFileSync(html, "utf8");
-  const run = spawnSync(process.execPath, [render, html, "--no-pdf", "--json", "--out", dirname(out), ...(keepLayout ? ["--keep-layout"] : ["--reorder"])], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, [render, html, "--no-pdf", "--json", "--out", dirname(out), ...(keepLayout ? ["--keep-layout"] : ["--reorder"]), ...(chrome ? ["--chrome", chrome] : []), ...(noPlaywright ? ["--no-playwright"] : [])], { encoding: "utf8" });
   let res = null;
   try { res = JSON.parse(run.stdout); } catch {}
   if (!res) { console.error(`${f}: render failed\n${run.stderr.trim()}`); process.exit(2); }
@@ -119,10 +121,10 @@ function loadPlaywright() {
   } catch {}
   return null;
 }
-const pw = process.env.POSTER_NO_PLAYWRIGHT ? null : loadPlaywright();
+const pw = noPlaywright ? null : loadPlaywright();
 if (pw) {
   try {
-    const browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+    const browser = await pw.chromium.launch(chrome ? { executablePath: chrome } : {});
     const perRow = Math.min(cards.length, landscape ? 3 : 4);
     const page2 = await browser.newPage({ viewport: { width: perRow * (cardMin + 40) + 56, height: 300 }, deviceScaleFactor: 2 });
     await page2.goto(pathToFileURL(out).href, { waitUntil: "load" });

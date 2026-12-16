@@ -2,7 +2,7 @@
 // Read the style of a poster someone made before (a PDF or an image), so a new poster can follow it.
 // Part of the academic-poster plugin.
 //
-//   node style-from.mjs <reference.pdf|png|jpg> [--json]
+//   node style-from.mjs <reference.pdf|png|jpg> [--json] [--chrome <browser binary>]
 //
 // It measures, from the pixels: the board's shape (portrait or landscape, and which size it is closest to); the
 // header band's colour and height; the background; the tint behind box titles; the strongest accent colour; and
@@ -19,8 +19,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 
 const args = process.argv.slice(2);
-const file = args.find((a) => !a.startsWith("--"));
+const file = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--chrome");
 const asJson = args.includes("--json");
+const chrome = args.includes("--chrome") ? args[args.indexOf("--chrome") + 1] : null;
 if (!file || !existsSync(file)) { console.error("usage: node style-from.mjs <reference.pdf|png|jpg> [--json]"); process.exit(2); }
 
 let image = resolve(file), tmp = null;
@@ -47,7 +48,7 @@ const pw = loadPlaywright();
 if (!pw) { console.error("style-from.mjs needs Playwright (npm i -D playwright && npx playwright install chromium). Without it, look at the reference yourself and pick a preset colour and a recipe."); process.exit(2); }
 
 let browser;
-try { browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); }
+try { browser = await pw.chromium.launch(chrome ? { executablePath: chrome } : {}); }
 catch (e) { console.error(`The browser could not start (${String(e.message).split("\n")[0]}). Inside an agent's sandbox, run this command with the sandbox lifted for it.`); process.exit(2); }
 const page = await browser.newPage();
 await page.goto(pathToFileURL(image).href);
