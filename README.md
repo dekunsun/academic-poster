@@ -23,6 +23,15 @@ own computer. Then you choose by looking rather than by reading:
 
 ![Three drafts of the BioEvidenceBench poster side by side](examples/bioevidencebench/drafts/gallery.png)
 
+## Every number traced to the paper
+
+![A headline number on the poster linked to the table row it comes from](docs/img/evidence-traceability.png)
+
+Before any layout, the agent writes a fact sheet: each number the poster may use, with where it is in the paper.
+On the poster every headline number carries that place (`data-src="Table 2"`), and the check lists any number
+without one. Numbers edited by hand afterwards are flagged until someone checks them against the paper, and a
+draft may leave a fact out but never adds one, rounds it differently or drops the paper's hedges.
+
 In the browser you can switch between seven preset layouts in one click, edit any text, swap boxes, drag row and
 column dividers, scale the type, set your colour, run the same checks, copy the layout back to the agent, or save
 the edited HTML. The empty space is re-laid out after each of these by itself; Undo goes back.

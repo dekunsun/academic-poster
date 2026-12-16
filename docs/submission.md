@@ -17,8 +17,8 @@ the author submits.
 | Terms | https://ai4s.fyi/academic-poster#terms (source: TERMS.md) |
 | Repository | https://github.com/dekunsun/academic-poster (plugin in `plugins/academic-poster/`) |
 | Licence | to be decided by the author |
-| Icon | `plugins/academic-poster/assets/icon.png` (1024 x 1024; SVG beside it) |
-| Screenshot | `examples/bioevidencebench/drafts/gallery.png` (drafts side by side) |
+| Icon | `plugins/academic-poster/assets/icon.png` (1024 x 1024; SVG beside it): a poster in A1 proportions on a golden easel |
+| Screenshots | `examples/bioevidencebench/drafts/gallery.png` (drafts side by side), `docs/img/evidence-traceability.png` (a number traced to the paper) |
 | Keywords | poster, academic, conference, paper, pdf, research |
 | Suggested prompts | Make an A0 poster from this paper · Turn my paper into a poster in my school's colours · Make a poster like my last one for this paper |
 | Data collected | none; no network requests |
