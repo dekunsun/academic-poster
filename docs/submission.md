@@ -7,7 +7,7 @@ the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.1.0 |
+| Version | 1.1.1 |
 | Short description (OpenAI, at most 30 characters) | Paper to print-ready poster |
 | Description (153 characters) | Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export. |
 | Long description | Reads your paper and lists every number with its place in the paper, then shows three to five finished drafts side by side to pick from. Lays out the empty space automatically, lets you edit, swap boxes and switch layouts in the browser, can follow a poster you made before, and exports a PDF at the board's exact size. The plugin itself has no server and collects no data; the paper and requests you give your AI agent are handled by that agent's provider under its own privacy policy. |
