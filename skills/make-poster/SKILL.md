@@ -31,6 +31,10 @@ tall results box), so ask before reading the paper, unless the person has alread
 - **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
   but the rows and columns then need laying out again
 
+In the same message, ask about colours: the school's or lab's colour, or none (the drafts then show the
+presets). For a named school, use its colour from the school's own brand or identity page and say where it came
+from; if you cannot find it there, say so and ask for the hex value rather than guessing one.
+
 Write the answer into `data-size` on the body tag and repeat it at the top of the fact sheet.
 
 ## 1. Fact sheet: read the source and write down what a poster may claim
@@ -79,7 +83,8 @@ each draft to pass the checks (step 4's rules apply to every draft), then put th
 node "$SKILL_DIR/scripts/gallery.mjs" drafts/a-story.html drafts/b-results-first.html drafts/c-hero-figure.html --out drafts/gallery.html
 ```
 
-It renders each draft, writes `drafts/gallery.html` (cards with each preview, its name, its pitch and its check
+It first lays out each draft for the least empty space (row heights, box widths and the type scale, never below
+the five sizes, written back into the draft; `--keep-layout` skips this), then renders each draft, writes `drafts/gallery.html` (cards with each preview, its name, its pitch and its check
 result; a card opens that draft in the editor) and `drafts/gallery.png`. Show the person `gallery.png`, or
 point them to `gallery.html`, and ask them to pick a letter or mix ("B's layout with C's colours"). Do not
 write paragraphs comparing the drafts: the pictures are the comparison.
@@ -148,6 +153,10 @@ It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (hal
   narrow the sparse box in `--cols` instead.
 - **figures fill their frames** (warning): an image drawn in under 70% of its frame, which leaves bands of empty
   space around it. Give that figure a frame closer to its shape (a wider box for a wide chart).
+- **empty space**: `--auto-layout` sets row heights, box widths and the type scale (never below the five
+  sizes) for the least empty space, counting both unused box space and the bands around figures that do not fill
+  their frames, with nothing overflowing; `--write` saves the result into the HTML. Run it after any change of
+  content (the gallery does it for drafts), then read the preview: it balances space, not meaning.
 - **spare page**: when much of the page is spare, `--fit-type` reports the largest type scale (all five sizes,
   never below them) at which everything still fits, with its rows (the page's **Fit type** button does the
   same). Larger type shrinks the figures' frames, so look at the figures in the preview before keeping it.
@@ -179,7 +188,8 @@ around it, and keep working on the HTML meanwhile.
 The page has a small toolbar (hidden in print): **Edit text** makes the text editable and shows drag handles
 between rows and between boxes; **Mock** toggles the plan view; **A− / A+** scale all type; **Fit** fits the
 poster to the window; **Balance rows** sets row heights to the content; **Fit type** sets the largest type
-that fits; **Check** runs the checks; **Copy layout** copies the layout as JSON; **Save HTML**
+that fits; **Auto layout** does what `--auto-layout` does; the colour dots apply a preset and **Brand** takes a
+school's or lab's colour and derives the rest (titles darkened until they read on white); **Check** runs the checks; **Copy layout** copies the layout as JSON; **Save HTML**
 downloads the edited page.
 
 When the person pastes a copied layout back, write its `rows` into `<main style="--rows:...">`, each `cols`

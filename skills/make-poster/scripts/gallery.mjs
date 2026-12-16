@@ -2,9 +2,10 @@
 // Put several poster drafts side by side, so the person picks one by looking rather than by reading.
 // Part of the academic-poster plugin.
 //
-//   node gallery.mjs <variant.html> <variant.html> ... [--out gallery.html]
+//   node gallery.mjs <variant.html> <variant.html> ... [--out gallery.html] [--keep-layout]
 //
-// Each variant is rendered by render.mjs (preview and checks, no PDF). The gallery page shows the previews as
+// Each variant is first laid out for the least empty space (render.mjs --auto-layout --write; --keep-layout skips
+// this) and rendered (preview and checks, no PDF). The gallery page shows the previews as
 // cards with the variant's name, its one-line pitch, its board size and the check result; it links each card
 // to the variant's HTML, which opens in the editor. With Playwright, it also writes gallery.png, one image of
 // the whole page to show in a chat.
@@ -19,9 +20,10 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const files = [];
-let outArg = "gallery.html";
+let outArg = "gallery.html", keepLayout = false;
 for (let i = 2; i < process.argv.length; i++) {
   if (process.argv[i] === "--out") outArg = process.argv[++i];
+  else if (process.argv[i] === "--keep-layout") keepLayout = true;
   else files.push(process.argv[i]);
 }
 const out = resolve(outArg);
@@ -36,7 +38,7 @@ const cards = [];
 for (const f of files) {
   const html = resolve(f);
   const src = readFileSync(html, "utf8");
-  const run = spawnSync(process.execPath, [render, html, "--no-pdf", "--json", "--out", dirname(out)], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, [render, html, "--no-pdf", "--json", "--out", dirname(out), ...(keepLayout ? [] : ["--auto-layout", "--write"])], { encoding: "utf8" });
   let res = null;
   try { res = JSON.parse(run.stdout); } catch {}
   if (!res) { console.error(`${f}: render failed\n${run.stderr.trim()}`); process.exit(2); }

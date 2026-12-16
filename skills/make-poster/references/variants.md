@@ -26,19 +26,29 @@ column, a letterboxed wide chart a wider one).
 
 ## Colours
 
-Set the colour tokens in a `:root{...}` rule placed **after** the template's `<style>` block (a second
-`<style>` just before `</head>`). Placed earlier, the template's own `:root` wins and the draft silently keeps
-the navy palette. Keep text contrast at 4.5:1 or more.
+Give each draft a different preset, unless the person named a school or lab colour: then use that colour on
+every draft (layouts still differ) or on most of them, with one preset for contrast. Set the colours with the
+render script, which writes them into the draft's body tag:
 
-| Palette | `--band` | `--accent` | `--soft` | `--warn` |
-|---|---|---|---|---|
-| Navy (template) | `#0b2a63` | `#0b2a63` | `#f3f5f8` | `#b42318` |
-| Teal | `#0f4c5c` | `#0f6a7a` | `#eef6f7` | `#b42318` |
-| Plum | `#3b1f4a` | `#5b2a6e` | `#f6f1f8` | `#b42318` |
-| Charcoal and orange | `#1f2328` | `#b54708` | `#f7f4f1` | `#b42318` |
-| Forest | `#1d3b2a` | `#2b5d3f` | `#f1f6f2` | `#b42318` |
+```bash
+node "$SKILL_DIR/scripts/render.mjs" drafts/b-results-first.html --palette teal --write --no-pdf --no-png
+node "$SKILL_DIR/scripts/render.mjs" drafts/a-story.html --palette "#011F5B" --write --no-pdf --no-png
+```
 
-Use the venue's or the lab's colours instead when the person names them.
+From one brand colour it sets the header band to that colour, darkens box titles and numbers until they read on
+white (4.5:1), tints box-title backgrounds, and picks white or near-black header text. The presets:
+
+| Preset | Band | Titles |
+|---|---|---|
+| `navy` (template) | `#0b2a63` | `#0b2a63` |
+| `teal` | `#0f4c5c` | `#0f6a7a` |
+| `plum` | `#3b1f4a` | `#5b2a6e` |
+| `crimson` | `#7a1712` | `#9b1c15` |
+| `forest` | `#1d3b2a` | `#2b5d3f` |
+| `charcoal` | `#1f2328` | `#b54708` (orange) |
+
+The colours live in the body tag's `style` (`--band`, `--accent`, `--soft`, `--band-ink`), where they override
+the template's defaults; the person can change them in the editor (colour dots, **Brand**).
 
 ## Naming a draft
 

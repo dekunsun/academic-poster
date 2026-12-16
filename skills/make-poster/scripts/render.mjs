@@ -8,6 +8,9 @@
 // It uses Playwright when it can be imported (the project's, or a global install). Without it,
 // it falls back to a Chrome or Chromium on the machine, run headless from the command line: that
 // prints the PDF and the preview but cannot measure, so the checks are skipped and it says so.
+// --auto-layout sets row heights, box widths and the type scale (never below the five sizes) for the least empty
+// space with nothing overflowing, then checks that layout; with --write it is saved into the HTML file.
+// --palette <preset|#hex> sets the colours from a preset or a brand colour (a school's or lab's); --write keeps them.
 // --fit-type also reports the largest type scale (all five sizes together) that still fits, with its rows.
 // Exit code: 0 when the checks pass (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
 import { createRequire } from "node:module";
@@ -35,7 +38,7 @@ if (args[0] === "--init") {
   console.log(`wrote ${dest} from ${resolve(template)}`);
   process.exit(0);
 }
-const takesValue = new Set(["--size", "--out"]);
+const takesValue = new Set(["--size", "--out", "--palette"]);
 const opts = {}, flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
   if (takesValue.has(args[i])) opts[args[i].slice(2)] = args[++i];
@@ -46,7 +49,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => opts[name];
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--auto-layout] [--palette name|#hex] [--write] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -118,6 +121,31 @@ async function decodeQr(page) {
 // A browser that cannot start is usually an agent's sandbox (Codex, Antigravity and others run commands in one):
 // say so plainly instead of printing a stack trace.
 const SANDBOX_HINT = "The browser could not start. Inside an agent's sandbox this is expected: run this command again with the sandbox lifted for it (Codex: approve it when asked, or allow it for this command; Antigravity and other agents: allow the terminal command), or run it yourself in a terminal. The poster's own Check button and the browser's Print (margins none, background graphics on) work without this script.";
+let autoResult = null, paletteResult = null, layoutToWrite = null;
+// Write a layout (type scale, row heights, each row's box widths) into the poster's own tags, leaving the rest of
+// the file as it is. Comments are blanked first, as for the size.
+function setVar(tag, name, value) {
+  const m = tag.match(/\bstyle="([^"]*)"/);
+  if (!m) return tag.replace(/>$/, ` style="${name}:${value}">`);
+  const rest = m[1].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith(`${name}:`));
+  return tag.replace(m[0], `style="${[`${name}:${value}`, ...rest].join(";")}"`);
+}
+function writeLayout(file, l) {
+  const src = readFileSync(file, "utf8");
+  const blank = src.replace(/<!--[\s\S]*?-->/g, (c) => " ".repeat(c.length));
+  const edits = [];
+  const body = /<body\b[^>]*>/i.exec(blank), main = /<main\b[^>]*>/i.exec(blank);
+  const pal = l.palette ? [["--band", l.palette.band], ["--accent", l.palette.accent], ["--soft", l.palette.soft], ["--band-ink", l.palette.bandInk]].filter(([, v]) => v) : [];
+  if (body) edits.push([body.index, body[0].length, (t) => pal.reduce((acc, [k, v]) => setVar(acc, k, v), setVar(t, "--k", l.fontScale))]);
+  if (main && l.rows) edits.push([main.index, main[0].length, (t) => setVar(t, "--rows", l.rows)]);
+  const rowTags = [...blank.matchAll(/<div\b[^>]*\bclass="row"[^>]*>/gi)];
+  if (rowTags.length === l.cols.length) rowTags.forEach((m, i) => l.cols[i] && edits.push([m.index, m[0].length, (t) => setVar(t, "--cols", l.cols[i])]));
+  let out = src;
+  for (const [at, len, f] of edits.sort((a, b) => b[0] - a[0])) out = out.slice(0, at) + f(out.slice(at, at + len)) + out.slice(at + len);
+  writeFileSync(file, out);
+  return rowTags.length === l.cols.length;
+}
+
 async function withPlaywright(pw) {
   let browser;
   try { browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); }
@@ -128,6 +156,9 @@ async function withPlaywright(pw) {
     await page.evaluate(async (s) => { document.body.dataset.size = s; await document.fonts?.ready; }, sizeName);
     await page.waitForTimeout(500);
     await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
+    if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(c) ?? null, opt("palette"));
+    if (flag("auto-layout")) autoResult = await page.evaluate(() => window.posterAPI?.autoLayout?.() ?? null);
+    if (flag("write")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
@@ -136,7 +167,7 @@ async function withPlaywright(pw) {
     if (!flag("no-png")) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
       await small.goto(pathToFileURL(html).href, { waitUntil: "load" });
-      await small.evaluate((s) => { document.body.dataset.size = s; }, sizeName);
+      await small.evaluate(([s, l]) => { document.body.dataset.size = s; if (l) window.posterAPI?.setLayout?.(l); }, [sizeName, autoResult ?? (paletteResult && { palette: paletteResult })]);
       await small.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
       await small.waitForTimeout(300);
       await small.screenshot({ path: pngPath, clip: { x: 0, y: 0, width: size.px[0], height: size.px[1] } });
@@ -189,14 +220,21 @@ if (!pw || launchError) {
   if (!flag("no-pdf") && !existsSync(pdfPath)) { console.error(`${chrome} wrote no PDF.\n${SANDBOX_HINT}`); process.exit(2); }
 }
 const fontWarning = report ? null : cjkFontWarning();
+let wroteLayout = false;
+if (layoutToWrite && (autoResult ? autoResult.fits : paletteResult)) wroteLayout = writeLayout(html, layoutToWrite);
 
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
 const failed = (report && !report.ok) || !!fontWarning;
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }) }, null, 2)); process.exit(failed ? 1 : 0); }
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
 if (sizeNote) console.log(`! ${sizeNote}`);
+if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : "; pass --write to keep them"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb) or a preset (navy, teal, plum, crimson, forest, charcoal)`);
+if (flag("auto-layout") && !autoResult) console.log("! --auto-layout: this page has no posterAPI.autoLayout (built from an older template?)");
+if (autoResult) console.log(autoResult.fits
+  ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("write") ? "; NOT written (rows in the file did not match)" : "; pass --write to keep it"}`
+  : "auto layout: nothing fits without overflow; cut words or a figure");
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {
