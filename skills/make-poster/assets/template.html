@@ -50,6 +50,7 @@ main{flex:1;min-height:0;display:grid;grid-template-rows:var(--rows,1fr);gap:var
 .box-body{flex:1;min-height:0;padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:calc(var(--gap)*.6);font-size:var(--t-body);line-height:1.38}
 .lede{font-weight:700;margin:0}
 .box-body p{margin:0}
+.box-body h3{margin:0;font-size:var(--t-head);font-weight:700;color:var(--accent)}
 .box-body ul,.box-body ol{margin:0;padding-left:1.2em}
 .box-body li+li{margin-top:.3em}
 .note{font-size:var(--t-note);color:var(--muted)}
@@ -276,9 +277,9 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       if (apply) { main.style.setProperty("--rows", value); api.placeGrips(); }
       return { rows: value, spare: Math.round(spare), sparePct: Math.round(100 * spare / room), fits: spare >= 0 };
     },
-    /* The largest type scale (all five sizes together) at which the content still fits the page with rows
-       set by suggestRows. Applies both and returns them. */
-    fitType({ lo = 0.8, hi = 1.6 } = {}) {
+    /* The largest type scale (all five sizes together, never below 1) at which the content still fits the page
+       with rows set by suggestRows. Applies both and returns them. */
+    fitType({ lo = 1, hi = 1.6 } = {}) {
       const start = api.getLayout().fontScale;
       const fits = (k) => { api.setFontScale(k); return api.suggestRows().fits; };
       if (!fits(lo)) { api.setFontScale(start); return { fits: false }; }

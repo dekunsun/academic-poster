@@ -50,6 +50,18 @@ Then write a fact sheet. Every draft is built from it and from nothing else:
 - **What is not shown**: the scope and the limits the paper itself states. One line on the poster carries them.
 - **The board** from step 0, and whether it is the venue's size or a placeholder still to confirm.
 
+LaTeX sources, read rather than compiled (compiling someone's LaTeX runs their code):
+
+- **Numbers in macros.** arXiv sources often keep results in `\newcommand` macros (`\fmaxAllK`); resolve each
+  one to its value and keep the macro name in the fact sheet, so the number can be checked against the source.
+- **Places without a PDF.** With no compiled PDF, table and section numbers are unknown: cite the section title
+  and the label (`§ Results, tab:flashmax`) rather than guessing a number. With the PDF, use its numbers.
+- **Figures drawn in TikZ** have no image file. Use the paper's PDF page if there is one (crop the figure at
+  print resolution); otherwise leave that figure out and say so, rather than redrawing it.
+- **Resolution.** A figure needs about 150 pixels per inch of printed width: a box 40 cm wide needs about
+  2,400 px. Convert PDF figures at a resolution that gets there (`pdftoppm -png -r 600` is not always enough
+  for a wide figure on A0).
+
 Show the fact sheet in a few lines (the title, the key finding, the numbers with their sources) so a wrong
 number can be caught early, and go on to the drafts without waiting for a sign-off. If the board or a number is
 uncertain, ask that one question.
@@ -73,7 +85,7 @@ point them to `gallery.html`, and ask them to pick a letter or mix ("B's layout 
 write paragraphs comparing the drafts: the pictures are the comparison.
 
 For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
-glyph forms are chosen; the check fails if the machine that renders has no font for some characters. For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
+glyph forms are chosen; the check fails if the machine that renders has no font for some characters.
 
 Each draft's grid: each `.row` sets its box widths in `--cols`, and `<main>` sets the row heights in `--rows`.
 Give each box a `data-plan` naming its content and word budget. When the paper's text is not ready, or the person
@@ -110,7 +122,9 @@ The template's conventions, for every draft and for the final poster:
   than about 80 words, it is two boxes or it is carrying something that belongs in the paper.
 - Logos go in the header band; QR codes for the paper and the code go there too, labelled. Generate QR codes
   locally (for example the `qrcode` npm package) rather than through a web service, and decode each one from
-  the rendered PNG before calling the poster done.
+  the rendered PNG before calling the poster done (`render.mjs` decodes them when `jsqr` and `pngjs` are
+  installed beside the poster: `npm i jsqr pngjs`).
+- Two parts in one box (when a recipe stacks two topics) each start with an `h3`; it takes the box-title size.
 
 ## 4. Check: render, measure, look
 
@@ -130,7 +144,13 @@ It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (hal
 - **sparse boxes** (warning): a box less than 55% full. The script then prints suggested row heights: each row
   as tall as its fullest text box needs, the rest given to the rows with figures (the page's **Balance rows**
   button does the same). Apply them, then fill what is still empty with content from the fact sheet (a larger figure,
-  a number the paper reports, a limit). Never pad with generic text.
+  a number the paper reports, a limit). Never pad with generic text. With a single row, row heights cannot help:
+  narrow the sparse box in `--cols` instead.
+- **figures fill their frames** (warning): an image drawn in under 70% of its frame, which leaves bands of empty
+  space around it. Give that figure a frame closer to its shape (a wider box for a wide chart).
+- **spare page**: when much of the page is spare, `--fit-type` reports the largest type scale (all five sizes,
+  never below them) at which everything still fits, with its rows (the page's **Fit type** button does the
+  same). Larger type shrinks the figures' frames, so look at the figures in the preview before keeping it.
 - **images print at 150 dpi or more** (warning): export the figure larger from its source.
 - **every headline number names its source** (warning).
 
@@ -158,7 +178,8 @@ around it, and keep working on the HTML meanwhile.
 
 The page has a small toolbar (hidden in print): **Edit text** makes the text editable and shows drag handles
 between rows and between boxes; **Mock** toggles the plan view; **A− / A+** scale all type; **Fit** fits the
-poster to the window; **Balance rows** sets row heights to the content; **Check** runs the checks; **Copy layout** copies the layout as JSON; **Save HTML**
+poster to the window; **Balance rows** sets row heights to the content; **Fit type** sets the largest type
+that fits; **Check** runs the checks; **Copy layout** copies the layout as JSON; **Save HTML**
 downloads the edited page.
 
 When the person pastes a copied layout back, write its `rows` into `<main style="--rows:...">`, each `cols`

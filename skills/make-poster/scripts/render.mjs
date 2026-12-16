@@ -46,7 +46,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => opts[name];
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--json]");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -127,7 +127,7 @@ async function withPlaywright(pw) {
     await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
     await page.evaluate(async (s) => { document.body.dataset.size = s; await document.fonts?.ready; }, sizeName);
     await page.waitForTimeout(500);
-    await page.addStyleTag({ content: ".tools,.grip{display:none!important}" });
+    await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
@@ -137,7 +137,7 @@ async function withPlaywright(pw) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
       await small.goto(pathToFileURL(html).href, { waitUntil: "load" });
       await small.evaluate((s) => { document.body.dataset.size = s; }, sizeName);
-      await small.addStyleTag({ content: ".tools,.grip{display:none!important}" });
+      await small.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
       await small.waitForTimeout(300);
       await small.screenshot({ path: pngPath, clip: { x: 0, y: 0, width: size.px[0], height: size.px[1] } });
     }
@@ -215,7 +215,9 @@ console.log(`${report.unsourcedNumbers.length ? "!" : "✓"} every headline numb
 console.log(`${report.letterboxed.length ? "!" : "✓"} figures fill their frames (image over 70% of its frame)${report.letterboxed.length ? `: ${report.letterboxed.map((i) => `${i.src} ${Math.round(i.fill * 100)}%`).join("; ")}` : ""}`);
 if (report.qr === null) console.log("- QR codes not decoded (npm i -D jsqr pngjs to decode them here); decode them from the preview before printing");
 else for (const q of report.qr ?? []) console.log(`${q.data ? "✓" : "✗"} QR ${q.src}: ${q.data ?? "does not decode at print size"}`);
-if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  showing every figure at its full width would need ${-report.suggest.spare}px more than the page has; the figures are drawn smaller instead (see the frames line above)`);
-if (report.fitType) console.log(report.fitType.fits ? `  type that fills the page: <body style="--k:${report.fitType.fontScale}"> with <main style="--rows:${report.fitType.rows}">` : "  the content does not fit even at type scale 0.8");
+const oneRow = report.suggest && !String(report.suggest.rows ?? "").trim().includes(" ");
+if ((report.sparse.length || report.letterboxed.length) && report.suggest && oneRow) console.log("  one row: row heights cannot help here; narrow the sparse box (or widen the figure's box) in that row's --cols");
+else if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  showing every figure at its full width would need ${-report.suggest.spare}px more than the page has; the figures are drawn smaller instead (see the frames line above)`);
+if (report.fitType) console.log(report.fitType.fits ? `  type that fills the page: <body style="--k:${report.fitType.fontScale}"> with <main style="--rows:${report.fitType.rows}">` : "  the content does not fit even at type scale 1 (the five sizes): cut words or a figure");
 console.log(report.ok ? "PASS (warnings marked ! are for you to judge)" : "FAIL");
 process.exit(report.ok ? 0 : 1);

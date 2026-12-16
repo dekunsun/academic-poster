@@ -51,6 +51,7 @@ for (const f of files) {
   const notes = r ? [
     r.sparse?.length && `${r.sparse.length} sparse box${r.sparse.length > 1 ? "es" : ""}`,
     r.lowResImages?.length && "low-dpi images",
+    r.letterboxed?.length && "figure not filling its frame",
     r.unsourcedNumbers?.length && `${r.unsourcedNumbers.length} unsourced number${r.unsourcedNumbers.length > 1 ? "s" : ""}`,
   ].filter(Boolean) : [];
   const name = basename(html).replace(/\.html?$/, "");
@@ -65,6 +66,9 @@ for (const f of files) {
   console.log(`${issues === null ? "-" : issues.length ? "✗" : "✓"} ${cards.at(-1).label}${issues?.length ? `: ${issues.join(", ")}` : ""}`);
 }
 
+// Landscape boards get wider cards, so their thumbnails are not tiny.
+const landscape = cards.filter((c) => /landscape/.test(c.size)).length > cards.length / 2;
+const cardMin = landscape ? 460 : 300;
 const page = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poster drafts</title>
@@ -75,7 +79,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-ap
 header{padding:24px 28px 8px}
 h1{margin:0 0 4px;font-size:22px}
 header p{margin:0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:16px 28px 32px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(${cardMin}px,1fr));gap:20px;padding:16px 28px 32px;align-items:start}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12);transform:translateY(-2px)}
 .thumb{background:#e5e7eb;display:flex;align-items:center;justify-content:center;padding:12px}
@@ -116,7 +120,8 @@ const pw = process.env.POSTER_NO_PLAYWRIGHT ? null : loadPlaywright();
 if (pw) {
   try {
     const browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-    const page2 = await browser.newPage({ viewport: { width: Math.min(1600, 340 * cards.length + 80), height: 800 } });
+    const perRow = Math.min(cards.length, landscape ? 3 : 4);
+    const page2 = await browser.newPage({ viewport: { width: perRow * (cardMin + 40) + 56, height: 300 }, deviceScaleFactor: 2 });
     await page2.goto(pathToFileURL(out).href, { waitUntil: "load" });
     const png = out.replace(/\.html?$/, "") + ".png";
     await page2.screenshot({ path: png, fullPage: true });

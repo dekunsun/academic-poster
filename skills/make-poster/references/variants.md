@@ -10,20 +10,25 @@ pipeline figure for a hero), and name each draft by letter and recipe: `A · Sto
 
 ## Recipes
 
-| Recipe | Leads with | Portrait grid (rows top to bottom) | Landscape grid (columns left to right) |
-|---|---|---|---|
-| **Story** | the question, then method, results, takeaway, in reading order | motivation \| method; results (full width); limits \| conclusion | motivation and method stacked as one row of three: motivation \| method \| results (widest) over limits \| conclusion |
-| **Results first** | the key finding and its charts | results (full width, tallest); motivation \| method; limits \| conclusion | results (2fr) \| motivation, method stacked as one box \| conclusion, limits |
-| **Hero figure** | one figure that carries the paper, at about 40% of the board | hero figure box (full width); three short boxes side by side; conclusion strip | hero figure (2fr) \| a narrow column of short boxes |
-| **Numbers** | the headline numbers, large, each with its source | a row of four to six numbers; charts row; motivation \| method \| conclusion, short | numbers row across the top; charts \| text below |
-| **Method** | the pipeline or system diagram | method diagram (full width); motivation \| results; limits \| conclusion | method (2fr) \| results \| conclusion |
+Grids are rows of boxes, top to bottom; `|` separates boxes in a row, with their `--cols` widths. A box cannot
+span rows: where a recipe puts two topics in one place, they share one box, each opening with an `h3`.
 
-Rows are `.row` elements in `<main>`; a "stacked" pair is one box with two `h3` parts, since a box cannot span
-rows.
+| Recipe | Leads with | Portrait (rows) | Landscape (rows) |
+|---|---|---|---|
+| **Story** | the question, then method, results, takeaway, in reading order | motivation \| method; results; limits \| conclusion | motivation \| method \| results (1fr 1fr 2fr); limits \| conclusion |
+| **Results first** | the key finding and its charts | results (tallest); motivation \| method; limits \| conclusion | results \| motivation + method (h3 parts) \| conclusion + limits (2fr 1fr 1fr), one row |
+| **Hero figure** | one figure that carries the paper, at about 40% of the board | hero figure; three short boxes side by side; conclusion | hero figure \| motivation + method \| results + conclusion (2.4fr 1fr 1fr), one row |
+| **Numbers** | the headline numbers, large, each with its source | four to six numbers; charts; motivation \| method \| conclusion | four to six numbers; charts (2fr) \| motivation + method \| conclusion + limits |
+| **Method** | the pipeline or system diagram | method diagram; motivation \| results; limits \| conclusion | method diagram (2fr) \| results \| conclusion + limits |
+
+One-row layouts cannot be balanced by row heights: size them with `--cols` (a sparse text box gets a narrower
+column, a letterboxed wide chart a wider one).
 
 ## Colours
 
-Set the four colour tokens on `:root` in the draft's own `<style>` block; keep text contrast at 4.5:1 or more.
+Set the colour tokens in a `:root{...}` rule placed **after** the template's `<style>` block (a second
+`<style>` just before `</head>`). Placed earlier, the template's own `:root` wins and the draft silently keeps
+the navy palette. Keep text contrast at 4.5:1 or more.
 
 | Palette | `--band` | `--accent` | `--soft` | `--warn` |
 |---|---|---|---|---|
