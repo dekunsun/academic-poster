@@ -20,6 +20,15 @@ and refine that one.
 
 ## 0. Board: size and orientation, before anything else
 
+First look for settings the person saved last time:
+
+```bash
+node "$SKILL_DIR/scripts/prefs.mjs" show
+```
+
+If there are some, offer them in one line ("Use your saved settings: #011f5b, A0 portrait, following
+old-poster.pdf, Penn logo?") and skip the questions they answer. Anything marked missing is asked again.
+
 The board sets the word budget and the grid (landscape suits three or four columns, portrait two columns and a
 tall results box), so ask before reading the paper, unless the person has already said. Offer these choices:
 
@@ -249,6 +258,20 @@ edited by hand". Check each against the fact sheet and the paper before anything
 set that element's `data-nums` to its new numbers (and its `data-src` if the source changed). If it is not,
 say so plainly and do not print the poster until the person has decided: a hand-edited number is the one
 place a wrong figure can get onto the poster.
+
+## Saving settings for next time
+
+When the poster is done, ask once whether to keep its settings for the next poster: the colour (and accent),
+the board, the earlier poster followed, the logo files, and, only if the person says yes to those separately,
+their name and affiliation. Save only what they agree to:
+
+```bash
+node "$SKILL_DIR/scripts/prefs.mjs" save --colour "#011f5b" --size A0-portrait --reference references/old-poster.pdf --logo fig/logo.png
+```
+
+The file stays on their computer (`prefs.mjs path` prints where); never copy it into the poster's folder or a
+repository. `prefs.mjs forget [key]` removes one setting or all of them. In a sandbox that starts empty each
+time, saving does nothing useful: say so instead of saving.
 
 ## What to check before handing over
 

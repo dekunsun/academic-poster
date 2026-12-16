@@ -6,7 +6,8 @@ Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/
 The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude first asks the board size and
 orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now), your colour (a
 school's or lab's), and whether you have an earlier poster to follow: give one, and the new poster takes its grid,
-header and colours. Then you choose by looking rather than by reading:
+header and colours. With your permission it remembers your colour, board, earlier poster and logo for next time, in a file on your
+own computer. Then you choose by looking rather than by reading:
 
 1. **Fact sheet.** The agent reads the paper and lists what a poster may claim: the title as a finding, the key
    finding, every number with where it is in the paper, the figures and the stated limits.
