@@ -4,23 +4,27 @@ An agent plugin that turns a paper into a print-ready academic poster. One skill
 Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
 The poster is a single HTML file: no build step, no CDN, it opens from disk. Claude first asks the board size and
-orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now). Then you choose by
-looking rather than by reading:
+orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now), your colour (a
+school's or lab's), and whether you have an earlier poster to follow: give one, and the new poster takes its grid,
+header and colours. Then you choose by looking rather than by reading:
 
 1. **Fact sheet.** The agent reads the paper and lists what a poster may claim: the title as a finding, the key
    finding, every number with where it is in the paper, the figures and the stated limits.
 2. **Drafts.** Three to five complete posters, each leading with something different (the story, the results,
-   one hero figure, the numbers, the method) in its own layout and colours, all from the same fact sheet.
+   one hero figure, the numbers, the method) in its own layout, in your colour, all from the same fact sheet.
+   With an earlier poster, draft A follows its format.
    `scripts/gallery.mjs` puts them side by side; you pick one by letter or mix two.
 3. **Refine.** The chosen draft becomes `poster.html`; you edit it in the browser or say what to change.
-4. **Check.** `scripts/render.mjs` prints the PDF at the board's size and a preview PNG, and reports overflow,
+4. **Check.** `scripts/render.mjs` first lays the poster out for the least empty space (row heights, box
+   widths, type scale), then prints the PDF at the board's size and a preview PNG, and reports overflow,
    cut-off rows, small type, missing or low-resolution images, missing fonts, boxes under 55% full and numbers
    with no source.
 
 ![Three drafts of the BioEvidenceBench poster side by side](examples/bioevidencebench/drafts/gallery.png)
 
-In the browser you can edit text, drag row and column dividers, scale the type, run the same checks, copy the
-layout back to Claude, or save the edited HTML.
+In the browser you can switch between seven preset layouts in one click, edit any text, swap boxes, drag row and
+column dividers, scale the type, set your colour, run the same checks, copy the layout back to the agent, or save
+the edited HTML. The empty space is re-laid out after each of these by itself; Undo goes back.
 
 ## Sizes
 

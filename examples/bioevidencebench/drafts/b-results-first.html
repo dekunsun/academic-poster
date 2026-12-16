@@ -92,7 +92,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
 @media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}.box.picked{outline:none!important}}
 </style>
 </head>
-<body data-size="A1-portrait" style="--band-ink:#ffffff;--soft:#eef5f6;--accent:#0f6a7a;--band:#0f4c5c;--k:1.2">
+<body data-size="A1-portrait" style="--k:1.2">
 <div class="poster">
   <header class="band">
     <div>
@@ -197,7 +197,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   <button type="button" data-act="auto">Auto layout</button>
   <button type="button" data-act="undo">Undo</button>
   <button type="button" data-act="swap" aria-pressed="false">Swap boxes</button>
-  <span class="swatches" aria-label="Colours"><button type="button" class="sw" data-act="palette" data-p="navy" title="Navy" style="background:#0b2a63"></button><button type="button" class="sw" data-act="palette" data-p="teal" title="Teal" style="background:#0f4c5c"></button><button type="button" class="sw" data-act="palette" data-p="plum" title="Plum" style="background:#3b1f4a"></button><button type="button" class="sw" data-act="palette" data-p="crimson" title="Crimson" style="background:#7a1712"></button><button type="button" class="sw" data-act="palette" data-p="forest" title="Forest" style="background:#1d3b2a"></button><button type="button" class="sw" data-act="palette" data-p="charcoal" title="Charcoal and orange" style="background:linear-gradient(135deg,#1f2328 50%,#b54708 50%)"></button><label class="brand" title="Your school's or lab's colour">Brand <input type="color" value="#0b2a63"></label></span>
+  <span class="swatches" aria-label="Colour"><label class="brand" title="Your school's or lab's colour">Colour <input type="color" value="#0b2a63"></label></span>
   <button type="button" data-act="balance">Balance rows</button>
   <button type="button" data-act="fittype">Fit type</button>
   <button type="button" data-act="check">Check</button>
@@ -226,8 +226,6 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   const textOf = (el) => [...el.childNodes].filter((n) => !(n.nodeType === 1 && n.matches(".n"))).map((n) => n.textContent).join("");
   const numsOf = (el) => (textOf(el).match(/[−-]?\d+(?:[.,]\d+)*%?/g) || []).join(" ");
   poster.querySelectorAll(EDITABLE).forEach((el) => { if (!("nums" in el.dataset)) el.dataset.nums = numsOf(el); });
-  /* Preset colours: [band, accent]. Navy is the template's own. */
-  const PALETTES = { navy: ["#0b2a63"], teal: ["#0f4c5c", "#0f6a7a"], plum: ["#3b1f4a", "#5b2a6e"], crimson: ["#7a1712", "#9b1c15"], forest: ["#1d3b2a", "#2b5d3f"], charcoal: ["#1f2328", "#b54708"] };
   const hex = (c) => { const m = String(c || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let h = m[1]; if (h.length === 3) h = [...h].map((x) => x + x).join(""); return "#" + h.toLowerCase(); };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -275,13 +273,13 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
       api.placeGrips();
     },
     setFontScale(k) { body.style.setProperty("--k", k); },
-    /* Colours from one brand colour (a school's or a lab's), a preset name, or explicit tokens. The header band
+    /* Colours from the person's own colour (a school's or a lab's, or one read from their earlier poster), or
+       explicit tokens. The header band
        takes the colour; box titles and numbers take it too, darkened until they read on white (4.5:1); box-title
        backgrounds get a pale tint of it; header text is white or near-black, whichever reads on the band. */
     setPalette(p, accentColour) {
       if (p && typeof p === "object") { const t = { "--band": p.band, "--accent": p.accent, "--soft": p.soft, "--band-ink": p.bandInk }; for (const [k, v] of Object.entries(t)) if (v) body.style.setProperty(k, v); return api.getLayout().palette; }
-      const preset = PALETTES[p];
-      const band = hex(preset ? preset[0] : p), accent0 = hex(accentColour || (preset && preset[1]) || band);
+      const band = hex(p), accent0 = hex(accentColour || band);
       if (!band) return null;
       let accent = accent0; for (let i = 0; i < 20 && contrast(accent, "#ffffff") < 4.5; i++) accent = mix(accent, "#000000", 0.12);
       const soft = mix(accent0, "#ffffff", 0.93);
@@ -602,13 +600,19 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
     const b = e.target.closest("button"); if (!b) return;
     const k = api.getLayout().fontScale;
     switch (b.dataset.act) {
-      case "edit": { const on = body.classList.toggle("editing"); b.setAttribute("aria-pressed", on); editable().forEach((el) => on ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable")); api.placeGrips(); break; }
+      case "edit": {
+        const on = body.classList.toggle("editing"); b.setAttribute("aria-pressed", on);
+        editable().forEach((el) => on ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable"));
+        api.placeGrips();
+        // Leaving edit mode re-sizes the boxes for the new text, keeping their order.
+        if (!on) { say("Laying out…"); setTimeout(() => { const r = api.autoLayout({ reorder: false }); say(r.fits ? `Re-laid out for your edits: empty space ${r.emptyAfter}% of the page. Undo goes back.` : "The text no longer fits: shorten something, or Undo."); }, 30); }
+        break;
+      }
       case "mock": { const on = body.classList.toggle("mock"); b.setAttribute("aria-pressed", on); break; }
       case "smaller": api.setFontScale(+(k - 0.05).toFixed(2)); break;
       case "larger": api.setFontScale(+(k + 0.05).toFixed(2)); break;
       case "fit": api.fit(); break;
       case "fittype": { const r = api.fitType(); say(r.fits ? `Type scale ${r.fontScale}, rows ${r.rows}` : "The content does not fit even at the smallest type: cut words or a figure."); break; }
-      case "palette": api.setPalette(b.dataset.p); say(`Colours: ${b.title}. Copy layout or Save HTML to keep them.`); break;
       case "undo": say(api.undo() ? "Undone." : "Nothing to undo."); break;
       case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}%, figures ${r.figuresBefore}% → ${r.figuresAfter}% of the page.${r.swaps.length ? ` Swapped: ${r.swaps.map(([a, c]) => `${a} ↔ ${c}`).join("; ")}.` : ""} Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
       case "swap": { const on = body.classList.toggle("swapping"); b.setAttribute("aria-pressed", on); picked?.classList.remove("picked"); picked = null; say(on ? "Click a box, then the box to swap it with." : ""); break; }
@@ -646,7 +650,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
     if (!picked) { picked = box; box.classList.add("picked"); return; }
     if (picked !== box) api.swapBoxes(picked, box);
     picked.classList.remove("picked"); picked = null;
-    say("Swapped. Auto layout re-sizes for the new order; Copy layout keeps it.");
+    setTimeout(() => { const r = api.autoLayout({ reorder: false }); say(r.fits ? `Swapped and re-laid out: empty space ${r.emptyAfter}% of the page. Undo goes back to the swap without re-sizing.` : "Swapped, but the content no longer fits: Undo, or swap back."); }, 30);
   }, true);
   /* Save: where the browser can write files (Chrome, Edge), the first save asks once for the file (pick this
      poster's own file to overwrite it) and later saves write there directly, so the agent reads the edits from the

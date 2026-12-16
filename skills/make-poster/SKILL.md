@@ -31,9 +31,9 @@ tall results box), so ask before reading the paper, unless the person has alread
 - **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
   but the rows and columns then need laying out again
 
-In the same message, ask whether they have a poster they made before (a PDF or an image) whose style they
-want kept, and ask about colours: the school's or lab's colour, or none (the drafts then show the
-presets). For a named school, use its colour from the school's own brand or identity page and say where it came
+In the same message, ask whether they have a poster they made before (a PDF or an image) to follow in format
+and style, and which colour to use: their school's or lab's colour, a hex value, or none (then the template's
+navy). Colours come from the person, never from you: every draft uses that one colour. For a named school, use its colour from the school's own brand or identity page and say where it came
 from; if you cannot find it there, say so and ask for the hex value rather than guessing one.
 
 If they give an earlier poster, put it in `references/` and read its style:
@@ -93,12 +93,12 @@ from the template (`node "$SKILL_DIR/scripts/render.mjs" --init drafts/a-story.h
 body tag and figures referenced as `../fig/...`. Give each a `poster-variant` and a `poster-pitch` meta tag. Build
 each draft to pass the checks (step 4's rules apply to every draft), then put them side by side.
 
-The quick way to more drafts: build one complete draft, copy it, and give each copy a preset layout and colours;
-each preset regrids the same boxes and sizes them in one step:
+The quick way to more drafts: build one complete draft, copy it, and give each copy a preset layout; each
+preset regrids the same boxes and sizes them in one step:
 
 ```bash
 cp drafts/a-story.html drafts/b-results-first.html
-node "$SKILL_DIR/scripts/render.mjs" drafts/b-results-first.html --preset results-first --palette teal --write --no-pdf --no-png
+node "$SKILL_DIR/scripts/render.mjs" drafts/b-results-first.html --preset results-first --no-pdf --no-png
 ```
 
 Presets: `two-columns`, `three-columns`, `story`, `results-first`, `hero` (the results figure large), `zigzag`
@@ -109,10 +109,10 @@ Presets: `two-columns`, `three-columns`, `story`, `results-first`, `hero` (the r
 node "$SKILL_DIR/scripts/gallery.mjs" drafts/a-story.html drafts/b-results-first.html drafts/c-hero-figure.html --out drafts/gallery.html
 ```
 
-It first lays out each draft for the least empty space (row heights, box widths and the type scale, never below
-the five sizes, written back into the draft; `--keep-layout` skips this), then renders each draft, writes `drafts/gallery.html` (cards with each preview, its name, its pitch and its check
+It renders each draft (laying it out for the least empty space and letting it swap two boxes where that saves
+real space, as below), writes `drafts/gallery.html` (cards with each preview, its name, its pitch and its check
 result; a card opens that draft in the editor) and `drafts/gallery.png`. Show the person `gallery.png`, or
-point them to `gallery.html`, and ask them to pick a letter or mix ("B's layout with C's colours"). Do not
+point them to `gallery.html`, and ask them to pick a letter or mix ("B's layout with D's title"). Do not
 write paragraphs comparing the drafts: the pictures are the comparison.
 
 For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
@@ -179,13 +179,14 @@ It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (hal
   narrow the sparse box in `--cols` instead.
 - **figures fill their frames** (warning): an image drawn in under 70% of its frame, which leaves bands of empty
   space around it. Give that figure a frame closer to its shape (a wider box for a wide chart).
-- **empty space**: `--auto-layout` sets row heights, box widths and the type scale (never below the five
-  sizes) for the least empty space, counting both unused box space and the bands around figures that do not fill
-  their frames, with nothing overflowing; `--write` saves the result into the HTML. It may also swap two boxes
-  (in one row, or next to each other in reading order; never the first) when that saves at least 2% of the page,
-  such as a wide chart stuck in a narrow column, and says which; the box numbers follow. Pass `--no-reorder`
-  when the order is fixed, and tell the person about any swap. Run it after any change of
-  content (the gallery does it for drafts), then read the preview: it balances space, not meaning.
+- **empty space** is adjusted on every render, before the checks: row heights, box widths and the type scale
+  (never below the five sizes) are set for the least empty space, counting unused box space and the bands around
+  figures that do not fill their frames, with nothing overflowing and no figure squeezed small, and the result is
+  saved into the HTML (`--dry-run` writes nothing; `--keep-layout` skips the step, for a layout the person set by
+  hand and wants kept). With `--reorder` (the gallery passes it for drafts) it may also swap two boxes (in one row,
+  or next to each other in reading order; never the first) when that saves at least 2% of the page, such as a
+  wide chart stuck in a narrow column, and says which; the box numbers follow. Tell the person about any swap,
+  and read the preview: it balances space, not meaning.
 - **spare page**: when much of the page is spare, `--fit-type` reports the largest type scale (all five sizes,
   never below them) at which everything still fits, with its rows (the page's **Fit type** button does the
   same). Larger type shrinks the figures' frames, so look at the figures in the preview before keeping it.
@@ -223,7 +224,9 @@ The page has a small toolbar (hidden in print):
 - **Auto layout** does what `--auto-layout` does; **Swap boxes** swaps the next two boxes clicked; **Balance
   rows** and **Fit type** are the older, partial versions; **A− / A+** scale all type; **Fit** fits the poster
   to the window; **Mock** toggles the plan view.
-- The colour dots apply a preset; **Brand** takes a school's or lab's colour and derives the rest.
+- **Colour** takes the person's colour (a school's or lab's) and derives the rest: titles darkened until they
+  read on white, a pale tint behind box titles, white or near-black header text.
+- Leaving **Edit text**, swapping boxes and choosing a layout each re-lay out the empty space by themselves.
 - **Check** runs the checks; **Copy layout** copies sizes, order and colours as JSON (not text edits);
   **Save HTML** saves the edited page, text included: in Chrome and Edge the first save asks for the file
   (pick the poster's own file and later saves overwrite it, so the edits land in the project); elsewhere it

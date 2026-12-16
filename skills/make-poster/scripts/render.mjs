@@ -8,9 +8,12 @@
 // It uses Playwright when it can be imported (the project's, or a global install). Without it,
 // it falls back to a Chrome or Chromium on the machine, run headless from the command line: that
 // prints the PDF and the preview but cannot measure, so the checks are skipped and it says so.
-// --auto-layout sets row heights, box widths and the type scale (never below the five sizes) for the least empty
-// space with nothing overflowing, then checks that layout; with --write it is saved into the HTML file.
-// --palette <preset|#hex|#band,#accent> sets the colours from a preset or a brand colour (a school's or lab's); --write keeps them.
+// By default it first lays the poster out for the least empty space (row heights, box widths and the type scale,
+// never below the five sizes, nothing overflowing) and saves that layout into the HTML file, then checks it.
+// --reorder also lets it swap two boxes when that saves real space (drafts); --keep-layout skips the layout step;
+// --dry-run writes nothing back.
+// --preset <name> regrids the boxes to a preset layout first. --palette <#hex[,#accent]> sets the colours from the
+// person's colour (a school's or lab's, or one read from their earlier poster).
 // --fit-type also reports the largest type scale (all five sizes together) that still fits, with its rows.
 // Exit code: 0 when the checks pass (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
 import { createRequire } from "node:module";
@@ -49,7 +52,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => opts[name];
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--auto-layout [--no-reorder]] [--palette name|#hex] [--write] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -179,8 +182,8 @@ async function withPlaywright(pw) {
       presetResult = await page.evaluate((n) => window.posterAPI?.applyPreset?.(n) ?? null, opt("preset"));
       if (presetResult) presetMain = await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); m.querySelectorAll("[data-i],[data-nums]").forEach((e) => { e.removeAttribute("data-i"); e.removeAttribute("data-nums"); }); return m.outerHTML; });
     }
-    if (flag("auto-layout")) autoResult = await page.evaluate((reorder) => window.posterAPI?.autoLayout?.({ reorder }) ?? null, !flag("no-reorder"));
-    if (flag("write")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
+    if (!flag("keep-layout")) autoResult = await page.evaluate((reorder) => window.posterAPI?.autoLayout?.({ reorder }) ?? null, flag("reorder"));
+    if (!flag("dry-run")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
@@ -243,7 +246,7 @@ if (!pw || launchError) {
 }
 const fontWarning = report ? null : cjkFontWarning();
 let wroteLayout = false;
-if (presetResult && flag("write") && presetResult.fits) writeMain(html, presetMain);
+if (presetResult && !flag("dry-run") && presetResult.fits) writeMain(html, presetMain);
 if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult.fits : paletteResult)) wroteLayout = writeLayout(html, presetResult ? { ...layoutToWrite, order: null } : layoutToWrite);
 
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
@@ -253,13 +256,13 @@ if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: 
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
 if (sizeNote) console.log(`! ${sizeNote}`);
-if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${flag("write") ? `; written to ${basename(html)}` : "; pass --write to keep it"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
-if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : "; pass --write to keep them"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb) or a preset (navy, teal, plum, crimson, forest, charcoal)`);
-if (flag("auto-layout") && !autoResult) console.log("! --auto-layout: this page has no posterAPI.autoLayout (built from an older template?)");
+if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${!flag("dry-run") ? `; written to ${basename(html)}` : " (dry run, not written)"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
+if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : " (not written)"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb, or #band,#accent)`);
+if (!flag("keep-layout") && !autoResult && report) console.log("! no automatic layout: this page has no posterAPI.autoLayout (built from an older template?)");
 if (autoResult) console.log(autoResult.fits
-  ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}%, figures ${autoResult.figuresBefore}% → ${autoResult.figuresAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("write") ? "; NOT written (rows in the file did not match)" : "; pass --write to keep it"}`
+  ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}%, figures ${autoResult.figuresBefore}% → ${autoResult.figuresAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("dry-run") ? " (dry run, not written)" : "; NOT written (rows in the file did not match)"}`
   : "auto layout: nothing fits without overflow; cut words or a figure");
-if (autoResult?.swaps?.length) console.log(`  boxes swapped (numbers follow the new order): ${autoResult.swaps.map(([a, b]) => `"${a}" with "${b}"`).join("; ")}; --no-reorder keeps them in place`);
+if (autoResult?.swaps?.length) console.log(`  boxes swapped (numbers follow the new order): ${autoResult.swaps.map(([a, b]) => `"${a}" with "${b}"`).join("; ")}; run without --reorder to keep the order`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {

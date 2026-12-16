@@ -38,7 +38,7 @@ const cards = [];
 for (const f of files) {
   const html = resolve(f);
   const src = readFileSync(html, "utf8");
-  const run = spawnSync(process.execPath, [render, html, "--no-pdf", "--json", "--out", dirname(out), ...(keepLayout ? [] : ["--auto-layout", "--write"])], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, [render, html, "--no-pdf", "--json", "--out", dirname(out), ...(keepLayout ? ["--keep-layout"] : ["--reorder"])], { encoding: "utf8" });
   let res = null;
   try { res = JSON.parse(run.stdout); } catch {}
   if (!res) { console.error(`${f}: render failed\n${run.stderr.trim()}`); process.exit(2); }
