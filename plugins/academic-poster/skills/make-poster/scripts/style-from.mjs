@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Read the style of a poster someone made before (a PDF or an image), so a new poster can follow it.
 // Part of the academic-poster plugin.
 //
@@ -16,7 +15,6 @@ import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { tmpdir } from "node:os";
 
 const args = process.argv.slice(2);
 const file = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--chrome");
@@ -26,7 +24,7 @@ if (!file || !existsSync(file)) { console.error("usage: node style-from.mjs <ref
 
 let image = resolve(file), tmp = null;
 if (/\.pdf$/i.test(file)) {
-  tmp = mkdtempSync(join(tmpdir(), "poster-style-"));
+  tmp = mkdtempSync(join(dirname(image), ".poster-style-"));
   try { execFileSync("pdftoppm", ["-png", "-r", "40", "-f", "1", "-l", "1", image, join(tmp, "page")], { stdio: "ignore" }); }
   catch { console.error("Reading a PDF needs pdftoppm (Linux: apt install poppler-utils; macOS: brew install poppler). Or export the poster's first page as a PNG and use that."); process.exit(2); }
   const png = readdirSync(tmp).find((f) => f.endsWith(".png"));

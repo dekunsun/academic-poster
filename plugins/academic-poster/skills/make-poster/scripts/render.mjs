@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Render a poster to PDF and a preview PNG, and check it: overflow, sparse boxes, small type,
 // low-resolution images and numbers with no source. Part of the academic-poster plugin.
 //
@@ -21,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node
 import { execFileSync } from "node:child_process";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { homedir, tmpdir, platform } from "node:os";
+import { platform } from "node:os";
 
 const SIZES = {
   "A1-portrait": { mm: [594, 841], px: [2245, 3179] },
@@ -90,14 +89,13 @@ function loadPlaywright() {
   return null;
 }
 
-// A browser binary given with --chrome, else the usual install places. No environment variable is read.
+// A browser binary given with --chrome, else the usual install places.
 function findChrome() {
   const given = opt("chrome");
   if (given && existsSync(given)) return given;
-  const local = join(homedir(), "AppData", "Local");
   const known = {
     darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"],
-    win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", join(local, "Google", "Chrome", "Application", "chrome.exe"), "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"],
+    win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"],
   }[platform()] ?? [];
   for (const p of known) if (p && existsSync(p)) return p;
   for (const cmd of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "/opt/pw-browsers/chromium/chrome-linux/chrome"]) {
@@ -206,7 +204,7 @@ async function withPlaywright(pw) {
 function withChromeCli(chrome) {
   // Chrome's command line prints with the page's own @page rule, so a copy carries the size.
   rmSync(pdfPath, { force: true });
-  const tmp = join(tmpdir(), `poster-${process.pid}`); mkdirSync(tmp, { recursive: true });
+  const tmp = join(outDir, `.poster-browser-${process.pid}`); mkdirSync(tmp, { recursive: true });
   const copy = join(dirname(html), `.${name}.print.html`);
   const head = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`);
   const src = withBodySize(head, sizeName);
