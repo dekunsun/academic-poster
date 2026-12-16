@@ -61,12 +61,3 @@ Codex and Antigravity run commands in a sandbox that usually stops the browser f
 command to run outside it when the agent asks.
 
 Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
-
-## Credits
-
-Two projects showed the way, and this plugin is written new rather than copied from either:
-
-- [posterskill](https://github.com/ethanweber/posterskill) by Ethan Weber: the poster as a live editor, a
-  programmatic API the checks run through, and measuring the render to remove empty space.
-- [Skill2Poster](https://github.com/LEON-gittech/Skill2Poster) by LEON-gittech: settle the content and a layout
-  mockup before building, rebuild from the paper's own text, and a QA checklist for source fidelity and layout.
