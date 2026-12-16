@@ -49,7 +49,8 @@ codex plugin marketplace add dekunsun/academic-poster   # or a local clone: code
 codex plugin add academic-poster@academic-poster
 ```
 
-**Antigravity** (not yet tested): the root `plugin.json` follows the Agent Plugins format Antigravity documents.
+**Antigravity** (validated and installed with agy 1.5.31; no agent session run yet): Antigravity reads the root
+`plugin.json`. Install from the repository URL, not the marketplace file.
 
 ```bash
 agy plugin validate --strict .

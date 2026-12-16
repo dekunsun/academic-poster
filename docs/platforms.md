@@ -26,7 +26,7 @@ skills/make-poster/references/    checklist.md
 | Skill folder variable | `${CLAUDE_SKILL_DIR}` | none (unset; tested) | none documented |
 | Hook/MCP root variable | `${CLAUDE_PLUGIN_ROOT}` | `PLUGIN_ROOT`, plus `CLAUDE_PLUGIN_ROOT` for compatibility | `PLUGIN_ROOT` |
 | SKILL.md size | not stated | not stated | body over 24,000 bytes flagged |
-| Validator | `claude plugin validate .` | none documented | `agy plugin validate --strict .` |
+| Validator | `claude plugin validate .` | none documented | `agy plugin validate --strict .` (also takes a `marketplace.json`) |
 | Directory listing needs | license, icon | submission portal; no lifecycle hooks | logo (square, 128 px+), author, version, README, zero validation errors |
 | Command sandbox | permission prompts | bubblewrap sandbox by default | terminal permission |
 
@@ -39,7 +39,10 @@ skills/make-poster/references/    checklist.md
 | `codex plugin marketplace add ./` then `codex plugin add academic-poster@academic-poster` (0.178.0) | installs; the skill appears as `academic-poster:make-poster` |
 | Codex agent: `--init` a poster, set A0 landscape, render | finds the skill folder and the script, edits the size; the render stops in Codex's sandbox (Chrome cannot start) and the script now says why and what to do |
 | Render outside Codex's sandbox | not run under Codex; the same script renders on this machine with Playwright and with the Chrome command line |
-| Antigravity | not run: installing the `agy` CLI was not permitted in this environment |
+| `agy plugin validate --strict .` (agy 1.5.31) | passes; notes that the Agent Plugins `$schema` loads as Agent Plugins only while the `enable-agent-plugins-spec` flag is on (as a native plugin otherwise), and that there is no logo |
+| `agy plugin install ./`, `agy plugin list --json` | installs to `~/.gemini/config/plugins/academic-poster`, skill `make-poster` found |
+| `agy plugin validate .claude-plugin/marketplace.json` | fails: Antigravity wants `source` as an object; Claude's relative-path form is a string |
+| Antigravity agent session | not run: it needs a Google sign-in |
 
 ## Friction found, and what changed
 
@@ -51,17 +54,24 @@ skills/make-poster/references/    checklist.md
    now ignores comments, and the template's comments no longer contain the literal tag.
 3. **Sandboxes stop the browser.** Playwright's launch failure used to surface as a stack trace. The script now
    falls back to the Chrome command line, and if that fails too it exits 2 with one paragraph naming the sandbox.
-4. **Codex copies the whole repository into its plugin cache**, `.git` and `examples/` included (about 2.5 MB
-   for an 80 KB skill). Moving the plugin into a subfolder would fix this for every platform; not done yet.
+4. **Codex and Antigravity copy the whole repository into their plugin folders**, `.git` and `examples/`
+   included (2.5 to 2.7 MB for an 80 KB skill). Moving the plugin into a subfolder would fix this for every
+   platform; not done yet.
 5. **`.agents/plugins/` means two things.** For Codex it holds a repository's marketplace file; for Antigravity
    it is the workspace's installed-plugins folder. This repository uses `.claude-plugin/marketplace.json`,
    which Codex also reads, rather than risk Antigravity reading a marketplace file as a plugin.
 6. **Docs that disagree.** Antigravity's build-plugins page uses `disable-model-invocation` and makes `name`
    required; its skills page uses `disable-slash-command` and makes `name` optional. Its docs cite the Agent
    Plugins 1.1.0 schema, whose URL returned 404 when checked; 1.0.0 resolves, so the manifest uses 1.0.0.
+7. **No marketplace file fits all three.** Claude Code needs a plugin at the marketplace root to be a string
+   (`"source": "./"`); Antigravity's validator rejects a string `source`. Antigravity users install from the
+   repository URL instead, which needs no marketplace file.
+8. **Agent Plugins support sits behind a flag in Antigravity.** With the flag off, the same `plugin.json` loads
+   as a native manifest; it validates either way, but the two modes read skills from different places
+   (Agent Plugins: `skills/` only), so this layout keeps everything in `skills/`.
 
 ## Still open
 
-- Run `agy plugin validate --strict .` and an Antigravity session end to end.
+- An Antigravity agent session end to end (needs a signed-in Google account).
 - Render inside Codex with the sandbox lifted for the one command.
 - License and logo: both directories require them; the license is the author's decision.
