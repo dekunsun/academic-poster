@@ -8,6 +8,12 @@
 // It uses Playwright when it can be imported (the project's, or a global install). Without it,
 // it falls back to a Chrome or Chromium on the machine, run headless from the command line: that
 // prints the PDF and the preview but cannot measure, so the checks are skipped and it says so.
+// By default it first lays the poster out for the least empty space (row heights, box widths and the type scale,
+// never below the five sizes, nothing overflowing) and saves that layout into the HTML file, then checks it.
+// --reorder also lets it swap two boxes when that saves real space (drafts); --keep-layout skips the layout step;
+// --dry-run writes nothing back.
+// --preset <name> regrids the boxes to a preset layout first. --palette <#hex[,#accent]> sets the colours from the
+// person's colour (a school's or lab's, or one read from their earlier poster).
 // --fit-type also reports the largest type scale (all five sizes together) that still fits, with its rows.
 // Exit code: 0 when the checks pass (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
 import { createRequire } from "node:module";
@@ -35,7 +41,7 @@ if (args[0] === "--init") {
   console.log(`wrote ${dest} from ${resolve(template)}`);
   process.exit(0);
 }
-const takesValue = new Set(["--size", "--out"]);
+const takesValue = new Set(["--size", "--out", "--palette", "--preset"]);
 const opts = {}, flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
   if (takesValue.has(args[i])) opts[args[i].slice(2)] = args[++i];
@@ -46,7 +52,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => opts[name];
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--json]");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -118,6 +124,49 @@ async function decodeQr(page) {
 // A browser that cannot start is usually an agent's sandbox (Codex, Antigravity and others run commands in one):
 // say so plainly instead of printing a stack trace.
 const SANDBOX_HINT = "The browser could not start. Inside an agent's sandbox this is expected: run this command again with the sandbox lifted for it (Codex: approve it when asked, or allow it for this command; Antigravity and other agents: allow the terminal command), or run it yourself in a terminal. The poster's own Check button and the browser's Print (margins none, background graphics on) work without this script.";
+let autoResult = null, paletteResult = null, layoutToWrite = null, presetResult = null, presetMain = null;
+// A preset changes the grid itself (rows and which boxes are in each), so the whole <main> is written back.
+function writeMain(file, mainHtml) {
+  const src = readFileSync(file, "utf8");
+  const blank = src.replace(/<!--[\s\S]*?-->/g, (c) => " ".repeat(c.length));
+  const a = /<main\b[^>]*>/i.exec(blank), b = a && blank.indexOf("</main>", a.index);
+  if (!a || b < 0) return false;
+  writeFileSync(file, src.slice(0, a.index) + mainHtml + src.slice(b + "</main>".length));
+  return true;
+}
+// Write a layout (type scale, row heights, each row's box widths) into the poster's own tags, leaving the rest of
+// the file as it is. Comments are blanked first, as for the size.
+function setVar(tag, name, value) {
+  const m = tag.match(/\bstyle="([^"]*)"/);
+  if (!m) return tag.replace(/>$/, ` style="${name}:${value}">`);
+  const rest = m[1].split(";").map((x) => x.trim()).filter((x) => x && !x.startsWith(`${name}:`));
+  return tag.replace(m[0], `style="${[`${name}:${value}`, ...rest].join(";")}"`);
+}
+function writeLayout(file, l) {
+  const src = readFileSync(file, "utf8");
+  const blank = src.replace(/<!--[\s\S]*?-->/g, (c) => " ".repeat(c.length));
+  const edits = [];
+  const body = /<body\b[^>]*>/i.exec(blank), main = /<main\b[^>]*>/i.exec(blank);
+  const pal = l.palette ? [["--band", l.palette.band], ["--accent", l.palette.accent], ["--soft", l.palette.soft], ["--band-ink", l.palette.bandInk]].filter(([, v]) => v) : [];
+  if (body) edits.push([body.index, body[0].length, (t) => pal.reduce((acc, [k, v]) => setVar(acc, k, v), setVar(t, "--k", l.fontScale))]);
+  if (main && l.rows) edits.push([main.index, main[0].length, (t) => setVar(t, "--rows", l.rows)]);
+  const rowTags = [...blank.matchAll(/<div\b[^>]*\bclass="row"[^>]*>/gi)];
+  if (rowTags.length === l.cols.length) rowTags.forEach((m, i) => l.cols[i] && edits.push([m.index, m[0].length, (t) => setVar(t, "--cols", l.cols[i])]));
+  // A new box order: each box's whole <section> moves to its new place, and its number follows the place.
+  const secs = [...blank.matchAll(/<section\b[^>]*\bclass="box"[^>]*>[\s\S]*?<\/section>/gi)];
+  if (l.order && l.order.length === secs.length && l.order.some((i, k) => i !== k)) {
+    secs.forEach((m, k) => {
+      const text = src.slice(secs[l.order[k]].index, secs[l.order[k]].index + secs[l.order[k]][0].length)
+        .replace(/(<span class="n">)(\d+)(<\/span>)/, (_, a, n, b) => a + String(k + 1).padStart(n.length, "0") + b);
+      edits.push([m.index, m[0].length, () => text]);
+    });
+  }
+  let out = src;
+  for (const [at, len, f] of edits.sort((a, b) => b[0] - a[0])) out = out.slice(0, at) + f(out.slice(at, at + len)) + out.slice(at + len);
+  writeFileSync(file, out);
+  return rowTags.length === l.cols.length;
+}
+
 async function withPlaywright(pw) {
   let browser;
   try { browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); }
@@ -127,7 +176,14 @@ async function withPlaywright(pw) {
     await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
     await page.evaluate(async (s) => { document.body.dataset.size = s; await document.fonts?.ready; }, sizeName);
     await page.waitForTimeout(500);
-    await page.addStyleTag({ content: ".tools,.grip{display:none!important}" });
+    await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
+    if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(...c.split(",")) ?? null, opt("palette"));
+    if (opt("preset")) {
+      presetResult = await page.evaluate((n) => window.posterAPI?.applyPreset?.(n) ?? null, opt("preset"));
+      if (presetResult) presetMain = await page.evaluate(() => { const m = document.querySelector("main").cloneNode(true); m.querySelectorAll("[data-i],[data-nums]").forEach((e) => { e.removeAttribute("data-i"); e.removeAttribute("data-nums"); }); return m.outerHTML; });
+    }
+    if (!flag("keep-layout")) autoResult = await page.evaluate((reorder) => window.posterAPI?.autoLayout?.({ reorder }) ?? null, flag("reorder"));
+    if (!flag("dry-run")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
@@ -136,8 +192,8 @@ async function withPlaywright(pw) {
     if (!flag("no-png")) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
       await small.goto(pathToFileURL(html).href, { waitUntil: "load" });
-      await small.evaluate((s) => { document.body.dataset.size = s; }, sizeName);
-      await small.addStyleTag({ content: ".tools,.grip{display:none!important}" });
+      await small.evaluate(([s, l]) => { document.body.dataset.size = s; if (l) window.posterAPI?.setLayout?.(l); }, [sizeName, autoResult ?? (paletteResult && { palette: paletteResult })]);
+      await small.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
       await small.waitForTimeout(300);
       await small.screenshot({ path: pngPath, clip: { x: 0, y: 0, width: size.px[0], height: size.px[1] } });
     }
@@ -189,14 +245,24 @@ if (!pw || launchError) {
   if (!flag("no-pdf") && !existsSync(pdfPath)) { console.error(`${chrome} wrote no PDF.\n${SANDBOX_HINT}`); process.exit(2); }
 }
 const fontWarning = report ? null : cjkFontWarning();
+let wroteLayout = false;
+if (presetResult && !flag("dry-run") && presetResult.fits) writeMain(html, presetMain);
+if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult.fits : paletteResult)) wroteLayout = writeLayout(html, presetResult ? { ...layoutToWrite, order: null } : layoutToWrite);
 
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
 const failed = (report && !report.ok) || !!fontWarning;
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }) }, null, 2)); process.exit(failed ? 1 : 0); }
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
 if (sizeNote) console.log(`! ${sizeNote}`);
+if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${!flag("dry-run") ? `; written to ${basename(html)}` : " (dry run, not written)"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
+if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : " (not written)"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb, or #band,#accent)`);
+if (!flag("keep-layout") && !autoResult && report) console.log("! no automatic layout: this page has no posterAPI.autoLayout (built from an older template?)");
+if (autoResult) console.log(autoResult.fits
+  ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}%, figures ${autoResult.figuresBefore}% → ${autoResult.figuresAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("dry-run") ? " (dry run, not written)" : "; NOT written (rows in the file did not match)"}`
+  : "auto layout: nothing fits without overflow; cut words or a figure");
+if (autoResult?.swaps?.length) console.log(`  boxes swapped (numbers follow the new order): ${autoResult.swaps.map(([a, b]) => `"${a}" with "${b}"`).join("; ")}; run without --reorder to keep the order`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {
@@ -211,11 +277,14 @@ line("every image loads", report.missingImages, (i) => i.src);
 if (report.missingGlyphs) line("every character has a font", report.missingGlyphs.length ? [report.missingGlyphs.join("")] : [], (t) => `no installed font draws ${report.missingGlyphs.length} characters (${t.slice(0, 20)}${report.missingGlyphs.length > 20 ? "…" : ""}); ${CJK_FONT_HINT}`);
 console.log(`${report.sparse.length ? "!" : "✓"} no sparse box (content under 55% of its height)${report.sparse.length ? `: ${report.sparse.map((b) => `${b.box} ${Math.round(b.fill * 100)}%`).join("; ")}` : ""}`);
 console.log(`${report.lowResImages.length ? "!" : "✓"} images print at 150 dpi or more${report.lowResImages.length ? `: ${report.lowResImages.map((i) => `${i.src} ${i.dpi} dpi`).join("; ")}` : ""}`);
+if (report.changedNumbers?.length) console.log(`! numbers edited by hand since the poster was built; check each against the paper (or the fact sheet), then set that element's data-nums to the new numbers: ${report.changedNumbers.map((c) => `"${c.was}" → "${c.now}"${c.src ? ` (source: ${c.src})` : ""} in "${c.text}"`).join("; ")}`);
 console.log(`${report.unsourcedNumbers.length ? "!" : "✓"} every headline number names its source (data-src)${report.unsourcedNumbers.length ? `: ${report.unsourcedNumbers.join("; ")}` : ""}`);
 console.log(`${report.letterboxed.length ? "!" : "✓"} figures fill their frames (image over 70% of its frame)${report.letterboxed.length ? `: ${report.letterboxed.map((i) => `${i.src} ${Math.round(i.fill * 100)}%`).join("; ")}` : ""}`);
 if (report.qr === null) console.log("- QR codes not decoded (npm i -D jsqr pngjs to decode them here); decode them from the preview before printing");
 else for (const q of report.qr ?? []) console.log(`${q.data ? "✓" : "✗"} QR ${q.src}: ${q.data ?? "does not decode at print size"}`);
-if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  showing every figure at its full width would need ${-report.suggest.spare}px more than the page has; the figures are drawn smaller instead (see the frames line above)`);
-if (report.fitType) console.log(report.fitType.fits ? `  type that fills the page: <body style="--k:${report.fitType.fontScale}"> with <main style="--rows:${report.fitType.rows}">` : "  the content does not fit even at type scale 0.8");
+const oneRow = report.suggest && !String(report.suggest.rows ?? "").trim().includes(" ");
+if ((report.sparse.length || report.letterboxed.length) && report.suggest && oneRow) console.log("  one row: row heights cannot help here; narrow the sparse box (or widen the figure's box) in that row's --cols");
+else if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  showing every figure at its full width would need ${-report.suggest.spare}px more than the page has; the figures are drawn smaller instead (see the frames line above)`);
+if (report.fitType) console.log(report.fitType.fits ? `  type that fills the page: <body style="--k:${report.fitType.fontScale}"> with <main style="--rows:${report.fitType.rows}">` : "  the content does not fit even at type scale 1 (the five sizes): cut words or a figure");
 console.log(report.ok ? "PASS (warnings marked ! are for you to judge)" : "FAIL");
 process.exit(report.ok ? 0 : 1);

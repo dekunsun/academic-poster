@@ -51,6 +51,7 @@ main{flex:1;min-height:0;display:grid;grid-template-rows:var(--rows,1fr);gap:var
 .box-body{flex:1;min-height:0;padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:calc(var(--gap)*.6);font-size:var(--t-body);line-height:1.38}
 .lede{font-weight:700;margin:0}
 .box-body p{margin:0}
+.box-body h3{margin:0;font-size:var(--t-head);font-weight:700;color:var(--accent)}
 .box-body ul,.box-body ol{margin:0;padding-left:1.2em}
 .box-body li+li{margin-top:.3em}
 .note{font-size:var(--t-note);color:var(--muted)}
@@ -72,18 +73,24 @@ body.mock .box::after{content:attr(data-plan);position:absolute;inset:auto 0 0 0
 .tools{position:fixed;top:10px;right:10px;z-index:9;display:flex;gap:6px;flex-wrap:wrap;max-width:560px;justify-content:flex-end;font:13px/1 system-ui,sans-serif}
 .tools button{border:1px solid #b8bec8;background:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}
 .tools button[aria-pressed="true"]{background:#14161a;color:#fff}
+.tools select{border:1px solid #b8bec8;background:#fff;border-radius:6px;padding:6px 8px;font:inherit}
+.tools .swatches{display:flex;gap:4px;align-items:center;background:#fff;border:1px solid #b8bec8;border-radius:6px;padding:3px 6px}
+.tools .sw{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b8bec8}
+.tools .brand{display:flex;align-items:center;gap:4px;margin-left:4px}.tools .brand input{width:26px;height:22px;padding:0;border:0;background:none}
 .tools output{background:#fff;border:1px solid #b8bec8;border-radius:6px;padding:7px 10px;max-width:560px;white-space:pre-wrap;line-height:1.4}
 body.editing [contenteditable]{outline:2px dashed #f59e0b;outline-offset:2px}
 .grip{position:absolute;z-index:5;background:rgba(37,99,235,.0)}
 body.editing .grip{background:rgba(37,99,235,.35)}
+body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f59e0b;outline-offset:3px}
+.box.picked{outline:4px solid #f59e0b!important;outline-offset:3px}
 .grip.v{width:10px;cursor:col-resize}.grip.h{height:10px;cursor:row-resize}
 @media screen{body{padding:20px 0}}
 /* A1 portrait until the script below replaces it with the body tag's size, so the browser's Print matches. */
 @page{size:594mm 841mm;margin:0}
-@media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}}
+@media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}.box.picked{outline:none!important}}
 </style>
 </head>
-<body data-size="A1-portrait" style="--k:1.29">
+<body data-size="A1-portrait" style="--k:1.34">
 <div class="poster">
   <header class="band">
     <div>
@@ -98,8 +105,8 @@ body.editing .grip{background:rgba(37,99,235,.35)}
     </div>
   </header>
 
-  <main style="--rows:8.10fr 11.53fr 5.09fr">
-    <div class="row" style="--cols:1fr 1fr">
+  <main style="--rows:0.98fr 1.40fr 0.62fr">
+    <div class="row" style="--cols:1.00fr 1.00fr">
       <section class="box" data-plan="One misread name: the scan, three readings.&#10;~70 words + scan strip">
         <h2><span class="n">01</span> · Motivation</h2>
         <div class="box-body">
@@ -131,7 +138,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         </div>
       </section>
     </div>
-    <div class="row" style="--cols:1fr">
+    <div class="row" style="--cols:1.00fr">
       <section class="box" data-plan="Where reliability breaks: 3 numbers, 3 charts.&#10;~60 words">
         <h2><span class="n">03</span> · Results</h2>
         <div class="box-body">
@@ -149,7 +156,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         </div>
       </section>
     </div>
-    <div class="row" style="--cols:1fr 1fr">
+    <div class="row" style="--cols:1.15fr 0.85fr">
       <section class="box" data-plan="Scope and limits, from the paper.&#10;~70 words">
         <h2><span class="n">04</span> · Scope and limits</h2>
         <div class="box-body">
@@ -184,6 +191,11 @@ body.editing .grip{background:rgba(37,99,235,.35)}
   <button type="button" data-act="smaller">A−</button>
   <button type="button" data-act="larger">A+</button>
   <button type="button" data-act="fit">Fit</button>
+  <select data-act="preset" aria-label="Layout"><option value="">Layout…</option></select>
+  <button type="button" data-act="auto">Auto layout</button>
+  <button type="button" data-act="undo">Undo</button>
+  <button type="button" data-act="swap" aria-pressed="false">Swap boxes</button>
+  <span class="swatches" aria-label="Colour"><label class="brand" title="Your school's or lab's colour">Colour <input type="color" value="#0b2a63"></label></span>
   <button type="button" data-act="balance">Balance rows</button>
   <button type="button" data-act="fittype">Fit type</button>
   <button type="button" data-act="check">Check</button>
@@ -202,7 +214,22 @@ body.editing .grip{background:rgba(37,99,235,.35)}
   const fr = (list) => list.trim().split(/\s+/).map((x) => parseFloat(x) || 1);
   const toFr = (nums) => nums.map((n) => `${Math.max(.15, n).toFixed(2)}fr`).join(" ");
   if (location.hash === "#mock") body.classList.add("mock");
-  const pageRule = document.head.appendChild(document.createElement("style"));
+  // Each box's place in the file as loaded, so a reordering can be written back (render.mjs --write) or pasted.
+  main.querySelectorAll(":scope>.row>.box").forEach((b, i) => { b.dataset.i = i; });
+  /* The numbers in each piece of text as first loaded, kept in data-nums. A file saved from the editor carries
+     them, so a number edited by hand afterwards shows up in check() as changedNumbers, to be checked against the
+     paper. Text that had no numbers is recorded too ("" ), so a number typed into it is caught as well. */
+  const EDITABLE = "h1,h2,h3,p,li,figcaption,.kpi .v,.kpi .l,td,th";
+  // A box's own number ("01 · ...") is position, not data: it changes when boxes are swapped, so it is left out.
+  const textOf = (el) => [...el.childNodes].filter((n) => !(n.nodeType === 1 && n.matches(".n"))).map((n) => n.textContent).join("");
+  const numsOf = (el) => (textOf(el).match(/[−-]?\d+(?:[.,]\d+)*%?/g) || []).join(" ");
+  poster.querySelectorAll(EDITABLE).forEach((el) => { if (!("nums" in el.dataset)) el.dataset.nums = numsOf(el); });
+  const hex = (c) => { const m = String(c || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let h = m[1]; if (h.length === 3) h = [...h].map((x) => x + x).join(""); return "#" + h.toLowerCase(); };
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const mix = (a, b, t) => "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  const pageRule = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" }));
   const syncPage = () => { const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
   syncPage(); new MutationObserver(syncPage).observe(body, { attributes: true, attributeFilter: ["data-size"] });
   /* Characters no installed font can draw come out as the same empty box, so draw each CJK character and
@@ -218,23 +245,45 @@ body.editing .grip{background:rgba(37,99,235,.35)}
     return chars.filter((ch) => draw(ch) === none);
   };
 
+  const chunk = (xs, n) => { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; };
+  const hasFig = (b) => !!b.querySelector(".fig img");
+  const undoStack = [];
+  const snapshot = () => ({ html: main.innerHTML, mainStyle: main.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" });
   const api = {
     getLayout() {
+      const pal = ["--band", "--accent", "--soft", "--band-ink"].map((v) => body.style.getPropertyValue(v).trim());
       return {
+        ...(pal[0] && { palette: { band: pal[0], accent: pal[1], soft: pal[2], bandInk: pal[3] } }),
         size: body.dataset.size,
         fontScale: +getComputedStyle(body).getPropertyValue("--k") || 1,
         rows: main.style.getPropertyValue("--rows").trim(),
         cols: [...main.querySelectorAll(":scope>.row")].map((r) => r.style.getPropertyValue("--cols").trim()),
+        order: api.boxes().map((b) => +b.dataset.i),
       };
     },
     setLayout(l) {
       if (l.size) body.dataset.size = l.size;
+      if (l.palette) api.setPalette(l.palette);
+      if (l.order && l.order.join() !== api.boxes().map((b) => +b.dataset.i).join()) api.setOrder(l.order);
       if (l.fontScale) body.style.setProperty("--k", l.fontScale);
       if (l.rows) main.style.setProperty("--rows", l.rows);
       (l.cols || []).forEach((c, i) => { const r = main.querySelectorAll(":scope>.row")[i]; if (r && c) r.style.setProperty("--cols", c); });
       api.placeGrips();
     },
     setFontScale(k) { body.style.setProperty("--k", k); },
+    /* Colours from the person's own colour (a school's or a lab's, or one read from their earlier poster), or
+       explicit tokens. The header band
+       takes the colour; box titles and numbers take it too, darkened until they read on white (4.5:1); box-title
+       backgrounds get a pale tint of it; header text is white or near-black, whichever reads on the band. */
+    setPalette(p, accentColour) {
+      if (p && typeof p === "object") { const t = { "--band": p.band, "--accent": p.accent, "--soft": p.soft, "--band-ink": p.bandInk }; for (const [k, v] of Object.entries(t)) if (v) body.style.setProperty(k, v); return api.getLayout().palette; }
+      const band = hex(p), accent0 = hex(accentColour || band);
+      if (!band) return null;
+      let accent = accent0; for (let i = 0; i < 20 && contrast(accent, "#ffffff") < 4.5; i++) accent = mix(accent, "#000000", 0.12);
+      const soft = mix(accent0, "#ffffff", 0.93);
+      const bandInk = contrast(band, "#ffffff") >= 4.5 ? "#ffffff" : "#14161a";
+      return api.setPalette({ band, accent, soft, bandInk });
+    },
     /* What a print run fails on. Overflow: a box whose content is taller than the box (cut off in print).
        Whitespace: a box whose content fills less than `minFill` of it. Small type: text under the note size.
        Low resolution: an image printed at under `minDpi`. Unsourced: a number with no data-src. */
@@ -265,6 +314,8 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         const drawn = (img.naturalWidth * r) * (img.naturalHeight * r) / ((shown.width * shown.height) || 1);
         return { src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0, dpi: Math.round(dpi), fill: +drawn.toFixed(2), inFig: !!img.closest(".fig") };
       });
+      const changed = [...poster.querySelectorAll("[data-nums]")].filter((el) => numsOf(el) !== el.dataset.nums)
+        .map((el) => ({ text: el.textContent.trim().slice(0, 80), was: el.dataset.nums, now: numsOf(el), src: el.closest("[data-src]")?.dataset.src ?? el.querySelector("[data-src]")?.dataset.src ?? null }));
       const numbers = [...poster.querySelectorAll(".kpi .v, [data-num]")].filter((el) => !el.closest("[data-src]")).map((el) => el.textContent.trim());
       const mainOver = Math.max(0, main.scrollHeight - main.clientHeight);
       const noGlyph = missingGlyphs();
@@ -272,7 +323,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         size: body.dataset.size, poster: [poster.offsetWidth, poster.offsetHeight], mainOverflowPx: mainOver,
         overflow: boxes.filter((b) => b.overflowPx > 2), sparse: boxes.filter((b) => b.fill < minFill),
         smallText: small.slice(0, 12), lowResImages: images.filter((i) => i.loaded && i.dpi < minDpi), letterboxed: images.filter((i) => i.loaded && i.inFig && i.fill < 0.7), missingImages: images.filter((i) => !i.loaded),
-        unsourcedNumbers: numbers, missingGlyphs: noGlyph, boxes,
+        unsourcedNumbers: numbers, changedNumbers: changed, missingGlyphs: noGlyph, boxes,
         ok: mainOver <= 2 && boxes.every((b) => b.overflowPx <= 2) && !small.length && images.every((i) => i.loaded) && !noGlyph.length,
       };
     },
@@ -319,9 +370,9 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       if (apply) { main.style.setProperty("--rows", value); api.placeGrips(); }
       return { rows: value, spare: Math.round(spare), sparePct: Math.round(100 * spare / room), fits: spare >= 0 };
     },
-    /* The largest type scale (all five sizes together) at which the content still fits the page with rows
-       set by suggestRows. Applies both and returns them. */
-    fitType({ lo = 0.8, hi = 1.6 } = {}) {
+    /* The largest type scale (all five sizes together, never below 1) at which the content still fits the page
+       with rows set by suggestRows. Applies both and returns them. */
+    fitType({ lo = 1, hi = 1.6 } = {}) {
       const start = api.getLayout().fontScale;
       const fits = (k) => { api.setFontScale(k); return api.suggestRows().fits; };
       if (!fits(lo)) { api.setFontScale(start); return { fits: false }; }
@@ -329,6 +380,174 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       const k = Math.floor(lo * 100) / 100; api.setFontScale(k);
       const rows = api.suggestRows({ apply: true });
       return { fontScale: k, rows: rows.rows, fits: true };
+    },
+    /* Empty space on the page, in square px of the unscaled poster: the unused part of each text box, and the
+       bands around each figure where the image (object-fit: contain) does not reach its frame. Also the figures'
+       drawn area, which a layout should keep large, and any overflow, which rules a layout out. */
+    measureSpace() {
+      const scale = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+      let blank = 0, bands = 0, figArea = 0, rootSum = 0, nFig = 0, titleExcess = 0, tooSmall = 0, over = Math.max(0, main.scrollHeight - main.clientHeight);
+      for (const box of poster.querySelectorAll(".box")) {
+        const b = box.querySelector(".box-body") || box;
+        over += Math.max(0, b.scrollHeight - b.clientHeight, box.scrollHeight - box.clientHeight);
+        // A box title wrapped onto a third line or more means the box is too narrow for its title.
+        const h2 = box.querySelector(":scope>h2");
+        if (h2) { const lh = parseFloat(getComputedStyle(h2).fontSize) * 1.25, pad = parseFloat(getComputedStyle(h2).paddingTop) * 2; titleExcess += Math.max(0, h2.clientHeight - pad - 2 * lh) * h2.clientWidth; }
+        const imgs = [...b.querySelectorAll(".fig img")];
+        if (imgs.length) {
+          for (const img of imgs) {
+            const fw = img.clientWidth, fh = img.clientHeight;
+            if (!img.naturalWidth) continue;
+            // A figure squeezed to nothing must cost the most, not drop out of the count.
+            if (!fw || !fh) { tooSmall += 0.08 * poster.offsetHeight * (fw || b.clientWidth); nFig++; continue; }
+            const r = Math.min(fw / img.naturalWidth, fh / img.naturalHeight), drawn = img.naturalWidth * img.naturalHeight * r * r;
+            bands += fw * fh - drawn; figArea += drawn; rootSum += Math.sqrt(drawn); nFig++;
+            // A figure drawn under 8% of the poster's height is too small to read from a step back.
+            tooSmall += Math.max(0, 0.08 * poster.offsetHeight - img.naturalHeight * r) * fw;
+          }
+        } else {
+          const kids = [...b.children].filter((k) => getComputedStyle(k).display !== "none");
+          const used = kids.length ? (Math.max(...kids.map((k) => k.getBoundingClientRect().bottom)) - b.getBoundingClientRect().top) / scale : 0;
+          const pad = parseFloat(getComputedStyle(b).paddingBottom) || 0;
+          blank += Math.max(0, b.clientHeight - used - pad) * b.clientWidth;
+        }
+      }
+      const area = poster.offsetWidth * poster.offsetHeight;
+      // Figure area as if shared evenly ((Σ√a)²/n): equal to the total when the figures are the same size, smaller
+      // when one figure grows at the others' expense, so no figure is squeezed to feed another.
+      const figEven = nFig ? rootSum * rootSum / nFig : 0;
+      return { blank: blank + bands, textBlank: blank, bands, figArea, figEven, titleExcess, tooSmall, over, blankPct: +(100 * (blank + bands) / area).toFixed(1), figPct: +(100 * figArea / area).toFixed(1) };
+    },
+    /* The score a layout is judged by (lower is better): empty box space, the bands around figures (weighted,
+       they look worse), minus the figures' evenly shared area, plus box titles wrapped past two lines; any
+       overflow puts a layout out of the running. */
+    layoutScore({ figWeight = 0.35, bandWeight = 1.5 } = {}) {
+      const m = api.measureSpace();
+      return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figEven + 3 * m.titleExcess + 4 * m.tooSmall;
+    },
+    /* Row heights, box widths and type scale (from 1, the five sizes, up to `maxK`) for the best layoutScore,
+       found by trying small changes one at a time and keeping each that helps. Applies the best seen. */
+    fitSizes({ maxK = 1.4, rounds = 12, steps = [1.5, 1.2, 1.07], ...weights } = {}) {
+      const rows = [...main.querySelectorAll(":scope>.row")];
+      const norm = (xs) => { const m = xs.reduce((a, b) => a + b, 0) / xs.length || 1; return xs.map((x) => x / m); };
+      let R = fr(main.style.getPropertyValue("--rows") || "1fr");
+      R = norm(R.length === rows.length ? R : rows.map(() => 1));
+      const C = rows.map((r) => { const c = fr(r.style.getPropertyValue("--cols") || "1fr"); return norm(c.length === r.children.length ? c : [...r.children].map(() => 1)); });
+      let K = Math.max(1, Math.min(maxK, api.getLayout().fontScale));
+      const apply = () => { main.style.setProperty("--rows", toFr(R)); rows.forEach((r, i) => r.style.setProperty("--cols", toFr(C[i]))); body.style.setProperty("--k", K.toFixed(2)); };
+      const score = () => { apply(); return api.layoutScore(weights); };
+      // The best layout seen is kept as a copy and applied at the end, so rounding never leaves a worse one.
+      const snap = () => ({ R: [...R], C: C.map((c) => [...c]), K });
+      let best = score(), bestAt = snap();
+      const tryIt = (set, undo) => { set(); const s = score(); if (s < best - 1) { best = s; bestAt = snap(); return true; } undo(); return false; };
+      for (let round = 0; round < rounds; round++) {
+        let moved = false;
+        for (const f of steps) {
+          for (let i = 0; i < R.length; i++) for (const m of [f, 1 / f]) { const o = R[i]; if (R.length > 1 && tryIt(() => { R[i] = o * m; }, () => { R[i] = o; })) moved = true; }
+          for (const c of C) for (let j = 0; j < c.length; j++) for (const m of [f, 1 / f]) { const o = c[j]; if (c.length > 1 && tryIt(() => { c[j] = o * m; }, () => { c[j] = o; })) moved = true; }
+          // A new type scale only pays once the rows are re-shared for it (smaller type frees height for a figure
+          // only if the text rows shrink too), so each one is tried with a quick re-share of the row heights.
+          for (const d of [0.1, -0.1, 0.05, -0.05]) {
+            const o = K, oR = [...R], n = Math.min(maxK, Math.max(1, +(o + d).toFixed(2))); if (n === o) continue;
+            K = n; let s = score();
+            for (let pass = 0; pass < 2 && R.length > 1; pass++) for (const f2 of [1.5, 1.2]) for (let i = 0; i < R.length; i++) for (const m of [f2, 1 / f2]) { const x = R[i]; R[i] = x * m; const t = score(); if (t < s - 1) s = t; else R[i] = x; }
+            if (s < best - 1) { best = s; bestAt = snap(); moved = true; } else { K = o; R = oR; }
+          }
+        }
+        R = norm(R); C.forEach((c, i) => { C[i] = norm(c); });
+        const s = score(); if (s < best - 1) { best = s; bestAt = snap(); }
+        if (!moved) break;
+      }
+      ({ R, K } = bestAt); bestAt.C.forEach((c, i) => { C[i] = c; });
+      apply();
+      return best;
+    },
+    /* Boxes in reading order, and swapping two of them. Box numbers ("01 · ...") follow the new order. */
+    boxes() { return [...main.querySelectorAll(":scope>.row>.box")]; },
+    swapBoxes(a, b) {
+      const ta = document.createComment(""), tb = document.createComment("");
+      a.replaceWith(ta); b.replaceWith(tb); ta.replaceWith(b); tb.replaceWith(a);
+      api.renumber(); api.placeGrips();
+    },
+    renumber() { api.boxes().forEach((b, i) => { const n = b.querySelector(":scope>h2 .n"); if (n) n.textContent = String(i + 1).padStart(n.textContent.trim().length || 2, "0"); }); },
+    /* Put the boxes in the order given by their original indices (data-i), keeping each row's box count. */
+    setOrder(order) {
+      const all = api.boxes(), byI = new Map(all.map((b) => [+b.dataset.i, b]));
+      if (order.length !== all.length || order.some((i) => !byI.has(i))) return false;
+      const marks = all.map((b) => { const c = document.createComment(""); b.replaceWith(c); return c; });
+      marks.forEach((c, k) => c.replaceWith(byI.get(order[k])));
+      api.renumber(); api.placeGrips(); return true;
+    },
+    /* The least empty space: sizes first, then at most `maxSwaps` box swaps that keep the story's order nearly as
+       it was (two boxes in the same row, or two next to each other in reading order; never the first box), each
+       tried with a quick re-size and kept only when it saves at least `minGain` of the page; then a full re-size.
+       `reorder: false` keeps the boxes in place. */
+    autoLayout({ reorder = true, maxSwaps = 2, minGain = 0.02, ...opts } = {}) {
+      if (!opts.noHistory) undoStack.push(snapshot());
+      const before = api.measureSpace();
+      let best = api.fitSizes(opts);
+      const swaps = [];
+      if (reorder) for (let n = 0; n < maxSwaps; n++) {
+        const start = api.getLayout(), all = api.boxes();
+        let win = null;
+        for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+          // The first box opens the story and stays first; otherwise same row, or neighbours in reading order.
+          if (i === 0 || !(all[i].parentNode === all[j].parentNode || j === i + 1)) continue;
+          api.swapBoxes(all[i], all[j]);
+          const s = api.fitSizes({ ...opts, rounds: 3, steps: [1.5, 1.2] });
+          // A swap changes the story's order, so it has to save a real share of the page to be worth it.
+          if (s < best - minGain * poster.offsetWidth * poster.offsetHeight && (!win || s < win.s)) win = { s, i, j, layout: api.getLayout() };
+          api.swapBoxes(all[i], all[j]); api.setLayout(start);
+        }
+        if (!win) break;
+        api.swapBoxes(all[win.i], all[win.j]); api.setLayout(win.layout);
+        best = win.s;
+        swaps.push([all[win.i], all[win.j]].map((b) => b.querySelector(":scope>h2")?.textContent.replace(/^\s*\d+\s*·\s*/, "").trim() || "(untitled)"));
+      }
+      if (swaps.length) api.fitSizes(opts);
+      api.placeGrips();
+      const after = api.measureSpace();
+      return { ...api.getLayout(), fits: after.over <= 2, swaps, emptyBefore: before.blankPct, emptyAfter: after.blankPct, figuresBefore: before.figPct, figuresAfter: after.figPct };
+    },
+    /* Preset layouts: the same boxes, in their reading order, put into a different grid in one step, then sized
+       by fitSizes. "results" is the box titled as results (else the one with the most figures and numbers); the
+       opener is the first box. A preset may move
+       the results box up the order; numbers follow. Each is a function of the boxes and the board's orientation
+       that returns rows of boxes and, per row, starting widths. */
+    presets: {
+      "two-columns": { label: "Two columns", rows: (bx) => chunk(bx, 2) },
+      "three-columns": { label: "Three columns", rows: (bx) => chunk(bx, 3) },
+      story: { label: "Story", rows: (bx, L, res) => res > 1 ? [bx.slice(0, 2), [bx[res]], ...chunk(bx.filter((_, i) => i > 1 && i !== res), L ? 3 : 2)] : chunk(bx, L ? 3 : 2) },
+      "results-first": { label: "Results first", rows: (bx, L, res) => [[bx[res]], ...chunk(bx.filter((_, i) => i !== res), L ? 3 : 2)] },
+      hero: { label: "Hero figure", rows: (bx, L, res) => L ? [[bx[res], ...bx.filter((_, i) => i !== res).slice(0, 2)], ...chunk(bx.filter((_, i) => i !== res).slice(2), 3)] : [[bx[res]], ...chunk(bx.filter((_, i) => i !== res), 3)] },
+      zigzag: { label: "Zigzag (figure beside text)", rows: (bx) => { const f = bx.filter(hasFig), t = bx.filter((b) => !hasFig(b)), out = []; while (f.length || t.length) { const pair = [f.shift(), t.shift()].filter(Boolean); out.push(out.length % 2 ? pair.reverse() : pair); } return out; } },
+      "full-width": { label: "Full width rows", rows: (bx) => bx.map((b) => [b]) },
+    },
+    applyPreset(name) {
+      const preset = api.presets[name]; if (!preset) return null;
+      undoStack.push(snapshot());
+      const bx = api.boxes(), L = poster.offsetWidth > poster.offsetHeight;
+      // The results box: titled as results or findings, else the one with the most figures and headline numbers.
+      const weight = (b) => (/result|finding|结果|发现|結果/i.test(b.querySelector(":scope>h2")?.textContent || "") ? 100 : 0) + 10 * b.querySelectorAll(".fig img").length + 3 * b.querySelectorAll(".kpi").length;
+      const res = bx.reduce((best, b, i) => (weight(b) > weight(bx[best]) ? i : best), 0);
+      const groups = preset.rows(bx, L, res).filter((r) => r.length);
+      main.querySelectorAll(":scope>.row").forEach((r) => r.remove());
+      for (const g of groups) {
+        const row = document.createElement("div"); row.className = "row";
+        g.forEach((b) => row.appendChild(b));
+        row.style.setProperty("--cols", toFr(g.map((b) => (hasFig(b) ? 1.6 : 1))));
+        main.appendChild(row);
+      }
+      main.style.setProperty("--rows", toFr(groups.map((g) => (g.some(hasFig) ? 1.5 : 1))));
+      api.renumber();
+      const r = api.autoLayout({ reorder: false, noHistory: true });
+      return { preset: name, label: preset.label, ...r };
+    },
+    /* Undo for preset and auto layout: the whole grid as it was. */
+    undo() {
+      const s = undoStack.pop(); if (!s) return false;
+      main.innerHTML = s.html; main.setAttribute("style", s.mainStyle); body.setAttribute("style", s.bodyStyle);
+      api.placeGrips(); return true;
     },
     fit() {
       // A window as wide as the poster (a headless render) shows it at full size, with no margin.
@@ -374,17 +593,27 @@ body.editing .grip{background:rgba(37,99,235,.35)}
   };
   window.posterAPI = api;
 
-  const editable = () => poster.querySelectorAll("h1,h2,p,li,figcaption,.kpi .v,.kpi .l,td,th");
+  const editable = () => poster.querySelectorAll(EDITABLE);
   document.querySelector(".tools").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const k = api.getLayout().fontScale;
     switch (b.dataset.act) {
-      case "edit": { const on = body.classList.toggle("editing"); b.setAttribute("aria-pressed", on); editable().forEach((el) => on ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable")); api.placeGrips(); break; }
+      case "edit": {
+        const on = body.classList.toggle("editing"); b.setAttribute("aria-pressed", on);
+        editable().forEach((el) => on ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable"));
+        api.placeGrips();
+        // Leaving edit mode re-sizes the boxes for the new text, keeping their order.
+        if (!on) { say("Laying out…"); setTimeout(() => { const r = api.autoLayout({ reorder: false }); say(r.fits ? `Re-laid out for your edits: empty space ${r.emptyAfter}% of the page. Undo goes back.` : "The text no longer fits: shorten something, or Undo."); }, 30); }
+        break;
+      }
       case "mock": { const on = body.classList.toggle("mock"); b.setAttribute("aria-pressed", on); break; }
       case "smaller": api.setFontScale(+(k - 0.05).toFixed(2)); break;
       case "larger": api.setFontScale(+(k + 0.05).toFixed(2)); break;
       case "fit": api.fit(); break;
       case "fittype": { const r = api.fitType(); say(r.fits ? `Type scale ${r.fontScale}, rows ${r.rows}` : "The content does not fit even at the smallest type: cut words or a figure."); break; }
+      case "undo": say(api.undo() ? "Undone." : "Nothing to undo."); break;
+      case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}%, figures ${r.figuresBefore}% → ${r.figuresAfter}% of the page.${r.swaps.length ? ` Swapped: ${r.swaps.map(([a, c]) => `${a} ↔ ${c}`).join("; ")}.` : ""} Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
+      case "swap": { const on = body.classList.toggle("swapping"); b.setAttribute("aria-pressed", on); picked?.classList.remove("picked"); picked = null; say(on ? "Click a box, then the box to swap it with." : ""); break; }
       case "balance": { const r = api.suggestRows({ apply: true }); say(r.fits ? `Rows: ${r.rows}` : `The content is ${-r.spare}px taller than the page: cut words or shrink a figure.`); break; }
       case "check": say(JSON.stringify((({ boxes, ...r }) => r)(api.check()), null, 1)); break;
       case "copy": { const t = JSON.stringify(api.getLayout()); navigator.clipboard?.writeText(t); say(`Copied. Paste it to Claude to keep this layout:\n${t}`); break; }
@@ -392,11 +621,60 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         body.classList.remove("editing"); editable().forEach((el) => el.removeAttribute("contenteditable"));
         document.querySelectorAll(".grip").forEach((g) => g.remove()); poster.style.transform = ""; say("");
         const html = "<!doctype html>\n" + document.documentElement.outerHTML;
-        const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: location.pathname.split("/").pop() || "poster.html" });
-        a.click(); api.fit(); break;
+        saveFile(html).then(say); api.fit(); break;
       }
     }
   });
+  /* Keys while editing: Enter in a list item starts a new item after it; Backspace in an empty item removes it;
+     Enter anywhere else finishes the edit (Shift+Enter still breaks the line). */
+  poster.addEventListener("keydown", (e) => {
+    if (!body.classList.contains("editing")) return;
+    const el = e.target.closest("[contenteditable]"); if (!el) return;
+    const focusEnd = (n) => { n.focus(); const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (el.tagName === "LI") { const li = document.createElement("li"); li.setAttribute("contenteditable", "true"); li.dataset.nums = ""; el.after(li); focusEnd(li); }
+      else el.blur();
+    } else if (e.key === "Backspace" && el.tagName === "LI" && !el.textContent.trim() && el.parentNode.children.length > 1) {
+      e.preventDefault(); const prev = el.previousElementSibling || el.nextElementSibling; el.remove(); if (prev) focusEnd(prev);
+    }
+  });
+  // Swap mode: the first box clicked is picked, the second is swapped with it.
+  let picked = null;
+  poster.addEventListener("click", (e) => {
+    if (!body.classList.contains("swapping")) return;
+    const box = e.target.closest(".box"); if (!box) return;
+    e.preventDefault();
+    if (!picked) { picked = box; box.classList.add("picked"); return; }
+    if (picked !== box) api.swapBoxes(picked, box);
+    picked.classList.remove("picked"); picked = null;
+    setTimeout(() => { const r = api.autoLayout({ reorder: false }); say(r.fits ? `Swapped and re-laid out: empty space ${r.emptyAfter}% of the page. Undo goes back to the swap without re-sizing.` : "Swapped, but the content no longer fits: Undo, or swap back."); }, 30);
+  }, true);
+  /* Save: where the browser can write files (Chrome, Edge), the first save asks once for the file (pick this
+     poster's own file to overwrite it) and later saves write there directly, so the agent reads the edits from the
+     project. Elsewhere the page downloads a copy. */
+  let fileHandle = null;
+  async function saveFile(html) {
+    const name = decodeURIComponent(location.pathname.split("/").pop() || "poster.html");
+    if (window.showSaveFilePicker) {
+      try {
+        fileHandle ??= await showSaveFilePicker({ suggestedName: name, types: [{ description: "Poster", accept: { "text/html": [".html"] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        return `Saved to ${fileHandle.name}. Tell the agent the poster changed.`;
+      } catch (e) { if (e.name === "AbortError") return "Not saved."; }
+    }
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: name });
+    a.click();
+    return `Downloaded ${name} to your downloads folder. Put it back in the poster's folder, or tell the agent where it is.`;
+  }
+  const presetSelect = document.querySelector('.tools select[data-act="preset"]');
+  for (const [k, v] of Object.entries(api.presets)) presetSelect.add(new Option(v.label, k));
+  presetSelect.addEventListener("change", () => {
+    const name = presetSelect.value; presetSelect.value = ""; if (!name) return;
+    say("Laying out…");
+    setTimeout(() => { const r = api.applyPreset(name); say(r.fits ? `${r.label}: empty space ${r.emptyAfter}% of the page. Undo goes back; Save HTML keeps it.` : `${r.label}: the content does not fit this grid; Undo goes back.`); }, 30);
+  });
+  document.querySelector(".tools .brand input").addEventListener("input", (e) => { const p = api.setPalette(e.target.value); say(`Colours from ${e.target.value}: band ${p.band}, titles ${p.accent}. Copy layout or Save HTML to keep them.`); });
   addEventListener("load", () => { if (!navigator.webdriver) api.fit(); });
   addEventListener("resize", () => { if (!navigator.webdriver) api.fit(); });
 })();
