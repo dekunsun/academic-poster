@@ -450,7 +450,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
           for (const d of [0.1, -0.1, 0.05, -0.05]) {
             const o = K, oR = [...R], n = Math.min(maxK, Math.max(1, +(o + d).toFixed(2))); if (n === o) continue;
             K = n; let s = score();
-            for (let pass = 0; pass < 2 && R.length > 1; pass++) for (const f2 of [1.5, 1.2]) for (let i = 0; i < R.length; i++) for (const m of [f2, 1 / f2]) { const x = R[i]; R[i] = x * m; const t = score(); if (t < s - 1) s = t; else R[i] = x; }
+            for (let sweep = 0; sweep < 2 && R.length > 1; sweep++) for (const f2 of [1.5, 1.2]) for (let i = 0; i < R.length; i++) for (const m of [f2, 1 / f2]) { const x = R[i]; R[i] = x * m; const t = score(); if (t < s - 1) s = t; else R[i] = x; }
             if (s < best - 1) { best = s; bestAt = snap(); moved = true; } else { K = o; R = oR; }
           }
         }
