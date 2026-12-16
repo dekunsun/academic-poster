@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "academic-poster",
+  "version": "1.0.0",
+  "description": "Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export.",
+  "author": {
+    "name": "Dekun Sun",
+    "url": "https://ai4s.fyi/about"
+  },
+  "homepage": "https://ai4s.fyi/academic-poster",
+  "repository": "https://github.com/dekunsun/academic-poster",
+  "keywords": [
+    "poster",
+    "academic",
+    "conference",
+    "paper",
+    "pdf",
+    "research"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Academic Poster",
+        "shortDescription": "Turn a paper into a print-ready poster, every number traced to the paper.",
+        "developerName": "Dekun Sun",
+        "websiteURL": "https://ai4s.fyi/academic-poster",
+        "longDescription": "Reads your paper and lists every number with its place in the paper, then shows three to five finished drafts side by side to pick from. Lays out the empty space automatically, lets you edit, swap boxes and switch layouts in the browser, can follow a poster you made before, and exports a PDF at the board's exact size. Runs on your machine and sends nothing anywhere.",
+        "privacyPolicyURL": "https://ai4s.fyi/academic-poster#privacy",
+        "termsOfServiceURL": "https://ai4s.fyi/academic-poster#terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

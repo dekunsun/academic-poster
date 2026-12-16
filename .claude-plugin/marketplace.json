@@ -1,8 +1,17 @@
 {
   "name": "academic-poster",
-  "owner": { "name": "Dekun Sun", "url": "https://ai4s.fyi/about" },
-  "metadata": { "description": "The academic-poster Claude plugin. Not listed in any plugin directory yet." },
+  "owner": {
+    "name": "Dekun Sun",
+    "url": "https://ai4s.fyi/about"
+  },
+  "metadata": {
+    "description": "The Academic Poster plugin for Claude Code, OpenAI Codex and Google Antigravity."
+  },
   "plugins": [
-    { "name": "academic-poster", "source": "./", "description": "Turn a paper into a print-ready academic poster, checked against the paper and measured before printing." }
+    {
+      "name": "academic-poster",
+      "source": "./plugins/academic-poster",
+      "description": "Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export."
+    }
   ]
 }

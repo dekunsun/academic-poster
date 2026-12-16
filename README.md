@@ -37,37 +37,38 @@ Node 18 or later for the render script. It uses Playwright when it can import it
 Chrome, Chromium or Edge on the machine (or `CHROME_PATH`), which makes the PDF and the preview but cannot
 measure, so the checks then run from the poster's own **Check** button in a browser.
 
-## Try it
+## Install
 
-From a clone of this repository:
-
-```bash
-claude --plugin-dir .
-```
-
-or, once you have access to the repository, as a marketplace:
+**Claude Code**
 
 ```
 /plugin marketplace add dekunsun/academic-poster
 /plugin install academic-poster@academic-poster
 ```
 
-**Codex** (tested with codex-cli 0.178): Codex reads this repository's marketplace and the root `plugin.json`.
+(or, from a clone of this repository, `claude --plugin-dir plugins/academic-poster`)
+
+**OpenAI Codex**
 
 ```bash
-codex plugin marketplace add dekunsun/academic-poster   # or a local clone: codex plugin marketplace add ./
+codex plugin marketplace add dekunsun/academic-poster
 codex plugin add academic-poster@academic-poster
 ```
 
-**Antigravity** (validated and installed with agy 1.5.31; no agent session run yet): Antigravity reads the root
-`plugin.json`. Install from the repository URL, not the marketplace file.
+**Google Antigravity**
 
 ```bash
-agy plugin validate --strict .
-agy plugin install https://github.com/dekunsun/academic-poster
+agy plugin install https://github.com/dekunsun/academic-poster/tree/main/plugins/academic-poster
 ```
+
+The plugin itself is `plugins/academic-poster/`; the rest of this repository (examples, notes) is not installed.
 
 Codex and Antigravity run commands in a sandbox that usually stops the browser from starting; allow the render
 command to run outside it when the agent asks.
 
 Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
+
+## Privacy and terms
+
+The plugin collects no data and sends nothing anywhere: see [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md)
+(also at https://ai4s.fyi/academic-poster).

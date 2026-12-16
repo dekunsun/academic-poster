@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "academic-poster",
+  "displayName": "Academic Poster",
+  "description": "Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export.",
+  "version": "1.0.0",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "Dekun Sun",
+    "url": "https://ai4s.fyi/about"
+  },
+  "homepage": "https://ai4s.fyi/academic-poster",
+  "repository": "https://github.com/dekunsun/academic-poster",
+  "keywords": [
+    "poster",
+    "academic",
+    "conference",
+    "paper",
+    "pdf",
+    "research"
+  ],
+  "suggestedPrompts": [
+    "Make an A0 poster from this paper",
+    "Turn my paper into a poster in my school's colours",
+    "Make a poster like my last one for this paper"
+  ]
+}
