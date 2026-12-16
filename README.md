@@ -32,9 +32,12 @@ On the poster every headline number carries that place (`data-src="Table 2"`), a
 without one. Numbers edited by hand afterwards are flagged until someone checks them against the paper, and a
 draft may leave a fact out but never adds one, rounds it differently or drops the paper's hedges.
 
-In the browser you can switch between seven preset layouts in one click, edit any text, swap boxes, drag row and
-column dividers, scale the type, set your colour, run the same checks, copy the layout back to the agent, or save
-the edited HTML. The empty space is re-laid out after each of these by itself; Undo goes back.
+In the Antigravity App, the bundled **MCP App** opens an inline **Poster Drafts** picker in chat and a side-panel
+or full-page **Poster Studio** (`aux_pane` and `global`) that writes edits back to `poster.html` and runs checks
+live. In any browser (and in Claude Code or Codex), the standalone poster HTML file carries the same toolbar:
+switch between seven preset layouts in one click, edit any text, swap boxes, drag row and column dividers,
+scale the type, set your colour, run the same checks, copy the layout back to the agent, or save the edited HTML.
+The empty space is re-laid out after each of these by itself; Undo goes back.
 
 ## Sizes
 

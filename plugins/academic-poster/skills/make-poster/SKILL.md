@@ -120,9 +120,11 @@ node "$SKILL_DIR/scripts/gallery.mjs" drafts/a-story.html drafts/b-results-first
 
 It renders each draft (laying it out for the least empty space and letting it swap two boxes where that saves
 real space, as below), writes `drafts/gallery.html` (cards with each preview, its name, its pitch and its check
-result; a card opens that draft in the editor) and `drafts/gallery.png`. Show the person `gallery.png`, or
-point them to `gallery.html`, and ask them to pick a letter or mix ("B's layout with D's title"). Do not
-write paragraphs comparing the drafts: the pictures are the comparison.
+result; a card opens that draft in the editor) and `drafts/gallery.png`. If the `show_poster_drafts` MCP tool is
+available, call it with the draft HTML file paths so the person can inspect previews and pick or mix drafts
+directly in an interactive card; otherwise show them `gallery.png` or point them to `gallery.html`, and ask
+them to pick a letter or mix ("B's layout with D's title"). Do not write paragraphs comparing the drafts: the
+pictures are the comparison.
 
 For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
 glyph forms are chosen; the check fails if the machine that renders has no font for some characters.
@@ -224,7 +226,12 @@ around it, and keep working on the HTML meanwhile.
 
 ## Editing in the browser
 
-The page has a small toolbar (hidden in print):
+If the `open_poster_studio` MCP tool is available (in the Antigravity App), call it with the poster's path
+(`poster.html`) to open **Poster Studio** beside the chat: it exposes the same presets, auto-layout, inline text
+editing, drag handles, box swap, brand colour picker, live check and PDF export inside the app and saves edits
+directly back to `poster.html` on disk.
+
+The standalone HTML page also has a small toolbar (hidden in print):
 
 - **Edit text**: every title, sentence, list item, caption, number and table cell becomes editable, and drag
   handles appear between rows and between boxes. In a list, Enter starts a new item and Backspace in an empty

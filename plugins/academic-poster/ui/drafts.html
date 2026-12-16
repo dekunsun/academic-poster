@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic Poster Drafts</title>
+<style>
+  :root {
+    --color-background-primary: #f8fafc;
+    --color-background-secondary: #ffffff;
+    --color-background-tertiary: #f1f5f9;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-border-primary: #e2e8f0;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    --brand: #0b2a63;
+    --ok: #067647;
+    --warn: #b45309;
+    --radius: 10px;
+  }
+  [data-theme="dark"] {
+    --color-background-primary: #0f172a;
+    --color-background-secondary: #1e293b;
+    --color-background-tertiary: #334155;
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-border-primary: #334155;
+    --brand: #60a5fa;
+    --ok: #34d399;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    font: 13.5px/1.45 var(--font-sans);
+  }
+  .shell {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .head h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .head p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+  }
+  .head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  button, select {
+    font: inherit;
+    color: inherit;
+    border-radius: 7px;
+    border: 1px solid var(--color-border-primary);
+    background: var(--color-background-secondary);
+    cursor: pointer;
+  }
+  button {
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background 0.12s, border-color 0.12s, transform 0.08s;
+  }
+  button:hover:not(:disabled) {
+    border-color: var(--brand);
+  }
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  button.primary {
+    background: #0b2a63;
+    border-color: #0b2a63;
+    color: #ffffff;
+  }
+  [data-theme="dark"] button.primary {
+    background: #2563eb;
+    border-color: #2563eb;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.picked {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+  .thumb {
+    position: relative;
+    background: var(--color-background-tertiary);
+    min-height: 180px;
+    max-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .thumb img {
+    display: block;
+    max-width: 100%;
+    max-height: 256px;
+    width: auto;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    background: #fff;
+  }
+  .wireframe {
+    width: 100%;
+    height: 170px;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wire-band {
+    background: #0b2a63;
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wire-boxes {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .wire-box {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 4px 5px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #334155;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .variant {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .pitch {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    flex: 1;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-primary);
+    color: var(--color-text-secondary);
+    background: var(--color-background-tertiary);
+  }
+  .pill.ok {
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+    background: transparent;
+  }
+  .pill.warn {
+    color: var(--warn);
+    border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+    background: transparent;
+  }
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .card-actions .primary {
+    flex: 1;
+  }
+  .mix-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+  .mix-bar select {
+    padding: 5px 8px;
+    font-size: 12.5px;
+  }
+  .status {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    min-height: 16px;
+  }
+  .empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+    border: 1px dashed var(--color-border-primary);
+    border-radius: var(--radius);
+  }
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal[hidden] { display: none; }
+  .modal-card {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: 12px;
+    max-width: 96vw;
+    max-height: 92vh;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-card img {
+    max-width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="head">
+    <div>
+      <h1 id="heading">Poster drafts</h1>
+      <p id="subhead">Pick one draft to refine in Poster Studio, or mix layout and lead from two drafts.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" id="fsBtn" hidden>Fullscreen</button>
+    </div>
+  </div>
+  <div id="content" class="empty">Waiting for poster drafts…</div>
+  <div id="mixBar" class="mix-bar" hidden>
+    <span><strong>Mix:</strong> Layout from</span>
+    <select id="mixLayout" aria-label="Layout draft"></select>
+    <span>+ lead/content from</span>
+    <select id="mixContent" aria-label="Content draft"></select>
+    <button type="button" id="mixSend">Send mix to agent</button>
+  </div>
+  <div id="status" class="status" role="status"></div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-bar">
+      <strong id="modalTitle">Preview</strong>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="primary" id="modalPick">Pick this draft</button>
+        <button type="button" id="modalClose">Close</button>
+      </div>
+    </div>
+    <img id="modalImg" alt="Draft preview">
+  </div>
+</div>
+
+<script>
+(() => {
+  const PROTOCOL_VERSION = "2026-01-26";
+  let nextRpcId = 1;
+  const pending = new Map();
+  let hostContext = {};
+  let initialized = false;
+  let currentDrafts = [];
+  const previewCache = new Map();
+  let activeModalDraft = null;
+
+  function applyTheme(ctx) {
+    if (!ctx || typeof ctx !== "object") return;
+    hostContext = { ...hostContext, ...ctx };
+    if (ctx.theme === "dark" || ctx.theme === "light") {
+      document.documentElement.setAttribute("data-theme", ctx.theme);
+      document.documentElement.style.colorScheme = ctx.theme;
+    }
+    const vars = ctx.styles?.variables;
+    if (vars && typeof vars === "object") {
+      for (const [k, v] of Object.entries(vars)) {
+        if (v !== undefined && v !== null) {
+          document.documentElement.style.setProperty(k, String(v));
+        }
+      }
+    }
+    const fonts = ctx.styles?.css?.fonts;
+    if (fonts && !document.getElementById("__mcp-host-fonts")) {
+      const style = document.createElement("style");
+      style.id = "__mcp-host-fonts";
+      style.textContent = fonts;
+      document.head.appendChild(style);
+    }
+    const modes = hostContext.availableDisplayModes || [];
+    const fsBtn = document.getElementById("fsBtn");
+    if (modes.includes("fullscreen")) {
+      fsBtn.hidden = false;
+      fsBtn.textContent = hostContext.displayMode === "fullscreen" ? "Inline" : "Fullscreen";
+    } else {
+      fsBtn.hidden = true;
+    }
+  }
+
+  function postRpc(msg) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(msg, "*");
+    }
+  }
+
+  function rpcRequest(method, params) {
+    const id = nextRpcId++;
+    return new Promise((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      postRpc({ jsonrpc: "2.0", id, method, params });
+    });
+  }
+
+  function rpcNotify(method, params) {
+    postRpc({ jsonrpc: "2.0", method, params });
+  }
+
+  let lastHeight = 0;
+  function reportSize() {
+    const shell = document.getElementById("shell");
+    const width = Math.ceil(shell.scrollWidth || document.documentElement.scrollWidth || 640);
+    const height = Math.ceil(shell.scrollHeight || document.body.scrollHeight || 300);
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+      rpcNotify("ui/notifications/size-changed", { width, height });
+    }
+  }
+
+  const resizeObserver = new ResizeObserver(() => reportSize());
+  resizeObserver.observe(document.body);
+
+  function setStatus(text) {
+    document.getElementById("status").textContent = text || "";
+    reportSize();
+  }
+
+  async function sendUserMessage(text, busyStatus, doneStatus) {
+    setStatus(busyStatus);
+    try {
+      const res = await rpcRequest("ui/message", {
+        role: "user",
+        content: [{ type: "text", text }],
+      });
+      if (res && res.isError) {
+        setStatus("The host declined sending the message. You can reply in chat directly.");
+      } else {
+        setStatus(doneStatus);
+      }
+    } catch {
+      setStatus("Could not reach chat host. Reply directly in chat with your choice.");
+    }
+  }
+
+  function pickDraft(draft) {
+    document.querySelectorAll(".card").forEach((c) => c.classList.remove("picked"));
+    const el = document.querySelector(`.card[data-path="${CSS.escape(draft.path)}"]`);
+    if (el) el.classList.add("picked");
+    sendUserMessage(
+      `I pick draft "${draft.variant}" (${draft.path}). Copy it to poster.html (updating figure paths if needed) and open it in Poster Studio.`,
+      `Sending choice (${draft.variant})…`,
+      `Sent "${draft.variant}" to the agent.`
+    );
+  }
+
+  async function loadPreviewsWithLimit(drafts, limit = 3) {
+    const queue = drafts.filter((d) => d.hasPreview && d.previewPath && !previewCache.has(d.previewPath));
+    let cursor = 0;
+    async function worker() {
+      while (cursor < queue.length) {
+        const d = queue[cursor++];
+        try {
+          const res = await rpcRequest("tools/call", {
+            name: "drafts_preview_image",
+            arguments: { path: d.previewPath },
+          });
+          const dataUri = res?.structuredContent?.dataUri;
+          if (dataUri) {
+            previewCache.set(d.previewPath, dataUri);
+            const img = document.querySelector(`.card[data-path="${CSS.escape(d.path)}"] .thumb img`);
+            if (img) {
+              img.src = dataUri;
+              img.hidden = false;
+              const wf = img.parentElement.querySelector(".wireframe");
+              if (wf) wf.hidden = true;
+            }
+          }
+        } catch {
+          // Keep wireframe fallback when preview image cannot be read.
+        }
+      }
+    }
+    const workers = [];
+    for (let i = 0; i < Math.min(limit, queue.length); i++) workers.push(worker());
+    await Promise.all(workers);
+    reportSize();
+  }
+
+  function buildWireframe(draft) {
+    const wf = document.createElement("div");
+    wf.className = "wireframe";
+    const band = document.createElement("div");
+    band.className = "wire-band";
+    band.textContent = draft.headline || draft.variant;
+    wf.appendChild(band);
+    const grid = document.createElement("div");
+    grid.className = "wire-boxes";
+    for (const title of (draft.boxTitles || []).slice(0, 6)) {
+      const box = document.createElement("div");
+      box.className = "wire-box";
+      box.textContent = title;
+      grid.appendChild(box);
+    }
+    wf.appendChild(grid);
+    return wf;
+  }
+
+  function renderDrafts(payload) {
+    if (!payload || !Array.isArray(payload.drafts) || !payload.drafts.length) return;
+    currentDrafts = payload.drafts;
+    if (payload.title) document.getElementById("heading").textContent = payload.title;
+
+    const container = document.getElementById("content");
+    container.className = "grid";
+    container.innerHTML = "";
+
+    const mixLayout = document.getElementById("mixLayout");
+    const mixContent = document.getElementById("mixContent");
+    mixLayout.innerHTML = "";
+    mixContent.innerHTML = "";
+
+    for (const d of currentDrafts) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.path = d.path;
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      const img = document.createElement("img");
+      img.alt = `Preview of ${d.variant}`;
+      const cached = d.previewPath ? previewCache.get(d.previewPath) : null;
+      if (cached) {
+        img.src = cached;
+        img.hidden = false;
+      } else {
+        img.hidden = true;
+        thumb.appendChild(buildWireframe(d));
+      }
+      thumb.appendChild(img);
+      thumb.addEventListener("click", () => {
+        const src = previewCache.get(d.previewPath);
+        if (!src) return;
+        activeModalDraft = d;
+        document.getElementById("modalTitle").textContent = `${d.variant} · ${d.size}`;
+        document.getElementById("modalImg").src = src;
+        document.getElementById("modal").hidden = false;
+      });
+      card.appendChild(thumb);
+
+      const body = document.createElement("div");
+      body.className = "body";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "title-row";
+      const vEl = document.createElement("span");
+      vEl.className = "variant";
+      vEl.textContent = d.variant || d.name;
+      titleRow.appendChild(vEl);
+      body.appendChild(titleRow);
+
+      if (d.pitch) {
+        const p = document.createElement("p");
+        p.className = "pitch";
+        p.textContent = d.pitch;
+        body.appendChild(p);
+      }
+
+      const badges = document.createElement("div");
+      badges.className = "badges";
+      const sizePill = document.createElement("span");
+      sizePill.className = "pill";
+      sizePill.textContent = d.size;
+      badges.appendChild(sizePill);
+
+      const boxPill = document.createElement("span");
+      boxPill.className = "pill";
+      boxPill.textContent = `${d.boxCount} boxes`;
+      badges.appendChild(boxPill);
+
+      const kpiPill = document.createElement("span");
+      kpiPill.className = d.unsourcedKpiCount ? "pill warn" : "pill ok";
+      kpiPill.textContent = d.unsourcedKpiCount
+        ? `${d.unsourcedKpiCount} unsourced KPI`
+        : `${d.kpiCount} KPIs sourced`;
+      badges.appendChild(kpiPill);
+      body.appendChild(badges);
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      const pickBtn = document.createElement("button");
+      pickBtn.type = "button";
+      pickBtn.className = "primary";
+      pickBtn.textContent = "Pick this draft";
+      pickBtn.addEventListener("click", () => pickDraft(d));
+      actions.appendChild(pickBtn);
+
+      if (d.hasPreview) {
+        const zoomBtn = document.createElement("button");
+        zoomBtn.type = "button";
+        zoomBtn.textContent = "Zoom";
+        zoomBtn.addEventListener("click", () => thumb.click());
+        actions.appendChild(zoomBtn);
+      }
+      body.appendChild(actions);
+
+      card.appendChild(body);
+      container.appendChild(card);
+
+      mixLayout.add(new Option(d.variant || d.name, d.path));
+      mixContent.add(new Option(d.variant || d.name, d.path));
+    }
+
+    if (currentDrafts.length >= 2) {
+      mixContent.selectedIndex = 1;
+      document.getElementById("mixBar").hidden = false;
+    } else {
+      document.getElementById("mixBar").hidden = true;
+    }
+
+    reportSize();
+    loadPreviewsWithLimit(currentDrafts, 3);
+  }
+
+  document.getElementById("mixSend").addEventListener("click", () => {
+    const layoutPath = document.getElementById("mixLayout").value;
+    const contentPath = document.getElementById("mixContent").value;
+    const d1 = currentDrafts.find((d) => d.path === layoutPath);
+    const d2 = currentDrafts.find((d) => d.path === contentPath);
+    if (!d1 || !d2) return;
+    sendUserMessage(
+      `Mix two drafts into poster.html: take the layout grid from "${d1.variant}" (${d1.path}) and the lead/content order from "${d2.variant}" (${d2.path}), then open Poster Studio.`,
+      "Sending mix request…",
+      "Sent mix instructions to the agent."
+    );
+  });
+
+  document.getElementById("modalClose").addEventListener("click", () => {
+    document.getElementById("modal").hidden = true;
+  });
+  document.getElementById("modalPick").addEventListener("click", () => {
+    document.getElementById("modal").hidden = true;
+    if (activeModalDraft) pickDraft(activeModalDraft);
+  });
+  document.getElementById("modal").addEventListener("click", (e) => {
+    if (e.target.id === "modal") document.getElementById("modal").hidden = true;
+  });
+
+  document.getElementById("fsBtn").addEventListener("click", async () => {
+    const want = hostContext.displayMode === "fullscreen" ? "inline" : "fullscreen";
+    try {
+      const res = await rpcRequest("ui/request-display-mode", { mode: want });
+      if (res?.mode) applyTheme({ displayMode: res.mode });
+    } catch {
+      // Ignore if host declines display mode change.
+    }
+  });
+
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return;
+
+    if (msg.id !== undefined && msg.id !== null && !msg.method) {
+      const entry = pending.get(msg.id);
+      if (entry) {
+        pending.delete(msg.id);
+        if (msg.error) entry.reject(new Error(msg.error.message || "RPC error"));
+        else entry.resolve(msg.result);
+      }
+      return;
+    }
+
+    if (msg.method === "ui/resource-teardown" && msg.id !== undefined) {
+      postRpc({ jsonrpc: "2.0", id: msg.id, result: {} });
+      return;
+    }
+
+    if (msg.method === "ui/notifications/host-context-changed") {
+      applyTheme(msg.params);
+      return;
+    }
+
+    if (msg.method === "ui/notifications/tool-result") {
+      const sc = msg.params?.structuredContent;
+      if (sc && Array.isArray(sc.drafts)) {
+        renderDrafts(sc);
+      }
+      return;
+    }
+  });
+
+  async function init() {
+    reportSize();
+    try {
+      const res = await rpcRequest("ui/initialize", {
+        protocolVersion: PROTOCOL_VERSION,
+        appInfo: { name: "academic-poster-drafts", version: "1.1.0" },
+        appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+      });
+      initialized = true;
+      if (res?.hostContext) applyTheme(res.hostContext);
+      rpcNotify("ui/notifications/initialized", {});
+      reportSize();
+    } catch {
+      if (!initialized) setStatus("Connected in standalone preview mode.");
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
