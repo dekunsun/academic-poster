@@ -1,0 +1,408 @@
+<!doctype html>
+<!--
+  Example built with the academic-poster plugin from dekunsun/BioEvidenceBench (README, poster/fig).
+  Academic poster template (academic-poster plugin, ai4s.fyi).
+  One self-contained file: no build step, no CDN, works from file://.
+  Size: set data-size on the body tag to A0-portrait, A0-landscape, A1-portrait or A1-landscape.
+  Layout: <main> holds .row elements; each row holds .box elements. Row heights are the
+  --rows list on <main> (fr units); box widths are the --cols list on each .row.
+  Evidence: every number a reader could quote carries data-src="where in the paper"
+  (e.g. data-src="Table 2"), so the checker can list the ones that carry none.
+  Mock mode: open with #mock to see the layout as labelled boxes with word budgets,
+  before any real text goes in.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioEvidenceBench draft C · Hero figure</title>
+<meta name="poster-variant" content="C · Hero figure">
+<meta name="poster-pitch" content="The misread page leads: one scan shows the whole problem before any number.">
+<style>
+/* ---- Page size. 96 CSS px per inch: A1 is 594 x 841 mm = 2245 x 3179 px. ---- */
+:root{--ink:#14161a;--muted:#5b616b;--line:#d9dde3;--band:#0b2a63;--band-ink:#fff;--accent:#0b2a63;--warn:#b42318;--soft:#f3f5f8;--k:1}
+body[data-size="A1-portrait"]{--pw:2245px;--ph:3179px;--pmw:594mm;--pmh:841mm;--base:1}
+body[data-size="A1-landscape"]{--pw:3179px;--ph:2245px;--pmw:841mm;--pmh:594mm;--base:1}
+body[data-size="A0-portrait"]{--pw:3179px;--ph:4494px;--pmw:841mm;--pmh:1189mm;--base:1.414}
+body[data-size="A0-landscape"]{--pw:4494px;--ph:3179px;--pmw:1189mm;--pmh:841mm;--base:1.414}
+/* Five type sizes, no more: title, numbers, box titles, body, notes (at A1; A0 multiplies by 1.414). */
+body{--t-title:calc(80px*var(--base)*var(--k));--t-num:calc(52px*var(--base)*var(--k));--t-head:calc(32px*var(--base)*var(--k));--t-body:calc(24px*var(--base)*var(--k));--t-note:calc(20px*var(--base)*var(--k));--gap:calc(24px*var(--base))}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9ebef}
+/* Latin faces first, then a CJK face for each system: macOS, Windows, Linux (Noto/Source Han, then WenQuanYi).
+   Chinese text with none of these installed prints as empty boxes; check() reports it as missingGlyphs. */
+body{font-family:Inter,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","Source Han Sans CN","WenQuanYi Micro Hei","WenQuanYi Zen Hei",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster{width:var(--pw);height:var(--ph);background:#fff;display:flex;flex-direction:column;overflow:hidden;margin:0 auto;transform-origin:top left}
+/* ---- Header band ---- */
+.band{background:var(--band);color:var(--band-ink);padding:calc(var(--gap)*1.4) calc(var(--gap)*1.6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap)}
+.kicker{font-size:var(--t-note);font-weight:600;opacity:.85;margin:0 0 .4em}
+.kicker b{font-size:var(--t-body);opacity:1}
+h1{font-size:var(--t-title);line-height:1.06;margin:0 0 .25em;font-weight:800;text-wrap:balance}
+.finding{font-size:var(--t-body);line-height:1.35;margin:0 0 .6em;max-width:60ch}
+.authors{font-size:var(--t-note);opacity:.85;margin:0}
+.band-side{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--gap)*.6)}
+.band-side img{display:block}
+.qr{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--t-note)}
+.qr img{width:calc(120px*var(--base));height:calc(120px*var(--base));background:#fff;padding:6px}
+/* ---- Body grid ---- */
+main{flex:1;min-height:0;display:grid;grid-template-rows:var(--rows,1fr);gap:var(--gap);padding:var(--gap) calc(var(--gap)*1.6) calc(var(--gap)*1.4)}
+.row{display:grid;grid-template-columns:var(--cols,1fr);gap:var(--gap);min-height:0}
+.box{border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+.box>h2{margin:0;padding:.45em .7em;background:var(--soft);font-size:var(--t-head);font-weight:700;color:var(--accent)}
+.box>h2 .n{font-variant-numeric:tabular-nums}
+.box-body{flex:1;min-height:0;padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:calc(var(--gap)*.6);font-size:var(--t-body);line-height:1.38}
+.lede{font-weight:700;margin:0}
+.box-body p{margin:0}
+.box-body ul,.box-body ol{margin:0;padding-left:1.2em}
+.box-body li+li{margin-top:.3em}
+.note{font-size:var(--t-note);color:var(--muted)}
+.fig{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;margin:0}
+.fig img{flex:1;min-height:0;width:100%;object-fit:contain}
+.fig figcaption{font-size:var(--t-note);color:var(--muted)}
+/* Several figures side by side in one box (square charts in a wide box). */
+.figs{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(var(--gap)*.8)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:calc(var(--gap)*.6)}
+.kpi{background:var(--soft);border-radius:8px;padding:.5em .7em}
+.kpi .v{display:block;font-size:var(--t-num);font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{display:block;font-size:var(--t-note);color:var(--muted)}
+.lost{color:var(--warn)}
+/* ---- Mock mode: the layout as labelled boxes before real content (open with #mock) ---- */
+body.mock .box-body>*{visibility:hidden}
+body.mock .box-body{background:repeating-linear-gradient(135deg,#f6f7f9 0 14px,#fff 14px 28px)}
+body.mock .box::after{content:attr(data-plan);position:absolute;inset:auto 0 0 0;top:calc(var(--t-head)*2.2);padding:0 1em;font-size:var(--t-body);color:var(--muted);white-space:pre-wrap}
+/* ---- Editor (screen only) ---- */
+.tools{position:fixed;top:10px;right:10px;z-index:9;display:flex;gap:6px;flex-wrap:wrap;max-width:560px;justify-content:flex-end;font:13px/1 system-ui,sans-serif}
+.tools button{border:1px solid #b8bec8;background:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}
+.tools button[aria-pressed="true"]{background:#14161a;color:#fff}
+.tools output{background:#fff;border:1px solid #b8bec8;border-radius:6px;padding:7px 10px;max-width:560px;white-space:pre-wrap;line-height:1.4}
+body.editing [contenteditable]{outline:2px dashed #f59e0b;outline-offset:2px}
+.grip{position:absolute;z-index:5;background:rgba(37,99,235,.0)}
+body.editing .grip{background:rgba(37,99,235,.35)}
+.grip.v{width:10px;cursor:col-resize}.grip.h{height:10px;cursor:row-resize}
+@media screen{body{padding:20px 0}}
+/* A1 portrait until the script below replaces it with the body tag's size, so the browser's Print matches. */
+@page{size:594mm 841mm;margin:0}
+@media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}}
+:root{--band:#3b1f4a;--accent:#5b2a6e;--soft:#f6f1f8}
+</style>
+</head>
+<body data-size="A1-portrait" style="--k:1.15">
+<div class="poster">
+  <header class="band">
+    <div>
+      <p class="kicker"><b>BioEvidenceBench</b> · Open research pilot · Deep Matters 2026 · Agents for Science</p>
+      <h1>From historical page to database record: where do AI agents lose evidence?</h1>
+      <p class="finding"><b>Key finding:</b> modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database lookup.</p>
+      <p class="authors"><b>Dekun Sun</b> · University of Pennsylvania</p>
+    </div>
+    <div class="band-side">
+      <img src="../fig/penn_logo_reverse.png" alt="University of Pennsylvania" style="height:calc(84px*var(--base))">
+      <div class="qr"><img src="../fig/qr_repo.svg" alt="QR code to the BioEvidenceBench repository">Code and data</div>
+    </div>
+  </header>
+
+  <main style="--rows:9.67fr 6.64fr 9.95fr">
+    <div class="row" style="--cols:1fr">
+      <section class="box" data-plan="One misread name: the scan, three readings.&#10;~70 words + scan strip">
+        <h2><span class="n">01</span> · Motivation</h2>
+        <div class="box-body">
+          <p class="lede">An agent that copies the OCR faithfully can still file the wrong species.</p>
+          <figure class="fig"><img src="../fig/hook_scan_grey.png" alt="Reeve 1849, BHL page 8966790: the printed name BULIMUS CHILENSIS"><figcaption>Reeve, <i>Conchologia iconica</i>, 1849 · BHL page 8966790 · IMPACT ground truth, CC BY 3.0</figcaption></figure>
+          <ul>
+            <li>Printed: <b>BULIMUS CHILENSIS</b></li>
+            <li>Library OCR: <b class="lost">BuLlMLS CiilLE.NSls</b></li>
+            <li>A record needs: <i>Bulimus chilensis</i>, matched to today's taxonomy</li>
+          </ul>
+          <p class="note">Five steps must hold, read, extract, ground, link and review; most evidence was lost at reading and linking.</p>
+        </div>
+      </section>
+    </div>
+    <div class="row" style="--cols:1fr 1fr">
+      <section class="box" data-plan="Same pages, three texts; point, not write.&#10;~80 words + 3 numbers">
+        <h2><span class="n">02</span> · Method</h2>
+        <div class="box-body">
+          <p class="lede">Same pages, three texts: the model points, code writes the value.</p>
+          <ul>
+            <li>Each page read three ways: library OCR, modern OCR (dots.mocr), expert transcription.</li>
+            <li>The model returns a line number and an exact quote; code checks the quote and slices the value from the source.</li>
+            <li>Primary measure: value F1, with 1,000 page-level bootstrap resamples per book.</li>
+          </ul>
+          <div class="kpis">
+            <div class="kpi"><span class="v" data-src="README · The experiment">16</span><span class="l">locked test pages, 2 books</span></div>
+            <div class="kpi"><span class="v" data-src="README · The experiment">421</span><span class="l">annotated test mentions</span></div>
+            <div class="kpi"><span class="v" data-src="README · The experiment">0.90</span><span class="l">exact-span agreement, 2nd annotator</span></div>
+          </div>
+          <p class="note">Rules, prompt, scorer and analysis plan frozen before the test outputs were opened.</p>
+        </div>
+      </section>
+      <section class="box" data-plan="Three rules for evidence-grounded agents.&#10;~60 words">
+        <h2><span class="n">03</span> · Conclusion</h2>
+        <div class="box-body">
+          <ol>
+            <li><b>Gate reading on name survival</b>, not average error.</li>
+            <li><b>Test linking once extraction holds:</b> correct names still fail to resolve.</li>
+            <li><b>Verify against the source, not consensus:</b> 99–100% model agreement still passed 50 and 75 errors.</li>
+          </ol>
+          <div class="qr" style="flex-direction:row;gap:16px;align-items:center;justify-content:flex-start"><img src="../fig/qr_ai4s.svg" alt="QR code to ai4s.fyi">ai4s.fyi</div>
+        </div>
+      </section>
+    </div>
+    <div class="row" style="--cols:3fr 1fr">
+      <section class="box" data-plan="Where reliability breaks: 3 numbers, 3 charts.&#10;~60 words">
+        <h2><span class="n">04</span> · Results</h2>
+        <div class="box-body">
+          <p class="lede">Better OCR fixed extraction; linking and agreement did not follow.</p>
+          <div class="kpis">
+            <div class="kpi"><span class="v" data-src="README · Finding 1">0.60 → 0.95</span><span class="l">value F1, Butler, library OCR to modern OCR (Reeve 0.64 → 0.98)</span></div>
+            <div class="kpi"><span class="v" data-src="README · Finding 3">14 / 34</span><span class="l">correct bird names a direct GBIF lookup failed to link</span></div>
+            <div class="kpi"><span class="v" data-src="README · Finding 5">50 · 75</span><span class="l">errors in the auto-accept sets on legacy OCR, Butler · Reeve</span></div>
+          </div>
+          <div class="figs">
+            <figure class="fig"><img src="../fig/f1_by_text.png" alt="Value F1 by input text for Butler and Reeve"><figcaption><b>A · Value F1 by text.</b> Modern OCR comes within about 0.03 of expert transcription.</figcaption></figure>
+            <figure class="fig"><img src="../fig/names_vs_f1.png" alt="Share of names intact after OCR against value F1 across 24 OCR versions"><figcaption><b>B · Names intact vs F1.</b> 24 OCR versions; Spearman ρ 0.95 / 1.00, page CER −0.11 / −0.61. Exploratory.</figcaption></figure>
+            <figure class="fig"><img src="../fig/link_recall.png" alt="Link recall for plain GBIF lookup and LLM-assisted linking"><figcaption><b>C · Link recall.</b> Plain lookup 0.59; LLM-assisted 0.91, exploratory.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+      <section class="box" data-plan="Scope and limits, from the paper.&#10;~70 words">
+        <h2><span class="n">05</span> · Scope and limits</h2>
+        <div class="box-body">
+          <ul>
+            <li>16 test pages from two English printed books, 1849 and 1907; wide intervals.</li>
+            <li>Other languages, handwriting, tables and plates not evaluated.</li>
+            <li>A verified quote checks the OCR, not the printed page or a taxonomic dispute.</li>
+            <li>The books may be in model training data; a memorisation probe found no clear sign.</li>
+          </ul>
+          <p class="note">Open research pilot, not peer reviewed, not deployed.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+
+<div class="tools" aria-label="Poster editor">
+  <button type="button" data-act="edit" aria-pressed="false">Edit text</button>
+  <button type="button" data-act="mock" aria-pressed="false">Mock</button>
+  <button type="button" data-act="smaller">A−</button>
+  <button type="button" data-act="larger">A+</button>
+  <button type="button" data-act="fit">Fit</button>
+  <button type="button" data-act="balance">Balance rows</button>
+  <button type="button" data-act="fittype">Fit type</button>
+  <button type="button" data-act="check">Check</button>
+  <button type="button" data-act="copy">Copy layout</button>
+  <button type="button" data-act="save">Save HTML</button>
+  <output hidden></output>
+</div>
+
+<script>
+/* The editor and the checker. Everything the render script measures is here, so the
+   browser's Check button and `render.mjs` report the same numbers. */
+(() => {
+  const body = document.body, poster = document.querySelector(".poster"), main = document.querySelector("main");
+  const out = document.querySelector(".tools output");
+  const say = (text) => { out.hidden = !text; out.textContent = text || ""; };
+  const fr = (list) => list.trim().split(/\s+/).map((x) => parseFloat(x) || 1);
+  const toFr = (nums) => nums.map((n) => `${Math.max(.15, n).toFixed(2)}fr`).join(" ");
+  if (location.hash === "#mock") body.classList.add("mock");
+  const pageRule = document.head.appendChild(document.createElement("style"));
+  const syncPage = () => { const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
+  syncPage(); new MutationObserver(syncPage).observe(body, { attributes: true, attributeFilter: ["data-size"] });
+  /* Characters no installed font can draw come out as the same empty box, so draw each CJK character and
+     compare it with a code point no font has. */
+  const missingGlyphs = () => {
+    const chars = [...new Set(poster.innerText.match(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/g) || [])].slice(0, 400);
+    if (!chars.length) return [];
+    const c = document.createElement("canvas"); c.width = c.height = 40;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.font = `32px ${getComputedStyle(body).fontFamily}`; g.textBaseline = "top";
+    const draw = (ch) => { g.clearRect(0, 0, 40, 40); g.fillText(ch, 2, 2); return g.getImageData(0, 0, 40, 40).data.join(","); };
+    const none = draw("\u{10FFFD}");
+    return chars.filter((ch) => draw(ch) === none);
+  };
+
+  const api = {
+    getLayout() {
+      return {
+        size: body.dataset.size,
+        fontScale: +getComputedStyle(body).getPropertyValue("--k") || 1,
+        rows: main.style.getPropertyValue("--rows").trim(),
+        cols: [...main.querySelectorAll(":scope>.row")].map((r) => r.style.getPropertyValue("--cols").trim()),
+      };
+    },
+    setLayout(l) {
+      if (l.size) body.dataset.size = l.size;
+      if (l.fontScale) body.style.setProperty("--k", l.fontScale);
+      if (l.rows) main.style.setProperty("--rows", l.rows);
+      (l.cols || []).forEach((c, i) => { const r = main.querySelectorAll(":scope>.row")[i]; if (r && c) r.style.setProperty("--cols", c); });
+      api.placeGrips();
+    },
+    setFontScale(k) { body.style.setProperty("--k", k); },
+    /* What a print run fails on. Overflow: a box whose content is taller than the box (cut off in print).
+       Whitespace: a box whose content fills less than `minFill` of it. Small type: text under the note size.
+       Low resolution: an image printed at under `minDpi`. Unsourced: a number with no data-src. */
+    check({ minFill = 0.55, minDpi = 150 } = {}) {
+      const rect = (el) => el.getBoundingClientRect();
+      const scale = rect(poster).width / poster.offsetWidth || 1;
+      const boxes = [...document.querySelectorAll(".box")].map((box) => {
+        const b = box.querySelector(".box-body") || box;
+        const over = Math.max(0, b.scrollHeight - b.clientHeight, box.scrollHeight - box.clientHeight);
+        const kids = [...b.children].filter((k) => getComputedStyle(k).display !== "none");
+        const flexy = kids.some((k) => k.matches(".fig") || getComputedStyle(k).flexGrow !== "0");
+        const used = kids.length ? (Math.max(...kids.map((k) => rect(k).bottom)) - rect(b).top) / scale : 0;
+        const fill = flexy ? 1 : Math.min(1, used / (b.clientHeight || 1));
+        return { box: box.querySelector("h2")?.textContent.trim() || "(untitled)", overflowPx: over, fill: +fill.toFixed(2) };
+      });
+      const notePx = parseFloat(getComputedStyle(body).getPropertyValue("--t-note")) || 20;
+      const small = [];
+      for (const el of poster.querySelectorAll("*")) {
+        if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const px = parseFloat(getComputedStyle(el).fontSize);
+        if (px < notePx - 0.5) small.push({ text: el.textContent.trim().slice(0, 40), px });
+      }
+      const pxPerMm = poster.offsetWidth / parseFloat(getComputedStyle(body).getPropertyValue("--pmw"));
+      const images = [...poster.querySelectorAll("img")].map((img) => {
+        const shown = img.getBoundingClientRect(), r = Math.min(shown.width / (img.naturalWidth || 1), shown.height / (img.naturalHeight || 1));
+        const widthMm = (img.naturalWidth * r / scale) / pxPerMm;
+        const dpi = img.src.endsWith(".svg") ? Infinity : img.naturalWidth / (widthMm / 25.4);
+        const drawn = (img.naturalWidth * r) * (img.naturalHeight * r) / ((shown.width * shown.height) || 1);
+        return { src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0, dpi: Math.round(dpi), fill: +drawn.toFixed(2), inFig: !!img.closest(".fig") };
+      });
+      const numbers = [...poster.querySelectorAll(".kpi .v, [data-num]")].filter((el) => !el.closest("[data-src]")).map((el) => el.textContent.trim());
+      const mainOver = Math.max(0, main.scrollHeight - main.clientHeight);
+      const noGlyph = missingGlyphs();
+      return {
+        size: body.dataset.size, poster: [poster.offsetWidth, poster.offsetHeight], mainOverflowPx: mainOver,
+        overflow: boxes.filter((b) => b.overflowPx > 2), sparse: boxes.filter((b) => b.fill < minFill),
+        smallText: small.slice(0, 12), lowResImages: images.filter((i) => i.loaded && i.dpi < minDpi), letterboxed: images.filter((i) => i.loaded && i.inFig && i.fill < 0.7), missingImages: images.filter((i) => !i.loaded),
+        unsourcedNumbers: numbers, missingGlyphs: noGlyph, boxes,
+        ok: mainOver <= 2 && boxes.every((b) => b.overflowPx <= 2) && !small.length && images.every((i) => i.loaded) && !noGlyph.length,
+      };
+    },
+    /* Row heights that leave no box half empty: each row as tall as its fullest text box needs, figures
+       kept at least `minFig` px tall, and the height left over given to the rows that hold figures. Returns the
+       --rows value to write into <main>; `apply` sets it now. */
+    suggestRows({ minFig = 260, apply = false } = {}) {
+      const rows = [...main.querySelectorAll(":scope>.row")];
+      const scale = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+      const h = (el) => el.getBoundingClientRect().height / scale;
+      /* The height a figure needs to show its image at the full width it has, caption included. */
+      const idealOne = (fig) => {
+        const img = fig.querySelector("img"); if (!img || !img.naturalWidth) return minFig;
+        const cap = fig.querySelector("figcaption"), gapPx = parseFloat(getComputedStyle(fig).rowGap) || 0;
+        return img.clientWidth * img.naturalHeight / img.naturalWidth + (cap ? h(cap) + gapPx : 0);
+      };
+      const idealFig = (k) => (k.matches(".figs") ? Math.max(...[...k.querySelectorAll(":scope>.fig")].map(idealOne)) : idealOne(k));
+      const info = rows.map((row) => {
+        let need = 0, elastic = true, figs = false;
+        for (const box of row.children) {
+          const b = box.querySelector(".box-body") || box;
+          const flex = [...b.children].filter((k) => k.matches(".fig,.figs"));
+          if (flex.length) {
+            figs = true;
+            need = Math.max(need, h(box) - flex.reduce((t, k) => t + h(k), 0) + flex.reduce((t, k) => t + Math.max(minFig, idealFig(k)), 0));
+          } else {
+            elastic = false;
+            const kids = [...b.children], pad = parseFloat(getComputedStyle(b).paddingBottom) || 0;
+            const used = kids.length ? (Math.max(...kids.map((k) => k.getBoundingClientRect().bottom)) - box.getBoundingClientRect().top) / scale : h(box);
+            need = Math.max(need, used + pad + 4);
+          }
+        }
+        return { need, elastic, figs, now: h(row) };
+      });
+      const gap = parseFloat(getComputedStyle(main).rowGap) || 0;
+      const room = main.clientHeight - parseFloat(getComputedStyle(main).paddingTop) - parseFloat(getComputedStyle(main).paddingBottom) - gap * (rows.length - 1);
+      const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+      // Each row gets what it needs; any height left over is shared in proportion to need. A large `spare` means
+      // the type can be larger (fitType) or the poster can hold more of the paper.
+      const spare = room - sum(info.map((r) => r.need));
+      const total = sum(info.map((r) => r.need)) || 1;
+      const px = info.map((r) => r.need + Math.max(0, spare) * r.need / total);
+      const value = px.map((p) => `${(p / 100).toFixed(2)}fr`).join(" ");
+      if (apply) { main.style.setProperty("--rows", value); api.placeGrips(); }
+      return { rows: value, spare: Math.round(spare), sparePct: Math.round(100 * spare / room), fits: spare >= 0 };
+    },
+    /* The largest type scale (all five sizes together) at which the content still fits the page with rows
+       set by suggestRows. Applies both and returns them. */
+    fitType({ lo = 0.8, hi = 1.6 } = {}) {
+      const start = api.getLayout().fontScale;
+      const fits = (k) => { api.setFontScale(k); return api.suggestRows().fits; };
+      if (!fits(lo)) { api.setFontScale(start); return { fits: false }; }
+      for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      const k = Math.floor(lo * 100) / 100; api.setFontScale(k);
+      const rows = api.suggestRows({ apply: true });
+      return { fontScale: k, rows: rows.rows, fits: true };
+    },
+    fit() {
+      // A window as wide as the poster (a headless render) shows it at full size, with no margin.
+      if (innerWidth >= poster.offsetWidth) { poster.style.transform = ""; document.body.style.height = ""; document.body.style.padding = "0"; api.placeGrips(); return; }
+      const w = innerWidth - 40, s = Math.min(1, w / poster.offsetWidth);
+      poster.style.transform = s < 1 ? `scale(${s})` : "";
+      document.body.style.height = s < 1 ? `${poster.offsetHeight * s + 40}px` : "";
+      api.placeGrips();
+    },
+    /* Drag handles: between rows (changes --rows) and between boxes in a row (changes that row's --cols). */
+    placeGrips() {
+      document.querySelectorAll(".grip").forEach((g) => g.remove());
+      const s = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+      const rows = [...main.querySelectorAll(":scope>.row")];
+      const at = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+      const drag = (grip, onMove) => grip.addEventListener("pointerdown", (e) => {
+        if (!body.classList.contains("editing")) return;
+        e.preventDefault(); const x0 = e.clientX, y0 = e.clientY;
+        const move = (ev) => onMove((ev.clientX - x0) / s, (ev.clientY - y0) / s);
+        const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); api.placeGrips(); };
+        addEventListener("pointermove", move); addEventListener("pointerup", up);
+      });
+      rows.forEach((row, i) => {
+        const boxes = [...row.children];
+        boxes.slice(0, -1).forEach((box, j) => {
+          const a = at(box), g = Object.assign(document.createElement("div"), { className: "grip v" });
+          Object.assign(g.style, { left: `${a.x + a.w}px`, top: `${a.y}px`, height: `${a.h}px`, position: "absolute" });
+          const start = fr(row.style.getPropertyValue("--cols") || boxes.map(() => "1fr").join(" "));
+          const total = start.reduce((p, q) => p + q, 0), widthPx = row.clientWidth;
+          drag(g, (dx) => { const n = [...start], d = dx / widthPx * total; n[j] += d; n[j + 1] -= d; row.style.setProperty("--cols", toFr(n)); });
+          document.body.appendChild(g);
+        });
+        if (i < rows.length - 1) {
+          const a = at(row), g = Object.assign(document.createElement("div"), { className: "grip h" });
+          Object.assign(g.style, { left: `${a.x}px`, top: `${a.y + a.h}px`, width: `${a.w}px`, position: "absolute" });
+          const start = fr(main.style.getPropertyValue("--rows") || rows.map(() => "1fr").join(" "));
+          const total = start.reduce((p, q) => p + q, 0), heightPx = main.clientHeight;
+          drag(g, (_, dy) => { const n = [...start], d = dy / heightPx * total; n[i] += d; n[i + 1] -= d; main.style.setProperty("--rows", toFr(n)); });
+          document.body.appendChild(g);
+        }
+      });
+    },
+  };
+  window.posterAPI = api;
+
+  const editable = () => poster.querySelectorAll("h1,h2,p,li,figcaption,.kpi .v,.kpi .l,td,th");
+  document.querySelector(".tools").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = api.getLayout().fontScale;
+    switch (b.dataset.act) {
+      case "edit": { const on = body.classList.toggle("editing"); b.setAttribute("aria-pressed", on); editable().forEach((el) => on ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable")); api.placeGrips(); break; }
+      case "mock": { const on = body.classList.toggle("mock"); b.setAttribute("aria-pressed", on); break; }
+      case "smaller": api.setFontScale(+(k - 0.05).toFixed(2)); break;
+      case "larger": api.setFontScale(+(k + 0.05).toFixed(2)); break;
+      case "fit": api.fit(); break;
+      case "fittype": { const r = api.fitType(); say(r.fits ? `Type scale ${r.fontScale}, rows ${r.rows}` : "The content does not fit even at the smallest type: cut words or a figure."); break; }
+      case "balance": { const r = api.suggestRows({ apply: true }); say(r.fits ? `Rows: ${r.rows}` : `The content is ${-r.spare}px taller than the page: cut words or shrink a figure.`); break; }
+      case "check": say(JSON.stringify((({ boxes, ...r }) => r)(api.check()), null, 1)); break;
+      case "copy": { const t = JSON.stringify(api.getLayout()); navigator.clipboard?.writeText(t); say(`Copied. Paste it to Claude to keep this layout:\n${t}`); break; }
+      case "save": {
+        body.classList.remove("editing"); editable().forEach((el) => el.removeAttribute("contenteditable"));
+        document.querySelectorAll(".grip").forEach((g) => g.remove()); poster.style.transform = ""; say("");
+        const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+        const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: location.pathname.split("/").pop() || "poster.html" });
+        a.click(); api.fit(); break;
+      }
+    }
+  });
+  addEventListener("load", () => { if (!navigator.webdriver) api.fit(); });
+  addEventListener("resize", () => { if (!navigator.webdriver) api.fit(); });
+})();
+</script>
+</body>
+</html>

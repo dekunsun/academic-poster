@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster drafts</title>
+<style>
+:root{--ink:#14161a;--muted:#5b616b;--line:#d9dde3;--bg:#f3f4f6;--ok:#067647;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+header{padding:24px 28px 8px}
+h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:16px 28px 32px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12);transform:translateY(-2px)}
+.thumb{background:#e5e7eb;display:flex;align-items:center;justify-content:center;padding:12px}
+.thumb img{display:block;max-width:100%;max-height:420px;box-shadow:0 1px 4px rgba(0,0,0,.18);background:#fff}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.label{font-weight:700;font-size:17px}
+.pitch{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.tag.ok{color:var(--ok);border-color:currentColor}.tag.bad{color:var(--bad);border-color:currentColor}
+</style></head>
+<body>
+<header><h1>Poster drafts</h1><p>Pick one by its letter, or mix them ("B's layout with D's title"). Click a draft to open it in the editor.</p></header>
+<main class="grid">
+<a class="card" href="a-story.html">
+  <div class="thumb"><img src="a-story-preview.png" alt="Preview of A · Story"></div>
+  <div class="info"><div class="label">A · Story</div><div class="pitch">Question, method, results, takeaway, in reading order.</div>
+  <div class="meta"><span class="tag">A1-portrait</span><span class="tag ok">passes checks</span><span class="tag">low-dpi images</span></div></div>
+</a>
+<a class="card" href="b-results-first.html">
+  <div class="thumb"><img src="b-results-first-preview.png" alt="Preview of B · Results first"></div>
+  <div class="info"><div class="label">B · Results first</div><div class="pitch">The finding and its three charts take the top half; the story follows.</div>
+  <div class="meta"><span class="tag">A1-portrait</span><span class="tag ok">passes checks</span><span class="tag">low-dpi images</span></div></div>
+</a>
+<a class="card" href="c-hero-scan.html">
+  <div class="thumb"><img src="c-hero-scan-preview.png" alt="Preview of C · Hero figure"></div>
+  <div class="info"><div class="label">C · Hero figure</div><div class="pitch">The misread page leads: one scan shows the whole problem before any number.</div>
+  <div class="meta"><span class="tag">A1-portrait</span><span class="tag ok">passes checks</span><span class="tag">1 sparse box</span><span class="tag">low-dpi images</span></div></div>
+</a>
+</main>
+</body></html>

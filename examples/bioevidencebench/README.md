@@ -18,3 +18,15 @@ The first test of `make-poster`: the BioEvidenceBench poster rebuilt from its ow
 ```bash
 node ../../skills/make-poster/scripts/render.mjs poster.html
 ```
+
+## Drafts
+
+`drafts/` holds three drafts of the same poster from the same facts, as the skill now offers them: A · Story (the
+layout above), B · Results first (teal) and C · Hero figure (plum), each passing the checks. `drafts/gallery.html`
+shows them side by side; build it again with
+
+```bash
+node ../../../skills/make-poster/scripts/gallery.mjs a-story.html b-results-first.html c-hero-scan.html --out gallery.html
+```
+
+(run from `drafts/`).

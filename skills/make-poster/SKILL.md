@@ -14,8 +14,9 @@ The output is one HTML file built from `assets/template.html`, rendered and chec
 **Paths in this skill** are relative to the folder that holds this SKILL.md (`${CLAUDE_SKILL_DIR}` in Claude
 Code; in Codex, Antigravity and other agents, the folder your skill list gives for this file). Work out its
 absolute path once, from the skill list rather than by guessing, and call it `SKILL_DIR` below.
-Settle the board first (step 0), then work in four passes and show the person the result of each before the
-next: **brief, mockup, build, check**.
+Settle the board first (step 0), then: **fact sheet, drafts, refine, check**. The person decides by looking,
+not by reading plans: put three to five finished-looking drafts side by side, let them pick one (or mix two),
+and refine that one.
 
 ## 0. Board: size and orientation, before anything else
 
@@ -30,35 +31,54 @@ tall results box), so ask before reading the paper, unless the person has alread
 - **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
   but the rows and columns then need laying out again
 
-Write the answer into `data-size` on the body tag and repeat it at the top of the brief.
+Write the answer into `data-size` on the body tag and repeat it at the top of the fact sheet.
 
-## 1. Brief: read the source and write down what the poster will claim
+## 1. Fact sheet: read the source and write down what a poster may claim
 
 Read the paper itself (the `.tex` files, the PDF, or the repository's README and results), not a summary of it.
-Then write a short brief in the chat:
+Then write a fact sheet. Every draft is built from it and from nothing else:
 
 - **Title as a finding.** "From historical page to database record: where do AI agents lose evidence?" says
   what the poster answers; "BioEvidenceBench" alone does not.
 - **One key-finding sentence** with the number that carries it.
-- **The boxes, in reading order**, one line each on what the box shows. Five or six boxes is usual:
-  motivation, method, results, one box a visitor can try or a limit, framework or takeaway, conclusion.
+- **The parts a poster can have**, one line each: motivation, method, results, one box a visitor can try or a
+  limit, framework or takeaway, conclusion. Five or six of them make a poster; drafts choose and order them.
 - **Every number that will appear**, each with where it is in the paper ("Table 2", "Fig. 3b", "§4.2",
   "results/summary.json"). A number with no place in the source does not go on the poster.
-- **The figures**, each with its file, its aspect ratio and the box it goes in. Use the paper's own figures;
+- **The figures**, each with its file and its aspect ratio (pixel width and height). Use the paper's own figures;
   redraw a chart only from the paper's printed numbers, and say so in its caption.
 - **What is not shown**: the scope and the limits the paper itself states. One line on the poster carries them.
 - **The board** from step 0, and whether it is the venue's size or a placeholder still to confirm.
 
-Ask the person to confirm the brief before laying anything out. Content decided here is cheap to change;
-content changed after layout means relaying out.
+Show the fact sheet in a few lines (the title, the key finding, the numbers with their sources) so a wrong
+number can be caught early, and go on to the drafts without waiting for a sign-off. If the board or a number is
+uncertain, ask that one question.
 
-## 2. Mockup: the layout as labelled boxes
+## 2. Drafts: three to five posters to choose from
 
-Copy `assets/template.html` next to the figures (`poster.html`, with figures in `fig/`; `node "$SKILL_DIR/scripts/render.mjs" --init poster.html` makes the copy) and set `data-size` on
-`<body>`. For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
-glyph forms are chosen; the check fails if the machine that renders has no font for some characters. Lay out rows and boxes for the brief: each `.row` sets its box widths in `--cols`, and `<main>` sets
-the row heights in `--rows`. Give each box a `data-plan` naming its content and word budget. Open it with
-`#mock` (or press **Mock**) and show the person the render: they see the grid with each box's plan and no text yet.
+Build three to five complete drafts from the fact sheet, each from a different recipe in
+`references/variants.md` (what it leads with, how the board is divided, its colours). Put them in `drafts/`
+beside `fig/`, named by letter and recipe (`drafts/a-story.html`, `drafts/b-results-first.html`), each started
+from the template (`node "$SKILL_DIR/scripts/render.mjs" --init drafts/a-story.html`), with `data-size` set on the
+body tag and figures referenced as `../fig/...`. Give each a `poster-variant` and a `poster-pitch` meta tag. Build
+each draft to pass the checks (step 4's rules apply to every draft), then put them side by side:
+
+```bash
+node "$SKILL_DIR/scripts/gallery.mjs" drafts/a-story.html drafts/b-results-first.html drafts/c-hero-figure.html --out drafts/gallery.html
+```
+
+It renders each draft, writes `drafts/gallery.html` (cards with each preview, its name, its pitch and its check
+result; a card opens that draft in the editor) and `drafts/gallery.png`. Show the person `gallery.png`, or
+point them to `gallery.html`, and ask them to pick a letter or mix ("B's layout with C's colours"). Do not
+write paragraphs comparing the drafts: the pictures are the comparison.
+
+For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
+glyph forms are chosen; the check fails if the machine that renders has no font for some characters. For a poster in Chinese, Japanese or Korean, set `lang` on `<html>` (`zh-CN`, `ja`, `ko`) so the right
+
+Each draft's grid: each `.row` sets its box widths in `--cols`, and `<main>` sets the row heights in `--rows`.
+Give each box a `data-plan` naming its content and word budget. When the paper's text is not ready, or the person
+asks to see layouts first, the drafts can be plans only: open them with `#mock` (or press **Mock**) and the gallery
+shows the grids with each box's plan and no text.
 
 Rules for the grid:
 
@@ -68,9 +88,13 @@ Rules for the grid:
 - Results get the most area. A method diagram can be smaller than it is in the paper.
 - No box inside a box for decoration.
 
-## 3. Build: put the content in
+## 3. Refine the chosen draft
 
-Fill the boxes from the brief. The template's conventions:
+Copy the chosen draft to `poster.html` beside `fig/` (fix its figure paths back to `fig/...`), make the mix the
+person asked for, and keep the other drafts in `drafts/` in case they change their mind. From here the person
+edits in the browser (below) or tells you what to change; send the result through step 4 after each round.
+
+The template's conventions, for every draft and for the final poster:
 
 - `.lede` opens a box with one bold sentence a reader could stop at.
 - `.kpis` holds two to four headline numbers: `<div class="kpi"><span class="v" data-src="Table 2">0.60 → 0.95</span><span class="l">value F1, library OCR to modern OCR</span></div>`.
@@ -105,7 +129,7 @@ It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (hal
 - **every image loads.**
 - **sparse boxes** (warning): a box less than 55% full. The script then prints suggested row heights: each row
   as tall as its fullest text box needs, the rest given to the rows with figures (the page's **Balance rows**
-  button does the same). Apply them, then fill what is still empty with content from the brief (a larger figure,
+  button does the same). Apply them, then fill what is still empty with content from the fact sheet (a larger figure,
   a number the paper reports, a limit). Never pad with generic text.
 - **images print at 150 dpi or more** (warning): export the figure larger from its source.
 - **every headline number names its source** (warning).
