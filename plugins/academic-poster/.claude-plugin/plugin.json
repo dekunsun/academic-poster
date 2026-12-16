@@ -15,5 +15,6 @@
     "pdf",
     "research"
   ],
-  "repository": "https://github.com/dekunsun/academic-poster"
+  "repository": "https://github.com/dekunsun/academic-poster",
+  "license": "MIT"
 }

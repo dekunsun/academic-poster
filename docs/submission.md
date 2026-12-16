@@ -16,7 +16,7 @@ the author submits.
 | Privacy policy | https://ai4s.fyi/academic-poster#privacy (source: PRIVACY.md) |
 | Terms | https://ai4s.fyi/academic-poster#terms (source: TERMS.md) |
 | Repository | https://github.com/dekunsun/academic-poster (plugin in `plugins/academic-poster/`) |
-| Licence | to be decided by the author |
+| Licence | MIT (`LICENSE`, also inside the plugin folder) |
 | Icon | `plugins/academic-poster/assets/icon.png` (1024 x 1024; SVG beside it): a poster in A1 proportions on a golden easel |
 | Screenshots | `examples/bioevidencebench/drafts/gallery.png` (drafts side by side), `docs/img/evidence-traceability.png` (a number traced to the paper) |
 | Keywords | poster, academic, conference, paper, pdf, research |

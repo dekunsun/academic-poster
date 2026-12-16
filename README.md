@@ -81,3 +81,7 @@ Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster 
 
 The plugin collects no data and sends nothing anywhere: see [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md)
 (also at https://ai4s.fyi/academic-poster).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

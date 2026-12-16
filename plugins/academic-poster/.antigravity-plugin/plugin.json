@@ -23,5 +23,6 @@
     "Make an A0 poster from this paper",
     "Turn my paper into a poster in my school's colours",
     "Make a poster like my last one for this paper"
-  ]
+  ],
+  "license": "MIT"
 }
