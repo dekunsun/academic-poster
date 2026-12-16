@@ -31,6 +31,7 @@
     --bad: #f87171;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body {
     margin: 0;
     padding: 0;
@@ -41,10 +42,11 @@
     font: 12.5px/1.4 var(--font-sans);
   }
   .studio {
+    position: fixed;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    width: 100%;
+    overflow: hidden;
   }
   .bar {
     display: flex;
@@ -59,6 +61,18 @@
   .bar.sub {
     padding: 5px 10px;
     background: color-mix(in srgb, var(--color-background-secondary) 92%, var(--color-background-primary));
+  }
+  .bar.open-bar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    height: 27px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 6px;
+    padding: 4px 8px;
+    background: var(--color-background-secondary);
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
   }
   .bar select, .bar button, .bar label {
     font: inherit;
@@ -98,7 +112,7 @@
     border-color: #2563eb;
   }
   .bar button:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: default;
   }
   .color-wrap {
@@ -120,6 +134,17 @@
     cursor: pointer;
   }
   .spacer { flex: 1; min-width: 6px; }
+  .root-pill {
+    font-size: 11px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--color-background-tertiary);
+    color: var(--color-text-secondary);
+  }
   .save-pill {
     font-size: 11px;
     font-weight: 600;
@@ -130,18 +155,59 @@
   }
   .save-pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
   .save-pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .notice-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--color-border-primary);
+    background: color-mix(in srgb, var(--brand) 9%, var(--color-background-secondary));
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+  }
+  .notice-bar.ok {
+    background: color-mix(in srgb, var(--ok) 11%, var(--color-background-secondary));
+    border-bottom-color: color-mix(in srgb, var(--ok) 40%, transparent);
+  }
+  .notice-bar.warn {
+    background: color-mix(in srgb, var(--warn) 13%, var(--color-background-secondary));
+    border-bottom-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  }
+  .notice-text {
+    flex: 1;
+    min-width: 140px;
+  }
+  .notice-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notice-bar button {
+    border: 1px solid var(--color-border-primary);
+    background: var(--color-background-secondary);
+    color: inherit;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
   .canvas-area {
     flex: 1;
     min-height: 0;
+    min-width: 0;
     overflow: auto;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     align-items: flex-start;
     justify-content: center;
   }
   .empty-state {
     margin: auto;
-    max-width: 420px;
+    max-width: 440px;
     text-align: center;
     background: var(--color-background-secondary);
     border: 1px dashed var(--color-border-primary);
@@ -153,6 +219,7 @@
   }
   .empty-state h2 { margin: 0; font-size: 15px; }
   .empty-state p { margin: 0; color: var(--color-text-secondary); font-size: 12.5px; }
+  .empty-root { font-size: 11px; color: var(--color-text-secondary); word-break: break-all; }
   .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .empty-actions button {
     border: 1px solid var(--color-border-primary);
@@ -172,6 +239,10 @@
   .poster-frame {
     position: relative;
     flex-shrink: 0;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 2px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
   }
   .foot {
     flex-shrink: 0;
@@ -216,7 +287,6 @@
     border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
     font-size: 11.5px;
   }
-  .prov-bar[hidden] { display: none; }
   .prov-bar button, .audit-row button {
     border: 1px solid var(--color-border-primary);
     background: var(--color-background-secondary);
@@ -233,6 +303,7 @@
 <div class="studio" id="studio">
   <div class="bar">
     <select id="fileSelect" aria-label="Poster file"></select>
+    <button type="button" id="openBtn" title="Switch folder or open an existing poster HTML file">Open…</button>
     <button type="button" id="newBtn" title="Create a new poster.html from template">New</button>
     <select id="sizeSelect" aria-label="Board size" disabled>
       <option value="A1-portrait">A1 portrait</option>
@@ -243,6 +314,7 @@
     <select id="presetSelect" aria-label="Layout preset" disabled>
       <option value="">Layout…</option>
     </select>
+    <span id="rootBadge" class="root-pill" hidden></span>
     <span class="spacer"></span>
     <span id="savePill" class="save-pill">Ready</span>
     <button type="button" id="exportBtn" class="primary" disabled>Export PDF</button>
@@ -268,11 +340,26 @@
     <button type="button" id="zoomInBtn" disabled>+</button>
   </div>
 
+  <div class="bar sub open-bar" id="openBar" hidden>
+    <span style="font-weight:600">Folder or file:</span>
+    <input type="text" id="openPathInput" placeholder="~/academic-poster/examples/bioevidencebench or poster.html">
+    <button type="button" class="primary" id="openGoBtn">Open</button>
+    <button type="button" id="openCancelBtn">Cancel</button>
+  </div>
+
+  <div class="notice-bar" id="noticeBar" hidden role="status">
+    <span id="noticeText" class="notice-text"></span>
+    <span id="noticeActions" class="notice-actions"></span>
+    <button type="button" id="noticeCloseBtn" aria-label="Dismiss notice">×</button>
+  </div>
+
   <div class="canvas-area" id="canvasArea">
     <div class="empty-state" id="emptyState">
       <h2>Academic Poster Studio</h2>
       <p id="emptyText">Loading workspace posters…</p>
+      <p id="emptyRoot" class="empty-root"></p>
       <div class="empty-actions">
+        <button type="button" id="emptyOpenBtn">Open folder…</button>
         <button type="button" class="primary" id="emptyNewBtn">New poster.html</button>
         <button type="button" id="emptyAskBtn">Ask agent to draft from paper</button>
       </div>
@@ -303,9 +390,11 @@
   let nextRpcId = 1;
   const pending = new Map();
   let hostContext = {};
+  let hostCapabilities = {};
   let initialized = false;
   let receivedToolResult = false;
   let currentPath = null;
+  let currentRootDir = "";
   let candidates = [];
   let posterRoot = null;
   let hostBody = null;
@@ -317,6 +406,7 @@
   let manualZoom = 0.25;
   let pickedBox = null;
   let undoStack = [];
+  let colourUndoArmed = true;
   let saveTimer = null;
   let ctxTimer = null;
   let saveSeq = 0;
@@ -393,14 +483,99 @@
     pill.className = tone ? `save-pill ${tone}` : "save-pill";
   }
 
+  function updateRootBadge(rootDir) {
+    if (typeof rootDir === "string" && rootDir) {
+      currentRootDir = rootDir;
+      const badge = document.getElementById("rootBadge");
+      const parts = rootDir.split(/[\\/]+/).filter(Boolean);
+      badge.textContent = parts.length ? parts[parts.length - 1] : rootDir;
+      badge.title = `Workspace: ${rootDir}`;
+      badge.hidden = false;
+      const er = document.getElementById("emptyRoot");
+      if (er) er.textContent = `Workspace: ${rootDir}`;
+    }
+  }
+
+  function showNotice(text, tone = "", actions = []) {
+    const bar = document.getElementById("noticeBar");
+    const txt = document.getElementById("noticeText");
+    const box = document.getElementById("noticeActions");
+    txt.textContent = text || "";
+    box.innerHTML = "";
+    for (const act of actions) {
+      if (!act || !act.label) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = act.label;
+      b.addEventListener("click", () => act.onClick(b));
+      box.appendChild(b);
+    }
+    bar.className = tone ? `notice-bar ${tone}` : "notice-bar";
+    bar.hidden = !text;
+  }
+
+  function hideNotice() {
+    document.getElementById("noticeBar").hidden = true;
+  }
+
+  function updateUndoBtn() {
+    const btn = document.getElementById("undoBtn");
+    btn.disabled = !posterEl || undoStack.length === 0;
+    btn.textContent = undoStack.length ? `Undo (${undoStack.length})` : "Undo";
+  }
+
+  function pushUndo() {
+    const s = snapshot();
+    if (s) {
+      undoStack.push(s);
+      updateUndoBtn();
+    }
+  }
+
+  async function sendAgentMessage(text, okNotice) {
+    const baseParams = {
+      role: "user",
+      content: [{ type: "text", text }],
+    };
+    const metaNew = { _meta: { "com.google.antigravity/message": { target: "new" } } };
+    const attempts = hostCapabilities && hostCapabilities.message === undefined
+      ? [{ ...baseParams, ...metaNew }, baseParams]
+      : [baseParams, { ...baseParams, ...metaNew }];
+
+    for (const params of attempts) {
+      try {
+        const res = await rpcRequest("ui/message", params);
+        if (res && !res.isError) {
+          const usedNew = Boolean(params._meta);
+          showNotice(usedNew ? `${okNotice} (opened a new agent chat)` : okNotice, "ok");
+          return true;
+        }
+      } catch {
+        // Try next routing form.
+      }
+    }
+    showNotice("Could not open agent chat automatically — copy this prompt into chat:", "warn", [
+      {
+        label: "Copy prompt",
+        onClick: (b) => {
+          navigator.clipboard?.writeText(text).then(() => {
+            b.textContent = "Copied";
+          }).catch(() => {});
+        },
+      },
+    ]);
+    return false;
+  }
+
   function setControlsEnabled(on) {
     for (const id of [
       "sizeSelect", "presetSelect", "exportBtn", "editBtn", "swapBtn",
       "autoBtn", "balanceBtn", "fitTypeBtn", "smallerBtn", "largerBtn",
-      "colourPicker", "mockBtn", "undoBtn", "zoomOutBtn", "fitZoomBtn", "zoomInBtn",
+      "colourPicker", "mockBtn", "zoomOutBtn", "fitZoomBtn", "zoomInBtn",
     ]) {
       document.getElementById(id).disabled = !on;
     }
+    updateUndoBtn();
   }
 
   function transformPosterCss(rawCss) {
@@ -1025,14 +1200,16 @@
   function applyZoom() {
     if (!posterEl || !stageEl) return;
     const area = document.getElementById("canvasArea");
-    const availW = Math.max(240, area.clientWidth - 36);
+    const availW = Math.max(240, area.clientWidth - 32);
+    const availH = Math.max(240, area.clientHeight - 32);
     const pw = posterEl.offsetWidth || 2245;
     const ph = posterEl.offsetHeight || 3179;
-    const scale = zoomMode === "fit" ? Math.min(1, availW / pw) : manualZoom;
+    const scale = zoomMode === "fit" ? Math.min(1, availW / pw, availH / ph) : manualZoom;
     const frame = document.getElementById("posterFrame");
     stageEl.style.transform = `scale(${scale})`;
     frame.style.width = `${Math.round(pw * scale)}px`;
     frame.style.height = `${Math.round(ph * scale)}px`;
+    document.getElementById("fitZoomBtn").textContent = `Fit (${Math.round(scale * 100)}%)`;
     posterAPI.placeGrips();
   }
 
@@ -1083,6 +1260,41 @@
     saveTimer = setTimeout(() => saveNow(), 350);
     clearTimeout(ctxTimer);
     ctxTimer = setTimeout(() => syncModelContext(), 600);
+  }
+
+  function setSwapMode(on) {
+    if (!hostBody) return;
+    const next = Boolean(on);
+    if (next && hostBody.classList.contains("editing")) setEditMode(false);
+    hostBody.classList.toggle("swapping", next);
+    document.getElementById("swapBtn").setAttribute("aria-pressed", String(next));
+    pickedBox?.classList.remove("picked");
+    pickedBox = null;
+    if (next) showNotice("Swap mode ON — click two boxes to swap their positions.");
+    else hideNotice();
+  }
+
+  function setEditMode(on, focusTarget = null) {
+    if (!hostBody || !posterEl) return;
+    const next = Boolean(on);
+    if (next && hostBody.classList.contains("swapping")) setSwapMode(false);
+    hostBody.classList.toggle("editing", next);
+    document.getElementById("editBtn").setAttribute("aria-pressed", String(next));
+    posterEl.querySelectorAll(EDITABLE).forEach((el) =>
+      next ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable")
+    );
+    posterAPI.placeGrips();
+    if (next) {
+      const el = focusTarget || posterEl.querySelector("h1");
+      if (el) el.focus({ preventScroll: true });
+      showNotice("Edit mode ON — click any outlined text to type, or drag blue dividers.", "ok");
+    } else {
+      posterAPI.autoLayout({ reorder: false, noHistory: true });
+      applyZoom();
+      updateAuditPanel();
+      scheduleSave();
+      showNotice("Edit mode OFF — layout rebalanced and saved.", "ok");
+    }
   }
 
   function updateAuditPanel() {
@@ -1172,10 +1384,12 @@
       });
       if (res?.isError || !res?.structuredContent) {
         setSaveState("Load error", "warn");
+        showNotice(res?.content?.[0]?.text || `Could not load ${path}.`, "warn");
         return;
       }
       const data = res.structuredContent;
       currentPath = data.path;
+      if (data.rootDir) updateRootBadge(data.rootDir);
       document.getElementById("emptyState").hidden = true;
       document.getElementById("posterFrame").hidden = false;
       document.getElementById("askExportBtn").hidden = true;
@@ -1189,10 +1403,13 @@
         transformPosterCss(data.styleCss) +
         `\n.ap-stage{position:relative;display:inline-block;transform-origin:top left}` +
         `\n.ap-host-body{margin:0!important;padding:0!important;background:transparent!important;position:relative;display:block;font-size:16px;line-height:normal}` +
-        `\n.ap-host-body .poster{transform:none!important;margin:0!important;box-shadow:0 8px 28px rgba(15,23,42,.22)}` +
+        `\n.ap-host-body .poster{transform:none!important;margin:0!important}` +
+        `\n.ap-host-body.editing [contenteditable]{outline:4px dashed #f59e0b!important;outline-offset:4px;border-radius:4px;cursor:text}` +
+        `\n.ap-host-body.editing [contenteditable]:focus{outline:5px solid #2563eb!important;background:rgba(37,99,235,.06)}` +
+        `\n.ap-host-body.swapping .box{cursor:pointer!important;outline:4px dashed rgba(37,99,235,.65);outline-offset:-4px}` +
         `\n.grip{position:absolute;z-index:15;background:rgba(37,99,235,0)}` +
-        `\n.ap-host-body.editing .grip{background:rgba(37,99,235,.4)}` +
-        `\n.ap-host-body.editing .grip:hover{background:rgba(37,99,235,.75)}` +
+        `\n.ap-host-body.editing .grip{background:rgba(37,99,235,.45)}` +
+        `\n.ap-host-body.editing .grip:hover{background:rgba(37,99,235,.8)}` +
         `\n.grip.v{width:14px;margin-left:-7px;cursor:col-resize}` +
         `\n.grip.h{height:14px;margin-top:-7px;cursor:row-resize}`;
       shadowRoot.appendChild(baseStyle);
@@ -1232,7 +1449,6 @@
         });
       });
 
-      // Wire interactive editing and box swapping inside Shadow DOM.
       posterEl.addEventListener("input", () => {
         updateAuditPanel();
         scheduleSave();
@@ -1246,9 +1462,13 @@
           const range = document.createRange();
           range.selectNodeContents(n);
           range.collapse(false);
-          const sel = getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
+          const sel = shadowRoot && typeof shadowRoot.getSelection === "function"
+            ? shadowRoot.getSelection()
+            : getSelection();
+          if (sel) {
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
         };
         if ((e.code === "Enter" || e.code === "NumpadEnter") && !e.shiftKey) {
           e.preventDefault();
@@ -1274,25 +1494,42 @@
         }
       });
       posterEl.addEventListener("click", (e) => {
-        if (!hostBody.classList.contains("swapping")) return;
-        const box = e.target.closest(".box");
-        if (!box) return;
-        e.preventDefault();
-        if (!pickedBox) {
-          pickedBox = box;
-          box.classList.add("picked");
+        if (hostBody.classList.contains("swapping")) {
+          const box = e.target.closest(".box");
+          if (!box) return;
+          e.preventDefault();
+          if (!pickedBox) {
+            pickedBox = box;
+            box.classList.add("picked");
+            const boxTitle = box.querySelector(":scope>h2")?.textContent.trim() || "box";
+            showNotice(`Selected "${boxTitle}" — click a second box to swap.`);
+            return;
+          }
+          if (pickedBox !== box) {
+            pushUndo();
+            posterAPI.swapBoxes(pickedBox, box);
+          }
+          pickedBox.classList.remove("picked");
+          pickedBox = null;
+          posterAPI.autoLayout({ reorder: false, noHistory: true });
+          applyZoom();
+          updateAuditPanel();
+          scheduleSave();
+          showNotice("Swapped boxes and rebalanced layout.", "ok");
           return;
         }
-        if (pickedBox !== box) posterAPI.swapBoxes(pickedBox, box);
-        pickedBox.classList.remove("picked");
-        pickedBox = null;
-        posterAPI.autoLayout({ reorder: false });
-        updateAuditPanel();
-        scheduleSave();
+        if (!hostBody.classList.contains("editing")) {
+          const target = e.target.closest(EDITABLE);
+          if (target) {
+            e.preventDefault();
+            setEditMode(true, target);
+          }
+        }
       }, true);
 
       undoStack = [];
       pickedBox = null;
+      colourUndoArmed = true;
       document.getElementById("editBtn").setAttribute("aria-pressed", "false");
       document.getElementById("swapBtn").setAttribute("aria-pressed", "false");
       document.getElementById("mockBtn").setAttribute("aria-pressed", "false");
@@ -1310,6 +1547,23 @@
     } catch {
       setSaveState("Load failed", "warn");
     }
+  }
+
+  function showEmptyState(text) {
+    posterEl = null;
+    hostBody = null;
+    stageEl = null;
+    currentPath = null;
+    undoStack = [];
+    setControlsEnabled(false);
+    document.getElementById("posterFrame").hidden = true;
+    document.getElementById("emptyState").hidden = false;
+    document.getElementById("emptyText").textContent = text;
+    document.getElementById("auditBadge").className = "badge";
+    document.getElementById("auditBadge").textContent = "Idle";
+    document.getElementById("auditMsg").textContent = "Open or create a poster to inspect layout and evidence traceability.";
+    document.getElementById("provBar").hidden = true;
+    setSaveState("Ready");
   }
 
   function populateFileSelect(list, activePath) {
@@ -1336,17 +1590,52 @@
   async function refreshPosterListAndMaybeLoad() {
     try {
       const res = await rpcRequest("tools/call", { name: "studio_list_posters", arguments: {} });
-      const list = res?.structuredContent?.candidates || [];
+      const sc = res?.structuredContent;
+      if (sc?.rootDir) updateRootBadge(sc.rootDir);
+      const list = sc?.candidates || [];
       populateFileSelect(list, list[0]?.path || null);
       if (list.length) {
         await loadPoster(list[0].path);
       } else {
-        document.getElementById("emptyText").textContent =
-          "No poster HTML files found in this workspace yet. Create a fresh template or ask the agent to build one from your paper.";
+        showEmptyState("No poster HTML files found in this workspace yet. Open a folder, create a fresh template, or ask the agent to build one from your paper.");
       }
     } catch {
-      document.getElementById("emptyText").textContent =
-        "Ready. Create a new poster.html or ask the agent to build a poster from your paper.";
+      showEmptyState("Ready. Open a folder, create a new poster.html, or ask the agent to build a poster from your paper.");
+    }
+  }
+
+  async function openPathFromBar(rawPath) {
+    const trimmed = String(rawPath || "").trim();
+    if (!trimmed) {
+      showNotice("Enter a folder or poster .html path to open.", "warn");
+      return;
+    }
+    setSaveState("Opening…");
+    try {
+      const res = await rpcRequest("tools/call", {
+        name: "studio_open_path",
+        arguments: { path: trimmed },
+      });
+      if (res?.isError || !res?.structuredContent) {
+        setSaveState(currentPath ? "Saved" : "Ready", currentPath ? "ok" : "");
+        showNotice(res?.content?.[0]?.text || `Could not open ${trimmed}.`, "warn");
+        return;
+      }
+      const sc = res.structuredContent;
+      document.getElementById("openBar").hidden = true;
+      if (sc.rootDir) updateRootBadge(sc.rootDir);
+      const list = sc.candidates || [];
+      populateFileSelect(list, sc.activePath || null);
+      if (sc.activePath) {
+        await loadPoster(sc.activePath);
+        showNotice(`Opened ${sc.activePath} in ${sc.rootDir}`, "ok");
+      } else {
+        showEmptyState(`No poster HTML files found in ${sc.rootDir} yet. Click "New poster.html" to create one here.`);
+        showNotice(`Switched workspace folder to ${sc.rootDir}`, "ok");
+      }
+    } catch {
+      setSaveState(currentPath ? "Saved" : "Ready", currentPath ? "ok" : "");
+      showNotice(`Failed to open ${trimmed}.`, "warn");
     }
   }
 
@@ -1358,17 +1647,21 @@
       while (existing.has(`poster-${n}.html`)) n++;
       target = `poster-${n}.html`;
     }
+    setSaveState("Creating…");
     const res = await rpcRequest("tools/call", {
       name: "studio_init_poster",
       arguments: { path: target },
     });
     if (res?.isError || !res?.structuredContent?.path) {
       setSaveState("Init failed", "warn");
+      showNotice(res?.content?.[0]?.text || "Could not create poster file.", "warn");
       return;
     }
     const createdPath = res.structuredContent.path;
+    if (res.structuredContent.rootDir) updateRootBadge(res.structuredContent.rootDir);
     populateFileSelect([...candidates, { path: createdPath }], createdPath);
     await loadPoster(createdPath);
+    showNotice(`Created ${createdPath} — click any text to edit, or ask the agent to draft from your paper.`, "ok");
   }
 
   const presetSel = document.getElementById("presetSelect");
@@ -1379,117 +1672,180 @@
     const name = presetSel.value;
     presetSel.value = "";
     if (!name || !posterEl) return;
-    posterAPI.applyPreset(name);
+    const r = posterAPI.applyPreset(name);
+    updateUndoBtn();
     applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(
+      r ? `Applied "${r.label}" preset (empty space ${r.emptyAfter}%, scale ${r.fontScale}×).` : `Applied "${name}" preset.`,
+      "ok"
+    );
   });
 
   document.getElementById("fileSelect").addEventListener("change", (e) => {
     if (e.target.value) loadPoster(e.target.value);
   });
+  document.getElementById("openBtn").addEventListener("click", () => {
+    const bar = document.getElementById("openBar");
+    const input = document.getElementById("openPathInput");
+    bar.hidden = !bar.hidden;
+    if (!bar.hidden) {
+      input.value = currentRootDir || "";
+      input.focus();
+      input.select();
+    }
+  });
+  document.getElementById("emptyOpenBtn").addEventListener("click", () => {
+    const bar = document.getElementById("openBar");
+    const input = document.getElementById("openPathInput");
+    bar.hidden = false;
+    input.value = currentRootDir || "";
+    input.focus();
+    input.select();
+  });
+  document.getElementById("openCancelBtn").addEventListener("click", () => {
+    document.getElementById("openBar").hidden = true;
+  });
+  document.getElementById("openGoBtn").addEventListener("click", () => {
+    openPathFromBar(document.getElementById("openPathInput").value);
+  });
+  document.getElementById("openPathInput").addEventListener("keydown", (e) => {
+    if (e.code === "Enter" || e.code === "NumpadEnter") {
+      e.preventDefault();
+      openPathFromBar(e.currentTarget.value);
+    } else if (e.code === "Escape") {
+      document.getElementById("openBar").hidden = true;
+    }
+  });
+  document.getElementById("noticeCloseBtn").addEventListener("click", hideNotice);
+
   document.getElementById("newBtn").addEventListener("click", createNewPoster);
   document.getElementById("emptyNewBtn").addEventListener("click", createNewPoster);
   document.getElementById("emptyAskBtn").addEventListener("click", () => {
-    rpcRequest("ui/message", {
-      role: "user",
-      content: [{ type: "text", text: "Help me build a print-ready academic poster from my paper using make-poster." }],
-    }).catch(() => {});
+    sendAgentMessage(
+      "Help me build a print-ready academic poster from my paper using make-poster.",
+      "Sent poster request to the agent."
+    );
   });
 
   document.getElementById("sizeSelect").addEventListener("change", (e) => {
     if (!hostBody) return;
-    const s = snapshot();
-    if (s) undoStack.push(s);
+    pushUndo();
     hostBody.dataset.size = e.target.value;
     applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(`Board size set to ${e.target.value}.`, "ok");
   });
 
-  document.getElementById("editBtn").addEventListener("click", (e) => {
+  document.getElementById("editBtn").addEventListener("click", () => {
     if (!hostBody || !posterEl) return;
-    const on = hostBody.classList.toggle("editing");
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-    posterEl.querySelectorAll(EDITABLE).forEach((el) =>
-      on ? el.setAttribute("contenteditable", "true") : el.removeAttribute("contenteditable")
-    );
-    posterAPI.placeGrips();
-    if (!on) {
-      posterAPI.autoLayout({ reorder: false });
-      updateAuditPanel();
-      scheduleSave();
-    }
+    setEditMode(!hostBody.classList.contains("editing"));
   });
 
-  document.getElementById("swapBtn").addEventListener("click", (e) => {
+  document.getElementById("swapBtn").addEventListener("click", () => {
     if (!hostBody) return;
-    const on = hostBody.classList.toggle("swapping");
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-    pickedBox?.classList.remove("picked");
-    pickedBox = null;
+    setSwapMode(!hostBody.classList.contains("swapping"));
   });
 
   document.getElementById("autoBtn").addEventListener("click", () => {
     if (!posterEl) return;
-    posterAPI.autoLayout();
+    const r = posterAPI.autoLayout();
+    updateUndoBtn();
     applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(
+      r.swaps.length
+        ? `Auto layout: empty space ${r.emptyBefore}% → ${r.emptyAfter}%, scale ${r.fontScale}×, swapped ${r.swaps.length} pair(s).`
+        : `Auto layout: empty space ${r.emptyBefore}% → ${r.emptyAfter}%, type scale ${r.fontScale}×.`,
+      r.fits ? "ok" : "warn"
+    );
   });
 
   document.getElementById("balanceBtn").addEventListener("click", () => {
     if (!posterEl) return;
-    const s = snapshot();
-    if (s) undoStack.push(s);
-    posterAPI.suggestRows({ apply: true });
+    pushUndo();
+    const r = posterAPI.suggestRows({ apply: true });
+    applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(
+      r.fits
+        ? `Row heights balanced (${r.sparePct}% spare height).`
+        : `Content overflows by ${-r.spare}px — try Fit type or shorten text.`,
+      r.fits ? "ok" : "warn"
+    );
   });
 
   document.getElementById("fitTypeBtn").addEventListener("click", () => {
     if (!posterEl) return;
-    const s = snapshot();
-    if (s) undoStack.push(s);
-    posterAPI.fitType();
+    pushUndo();
+    const r = posterAPI.fitType();
+    applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(
+      r.fits ? `Fitted type scale to ${r.fontScale}× and balanced rows.` : "Could not scale type up without overflowing.",
+      r.fits ? "ok" : "warn"
+    );
   });
 
   document.getElementById("smallerBtn").addEventListener("click", () => {
     if (!posterEl) return;
-    const k = posterAPI.getLayout().fontScale;
-    posterAPI.setFontScale(+(Math.max(0.7, k - 0.05)).toFixed(2));
+    pushUndo();
+    const k = +(Math.max(0.7, posterAPI.getLayout().fontScale - 0.05)).toFixed(2);
+    posterAPI.setFontScale(k);
+    applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(`Type scale: ${k}×`);
   });
 
   document.getElementById("largerBtn").addEventListener("click", () => {
     if (!posterEl) return;
-    const k = posterAPI.getLayout().fontScale;
-    posterAPI.setFontScale(+(k + 0.05).toFixed(2));
+    pushUndo();
+    const k = +(posterAPI.getLayout().fontScale + 0.05).toFixed(2);
+    posterAPI.setFontScale(k);
+    applyZoom();
     updateAuditPanel();
     scheduleSave();
+    showNotice(`Type scale: ${k}×`);
   });
 
-  document.getElementById("colourPicker").addEventListener("input", (e) => {
+  const colourInput = document.getElementById("colourPicker");
+  colourInput.addEventListener("pointerdown", () => { colourUndoArmed = true; });
+  colourInput.addEventListener("change", () => { colourUndoArmed = true; });
+  colourInput.addEventListener("input", (e) => {
     if (!posterEl) return;
+    if (colourUndoArmed) {
+      pushUndo();
+      colourUndoArmed = false;
+    }
     posterAPI.setPalette(e.target.value);
     updateAuditPanel();
     scheduleSave();
+    showNotice(`Brand colour set to ${e.target.value}.`);
   });
 
   document.getElementById("mockBtn").addEventListener("click", (e) => {
     if (!hostBody) return;
     const on = hostBody.classList.toggle("mock");
     e.currentTarget.setAttribute("aria-pressed", String(on));
+    showNotice(on ? "Mock wireframe ON — showing planned box budgets." : "Mock wireframe OFF.");
   });
 
   document.getElementById("undoBtn").addEventListener("click", () => {
-    if (posterAPI.undo()) {
+    const ok = posterAPI.undo();
+    updateUndoBtn();
+    if (ok) {
       applyZoom();
       updateAuditPanel();
       scheduleSave();
+      showNotice("Undid last change.", "ok");
+    } else {
+      showNotice("Nothing to undo.");
     }
   });
 
@@ -1514,6 +1870,9 @@
 
   document.getElementById("exportBtn").addEventListener("click", async () => {
     if (!currentPath) return;
+    const btn = document.getElementById("exportBtn");
+    btn.disabled = true;
+    btn.textContent = "Exporting…";
     clearTimeout(saveTimer);
     await saveNow();
     const badge = document.getElementById("auditBadge");
@@ -1523,6 +1882,7 @@
     badge.textContent = "EXPORTING";
     msg.textContent = `Rendering ${currentPath} to PDF…`;
     askBtn.hidden = true;
+    showNotice(`Rendering ${currentPath} to PDF and preview PNG…`);
     try {
       const res = await rpcRequest("tools/call", {
         name: "studio_export_pdf",
@@ -1533,34 +1893,59 @@
         badge.className = "badge ok";
         badge.textContent = "EXPORTED";
         msg.textContent = res.content?.[0]?.text || `Exported PDF for ${currentPath}.`;
+        const actions = [];
+        const previewTarget = sc.pngPath || sc.pdfPath;
+        if (previewTarget) {
+          const fileUri = /^[A-Za-z]:/.test(previewTarget)
+            ? `file:///${previewTarget.replace(/\\/g, "/")}`
+            : `file://${previewTarget}`;
+          actions.push({
+            label: "Open preview",
+            onClick: () => {
+              rpcRequest("com.google.antigravity/toggle-aux-pane", {
+                tabType: "fileView",
+                uri: fileUri,
+              }).catch(() => {
+                showNotice(`Preview saved at: ${previewTarget}`, "ok");
+              });
+            },
+          });
+        }
+        showNotice(`Exported PDF: ${sc.pdfPath || currentPath}`, "ok", actions);
       } else if (sc?.sandboxBlocked) {
         badge.className = "badge warn";
         badge.textContent = "SANDBOX";
         msg.textContent = "Browser launch blocked in MCP sandbox; ask the agent to export the PDF.";
         askBtn.hidden = false;
+        showNotice("PDF browser blocked inside MCP sandbox — click Ask agent to export PDF.", "warn", [
+          {
+            label: "Ask agent to export PDF",
+            onClick: () => document.getElementById("askExportBtn").click(),
+          },
+        ]);
       } else {
         badge.className = "badge bad";
         badge.textContent = "CHECK";
         msg.textContent = res?.content?.[0]?.text || "Export reported poster check issues.";
+        showNotice(msg.textContent, "warn");
       }
     } catch {
       badge.className = "badge warn";
       badge.textContent = "ERROR";
       msg.textContent = "Export request failed.";
+      showNotice("Export request failed.", "warn");
+    } finally {
+      btn.textContent = "Export PDF";
+      btn.disabled = !currentPath;
     }
   });
 
   document.getElementById("askExportBtn").addEventListener("click", () => {
     if (!currentPath) return;
-    rpcRequest("ui/message", {
-      role: "user",
-      content: [
-        {
-          type: "text",
-          text: `Run render.mjs on ${currentPath} with --keep-layout (outside the sandbox if needed) to export the final PDF and preview PNG.`,
-        },
-      ],
-    }).catch(() => {});
+    sendAgentMessage(
+      `Run render.mjs on ${currentPath} with --keep-layout (outside the sandbox if needed) to export the final PDF and preview PNG.`,
+      "Sent PDF export request to the agent."
+    );
   });
 
   document.getElementById("verifyNumsBtn").addEventListener("click", () => {
@@ -1569,15 +1954,10 @@
     const list = r.changedNumbers
       .map((c) => `"${c.was || "(none)"}" -> "${c.now}"${c.src ? ` (source: ${c.src})` : ""} in "${c.text}"`)
       .join("; ");
-    rpcRequest("ui/message", {
-      role: "user",
-      content: [
-        {
-          type: "text",
-          text: `I edited numbers in ${currentPath}: ${list}. Please check each against the paper and fact sheet, update data-nums/data-src if verified, or warn me if any figure is unsupported.`,
-        },
-      ],
-    }).catch(() => {});
+    sendAgentMessage(
+      `I edited numbers in ${currentPath}: ${list}. Please check each against the paper and fact sheet, update data-nums/data-src if verified, or warn me if any figure is unsupported.`,
+      "Sent edited numbers to the agent for verification."
+    );
   });
 
   window.addEventListener("resize", () => applyZoom());
@@ -1610,14 +1990,14 @@
       receivedToolResult = true;
       const sc = msg.params?.structuredContent;
       if (sc) {
+        if (sc.rootDir) updateRootBadge(sc.rootDir);
         populateFileSelect(sc.candidates || [], sc.path || null);
         if (sc.path) {
           loadPoster(sc.path);
         } else if (Array.isArray(sc.candidates) && sc.candidates.length) {
           loadPoster(sc.candidates[0].path);
         } else {
-          document.getElementById("emptyText").textContent =
-            "No poster HTML files found in this workspace yet. Create a fresh template or ask the agent to build one from your paper.";
+          showEmptyState("No poster HTML files found in this workspace yet. Open a folder, create a fresh template, or ask the agent to build one from your paper.");
         }
       }
       return;
@@ -1628,10 +2008,11 @@
     try {
       const res = await rpcRequest("ui/initialize", {
         protocolVersion: PROTOCOL_VERSION,
-        appInfo: { name: "academic-poster-studio", version: "1.1.0" },
+        appInfo: { name: "academic-poster-studio", version: "1.1.1" },
         appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
       });
       initialized = true;
+      hostCapabilities = res?.hostCapabilities || {};
       if (res?.hostContext) applyTheme(res.hostContext);
       rpcNotify("ui/notifications/initialized", {});
       setTimeout(() => {

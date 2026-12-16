@@ -30,6 +30,7 @@
     --warn: #fbbf24;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body {
     margin: 0;
     padding: 0;
@@ -340,6 +341,7 @@
   let nextRpcId = 1;
   const pending = new Map();
   let hostContext = {};
+  let hostCapabilities = {};
   let initialized = false;
   let currentDrafts = [];
   const previewCache = new Map();
@@ -409,26 +411,50 @@
   const resizeObserver = new ResizeObserver(() => reportSize());
   resizeObserver.observe(document.body);
 
-  function setStatus(text) {
-    document.getElementById("status").textContent = text || "";
+  function setStatus(text, copyPrompt = null) {
+    const el = document.getElementById("status");
+    el.textContent = text || "";
+    if (copyPrompt) {
+      el.appendChild(document.createTextNode(" "));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Copy prompt";
+      btn.style.marginLeft = "6px";
+      btn.style.padding = "2px 8px";
+      btn.style.fontSize = "11px";
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(copyPrompt).then(() => {
+          btn.textContent = "Copied";
+        }).catch(() => {});
+      });
+      el.appendChild(btn);
+    }
     reportSize();
   }
 
   async function sendUserMessage(text, busyStatus, doneStatus) {
     setStatus(busyStatus);
-    try {
-      const res = await rpcRequest("ui/message", {
-        role: "user",
-        content: [{ type: "text", text }],
-      });
-      if (res && res.isError) {
-        setStatus("The host declined sending the message. You can reply in chat directly.");
-      } else {
-        setStatus(doneStatus);
+    const baseParams = {
+      role: "user",
+      content: [{ type: "text", text }],
+    };
+    const metaNew = { _meta: { "com.google.antigravity/message": { target: "new" } } };
+    const attempts = hostCapabilities && hostCapabilities.message === undefined
+      ? [{ ...baseParams, ...metaNew }, baseParams]
+      : [baseParams, { ...baseParams, ...metaNew }];
+
+    for (const params of attempts) {
+      try {
+        const res = await rpcRequest("ui/message", params);
+        if (res && !res.isError) {
+          setStatus(doneStatus);
+          return;
+        }
+      } catch {
+        // Try next routing form.
       }
-    } catch {
-      setStatus("Could not reach chat host. Reply directly in chat with your choice.");
     }
+    setStatus("Could not deliver directly to chat — reply in chat or copy:", text);
   }
 
   function pickDraft(draft) {
@@ -682,10 +708,11 @@
     try {
       const res = await rpcRequest("ui/initialize", {
         protocolVersion: PROTOCOL_VERSION,
-        appInfo: { name: "academic-poster-drafts", version: "1.1.0" },
+        appInfo: { name: "academic-poster-drafts", version: "1.1.1" },
         appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
       });
       initialized = true;
+      hostCapabilities = res?.hostCapabilities || {};
       if (res?.hostContext) applyTheme(res.hostContext);
       rpcNotify("ui/notifications/initialized", {});
       reportSize();

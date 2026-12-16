@@ -17,7 +17,7 @@ import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 
 import { fileURLToPath } from "node:url";
 
 const SERVER_NAME = "academic-poster-studio";
-const SERVER_VERSION = "1.1.0";
+const SERVER_VERSION = "1.1.1";
 const RESOURCE_MIME_TYPE = "text/html;profile=mcp-app";
 const MAX_READ_BYTES = 8 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
@@ -27,13 +27,15 @@ const PLUGIN_ROOT = resolve(SCRIPT_DIR, "..");
 const UI_DIR = join(PLUGIN_ROOT, "ui");
 const RENDER_SCRIPT = join(PLUGIN_ROOT, "skills", "make-poster", "scripts", "render.mjs");
 const TEMPLATE_HTML = join(PLUGIN_ROOT, "skills", "make-poster", "assets", "template.html");
-const WORKSPACE_ROOT = resolve(process.cwd());
+
+let activeRootDir = resolve(process.cwd());
+let clientSupportsUi = false;
+const allowedPreviewDirs = new Set([activeRootDir]);
 
 const DRAFTS_URI = "ui://academic-poster/drafts.html";
 const STUDIO_URI = "ui://academic-poster/studio.html";
 
-let clientSupportsUi = false;
-const allowedPreviewDirs = new Set([WORKSPACE_ROOT]);
+const SENSITIVE_PATH_PARTS = new Set([".ssh", ".gnupg", ".aws", ".git", ".kube"]);
 
 const MIME_BY_EXT = new Map([
   [".png", "image/png"],
@@ -44,35 +46,82 @@ const MIME_BY_EXT = new Map([
   [".svg", "image/svg+xml"],
 ]);
 
+function inferHomePrefix() {
+  for (const candidate of [PLUGIN_ROOT, activeRootDir]) {
+    const m = /^(\/Users\/[^/]+|\/home\/[^/]+|[A-Za-z]:\\Users\\[^\\]+)/.exec(candidate);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function expandHomeShortcut(rawPath) {
+  const s = String(rawPath ?? "").trim();
+  if (s === "~" || s.startsWith("~/") || s.startsWith("~\\")) {
+    const home = inferHomePrefix();
+    if (home) {
+      return s.length <= 2 ? home : join(home, s.slice(2));
+    }
+  }
+  return s;
+}
+
+function hasSensitivePart(targetPath) {
+  const parts = String(targetPath ?? "").split(/[\\/]+/);
+  return parts.some((p) => SENSITIVE_PATH_PARTS.has(p));
+}
+
 function isInside(parentDir, targetPath) {
   const rel = relative(parentDir, targetPath);
   return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
 }
 
 function resolveWorkspacePath(rawPath) {
-  if (typeof rawPath !== "string" || !rawPath.trim()) {
+  if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
     throw new Error("A file path is required.");
   }
-  const resolved = resolve(WORKSPACE_ROOT, rawPath.trim());
-  if (!isInside(WORKSPACE_ROOT, resolved)) {
-    throw new Error(`Path must stay inside the workspace (${WORKSPACE_ROOT}): ${rawPath}`);
+  const expanded = expandHomeShortcut(rawPath);
+  const resolved = resolve(activeRootDir, expanded);
+  if (hasSensitivePart(resolved) || !isInside(activeRootDir, resolved)) {
+    throw new Error(`Path must stay inside the workspace (${activeRootDir}): ${rawPath}`);
   }
   return resolved;
 }
 
+function resolvePosterOrDirPath(rawPath) {
+  if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
+    throw new Error("A file or folder path is required.");
+  }
+  const expanded = expandHomeShortcut(rawPath);
+  const resolved = resolve(activeRootDir, expanded);
+  if (hasSensitivePart(resolved)) {
+    throw new Error(`Refusing protected directory in path: ${rawPath}`);
+  }
+  if (!existsSync(resolved)) {
+    throw new Error(`Path not found: ${rawPath}`);
+  }
+  const st = statSync(resolved);
+  if (st.isDirectory()) {
+    return { abs: resolved, isDir: true };
+  }
+  if (st.isFile() && (/\.html?$/i.test(resolved) || isInside(activeRootDir, resolved))) {
+    return { abs: resolved, isDir: false };
+  }
+  throw new Error(`Path must be an existing folder or poster .html file: ${rawPath}`);
+}
+
 function resolvePreviewImagePath(rawPath) {
-  if (typeof rawPath !== "string" || !rawPath.trim()) {
+  if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
     throw new Error("An image path is required.");
   }
-  const resolved = resolve(WORKSPACE_ROOT, rawPath.trim());
+  const resolved = resolve(activeRootDir, rawPath.trim());
   for (const allowed of allowedPreviewDirs) {
-    if (isInside(allowed, resolved)) return resolved;
+    if (!hasSensitivePart(resolved) && isInside(allowed, resolved)) return resolved;
   }
   throw new Error(`Preview image path is outside allowed workspace directories: ${rawPath}`);
 }
 
 function toRelPath(absPath) {
-  const rel = relative(WORKSPACE_ROOT, absPath).split("\\").join("/");
+  const rel = relative(activeRootDir, absPath).split("\\").join("/");
   return rel || basename(absPath);
 }
 
@@ -230,10 +279,22 @@ function isPosterHtml(absPath) {
 
 function scanPosterCandidates(rootDir, maxDepth = 3) {
   const results = [];
-  const skipDirs = new Set([".git", "node_modules", ".next", "dist", "build", ".venv", "__pycache__"]);
+  const home = inferHomePrefix();
+  const effectiveDepth = home && resolve(rootDir) === resolve(home) ? 1 : maxDepth;
+  const skipDirs = new Set([
+    ".git",
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    ".venv",
+    "__pycache__",
+    "Library",
+    "Applications",
+  ]);
 
   function walk(dir, depth) {
-    if (depth > maxDepth) return;
+    if (depth > effectiveDepth) return;
     let entries;
     try {
       entries = readdirSync(dir, { withFileTypes: true });
@@ -241,7 +302,7 @@ function scanPosterCandidates(rootDir, maxDepth = 3) {
       return;
     }
     for (const entry of entries) {
-      if (entry.name.startsWith(".") && entry.name !== ".agents") continue;
+      if (entry.name.startsWith(".")) continue;
       const full = join(dir, entry.name);
       if (entry.isDirectory()) {
         if (!skipDirs.has(entry.name)) walk(full, depth + 1);
@@ -280,7 +341,7 @@ function collectPosterImages(posterHtml, posterDir) {
     if (!rawSrc || rawSrc.startsWith("data:") || /^[a-z]+:/i.test(rawSrc) || seen.has(rawSrc)) continue;
     seen.add(rawSrc);
     const resolved = resolve(posterDir, rawSrc);
-    if (!isInside(WORKSPACE_ROOT, resolved) && !isInside(posterDir, resolved)) continue;
+    if (!isInside(activeRootDir, resolved) && !isInside(posterDir, resolved)) continue;
     if (!existsSync(resolved)) continue;
     try {
       const st = statSync(resolved);
@@ -342,7 +403,8 @@ function handleShowPosterDrafts(args) {
     throw new Error("Provide at least one draft HTML file path in `files`.");
   }
   const drafts = rawFiles.map((f) => {
-    const abs = resolveWorkspacePath(f);
+    const expanded = expandHomeShortcut(f);
+    const abs = isAbsolute(expanded) ? resolvePosterOrDirPath(f).abs : resolveWorkspacePath(f);
     if (!existsSync(abs)) {
       throw new Error(`Draft file not found: ${f}`);
     }
@@ -385,19 +447,35 @@ function handleShowPosterDrafts(args) {
 }
 
 function handleOpenPosterStudio(args) {
-  const candidates = scanPosterCandidates(WORKSPACE_ROOT);
   let targetPath = null;
   let targetInfo = null;
 
   if (typeof args?.path === "string" && args.path.trim()) {
-    const abs = resolveWorkspacePath(args.path);
-    if (!existsSync(abs)) {
-      throw new Error(`Poster file not found: ${args.path}`);
+    const expanded = expandHomeShortcut(args.path);
+    if (isAbsolute(expanded)) {
+      const target = resolvePosterOrDirPath(args.path);
+      if (target.isDir) {
+        activeRootDir = target.abs;
+        allowedPreviewDirs.add(activeRootDir);
+      } else {
+        activeRootDir = dirname(target.abs);
+        allowedPreviewDirs.add(activeRootDir);
+        targetInfo = summarizePosterFile(target.abs);
+        targetPath = targetInfo.path;
+      }
+    } else {
+      const abs = resolveWorkspacePath(args.path);
+      if (!existsSync(abs)) {
+        throw new Error(`Poster file not found: ${args.path}`);
+      }
+      targetInfo = summarizePosterFile(abs);
+      targetPath = targetInfo.path;
     }
-    targetInfo = summarizePosterFile(abs);
-    targetPath = targetInfo.path;
-  } else {
-    const defaultPoster = join(WORKSPACE_ROOT, "poster.html");
+  }
+
+  const candidates = scanPosterCandidates(activeRootDir);
+  if (!targetInfo) {
+    const defaultPoster = join(activeRootDir, "poster.html");
     if (existsSync(defaultPoster) && isPosterHtml(defaultPoster)) {
       targetInfo = summarizePosterFile(defaultPoster);
       targetPath = targetInfo.path;
@@ -407,12 +485,13 @@ function handleOpenPosterStudio(args) {
   const textSummary = targetInfo
     ? `Opened Poster Studio for ${targetInfo.path} (${targetInfo.size}, ${targetInfo.boxCount} boxes, ${targetInfo.kpiCount} KPIs). Edits made in Poster Studio are saved directly back to ${targetInfo.path}.`
     : candidates.length
-      ? `Opened Poster Studio. Found ${candidates.length} poster file(s) in the workspace (${candidates.map((c) => c.path).join(", ")}). Select one in Poster Studio or create a new poster.`
-      : `Opened Poster Studio. No poster HTML files found yet in ${WORKSPACE_ROOT}; click New poster in Studio or ask the agent to draft one from your paper.`;
+      ? `Opened Poster Studio. Found ${candidates.length} poster file(s) in ${activeRootDir} (${candidates.map((c) => c.path).join(", ")}). Select one in Poster Studio or create a new poster.`
+      : `Opened Poster Studio. No poster HTML files found yet in ${activeRootDir}; click New poster in Studio or ask the agent to draft one from your paper.`;
 
   return {
     content: [{ type: "text", text: textSummary }],
     structuredContent: {
+      rootDir: activeRootDir,
       path: targetPath,
       poster: targetInfo,
       candidates,
@@ -442,10 +521,46 @@ function handleDraftsPreviewImage(args) {
 }
 
 function handleStudioListPosters() {
-  const candidates = scanPosterCandidates(WORKSPACE_ROOT);
+  const candidates = scanPosterCandidates(activeRootDir);
   return {
-    content: [{ type: "text", text: `Found ${candidates.length} poster file(s).` }],
-    structuredContent: { candidates },
+    content: [{ type: "text", text: `Found ${candidates.length} poster file(s) in ${activeRootDir}.` }],
+    structuredContent: {
+      rootDir: activeRootDir,
+      candidates,
+    },
+  };
+}
+
+function handleStudioOpenPath(args) {
+  const target = resolvePosterOrDirPath(args?.path);
+  if (target.isDir) {
+    activeRootDir = target.abs;
+    allowedPreviewDirs.add(activeRootDir);
+    const candidates = scanPosterCandidates(activeRootDir);
+    const activePath = candidates[0]?.path || null;
+    return {
+      content: [{ type: "text", text: `Switched workspace folder to ${activeRootDir} (${candidates.length} poster files).` }],
+      structuredContent: {
+        rootDir: activeRootDir,
+        candidates,
+        activePath,
+      },
+    };
+  }
+  if (!isPosterHtml(target.abs)) {
+    throw new Error(`Selected file does not look like an academic-poster HTML file: ${args?.path}`);
+  }
+  activeRootDir = dirname(target.abs);
+  allowedPreviewDirs.add(activeRootDir);
+  const candidates = scanPosterCandidates(activeRootDir);
+  const activePath = toRelPath(target.abs);
+  return {
+    content: [{ type: "text", text: `Opened ${activePath} in ${activeRootDir}.` }],
+    structuredContent: {
+      rootDir: activeRootDir,
+      candidates,
+      activePath,
+    },
   };
 }
 
@@ -463,7 +578,7 @@ function handleStudioInitPoster(args) {
   const info = summarizePosterFile(abs);
   return {
     content: [{ type: "text", text: `Created ${info.path} from template.` }],
-    structuredContent: { path: info.path, poster: info },
+    structuredContent: { rootDir: activeRootDir, path: info.path, poster: info },
   };
 }
 
@@ -488,7 +603,9 @@ function handleStudioLoad(args) {
   return {
     content: [{ type: "text", text: `Loaded ${toRelPath(abs)} (${size}).` }],
     structuredContent: {
+      rootDir: activeRootDir,
       path: toRelPath(abs),
+      absPath: abs,
       title,
       size,
       bodyStyle,
@@ -564,11 +681,14 @@ function handleStudioExportPdf(args) {
   const sandboxBlocked = run.status === 2;
   const ok = run.status === 0 && Boolean(parsed);
   const relFile = toRelPath(abs);
-  const cliCommand = `node "${RENDER_SCRIPT}" "${relFile}" --keep-layout`;
+  const cliCommand = `node "${RENDER_SCRIPT}" "${abs}" --keep-layout`;
+  const files = Array.isArray(parsed?.files) ? parsed.files : [];
+  const pdfPath = files.find((f) => /\.pdf$/i.test(f)) || null;
+  const pngPath = files.find((f) => /\.png$/i.test(f)) || null;
 
   let text;
   if (ok) {
-    text = `Exported PDF and preview for ${relFile}: ${(parsed.files || []).map((f) => toRelPath(f)).join(", ")}`;
+    text = `Exported PDF and preview for ${relFile}: ${files.map((f) => toRelPath(f)).join(", ")}`;
   } else if (sandboxBlocked) {
     text = `Browser launch was blocked by the sandbox. Ask the agent to run the export command outside the sandbox:\n${cliCommand}`;
   } else {
@@ -582,6 +702,8 @@ function handleStudioExportPdf(args) {
       exitCode: run.status ?? 2,
       sandboxBlocked,
       cliCommand,
+      pdfPath,
+      pngPath,
       stderr: (run.stderr || "").trim().slice(0, 800),
       result: parsed,
     },
@@ -681,6 +803,21 @@ const TOOL_SPECS = [
     uiMeta: { ui: { visibility: ["app"] } },
     appOnly: true,
     run: handleStudioListPosters,
+  },
+  {
+    name: "studio_open_path",
+    description: "Switch the active workspace folder or open a poster HTML file by path.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        path: { type: "string" },
+      },
+      required: ["path"],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    uiMeta: { ui: { visibility: ["app"] } },
+    appOnly: true,
+    run: handleStudioOpenPath,
   },
   {
     name: "studio_init_poster",
