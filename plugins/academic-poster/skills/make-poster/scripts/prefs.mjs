@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // The person's poster settings, kept on their own computer so the next poster can start from them.
 // Part of the academic-poster plugin.
 //
@@ -13,7 +12,7 @@
 // folder, a repository or a request to any service.
 //
 // Location: on Windows <home>\AppData\Roaming\academic-poster\style.json, elsewhere
-// ~/.config/academic-poster/style.json; --file <path> uses another file (for tests). No environment variable is read.
+// ~/.config/academic-poster/style.json; --file <path> uses another file (for tests).
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { homedir, platform } from "node:os";

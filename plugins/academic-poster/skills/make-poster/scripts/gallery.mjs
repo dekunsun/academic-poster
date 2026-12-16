@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Put several poster drafts side by side, so the person picks one by looking rather than by reading.
 // Part of the academic-poster plugin.
 //
