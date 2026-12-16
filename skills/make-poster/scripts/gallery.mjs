@@ -54,6 +54,7 @@ for (const f of files) {
     r.sparse?.length && `${r.sparse.length} sparse box${r.sparse.length > 1 ? "es" : ""}`,
     r.lowResImages?.length && "low-dpi images",
     r.letterboxed?.length && "figure not filling its frame",
+    r.changedNumbers?.length && `${r.changedNumbers.length} number${r.changedNumbers.length > 1 ? "s" : ""} edited by hand`,
     r.unsourcedNumbers?.length && `${r.unsourcedNumbers.length} unsourced number${r.unsourcedNumbers.length > 1 ? "s" : ""}`,
   ].filter(Boolean) : [];
   const name = basename(html).replace(/\.html?$/, "");

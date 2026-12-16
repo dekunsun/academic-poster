@@ -106,7 +106,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
     </div>
   </header>
 
-  <main style="--rows:1.31fr 0.99fr 0.69fr">
+  <main style="--rows:1.37fr 0.98fr 0.70fr">
     <div class="row" style="--cols:1.00fr">
       <section class="box" data-plan="Where reliability breaks: 3 numbers, 3 charts.&#10;~60 words">
         <h2><span class="n">01</span> · Results</h2>
@@ -125,20 +125,9 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         </div>
       </section>
     </div>
-    <div class="row" style="--cols:0.35fr 1.54fr">
-      <section class="box" data-plan="Three rules for evidence-grounded agents.&#10;~60 words">
-        <h2><span class="n">02</span> · Conclusion</h2>
-        <div class="box-body">
-          <ol>
-            <li><b>Gate reading on name survival</b>, not average error.</li>
-            <li><b>Test linking once extraction holds:</b> correct names still fail to resolve.</li>
-            <li><b>Verify against the source, not consensus:</b> 99–100% model agreement still passed 50 and 75 errors.</li>
-          </ol>
-          <div class="qr" style="flex-direction:row;gap:16px;align-items:center;justify-content:flex-start"><img src="../fig/qr_ai4s.svg" alt="QR code to ai4s.fyi">ai4s.fyi</div>
-        </div>
-      </section>
+    <div class="row" style="--cols:1.32fr 0.68fr">
       <section class="box" data-plan="One misread name: the scan, three readings.&#10;~70 words + scan strip">
-        <h2><span class="n">03</span> · Motivation</h2>
+        <h2><span class="n">02</span> · Motivation</h2>
         <div class="box-body">
           <p class="lede">An agent that copies the OCR faithfully can still file the wrong species.</p>
           <figure class="fig"><img src="../fig/hook_scan_grey.png" alt="Reeve 1849, BHL page 8966790: the printed name BULIMUS CHILENSIS"><figcaption>Reeve, <i>Conchologia iconica</i>, 1849 · BHL page 8966790 · IMPACT ground truth, CC BY 3.0</figcaption></figure>
@@ -150,10 +139,8 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
           <p class="note">Five steps must hold, read, extract, ground, link and review; most evidence was lost at reading and linking.</p>
         </div>
       </section>
-    </div>
-    <div class="row" style="--cols:1.37fr 0.63fr">
       <section class="box" data-plan="Same pages, three texts; point, not write.&#10;~80 words + 3 numbers">
-        <h2><span class="n">04</span> · Method</h2>
+        <h2><span class="n">03</span> · Method</h2>
         <div class="box-body">
           <p class="lede">Same pages, three texts: the model points, code writes the value.</p>
           <ul>
@@ -169,8 +156,10 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
           <p class="note">Rules, prompt, scorer and analysis plan frozen before the test outputs were opened.</p>
         </div>
       </section>
+    </div>
+    <div class="row" style="--cols:0.83fr 1.17fr">
       <section class="box" data-plan="Scope and limits, from the paper.&#10;~70 words">
-        <h2><span class="n">05</span> · Scope and limits</h2>
+        <h2><span class="n">04</span> · Scope and limits</h2>
         <div class="box-body">
           <ul>
             <li>16 test pages from two English printed books, 1849 and 1907; wide intervals.</li>
@@ -179,6 +168,17 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
             <li>The books may be in model training data; a memorisation probe found no clear sign.</li>
           </ul>
           <p class="note">Open research pilot, not peer reviewed, not deployed.</p>
+        </div>
+      </section>
+      <section class="box" data-plan="Three rules for evidence-grounded agents.&#10;~60 words">
+        <h2><span class="n">05</span> · Conclusion</h2>
+        <div class="box-body">
+          <ol>
+            <li><b>Gate reading on name survival</b>, not average error.</li>
+            <li><b>Test linking once extraction holds:</b> correct names still fail to resolve.</li>
+            <li><b>Verify against the source, not consensus:</b> 99–100% model agreement still passed 50 and 75 errors.</li>
+          </ol>
+          <div class="qr" style="flex-direction:row;gap:16px;align-items:center;justify-content:flex-start"><img src="../fig/qr_ai4s.svg" alt="QR code to ai4s.fyi">ai4s.fyi</div>
         </div>
       </section>
     </div>
@@ -215,6 +215,14 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   if (location.hash === "#mock") body.classList.add("mock");
   // Each box's place in the file as loaded, so a reordering can be written back (render.mjs --write) or pasted.
   main.querySelectorAll(":scope>.row>.box").forEach((b, i) => { b.dataset.i = i; });
+  /* The numbers in each piece of text as first loaded, kept in data-nums. A file saved from the editor carries
+     them, so a number edited by hand afterwards shows up in check() as changedNumbers, to be checked against the
+     paper. Text that had no numbers is recorded too ("" ), so a number typed into it is caught as well. */
+  const EDITABLE = "h1,h2,h3,p,li,figcaption,.kpi .v,.kpi .l,td,th";
+  // A box's own number ("01 · ...") is position, not data: it changes when boxes are swapped, so it is left out.
+  const textOf = (el) => [...el.childNodes].filter((n) => !(n.nodeType === 1 && n.matches(".n"))).map((n) => n.textContent).join("");
+  const numsOf = (el) => (textOf(el).match(/[−-]?\d+(?:[.,]\d+)*%?/g) || []).join(" ");
+  poster.querySelectorAll(EDITABLE).forEach((el) => { if (!("nums" in el.dataset)) el.dataset.nums = numsOf(el); });
   /* Preset colours: [band, accent]. Navy is the template's own. */
   const PALETTES = { navy: ["#0b2a63"], teal: ["#0f4c5c", "#0f6a7a"], plum: ["#3b1f4a", "#5b2a6e"], crimson: ["#7a1712", "#9b1c15"], forest: ["#1d3b2a", "#2b5d3f"], charcoal: ["#1f2328", "#b54708"] };
   const hex = (c) => { const m = String(c || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let h = m[1]; if (h.length === 3) h = [...h].map((x) => x + x).join(""); return "#" + h.toLowerCase(); };
@@ -222,7 +230,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const mix = (a, b, t) => "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
-  const pageRule = document.head.appendChild(document.createElement("style"));
+  const pageRule = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" }));
   const syncPage = () => { const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
   syncPage(); new MutationObserver(syncPage).observe(body, { attributes: true, attributeFilter: ["data-size"] });
   /* Characters no installed font can draw come out as the same empty box, so draw each CJK character and
@@ -303,6 +311,8 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         const drawn = (img.naturalWidth * r) * (img.naturalHeight * r) / ((shown.width * shown.height) || 1);
         return { src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0, dpi: Math.round(dpi), fill: +drawn.toFixed(2), inFig: !!img.closest(".fig") };
       });
+      const changed = [...poster.querySelectorAll("[data-nums]")].filter((el) => numsOf(el) !== el.dataset.nums)
+        .map((el) => ({ text: el.textContent.trim().slice(0, 80), was: el.dataset.nums, now: numsOf(el), src: el.closest("[data-src]")?.dataset.src ?? el.querySelector("[data-src]")?.dataset.src ?? null }));
       const numbers = [...poster.querySelectorAll(".kpi .v, [data-num]")].filter((el) => !el.closest("[data-src]")).map((el) => el.textContent.trim());
       const mainOver = Math.max(0, main.scrollHeight - main.clientHeight);
       const noGlyph = missingGlyphs();
@@ -310,7 +320,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         size: body.dataset.size, poster: [poster.offsetWidth, poster.offsetHeight], mainOverflowPx: mainOver,
         overflow: boxes.filter((b) => b.overflowPx > 2), sparse: boxes.filter((b) => b.fill < minFill),
         smallText: small.slice(0, 12), lowResImages: images.filter((i) => i.loaded && i.dpi < minDpi), letterboxed: images.filter((i) => i.loaded && i.inFig && i.fill < 0.7), missingImages: images.filter((i) => !i.loaded),
-        unsourcedNumbers: numbers, missingGlyphs: noGlyph, boxes,
+        unsourcedNumbers: numbers, changedNumbers: changed, missingGlyphs: noGlyph, boxes,
         ok: mainOver <= 2 && boxes.every((b) => b.overflowPx <= 2) && !small.length && images.every((i) => i.loaded) && !noGlyph.length,
       };
     },
@@ -454,10 +464,11 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
       marks.forEach((c, k) => c.replaceWith(byI.get(order[k])));
       api.renumber(); api.placeGrips(); return true;
     },
-    /* The least empty space: sizes first, then box swaps that keep the story's order nearly as it was (two
-       boxes in the same row, or two boxes next to each other in reading order), each tried with a quick re-size
-       and kept when it beats the best so far, then a full re-size. `reorder: false` keeps the boxes in place. */
-    autoLayout({ reorder = true, maxSwaps = 3, ...opts } = {}) {
+    /* The least empty space: sizes first, then at most `maxSwaps` box swaps that keep the story's order nearly as
+       it was (two boxes in the same row, or two next to each other in reading order; never the first box), each
+       tried with a quick re-size and kept only when it saves at least `minGain` of the page; then a full re-size.
+       `reorder: false` keeps the boxes in place. */
+    autoLayout({ reorder = true, maxSwaps = 2, minGain = 0.02, ...opts } = {}) {
       const before = api.measureSpace();
       let best = api.fitSizes(opts);
       const swaps = [];
@@ -465,10 +476,12 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         const start = api.getLayout(), all = api.boxes();
         let win = null;
         for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
-          if (!(all[i].parentNode === all[j].parentNode || j === i + 1)) continue;
+          // The first box opens the story and stays first; otherwise same row, or neighbours in reading order.
+          if (i === 0 || !(all[i].parentNode === all[j].parentNode || j === i + 1)) continue;
           api.swapBoxes(all[i], all[j]);
           const s = api.fitSizes({ ...opts, rounds: 3, steps: [1.5, 1.2] });
-          if (s < best - 1 && (!win || s < win.s)) win = { s, i, j, layout: api.getLayout() };
+          // A swap changes the story's order, so it has to save a real share of the page to be worth it.
+          if (s < best - minGain * poster.offsetWidth * poster.offsetHeight && (!win || s < win.s)) win = { s, i, j, layout: api.getLayout() };
           api.swapBoxes(all[i], all[j]); api.setLayout(start);
         }
         if (!win) break;
@@ -525,7 +538,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   };
   window.posterAPI = api;
 
-  const editable = () => poster.querySelectorAll("h1,h2,p,li,figcaption,.kpi .v,.kpi .l,td,th");
+  const editable = () => poster.querySelectorAll(EDITABLE);
   document.querySelector(".tools").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const k = api.getLayout().fontScale;
@@ -549,6 +562,20 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: location.pathname.split("/").pop() || "poster.html" });
         a.click(); api.fit(); break;
       }
+    }
+  });
+  /* Keys while editing: Enter in a list item starts a new item after it; Backspace in an empty item removes it;
+     Enter anywhere else finishes the edit (Shift+Enter still breaks the line). */
+  poster.addEventListener("keydown", (e) => {
+    if (!body.classList.contains("editing")) return;
+    const el = e.target.closest("[contenteditable]"); if (!el) return;
+    const focusEnd = (n) => { n.focus(); const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (el.tagName === "LI") { const li = document.createElement("li"); li.setAttribute("contenteditable", "true"); li.dataset.nums = ""; el.after(li); focusEnd(li); }
+      else el.blur();
+    } else if (e.key === "Backspace" && el.tagName === "LI" && !el.textContent.trim() && el.parentNode.children.length > 1) {
+      e.preventDefault(); const prev = el.previousElementSibling || el.nextElementSibling; el.remove(); if (prev) focusEnd(prev);
     }
   });
   // Swap mode: the first box clicked is picked, the second is swapped with it.

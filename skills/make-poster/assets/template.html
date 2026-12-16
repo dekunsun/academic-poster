@@ -170,6 +170,14 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   if (location.hash === "#mock") body.classList.add("mock");
   // Each box's place in the file as loaded, so a reordering can be written back (render.mjs --write) or pasted.
   main.querySelectorAll(":scope>.row>.box").forEach((b, i) => { b.dataset.i = i; });
+  /* The numbers in each piece of text as first loaded, kept in data-nums. A file saved from the editor carries
+     them, so a number edited by hand afterwards shows up in check() as changedNumbers, to be checked against the
+     paper. Text that had no numbers is recorded too ("" ), so a number typed into it is caught as well. */
+  const EDITABLE = "h1,h2,h3,p,li,figcaption,.kpi .v,.kpi .l,td,th";
+  // A box's own number ("01 · ...") is position, not data: it changes when boxes are swapped, so it is left out.
+  const textOf = (el) => [...el.childNodes].filter((n) => !(n.nodeType === 1 && n.matches(".n"))).map((n) => n.textContent).join("");
+  const numsOf = (el) => (textOf(el).match(/[−-]?\d+(?:[.,]\d+)*%?/g) || []).join(" ");
+  poster.querySelectorAll(EDITABLE).forEach((el) => { if (!("nums" in el.dataset)) el.dataset.nums = numsOf(el); });
   /* Preset colours: [band, accent]. Navy is the template's own. */
   const PALETTES = { navy: ["#0b2a63"], teal: ["#0f4c5c", "#0f6a7a"], plum: ["#3b1f4a", "#5b2a6e"], crimson: ["#7a1712", "#9b1c15"], forest: ["#1d3b2a", "#2b5d3f"], charcoal: ["#1f2328", "#b54708"] };
   const hex = (c) => { const m = String(c || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let h = m[1]; if (h.length === 3) h = [...h].map((x) => x + x).join(""); return "#" + h.toLowerCase(); };
@@ -177,7 +185,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const mix = (a, b, t) => "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
-  const pageRule = document.head.appendChild(document.createElement("style"));
+  const pageRule = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" }));
   const syncPage = () => { const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
   syncPage(); new MutationObserver(syncPage).observe(body, { attributes: true, attributeFilter: ["data-size"] });
   /* Characters no installed font can draw come out as the same empty box, so draw each CJK character and
@@ -258,6 +266,8 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         const drawn = (img.naturalWidth * r) * (img.naturalHeight * r) / ((shown.width * shown.height) || 1);
         return { src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0, dpi: Math.round(dpi), fill: +drawn.toFixed(2), inFig: !!img.closest(".fig") };
       });
+      const changed = [...poster.querySelectorAll("[data-nums]")].filter((el) => numsOf(el) !== el.dataset.nums)
+        .map((el) => ({ text: el.textContent.trim().slice(0, 80), was: el.dataset.nums, now: numsOf(el), src: el.closest("[data-src]")?.dataset.src ?? el.querySelector("[data-src]")?.dataset.src ?? null }));
       const numbers = [...poster.querySelectorAll(".kpi .v, [data-num]")].filter((el) => !el.closest("[data-src]")).map((el) => el.textContent.trim());
       const mainOver = Math.max(0, main.scrollHeight - main.clientHeight);
       const noGlyph = missingGlyphs();
@@ -265,7 +275,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         size: body.dataset.size, poster: [poster.offsetWidth, poster.offsetHeight], mainOverflowPx: mainOver,
         overflow: boxes.filter((b) => b.overflowPx > 2), sparse: boxes.filter((b) => b.fill < minFill),
         smallText: small.slice(0, 12), lowResImages: images.filter((i) => i.loaded && i.dpi < minDpi), letterboxed: images.filter((i) => i.loaded && i.inFig && i.fill < 0.7), missingImages: images.filter((i) => !i.loaded),
-        unsourcedNumbers: numbers, missingGlyphs: noGlyph, boxes,
+        unsourcedNumbers: numbers, changedNumbers: changed, missingGlyphs: noGlyph, boxes,
         ok: mainOver <= 2 && boxes.every((b) => b.overflowPx <= 2) && !small.length && images.every((i) => i.loaded) && !noGlyph.length,
       };
     },
@@ -483,7 +493,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   };
   window.posterAPI = api;
 
-  const editable = () => poster.querySelectorAll("h1,h2,p,li,figcaption,.kpi .v,.kpi .l,td,th");
+  const editable = () => poster.querySelectorAll(EDITABLE);
   document.querySelector(".tools").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const k = api.getLayout().fontScale;
@@ -507,6 +517,20 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
         const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: location.pathname.split("/").pop() || "poster.html" });
         a.click(); api.fit(); break;
       }
+    }
+  });
+  /* Keys while editing: Enter in a list item starts a new item after it; Backspace in an empty item removes it;
+     Enter anywhere else finishes the edit (Shift+Enter still breaks the line). */
+  poster.addEventListener("keydown", (e) => {
+    if (!body.classList.contains("editing")) return;
+    const el = e.target.closest("[contenteditable]"); if (!el) return;
+    const focusEnd = (n) => { n.focus(); const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (el.tagName === "LI") { const li = document.createElement("li"); li.setAttribute("contenteditable", "true"); li.dataset.nums = ""; el.after(li); focusEnd(li); }
+      else el.blur();
+    } else if (e.key === "Backspace" && el.tagName === "LI" && !el.textContent.trim() && el.parentNode.children.length > 1) {
+      e.preventDefault(); const prev = el.previousElementSibling || el.nextElementSibling; el.remove(); if (prev) focusEnd(prev);
     }
   });
   // Swap mode: the first box clicked is picked, the second is swapped with it.

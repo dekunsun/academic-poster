@@ -202,16 +202,32 @@ around it, and keep working on the HTML meanwhile.
 
 ## Editing in the browser
 
-The page has a small toolbar (hidden in print): **Edit text** makes the text editable and shows drag handles
-between rows and between boxes; **Mock** toggles the plan view; **A− / A+** scale all type; **Fit** fits the
-poster to the window; **Balance rows** sets row heights to the content; **Fit type** sets the largest type
-that fits; **Auto layout** does what `--auto-layout` does; **Swap boxes** swaps the next two boxes clicked; the colour dots apply a preset and **Brand** takes a
-school's or lab's colour and derives the rest (titles darkened until they read on white); **Check** runs the checks; **Copy layout** copies the layout as JSON; **Save HTML**
-downloads the edited page.
+The page has a small toolbar (hidden in print):
 
-When the person pastes a copied layout back, write its `rows` into `<main style="--rows:...">`, each `cols`
-into that row's `--cols`, and `fontScale` into `<body style="--k:...">`. When they send a saved HTML file, use it as
-the new source.
+- **Edit text**: every title, sentence, list item, caption, number and table cell becomes editable, and drag
+  handles appear between rows and between boxes. In a list, Enter starts a new item and Backspace in an empty
+  item removes it; elsewhere Enter finishes the edit (Shift+Enter breaks the line).
+- **Auto layout** does what `--auto-layout` does; **Swap boxes** swaps the next two boxes clicked; **Balance
+  rows** and **Fit type** are the older, partial versions; **A− / A+** scale all type; **Fit** fits the poster
+  to the window; **Mock** toggles the plan view.
+- The colour dots apply a preset; **Brand** takes a school's or lab's colour and derives the rest.
+- **Check** runs the checks; **Copy layout** copies sizes, order and colours as JSON (not text edits);
+  **Save HTML** downloads the edited page, text included.
+
+Tell the person: after editing text, press **Auto layout** and **Check**; to keep text edits, use **Save HTML**
+and send the file; for layout and colours alone, **Copy layout** is enough.
+
+When the person pastes a copied layout back, apply it with `posterAPI.setLayout` semantics: `rows` into
+`<main style="--rows:...">`, each `cols` into that row's `--cols`, `fontScale` into `<body style="--k:...">`,
+`palette` into the body's `--band`, `--accent`, `--soft`, `--band-ink`, and `order` (boxes by their original
+index) by moving the `<section>`s and renumbering them.
+
+When they send a saved HTML file, use it as the new source and render it first. Each text element carries the
+numbers it had when the poster was built (`data-nums`), so any number edited by hand is listed under "numbers
+edited by hand". Check each against the fact sheet and the paper before anything else. If it is in the paper,
+set that element's `data-nums` to its new numbers (and its `data-src` if the source changed). If it is not,
+say so plainly and do not print the poster until the person has decided: a hand-edited number is the one
+place a wrong figure can get onto the poster.
 
 ## What to check before handing over
 
