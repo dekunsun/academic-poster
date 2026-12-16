@@ -77,5 +77,7 @@ Moving the plugin into a subfolder fixed item 4 below: installs used to copy the
 ## Still open
 
 - An Antigravity agent session end to end (needs a signed-in Google account).
-- Render inside Codex with the sandbox lifted for the one command.
-- License and logo: both directories require them; the license is the author's decision.
+
+Done since: the Codex render with the sandbox lifted (PDF at A0 landscape, checks pass); licence (MIT) and icon;
+OpenAI listing metadata, marked Desktop only (`requires_local_executor`), since the PDF, the checks and the
+automatic layout run Node and a browser on the person's machine.

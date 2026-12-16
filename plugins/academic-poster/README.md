@@ -12,5 +12,6 @@ Turn a paper into a print-ready academic poster, in Claude Code, OpenAI Codex or
 - **Edit in the browser.** Switch between seven layouts in one click, edit any text, swap boxes, set your
   colour, then export a PDF at the board's exact size.
 
-Runs on your machine and sends nothing anywhere. Privacy and terms: https://ai4s.fyi/academic-poster.
+The plugin itself has no server and collects no data; the paper and requests you give your AI agent are handled by that agent's provider under its own privacy policy.
+Privacy and terms: https://ai4s.fyi/academic-poster.
 Source, examples and notes: https://github.com/dekunsun/academic-poster.
