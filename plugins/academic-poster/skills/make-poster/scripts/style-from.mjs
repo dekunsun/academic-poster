@@ -28,7 +28,7 @@ let image = resolve(file), tmp = null;
 if (/\.pdf$/i.test(file)) {
   tmp = mkdtempSync(join(tmpdir(), "poster-style-"));
   try { execFileSync("pdftoppm", ["-png", "-r", "40", "-f", "1", "-l", "1", image, join(tmp, "page")], { stdio: "ignore" }); }
-  catch { console.error("Reading a PDF needs pdftoppm (Linux: apt install poppler-utils; macOS: brew install poppler). Or export the poster's first page as a PNG and pass that."); process.exit(2); }
+  catch { console.error("Reading a PDF needs pdftoppm (Linux: apt install poppler-utils; macOS: brew install poppler). Or export the poster's first page as a PNG and use that."); process.exit(2); }
   const png = readdirSync(tmp).find((f) => f.endsWith(".png"));
   if (!png) { console.error("pdftoppm wrote no image"); process.exit(2); }
   image = join(tmp, png);

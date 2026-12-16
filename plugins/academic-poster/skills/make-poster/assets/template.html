@@ -229,7 +229,7 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
     },
     setFontScale(k) { body.style.setProperty("--k", k); },
     /* Colours from the person's own colour (a school's or a lab's, or one read from their earlier poster), or
-       explicit tokens. The header band
+       explicit values. The header band
        takes the colour; box titles and numbers take it too, darkened until they read on white (4.5:1); box-title
        backgrounds get a pale tint of it; header text is white or near-black, whichever reads on the band. */
     setPalette(p, accentColour) {
@@ -582,17 +582,17 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
       }
     }
   });
-  /* Keys while editing: Enter in a list item starts a new item after it; Backspace in an empty item removes it;
+  /* While editing: Enter in a list item starts a new item after it; Backspace in an empty item removes it;
      Enter anywhere else finishes the edit (Shift+Enter still breaks the line). */
   poster.addEventListener("keydown", (e) => {
     if (!body.classList.contains("editing")) return;
     const el = e.target.closest("[contenteditable]"); if (!el) return;
     const focusEnd = (n) => { n.focus(); const r = document.createRange(); r.selectNodeContents(n); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-    if (e.key === "Enter" && !e.shiftKey) {
+    if ((e.code === "Enter" || e.code === "NumpadEnter") && !e.shiftKey) {
       e.preventDefault();
       if (el.tagName === "LI") { const li = document.createElement("li"); li.setAttribute("contenteditable", "true"); li.dataset.nums = ""; el.after(li); focusEnd(li); }
       else el.blur();
-    } else if (e.key === "Backspace" && el.tagName === "LI" && !el.textContent.trim() && el.parentNode.children.length > 1) {
+    } else if (e.code === "Backspace" && el.tagName === "LI" && !el.textContent.trim() && el.parentNode.children.length > 1) {
       e.preventDefault(); const prev = el.previousElementSibling || el.nextElementSibling; el.remove(); if (prev) focusEnd(prev);
     }
   });
