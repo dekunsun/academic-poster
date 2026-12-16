@@ -80,11 +80,13 @@ body.mock .box::after{content:attr(data-plan);position:absolute;inset:auto 0 0 0
 body.editing [contenteditable]{outline:2px dashed #f59e0b;outline-offset:2px}
 .grip{position:absolute;z-index:5;background:rgba(37,99,235,.0)}
 body.editing .grip{background:rgba(37,99,235,.35)}
+body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f59e0b;outline-offset:3px}
+.box.picked{outline:4px solid #f59e0b!important;outline-offset:3px}
 .grip.v{width:10px;cursor:col-resize}.grip.h{height:10px;cursor:row-resize}
 @media screen{body{padding:20px 0}}
 /* A1 portrait until the script below replaces it with the body tag's size, so the browser's Print matches. */
 @page{size:594mm 841mm;margin:0}
-@media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}}
+@media print{html,body{background:#fff;padding:0}.tools,.grip{display:none!important}.poster{transform:none!important;margin:0}body.mock .box::after{display:none}.box.picked{outline:none!important}}
 </style>
 </head>
 <body data-size="A1-portrait" style="--k:1.34">
@@ -189,6 +191,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
   <button type="button" data-act="larger">A+</button>
   <button type="button" data-act="fit">Fit</button>
   <button type="button" data-act="auto">Auto layout</button>
+  <button type="button" data-act="swap" aria-pressed="false">Swap boxes</button>
   <span class="swatches" aria-label="Colours"><button type="button" class="sw" data-act="palette" data-p="navy" title="Navy" style="background:#0b2a63"></button><button type="button" class="sw" data-act="palette" data-p="teal" title="Teal" style="background:#0f4c5c"></button><button type="button" class="sw" data-act="palette" data-p="plum" title="Plum" style="background:#3b1f4a"></button><button type="button" class="sw" data-act="palette" data-p="crimson" title="Crimson" style="background:#7a1712"></button><button type="button" class="sw" data-act="palette" data-p="forest" title="Forest" style="background:#1d3b2a"></button><button type="button" class="sw" data-act="palette" data-p="charcoal" title="Charcoal and orange" style="background:linear-gradient(135deg,#1f2328 50%,#b54708 50%)"></button><label class="brand" title="Your school's or lab's colour">Brand <input type="color" value="#0b2a63"></label></span>
   <button type="button" data-act="balance">Balance rows</button>
   <button type="button" data-act="fittype">Fit type</button>
@@ -208,6 +211,8 @@ body.editing .grip{background:rgba(37,99,235,.35)}
   const fr = (list) => list.trim().split(/\s+/).map((x) => parseFloat(x) || 1);
   const toFr = (nums) => nums.map((n) => `${Math.max(.15, n).toFixed(2)}fr`).join(" ");
   if (location.hash === "#mock") body.classList.add("mock");
+  // Each box's place in the file as loaded, so a reordering can be written back (render.mjs --write) or pasted.
+  main.querySelectorAll(":scope>.row>.box").forEach((b, i) => { b.dataset.i = i; });
   /* Preset colours: [band, accent]. Navy is the template's own. */
   const PALETTES = { navy: ["#0b2a63"], teal: ["#0f4c5c", "#0f6a7a"], plum: ["#3b1f4a", "#5b2a6e"], crimson: ["#7a1712", "#9b1c15"], forest: ["#1d3b2a", "#2b5d3f"], charcoal: ["#1f2328", "#b54708"] };
   const hex = (c) => { const m = String(c || "").trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let h = m[1]; if (h.length === 3) h = [...h].map((x) => x + x).join(""); return "#" + h.toLowerCase(); };
@@ -240,11 +245,13 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         fontScale: +getComputedStyle(body).getPropertyValue("--k") || 1,
         rows: main.style.getPropertyValue("--rows").trim(),
         cols: [...main.querySelectorAll(":scope>.row")].map((r) => r.style.getPropertyValue("--cols").trim()),
+        order: api.boxes().map((b) => +b.dataset.i),
       };
     },
     setLayout(l) {
       if (l.size) body.dataset.size = l.size;
       if (l.palette) api.setPalette(l.palette);
+      if (l.order && l.order.join() !== api.boxes().map((b) => +b.dataset.i).join()) api.setOrder(l.order);
       if (l.fontScale) body.style.setProperty("--k", l.fontScale);
       if (l.rows) main.style.setProperty("--rows", l.rows);
       (l.cols || []).forEach((c, i) => { const r = main.querySelectorAll(":scope>.row")[i]; if (r && c) r.style.setProperty("--cols", c); });
@@ -392,27 +399,31 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       const figEven = nFig ? rootSum * rootSum / nFig : 0;
       return { blank: blank + bands, textBlank: blank, bands, figArea, figEven, titleExcess, over, blankPct: +(100 * (blank + bands) / area).toFixed(1), figPct: +(100 * figArea / area).toFixed(1) };
     },
-    /* Row heights, box widths and type scale (from 1, the five sizes, up to `maxK`) that leave the least empty
-       space with nothing overflowing, found by trying small changes one at a time and keeping each that helps.
-       `figWeight` makes larger figures count for something, so the type does not grow at their expense for
-       nothing. Applies the result and returns it with the empty share of the page before and after. */
-    autoLayout({ maxK = 1.4, rounds = 12, figWeight = 0.35, bandWeight = 1.5 } = {}) {
+    /* The score a layout is judged by (lower is better): empty box space, the bands around figures (weighted,
+       they look worse), minus the figures' evenly shared area, plus box titles wrapped past two lines; any
+       overflow puts a layout out of the running. */
+    layoutScore({ figWeight = 0.35, bandWeight = 1.5 } = {}) {
+      const m = api.measureSpace();
+      return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figEven + 3 * m.titleExcess;
+    },
+    /* Row heights, box widths and type scale (from 1, the five sizes, up to `maxK`) for the best layoutScore,
+       found by trying small changes one at a time and keeping each that helps. Applies the best seen. */
+    fitSizes({ maxK = 1.4, rounds = 12, steps = [1.5, 1.2, 1.07], ...weights } = {}) {
       const rows = [...main.querySelectorAll(":scope>.row")];
       const norm = (xs) => { const m = xs.reduce((a, b) => a + b, 0) / xs.length || 1; return xs.map((x) => x / m); };
       let R = fr(main.style.getPropertyValue("--rows") || "1fr");
       R = norm(R.length === rows.length ? R : rows.map(() => 1));
       const C = rows.map((r) => { const c = fr(r.style.getPropertyValue("--cols") || "1fr"); return norm(c.length === r.children.length ? c : [...r.children].map(() => 1)); });
       let K = Math.max(1, Math.min(maxK, api.getLayout().fontScale));
-      const before = api.measureSpace();
       const apply = () => { main.style.setProperty("--rows", toFr(R)); rows.forEach((r, i) => r.style.setProperty("--cols", toFr(C[i]))); body.style.setProperty("--k", K.toFixed(2)); };
-      const score = () => { apply(); const m = api.measureSpace(); return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figEven + 3 * m.titleExcess; };
+      const score = () => { apply(); return api.layoutScore(weights); };
       // The best layout seen is kept as a copy and applied at the end, so rounding never leaves a worse one.
       const snap = () => ({ R: [...R], C: C.map((c) => [...c]), K });
       let best = score(), bestAt = snap();
       const tryIt = (set, undo) => { set(); const s = score(); if (s < best - 1) { best = s; bestAt = snap(); return true; } undo(); return false; };
       for (let round = 0; round < rounds; round++) {
         let moved = false;
-        for (const f of [1.5, 1.2, 1.07]) {
+        for (const f of steps) {
           for (let i = 0; i < R.length; i++) for (const m of [f, 1 / f]) { const o = R[i]; if (R.length > 1 && tryIt(() => { R[i] = o * m; }, () => { R[i] = o; })) moved = true; }
           for (const c of C) for (let j = 0; j < c.length; j++) for (const m of [f, 1 / f]) { const o = c[j]; if (c.length > 1 && tryIt(() => { c[j] = o * m; }, () => { c[j] = o; })) moved = true; }
           for (const d of [0.1, -0.1, 0.05, -0.05]) { const o = K, n = Math.min(maxK, Math.max(1, +(o + d).toFixed(2))); if (n !== o && tryIt(() => { K = n; }, () => { K = o; })) moved = true; }
@@ -422,9 +433,51 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         if (!moved) break;
       }
       ({ R, K } = bestAt); bestAt.C.forEach((c, i) => { C[i] = c; });
-      apply(); api.placeGrips();
+      apply();
+      return best;
+    },
+    /* Boxes in reading order, and swapping two of them. Box numbers ("01 · ...") follow the new order. */
+    boxes() { return [...main.querySelectorAll(":scope>.row>.box")]; },
+    swapBoxes(a, b) {
+      const ta = document.createComment(""), tb = document.createComment("");
+      a.replaceWith(ta); b.replaceWith(tb); ta.replaceWith(b); tb.replaceWith(a);
+      api.renumber(); api.placeGrips();
+    },
+    renumber() { api.boxes().forEach((b, i) => { const n = b.querySelector(":scope>h2 .n"); if (n) n.textContent = String(i + 1).padStart(n.textContent.trim().length || 2, "0"); }); },
+    /* Put the boxes in the order given by their original indices (data-i), keeping each row's box count. */
+    setOrder(order) {
+      const all = api.boxes(), byI = new Map(all.map((b) => [+b.dataset.i, b]));
+      if (order.length !== all.length || order.some((i) => !byI.has(i))) return false;
+      const marks = all.map((b) => { const c = document.createComment(""); b.replaceWith(c); return c; });
+      marks.forEach((c, k) => c.replaceWith(byI.get(order[k])));
+      api.renumber(); api.placeGrips(); return true;
+    },
+    /* The least empty space: sizes first, then box swaps that keep the story's order nearly as it was (two
+       boxes in the same row, or two boxes next to each other in reading order), each tried with a quick re-size
+       and kept when it beats the best so far, then a full re-size. `reorder: false` keeps the boxes in place. */
+    autoLayout({ reorder = true, maxSwaps = 3, ...opts } = {}) {
+      const before = api.measureSpace();
+      let best = api.fitSizes(opts);
+      const swaps = [];
+      if (reorder) for (let n = 0; n < maxSwaps; n++) {
+        const start = api.getLayout(), all = api.boxes();
+        let win = null;
+        for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+          if (!(all[i].parentNode === all[j].parentNode || j === i + 1)) continue;
+          api.swapBoxes(all[i], all[j]);
+          const s = api.fitSizes({ ...opts, rounds: 3, steps: [1.5, 1.2] });
+          if (s < best - 1 && (!win || s < win.s)) win = { s, i, j, layout: api.getLayout() };
+          api.swapBoxes(all[i], all[j]); api.setLayout(start);
+        }
+        if (!win) break;
+        api.swapBoxes(all[win.i], all[win.j]); api.setLayout(win.layout);
+        best = win.s;
+        swaps.push([all[win.i], all[win.j]].map((b) => b.querySelector(":scope>h2")?.textContent.replace(/^\s*\d+\s*·\s*/, "").trim() || "(untitled)"));
+      }
+      if (swaps.length) api.fitSizes(opts);
+      api.placeGrips();
       const after = api.measureSpace();
-      return { ...api.getLayout(), fits: after.over <= 2, emptyBefore: before.blankPct, emptyAfter: after.blankPct, figuresBefore: before.figPct, figuresAfter: after.figPct };
+      return { ...api.getLayout(), fits: after.over <= 2, swaps, emptyBefore: before.blankPct, emptyAfter: after.blankPct, figuresBefore: before.figPct, figuresAfter: after.figPct };
     },
     fit() {
       // A window as wide as the poster (a headless render) shows it at full size, with no margin.
@@ -482,7 +535,8 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       case "fit": api.fit(); break;
       case "fittype": { const r = api.fitType(); say(r.fits ? `Type scale ${r.fontScale}, rows ${r.rows}` : "The content does not fit even at the smallest type: cut words or a figure."); break; }
       case "palette": api.setPalette(b.dataset.p); say(`Colours: ${b.title}. Copy layout or Save HTML to keep them.`); break;
-      case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}%, figures ${r.figuresBefore}% → ${r.figuresAfter}% of the page. Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
+      case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}%, figures ${r.figuresBefore}% → ${r.figuresAfter}% of the page.${r.swaps.length ? ` Swapped: ${r.swaps.map(([a, c]) => `${a} ↔ ${c}`).join("; ")}.` : ""} Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
+      case "swap": { const on = body.classList.toggle("swapping"); b.setAttribute("aria-pressed", on); picked?.classList.remove("picked"); picked = null; say(on ? "Click a box, then the box to swap it with." : ""); break; }
       case "balance": { const r = api.suggestRows({ apply: true }); say(r.fits ? `Rows: ${r.rows}` : `The content is ${-r.spare}px taller than the page: cut words or shrink a figure.`); break; }
       case "check": say(JSON.stringify((({ boxes, ...r }) => r)(api.check()), null, 1)); break;
       case "copy": { const t = JSON.stringify(api.getLayout()); navigator.clipboard?.writeText(t); say(`Copied. Paste it to Claude to keep this layout:\n${t}`); break; }
@@ -495,6 +549,17 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       }
     }
   });
+  // Swap mode: the first box clicked is picked, the second is swapped with it.
+  let picked = null;
+  poster.addEventListener("click", (e) => {
+    if (!body.classList.contains("swapping")) return;
+    const box = e.target.closest(".box"); if (!box) return;
+    e.preventDefault();
+    if (!picked) { picked = box; box.classList.add("picked"); return; }
+    if (picked !== box) api.swapBoxes(picked, box);
+    picked.classList.remove("picked"); picked = null;
+    say("Swapped. Auto layout re-sizes for the new order; Copy layout keeps it.");
+  }, true);
   document.querySelector(".tools .brand input").addEventListener("input", (e) => { const p = api.setPalette(e.target.value); say(`Colours from ${e.target.value}: band ${p.band}, titles ${p.accent}. Copy layout or Save HTML to keep them.`); });
   addEventListener("load", () => { if (!navigator.webdriver) api.fit(); });
   addEventListener("resize", () => { if (!navigator.webdriver) api.fit(); });

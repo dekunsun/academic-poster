@@ -169,7 +169,10 @@ It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (hal
   space around it. Give that figure a frame closer to its shape (a wider box for a wide chart).
 - **empty space**: `--auto-layout` sets row heights, box widths and the type scale (never below the five
   sizes) for the least empty space, counting both unused box space and the bands around figures that do not fill
-  their frames, with nothing overflowing; `--write` saves the result into the HTML. Run it after any change of
+  their frames, with nothing overflowing; `--write` saves the result into the HTML. It may also swap two boxes
+  (in one row, or next to each other in reading order; never the first) when that saves at least 2% of the page,
+  such as a wide chart stuck in a narrow column, and says which; the box numbers follow. Pass `--no-reorder`
+  when the order is fixed, and tell the person about any swap. Run it after any change of
   content (the gallery does it for drafts), then read the preview: it balances space, not meaning.
 - **spare page**: when much of the page is spare, `--fit-type` reports the largest type scale (all five sizes,
   never below them) at which everything still fits, with its rows (the page's **Fit type** button does the
@@ -202,7 +205,7 @@ around it, and keep working on the HTML meanwhile.
 The page has a small toolbar (hidden in print): **Edit text** makes the text editable and shows drag handles
 between rows and between boxes; **Mock** toggles the plan view; **A− / A+** scale all type; **Fit** fits the
 poster to the window; **Balance rows** sets row heights to the content; **Fit type** sets the largest type
-that fits; **Auto layout** does what `--auto-layout` does; the colour dots apply a preset and **Brand** takes a
+that fits; **Auto layout** does what `--auto-layout` does; **Swap boxes** swaps the next two boxes clicked; the colour dots apply a preset and **Brand** takes a
 school's or lab's colour and derives the rest (titles darkened until they read on white); **Check** runs the checks; **Copy layout** copies the layout as JSON; **Save HTML**
 downloads the edited page.
 

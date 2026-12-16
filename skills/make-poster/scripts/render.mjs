@@ -49,7 +49,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => opts[name];
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--auto-layout] [--palette name|#hex] [--write] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--auto-layout [--no-reorder]] [--palette name|#hex] [--write] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -140,6 +140,15 @@ function writeLayout(file, l) {
   if (main && l.rows) edits.push([main.index, main[0].length, (t) => setVar(t, "--rows", l.rows)]);
   const rowTags = [...blank.matchAll(/<div\b[^>]*\bclass="row"[^>]*>/gi)];
   if (rowTags.length === l.cols.length) rowTags.forEach((m, i) => l.cols[i] && edits.push([m.index, m[0].length, (t) => setVar(t, "--cols", l.cols[i])]));
+  // A new box order: each box's whole <section> moves to its new place, and its number follows the place.
+  const secs = [...blank.matchAll(/<section\b[^>]*\bclass="box"[^>]*>[\s\S]*?<\/section>/gi)];
+  if (l.order && l.order.length === secs.length && l.order.some((i, k) => i !== k)) {
+    secs.forEach((m, k) => {
+      const text = src.slice(secs[l.order[k]].index, secs[l.order[k]].index + secs[l.order[k]][0].length)
+        .replace(/(<span class="n">)(\d+)(<\/span>)/, (_, a, n, b) => a + String(k + 1).padStart(n.length, "0") + b);
+      edits.push([m.index, m[0].length, () => text]);
+    });
+  }
   let out = src;
   for (const [at, len, f] of edits.sort((a, b) => b[0] - a[0])) out = out.slice(0, at) + f(out.slice(at, at + len)) + out.slice(at + len);
   writeFileSync(file, out);
@@ -157,7 +166,7 @@ async function withPlaywright(pw) {
     await page.waitForTimeout(500);
     await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
     if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(...c.split(",")) ?? null, opt("palette"));
-    if (flag("auto-layout")) autoResult = await page.evaluate(() => window.posterAPI?.autoLayout?.() ?? null);
+    if (flag("auto-layout")) autoResult = await page.evaluate((reorder) => window.posterAPI?.autoLayout?.({ reorder }) ?? null, !flag("no-reorder"));
     if (flag("write")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
@@ -235,6 +244,7 @@ if (flag("auto-layout") && !autoResult) console.log("! --auto-layout: this page 
 if (autoResult) console.log(autoResult.fits
   ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}%, figures ${autoResult.figuresBefore}% → ${autoResult.figuresAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("write") ? "; NOT written (rows in the file did not match)" : "; pass --write to keep it"}`
   : "auto layout: nothing fits without overflow; cut words or a figure");
+if (autoResult?.swaps?.length) console.log(`  boxes swapped (numbers follow the new order): ${autoResult.swaps.map(([a, b]) => `"${a}" with "${b}"`).join("; ")}; --no-reorder keeps them in place`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
 if (!report) {
