@@ -79,7 +79,9 @@ Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster 
 
 ## Privacy and terms
 
-The plugin collects no data and sends nothing anywhere: see [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md)
+The plugin itself has no server, collects no data and makes no network requests. The paper and requests you give
+your AI agent are handled by that agent's provider under its own privacy policy. See [PRIVACY.md](PRIVACY.md) and
+[TERMS.md](TERMS.md)
 (also at https://ai4s.fyi/academic-poster).
 
 ## Licence

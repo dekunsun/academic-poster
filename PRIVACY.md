@@ -13,7 +13,8 @@ OpenAI Codex or Google Antigravity), on your computer or in the sandbox that age
   before, and logos.
 - **What it writes:** the poster and its drafts (HTML), a PDF, preview images and a gallery page. It writes them
   into your project folder.
-- **What it sends:** nothing. The render and check scripts make no network requests.
+- **What the plugin sends:** nothing. The render and check scripts make no network requests. (What you share
+  with the AI agent itself is covered below.)
   - Pages load no web fonts, scripts or images from the internet.
   - QR codes are made on your machine.
   - PDFs and previews come from a browser running on your machine (Playwright, Chrome, Chromium or Edge).

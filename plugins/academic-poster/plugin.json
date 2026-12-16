@@ -24,7 +24,7 @@
         "shortDescription": "Paper to print-ready poster",
         "developerName": "Dekun Sun",
         "websiteURL": "https://ai4s.fyi/academic-poster",
-        "longDescription": "Reads your paper and lists every number with its place in the paper, then shows three to five finished drafts side by side to pick from. Lays out the empty space automatically, lets you edit, swap boxes and switch layouts in the browser, can follow a poster you made before, and exports a PDF at the board's exact size. Runs on your machine and sends nothing anywhere.",
+        "longDescription": "Reads your paper and lists every number with its place in the paper, then shows three to five finished drafts side by side to pick from. Lays out the empty space automatically, lets you edit, swap boxes and switch layouts in the browser, can follow a poster you made before, and exports a PDF at the board's exact size. The plugin itself has no server and collects no data; the paper and requests you give your AI agent are handled by that agent's provider under its own privacy policy.",
         "privacyPolicyURL": "https://ai4s.fyi/academic-poster#privacy",
         "termsOfServiceURL": "https://ai4s.fyi/academic-poster#terms",
         "logo": "./assets/icon.png",
