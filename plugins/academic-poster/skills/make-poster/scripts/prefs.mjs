@@ -6,7 +6,7 @@
 //   node prefs.mjs save [--colour #hex] [--accent #hex] [--size A0-portrait] [--reference file]
 //                       [--logo file]... [--author "Name"] [--affiliation "Place"] [--venue "..."]
 //                                       add or replace those settings; the rest stay as they were
-//   node prefs.mjs forget [key]         remove one setting, or the whole file
+//   node prefs.mjs forget [setting]         remove one setting, or the whole file
 //   node prefs.mjs path                 print where the file is
 //
 // Save only what the person agreed to save. The file stays on this computer: it is never put in a poster's
@@ -34,7 +34,7 @@ if (cmd === "path") { console.log(file); process.exit(0); }
 if (cmd === "show") {
   const p = read();
   if (!p) { console.log("no saved settings"); process.exit(0); }
-  // Files saved earlier may have moved; say so rather than pass on a dead path.
+  // Files saved earlier may have moved; say so rather than hand on a dead path.
   for (const k of ["reference"]) if (p[k] && !existsSync(p[k])) p[k] += " (missing: ask for it again)";
   if (p.logos) p.logos = p.logos.map((l) => (existsSync(l) ? l : `${l} (missing)`));
   console.log(JSON.stringify(p, null, 2));
@@ -50,22 +50,22 @@ if (cmd === "forget") {
 if (cmd === "save") {
   const p = read() || {};
   for (let i = 0; i < rest.length; i++) {
-    const key = rest[i].replace(/^--/, ""), val = rest[++i];
-    if (val === undefined) { console.error(`--${key} needs a value`); process.exit(2); }
-    if (key === "colour" || key === "color" || key === "accent") {
-      if (!HEX.test(val)) { console.error(`--${key} takes a colour like #011f5b`); process.exit(2); }
-      p[key === "accent" ? "accent" : "colour"] = val.toLowerCase();
-    } else if (key === "size") {
+    const field = rest[i].replace(/^--/, ""), val = rest[++i];
+    if (val === undefined) { console.error(`--${field} needs a value`); process.exit(2); }
+    if (field === "colour" || field === "color" || field === "accent") {
+      if (!HEX.test(val)) { console.error(`--${field} takes a colour like #011f5b`); process.exit(2); }
+      p[field === "accent" ? "accent" : "colour"] = val.toLowerCase();
+    } else if (field === "size") {
       if (!SIZES.includes(val)) { console.error(`--size is one of ${SIZES.join(", ")}`); process.exit(2); }
       p.size = val;
-    } else if (key === "reference") {
+    } else if (field === "reference") {
       if (!existsSync(val)) { console.error(`no such file: ${val}`); process.exit(2); }
       p.reference = resolve(val);
-    } else if (key === "logo") {
+    } else if (field === "logo") {
       if (!existsSync(val)) { console.error(`no such file: ${val}`); process.exit(2); }
       p.logos = [...new Set([...(p.logos || []), resolve(val)])];
-    } else if (["author", "affiliation", "venue"].includes(key)) p[key] = val;
-    else { console.error(`unknown setting --${key}`); process.exit(2); }
+    } else if (["author", "affiliation", "venue"].includes(field)) p[field] = val;
+    else { console.error(`unknown setting --${field}`); process.exit(2); }
   }
   p.saved = new Date().toISOString().slice(0, 10);
   mkdirSync(dirname(file), { recursive: true });
@@ -74,5 +74,5 @@ if (cmd === "save") {
   process.exit(0);
 }
 
-console.error("usage: node prefs.mjs show | save [--colour #hex] [--size ...] [--reference file] [--logo file] [--author ...] [--affiliation ...] | forget [key] | path");
+console.error("usage: node prefs.mjs show | save [--colour #hex] [--size ...] [--reference file] [--logo file] [--author ...] [--affiliation ...] | forget [setting] | path");
 process.exit(2);

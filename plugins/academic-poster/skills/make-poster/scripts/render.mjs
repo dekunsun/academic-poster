@@ -15,7 +15,7 @@
 // --preset <name> regrids the boxes to a preset layout first. --palette <#hex[,#accent]> sets the colours from the
 // person's colour (a school's or lab's, or one read from their earlier poster).
 // --fit-type also reports the largest type scale (all five sizes together) that still fits, with its rows.
-// Exit code: 0 when the checks pass (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
+// Exit code: 0 when the checks succeed (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -70,9 +70,9 @@ const withBodySize = (src, value) => {
 };
 const declared = bodySizeMatch(readFileSync(html, "utf8"))?.[2];
 const sizeName = opt("size") ?? declared ?? "A1-portrait";
-const sizeNote = opt("size") || declared ? null : "the body tag sets no data-size, so this rendered at A1 portrait: set the board's size there (or pass --size) before printing";
+const sizeNote = opt("size") || declared ? null : "the body tag sets no data-size, so this rendered at A1 portrait: set the board's size there (or use --size) before printing";
 const size = SIZES[sizeName];
-if (!size) { console.error(`unknown size ${sizeName}; one of ${Object.keys(SIZES).join(", ")}`); process.exit(2); }
+if (!size) { console.error(`unknown size ${sizeName}; one of A1-portrait, A1-landscape, A0-portrait, A0-landscape`); process.exit(2); }
 const pdfPath = join(outDir, `${name}.pdf`);
 const pngPath = join(outDir, `${name}-preview.png`);
 
@@ -238,7 +238,7 @@ if (!pw || launchError) {
   const chrome = findChrome();
   if (launchError && !chrome) { console.error(`Playwright: ${launchError}\n${SANDBOX_HINT}`); process.exit(2); }
   if (!chrome) {
-    console.error("No Playwright and no Chrome or Chromium found. Either install Playwright (npm i -D playwright && npx playwright install chromium) or pass --chrome with the path to a Chrome binary. In a browser, the poster's own Check button runs the same checks, and the browser's Print (margins none, background graphics on) makes the PDF.");
+    console.error("No Playwright and no Chrome or Chromium found. Either install Playwright (npm i -D playwright && npx playwright install chromium) or give --chrome with the path to a Chrome binary. In a browser, the poster's own Check button runs the same checks, and the browser's Print (margins none, background graphics on) makes the PDF.");
     process.exit(2);
   }
   engine = `chrome-cli (${chrome})`;
