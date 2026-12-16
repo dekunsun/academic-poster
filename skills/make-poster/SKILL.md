@@ -31,9 +31,23 @@ tall results box), so ask before reading the paper, unless the person has alread
 - **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
   but the rows and columns then need laying out again
 
-In the same message, ask about colours: the school's or lab's colour, or none (the drafts then show the
+In the same message, ask whether they have a poster they made before (a PDF or an image) whose style they
+want kept, and ask about colours: the school's or lab's colour, or none (the drafts then show the
 presets). For a named school, use its colour from the school's own brand or identity page and say where it came
 from; if you cannot find it there, say so and ask for the hex value rather than guessing one.
+
+If they give an earlier poster, put it in `references/` and read its style:
+
+```bash
+node "$SKILL_DIR/scripts/style-from.mjs" references/old-poster.pdf
+```
+
+It measures the board's shape, the header band's colour and height, the box-title tint, the accent (the box
+titles' text colour), the background and the grid (rows of boxes, with heights and widths in `--rows` and
+`--cols` units), and prints the `--palette` value and grid lines to carry them over. Pixels can mislead (a
+tinted card inside a box can pass for a box title), so open the reference yourself, compare, and note what
+pixels cannot say: the header's arrangement, the box-title style, how large the figures are, the tone. The
+reference gives style only: nothing from its content goes on the new poster.
 
 Write the answer into `data-size` on the body tag and repeat it at the top of the fact sheet.
 

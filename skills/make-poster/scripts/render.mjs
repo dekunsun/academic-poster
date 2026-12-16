@@ -10,7 +10,7 @@
 // prints the PDF and the preview but cannot measure, so the checks are skipped and it says so.
 // --auto-layout sets row heights, box widths and the type scale (never below the five sizes) for the least empty
 // space with nothing overflowing, then checks that layout; with --write it is saved into the HTML file.
-// --palette <preset|#hex> sets the colours from a preset or a brand colour (a school's or lab's); --write keeps them.
+// --palette <preset|#hex|#band,#accent> sets the colours from a preset or a brand colour (a school's or lab's); --write keeps them.
 // --fit-type also reports the largest type scale (all five sizes together) that still fits, with its rows.
 // Exit code: 0 when the checks pass (or were skipped), 1 when they fail (or CJK text has no font), 2 when nothing could render.
 import { createRequire } from "node:module";
@@ -156,7 +156,7 @@ async function withPlaywright(pw) {
     await page.evaluate(async (s) => { document.body.dataset.size = s; await document.fonts?.ready; }, sizeName);
     await page.waitForTimeout(500);
     await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
-    if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(c) ?? null, opt("palette"));
+    if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(...c.split(",")) ?? null, opt("palette"));
     if (flag("auto-layout")) autoResult = await page.evaluate(() => window.posterAPI?.autoLayout?.() ?? null);
     if (flag("write")) layoutToWrite = await page.evaluate(() => window.posterAPI?.getLayout?.() ?? null);
     const report = await page.evaluate(() => (window.posterAPI?.check ? window.posterAPI.check() : null));
@@ -233,7 +233,7 @@ if (sizeNote) console.log(`! ${sizeNote}`);
 if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : "; pass --write to keep them"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb) or a preset (navy, teal, plum, crimson, forest, charcoal)`);
 if (flag("auto-layout") && !autoResult) console.log("! --auto-layout: this page has no posterAPI.autoLayout (built from an older template?)");
 if (autoResult) console.log(autoResult.fits
-  ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("write") ? "; NOT written (rows in the file did not match)" : "; pass --write to keep it"}`
+  ? `auto layout: empty space ${autoResult.emptyBefore}% → ${autoResult.emptyAfter}%, figures ${autoResult.figuresBefore}% → ${autoResult.figuresAfter}% of the page, type scale ${autoResult.fontScale}${wroteLayout ? `; written to ${basename(html)}` : flag("write") ? "; NOT written (rows in the file did not match)" : "; pass --write to keep it"}`
   : "auto layout: nothing fits without overflow; cut words or a figure");
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);

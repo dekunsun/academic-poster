@@ -366,17 +366,20 @@ body.editing .grip{background:rgba(37,99,235,.35)}
        drawn area, which a layout should keep large, and any overflow, which rules a layout out. */
     measureSpace() {
       const scale = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
-      let blank = 0, bands = 0, figArea = 0, over = Math.max(0, main.scrollHeight - main.clientHeight);
+      let blank = 0, bands = 0, figArea = 0, rootSum = 0, nFig = 0, titleExcess = 0, over = Math.max(0, main.scrollHeight - main.clientHeight);
       for (const box of poster.querySelectorAll(".box")) {
         const b = box.querySelector(".box-body") || box;
         over += Math.max(0, b.scrollHeight - b.clientHeight, box.scrollHeight - box.clientHeight);
+        // A box title wrapped onto a third line or more means the box is too narrow for its title.
+        const h2 = box.querySelector(":scope>h2");
+        if (h2) { const lh = parseFloat(getComputedStyle(h2).fontSize) * 1.25, pad = parseFloat(getComputedStyle(h2).paddingTop) * 2; titleExcess += Math.max(0, h2.clientHeight - pad - 2 * lh) * h2.clientWidth; }
         const imgs = [...b.querySelectorAll(".fig img")];
         if (imgs.length) {
           for (const img of imgs) {
             const fw = img.clientWidth, fh = img.clientHeight;
             if (!img.naturalWidth || !fw || !fh) continue;
             const r = Math.min(fw / img.naturalWidth, fh / img.naturalHeight), drawn = img.naturalWidth * img.naturalHeight * r * r;
-            bands += fw * fh - drawn; figArea += drawn;
+            bands += fw * fh - drawn; figArea += drawn; rootSum += Math.sqrt(drawn); nFig++;
           }
         } else {
           const kids = [...b.children].filter((k) => getComputedStyle(k).display !== "none");
@@ -386,7 +389,10 @@ body.editing .grip{background:rgba(37,99,235,.35)}
         }
       }
       const area = poster.offsetWidth * poster.offsetHeight;
-      return { blank: blank + bands, textBlank: blank, bands, figArea, over, blankPct: +(100 * (blank + bands) / area).toFixed(1), figPct: +(100 * figArea / area).toFixed(1) };
+      // Figure area as if shared evenly ((Σ√a)²/n): equal to the total when the figures are the same size, smaller
+      // when one figure grows at the others' expense, so no figure is squeezed to feed another.
+      const figEven = nFig ? rootSum * rootSum / nFig : 0;
+      return { blank: blank + bands, textBlank: blank, bands, figArea, figEven, titleExcess, over, blankPct: +(100 * (blank + bands) / area).toFixed(1), figPct: +(100 * figArea / area).toFixed(1) };
     },
     /* Row heights, box widths and type scale (from 1, the five sizes, up to `maxK`) that leave the least empty
        space with nothing overflowing, found by trying small changes one at a time and keeping each that helps.
@@ -401,7 +407,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       let K = Math.max(1, Math.min(maxK, api.getLayout().fontScale));
       const before = api.measureSpace();
       const apply = () => { main.style.setProperty("--rows", toFr(R)); rows.forEach((r, i) => r.style.setProperty("--cols", toFr(C[i]))); body.style.setProperty("--k", K.toFixed(2)); };
-      const score = () => { apply(); const m = api.measureSpace(); return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figArea; };
+      const score = () => { apply(); const m = api.measureSpace(); return m.over > 2 ? 1e15 + m.over * 1e9 : m.textBlank + bandWeight * m.bands - figWeight * m.figEven + 3 * m.titleExcess; };
       // The best layout seen is kept as a copy and applied at the end, so rounding never leaves a worse one.
       const snap = () => ({ R: [...R], C: C.map((c) => [...c]), K });
       let best = score(), bestAt = snap();
@@ -420,7 +426,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       ({ R, K } = bestAt); bestAt.C.forEach((c, i) => { C[i] = c; });
       apply(); api.placeGrips();
       const after = api.measureSpace();
-      return { ...api.getLayout(), fits: after.over <= 2, emptyBefore: before.blankPct, emptyAfter: after.blankPct, figures: after.figPct };
+      return { ...api.getLayout(), fits: after.over <= 2, emptyBefore: before.blankPct, emptyAfter: after.blankPct, figuresBefore: before.figPct, figuresAfter: after.figPct };
     },
     fit() {
       // A window as wide as the poster (a headless render) shows it at full size, with no margin.
@@ -478,7 +484,7 @@ body.editing .grip{background:rgba(37,99,235,.35)}
       case "fit": api.fit(); break;
       case "fittype": { const r = api.fitType(); say(r.fits ? `Type scale ${r.fontScale}, rows ${r.rows}` : "The content does not fit even at the smallest type: cut words or a figure."); break; }
       case "palette": api.setPalette(b.dataset.p); say(`Colours: ${b.title}. Copy layout or Save HTML to keep them.`); break;
-      case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}% of the page. Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
+      case "auto": { say("Laying out…"); setTimeout(() => { const r = api.autoLayout(); say(r.fits ? `Empty space ${r.emptyBefore}% → ${r.emptyAfter}%, figures ${r.figuresBefore}% → ${r.figuresAfter}% of the page. Copy layout to keep it.` : "Nothing fits without overflow: cut words or a figure."); }, 30); break; }
       case "balance": { const r = api.suggestRows({ apply: true }); say(r.fits ? `Rows: ${r.rows}` : `The content is ${-r.spare}px taller than the page: cut words or shrink a figure.`); break; }
       case "check": say(JSON.stringify((({ boxes, ...r }) => r)(api.check()), null, 1)); break;
       case "copy": { const t = JSON.stringify(api.getLayout()); navigator.clipboard?.writeText(t); say(`Copied. Paste it to Claude to keep this layout:\n${t}`); break; }

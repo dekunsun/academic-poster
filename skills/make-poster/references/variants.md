@@ -5,6 +5,11 @@ person sees real choices side by side, not five shades of one poster. Every draf
 sheet: the same numbers with the same `data-src`, the same figures, the same limits line. A draft may leave a
 fact out; it never adds one, rounds one differently or drops a hedge.
 
+When the person gave an earlier poster, make **Your style** draft A: its grid, its colours (`--palette` with
+the band and accent `style-from.mjs` printed), its header height and density, with this paper's content. The
+other drafts keep their own layouts but may take the reference's colours, so the person compares layouts in
+their own style.
+
 Pick three to five recipes that suit the paper (a benchmark has numbers for a dashboard; a method paper has a
 pipeline figure for a hero), and name each draft by letter and recipe: `A · Story`, `B · Results first`.
 
@@ -19,6 +24,7 @@ span rows: where a recipe puts two topics in one place, they share one box, each
 | **Results first** | the key finding and its charts | results (tallest); motivation \| method; limits \| conclusion | results \| motivation + method (h3 parts) \| conclusion + limits (2fr 1fr 1fr), one row |
 | **Hero figure** | one figure that carries the paper, at about 40% of the board | hero figure; three short boxes side by side; conclusion | hero figure \| motivation + method \| results + conclusion (2.4fr 1fr 1fr), one row |
 | **Numbers** | the headline numbers, large, each with its source | four to six numbers; charts; motivation \| method \| conclusion | four to six numbers; charts (2fr) \| motivation + method \| conclusion + limits |
+| **Your style** | whatever the person's earlier poster led with (only when they gave one) | the reference's grid from `style-from.mjs`, filled with this paper's parts | the same |
 | **Method** | the pipeline or system diagram | method diagram; motivation \| results; limits \| conclusion | method diagram (2fr) \| results \| conclusion + limits |
 
 One-row layouts cannot be balanced by row heights: size them with `--cols` (a sparse text box gets a narrower
