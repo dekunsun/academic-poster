@@ -170,10 +170,3 @@ the new source.
 Read `references/checklist.md` and go through it. The two failures that matter most are a number that is not
 in the paper and a figure whose meaning changed in the cut: a crop that drops a baseline, a chart redrawn with
 a different axis, a claim turned from "suggests" into "shows".
-
-## Credits
-
-The live editor and the measure-then-fix loop follow Ethan Weber's posterskill
-(github.com/ethanweber/posterskill); the brief-and-mockup-before-HTML order and the source-fidelity
-checklist follow LEON-gittech's Skill2Poster (github.com/LEON-gittech/Skill2Poster). The code here is
-written new; neither project's code is copied.
