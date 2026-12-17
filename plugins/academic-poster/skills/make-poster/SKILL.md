@@ -79,6 +79,12 @@ Then write a fact sheet. Every draft is built from it and from nothing else:
   "results/summary.json"). A number with no place in the source does not go on the poster.
 - **The figures**, each with its file and its aspect ratio (pixel width and height). Use the paper's own figures;
   redraw a chart only from the paper's printed numbers, and say so in its caption.
+  Pull them out at print quality with `node "$SKILL_DIR/scripts/figures.mjs" <paper.pdf | latex-folder> --out fig`.
+  From LaTeX it follows each `\includegraphics` to its file (PDF figures kept as SVG and drawn at 300 dpi), with
+  caption and label. From a PDF it crops the region above each "Figure N" caption at 300 dpi and also pulls the
+  embedded images at their own resolution. It lists everything in `fig/figures.json`; open each crop before
+  using it, since a crop is a guess at where the figure starts (figures with text wrapped beside them are the
+  usual misses).
 - **What is not shown**: the scope and the limits the paper itself states. One line on the poster carries them.
 - **The board** from step 0, and whether it is the venue's size or a placeholder still to confirm.
 
@@ -88,8 +94,8 @@ LaTeX sources, read rather than compiled (compiling someone's LaTeX runs their c
   one to its value and keep the macro name in the fact sheet, so the number can be checked against the source.
 - **Places without a PDF.** With no compiled PDF, table and section numbers are unknown: cite the section title
   and the label (`§ Results, tab:flashmax`) rather than guessing a number. With the PDF, use its numbers.
-- **Figures drawn in TikZ** have no image file. Use the paper's PDF page if there is one (crop the figure at
-  print resolution); otherwise leave that figure out and say so, rather than redrawing it.
+- **Figures drawn in TikZ** have no image file. Use the paper's PDF if there is one (`figures.mjs paper.pdf`
+  crops it at print resolution); otherwise leave that figure out and say so, rather than redrawing it.
 - **Resolution.** A figure needs about 150 pixels per inch of printed width: a box 40 cm wide needs about
   2,400 px. Convert PDF figures at a resolution that gets there (`pdftoppm -png -r 600` is not always enough
   for a wide figure on A0).
