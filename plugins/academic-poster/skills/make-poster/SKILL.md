@@ -26,8 +26,8 @@ First look for settings the person saved last time:
 node "$SKILL_DIR/scripts/prefs.mjs" show
 ```
 
-If there are some, offer them in one line ("Use your saved settings: #011f5b, A0 portrait, following
-old-poster.pdf, Penn logo?") and skip the questions they answer. Anything marked missing is asked again.
+If there are some, offer them in one line ("Use your saved settings: #1a5c38, A0 portrait, following
+old-poster.pdf, your lab logo?") and skip the questions they answer. Anything marked missing is asked again.
 
 The board sets the word budget and the grid (landscape suits three or four columns, portrait two columns and a
 tall results box), so ask before reading the paper, unless the person has already said. Offer these choices:
@@ -42,7 +42,8 @@ tall results box), so ask before reading the paper, unless the person has alread
 
 In the same message, ask whether they have a poster they made before (a PDF or an image) to follow in format
 and style, and which colour to use: their school's or lab's colour, a hex value, or none (then the template's
-navy). Colours come from the person, never from you: every draft uses that one colour. For a named school, use its colour from the school's own brand or identity page and say where it came
+navy). Colours come from the person, never from you: every draft uses that one colour. If they give
+none, use the navy; do not work out a school or its colour from the paper's affiliations. For a named school, use its colour from the school's own brand or identity page and say where it came
 from; if you cannot find it there, say so and ask for the hex value rather than guessing one.
 
 If they give an earlier poster, put it in `references/` and read its style:
@@ -273,7 +274,7 @@ the board, the earlier poster followed, the logo files, and, only if the person 
 their name and affiliation. Save only what they agree to:
 
 ```bash
-node "$SKILL_DIR/scripts/prefs.mjs" save --colour "#011f5b" --size A0-portrait --reference references/old-poster.pdf --logo fig/logo.png
+node "$SKILL_DIR/scripts/prefs.mjs" save --colour "#1a5c38" --size A0-portrait --reference references/old-poster.pdf --logo fig/logo.png
 ```
 
 The file stays on their computer (`prefs.mjs path` prints where); never copy it into the poster's folder or a

@@ -52,7 +52,7 @@ if (cmd === "save") {
     const field = rest[i].replace(/^--/, ""), val = rest[++i];
     if (val === undefined) { console.error(`--${field} needs a value`); process.exit(2); }
     if (field === "colour" || field === "color" || field === "accent") {
-      if (!HEX.test(val)) { console.error(`--${field} takes a colour like #011f5b`); process.exit(2); }
+      if (!HEX.test(val)) { console.error(`--${field} takes a colour like #1a5c38`); process.exit(2); }
       p[field === "accent" ? "accent" : "colour"] = val.toLowerCase();
     } else if (field === "size") {
       if (!SIZES.includes(val)) { console.error(`--size is one of ${SIZES.join(", ")}`); process.exit(2); }
