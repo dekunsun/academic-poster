@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="SpecCheck three-stage pipeline">
+  <rect width="1400" height="500" fill="#ffffff"/>
+  <rect x="50" y="120" width="360" height="240" rx="18" fill="#f3f5f8" stroke="#0b2a63" stroke-width="4"/>
+  <text x="230" y="185" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#0b2a63">1. Extract Spans</text>
+  <text x="230" y="245" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#334155">Record numeric values</text>
+  <text x="230" y="285" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#334155">+ table coordinates</text>
+
+  <path d="M 425 240 L 505 240" stroke="#0b2a63" stroke-width="6" fill="none"/>
+  <polygon points="500,224 530,240 500,256" fill="#0b2a63"/>
+
+  <rect x="530" y="120" width="360" height="240" rx="18" fill="#f3f5f8" stroke="#0b2a63" stroke-width="4"/>
+  <text x="710" y="185" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#0b2a63">2. Provenance Gate</text>
+  <text x="710" y="245" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#334155">Verify every metric</text>
+  <text x="710" y="285" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#334155">carries a source tag</text>
+
+  <path d="M 905 240 L 985 240" stroke="#0b2a63" stroke-width="6" fill="none"/>
+  <polygon points="980,224 1010,240 980,256" fill="#0b2a63"/>
+
+  <rect x="1010" y="120" width="340" height="240" rx="18" fill="#0b2a63"/>
+  <text x="1180" y="185" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">3. Edit Diff Flag</text>
+  <text x="1180" y="245" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#dbeafe">Surface hand-edited</text>
+  <text x="1180" y="285" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#dbeafe">numbers in 42 ms</text>
+</svg>

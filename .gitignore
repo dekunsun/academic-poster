@@ -3,3 +3,5 @@ node_modules/
 .*.print.html
 .DS_Store
 dist/
+evals/results/
+evals/artifacts/

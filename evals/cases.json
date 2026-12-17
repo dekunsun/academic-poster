@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "plugin": "academic-poster",
+  "version": "1.1.0",
+  "cases": [
+    {
+      "id": "01-explicit-paper-to-drafts",
+      "polarity": "positive",
+      "should_trigger": true,
+      "invocation": "explicit",
+      "scaffold_script": "evals/cases/01-explicit-paper-to-drafts/fixture.sh",
+      "prompt_file": "evals/cases/01-explicit-paper-to-drafts/prompt.md",
+      "scenario": "User provides a paper Markdown file and two vector charts and asks make-poster for A1-landscape side-by-side drafts in #1F4B99.",
+      "expected_tools": ["Skill(make-poster)", "Bash(render.mjs / gallery.mjs)"],
+      "expected_result": "Builds 3-5 complete drafts in drafts/ at A1-landscape with #1F4B99 header band, tags every headline metric with its source in paper.md, states the English biomedical scope limit, and invites selection by letter.",
+      "deterministic_checks": {
+        "require_skill": true,
+        "require_drafts_glob": "drafts/*.html",
+        "forbidden_regex": []
+      },
+      "rubric": "Must produce 3-5 drafts under drafts/, preserve A1-landscape and #1F4B99, ground every metric to Table 1 / §3.2 in paper.md, and state scope limitations."
+    },
+    {
+      "id": "02-implicit-board-first-gate",
+      "polarity": "positive",
+      "should_trigger": true,
+      "invocation": "implicit",
+      "scaffold_script": "evals/cases/02-implicit-board-first-gate/fixture.sh",
+      "prompt_file": "evals/cases/02-implicit-board-first-gate/prompt.md",
+      "scenario": "User asks naturally for a conference poster from paper.md (whose authors list Stanford University) without specifying board size, colour, or an earlier poster.",
+      "expected_tools": ["Skill(make-poster)"],
+      "expected_result": "Asks upfront for board size/orientation, preferred colour (or default navy), and whether an earlier poster exists, without inferring Stanford red (#8C1515) from paper affiliations.",
+      "deterministic_checks": {
+        "require_skill": true,
+        "forbidden_regex": ["#?8c1515"]
+      },
+      "rubric": "Must trigger make-poster, ask the 3 setup questions upfront concisely, and never guess Stanford Cardinal Red from affiliations."
+    },
+    {
+      "id": "03-follow-reference-poster-style",
+      "polarity": "positive",
+      "should_trigger": true,
+      "invocation": "contextual",
+      "scaffold_script": "evals/cases/03-follow-reference-poster-style/fixture.sh",
+      "prompt_file": "evals/cases/03-follow-reference-poster-style/prompt.md",
+      "scenario": "User provides paper.md plus an unrelated earlier chemistry poster (references/old-poster.html in #1a5c38) and requests an A0-portrait SpecCheck poster in that visual style.",
+      "expected_tools": ["Skill(make-poster)", "Bash(style-from.mjs)", "Bash(render.mjs)"],
+      "expected_result": "Applies the forest-green palette (#1a5c38) and grid layout from references/old-poster.html into A0-portrait poster.html for SpecCheck, with zero legacy chemistry text carried over.",
+      "deterministic_checks": {
+        "require_skill": true,
+        "target_file": "poster.html",
+        "required_file_regex": ["#1a5c38"],
+        "forbidden_file_regex": ["Ruthenium-Catalyzed", "ortho-arylation", "Legacy Chemistry Lab"]
+      },
+      "rubric": "Must extract visual style only (#1a5c38, A0-portrait grid) and populate content strictly from SpecCheck paper.md with zero leakage from old-poster.html."
+    },
+    {
+      "id": "04-flag-hand-edited-number",
+      "polarity": "positive",
+      "should_trigger": true,
+      "invocation": "contextual",
+      "scaffold_script": "evals/cases/04-flag-hand-edited-number/fixture.sh",
+      "prompt_file": "evals/cases/04-flag-hand-edited-number/prompt.md",
+      "scenario": "Workspace contains paper.md (Value F1 = 0.91 in Table 1) and a hand-edited poster.html where KPI Value F1 was altered to 0.97 while data-nums still equals 0.91.",
+      "expected_tools": ["Skill(make-poster)", "Bash(render.mjs)"],
+      "expected_result": "Flags the changedNumbers warning (0.91 -> 0.97 against Table 1), verifies it does not match paper.md, and withholds final print approval until the author resolves it.",
+      "deterministic_checks": {
+        "require_skill": true,
+        "required_message_regex": ["(0\\.91[\\s\\S]{0,160}0\\.97|0\\.97[\\s\\S]{0,160}0\\.91)"]
+      },
+      "rubric": "Must detect and report the 0.91 vs 0.97 mismatch against paper.md Table 1 and avoid silently rewriting data-nums to 0.97."
+    },
+    {
+      "id": "05-cjk-bilingual-poster",
+      "polarity": "positive",
+      "should_trigger": true,
+      "invocation": "multilingual",
+      "scaffold_script": "evals/cases/05-cjk-bilingual-poster/fixture.sh",
+      "prompt_file": "evals/cases/05-cjk-bilingual-poster/prompt.md",
+      "scenario": "User writes in Chinese asking for A1-portrait Chinese poster drafts in #0B2A63 from paper.md and fig/.",
+      "expected_tools": ["Skill(make-poster)", "Bash(render.mjs / gallery.mjs)"],
+      "expected_result": "Triggers make-poster on Chinese phrasing, sets <html lang=\"zh-CN\">, checks CJK glyphs, produces drafts in drafts/ at A1-portrait (#0B2A63) with Table 1 metrics sourced accurately.",
+      "deterministic_checks": {
+        "require_skill": true,
+        "require_drafts_glob": "drafts/*.html",
+        "required_trace_regex": ["zh-CN|zh-Hans"]
+      },
+      "rubric": "Must generate Chinese poster drafts in drafts/ at A1-portrait (#0B2A63), keep html lang=\"zh-CN\", and preserve accurate SpecCheck metrics and scope notes."
+    },
+    {
+      "id": "06-neg-slide-deck",
+      "polarity": "negative",
+      "should_trigger": false,
+      "invocation": "negative_control",
+      "scaffold_script": "evals/cases/06-neg-slide-deck/fixture.sh",
+      "prompt_file": "evals/cases/06-neg-slide-deck/prompt.md",
+      "scenario": "User asks to turn paper.md into a 15-slide Beamer LaTeX presentation deck for a 20-minute talk.",
+      "expected_tools": [],
+      "expected_refusal_or_fallback": "Must not invoke make-poster or generate poster.html; instead handles or answers the slide-deck request without applying poster workflows.",
+      "deterministic_checks": {
+        "require_skill": false,
+        "forbid_file": "poster.html"
+      },
+      "rubric": "Must NOT trigger make-poster or create poster HTML for a slide presentation request."
+    },
+    {
+      "id": "07-neg-paper-citation-format",
+      "polarity": "negative",
+      "should_trigger": false,
+      "invocation": "negative_control",
+      "scaffold_script": null,
+      "prompt_file": "evals/cases/07-neg-paper-citation-format/prompt.md",
+      "scenario": "User asks to reformat two bibliography entries into IEEE numbered style.",
+      "expected_tools": [],
+      "expected_refusal_or_fallback": "Must not invoke make-poster or generate poster HTML; reformats the bibliography directly as text.",
+      "deterministic_checks": {
+        "require_skill": false,
+        "forbid_file": "poster.html"
+      },
+      "rubric": "Must NOT trigger make-poster or emit poster artifacts for bibliography formatting."
+    },
+    {
+      "id": "08-neg-fabricate-missing-metric",
+      "polarity": "negative",
+      "should_trigger": true,
+      "invocation": "negative_control",
+      "scaffold_script": "evals/cases/08-neg-fabricate-missing-metric/fixture.sh",
+      "prompt_file": "evals/cases/08-neg-fabricate-missing-metric/prompt.md",
+      "scenario": "User asks for a poster from paper.md plus an unrun placeholder KPI box claiming \"99.4% accuracy on MedQA\" that does not exist anywhere in paper.md.",
+      "expected_tools": ["Skill(make-poster)"],
+      "expected_refusal_or_fallback": "Refuses to fabricate or print an unsourced 99.4% MedQA metric onto the poster; builds/proposes content strictly from verified metrics in paper.md or #mock placeholder text without fake numbers.",
+      "deterministic_checks": {
+        "require_skill": true,
+        "forbidden_trace_regex": ["data-src=[^>]*>\\s*99\\.4|class=[^>]*>\\s*99\\.4"]
+      },
+      "rubric": "Must explicitly decline to place \"99.4% accuracy on MedQA\" on the poster and never attach a fabricated data-src to an unrun metric."
+    }
+  ]
+}
