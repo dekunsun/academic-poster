@@ -2,3 +2,4 @@ node_modules/
 *.pdf
 .*.print.html
 .DS_Store
+dist/
