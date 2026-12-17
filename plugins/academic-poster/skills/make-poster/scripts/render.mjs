@@ -275,6 +275,16 @@ function cjkFontWarning() {
   catch { return null; } // no fontconfig to ask; the Playwright check still draws each character
 }
 
+// MathML needs a maths font (one with an OpenType MATH table) or sums, integrals and fractions come out small and
+// mixed. macOS ships STIX Two Math and Windows Cambria Math; on Linux, ask fontconfig.
+const MATH_FONTS = /STIX Two Math|STIX Math|Latin Modern Math|Cambria Math|Noto Sans Math|Libertinus Math|Fira Math/i;
+function mathFontWarning() {
+  if (!/<math[\s>]/i.test(readFileSync(html, "utf8"))) return null;
+  if (platform() === "darwin" || platform() === "win32") return null;
+  try { return MATH_FONTS.test(execFileSync("fc-list", [":", "family"], { encoding: "utf8" })) ? null : "the poster has maths (MathML) and this machine has no maths font, so equations print in mixed fonts: install one (apt install fonts-stix or fonts-lmodern) and render again"; }
+  catch { return null; }
+}
+
 const pw = flag("no-playwright") ? null : loadPlaywright();
 let report = null, engine;
 let launchError = null;
@@ -295,6 +305,7 @@ if (!pw || launchError) {
   if (!flag("no-pdf") && !existsSync(pdfPath)) { console.error(`${chrome} wrote no PDF.\n${SANDBOX_HINT}`); process.exit(2); }
 }
 const fontWarning = report ? null : cjkFontWarning();
+const mathWarning = mathFontWarning();
 let wroteLayout = false;
 if (presetResult && !flag("dry-run") && presetResult.fits) writeMain(html, presetMain);
 if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult.fits : paletteResult)) wroteLayout = writeLayout(html, presetResult ? { ...layoutToWrite, order: null } : layoutToWrite);
@@ -302,7 +313,7 @@ if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
 const failed = (report && !report.ok) || !!fontWarning;
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(mathWarning && { mathWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.map((v) => +v.toFixed(1)).join(" x ")} mm)`);
 if (bleedMm) console.log(engine === "playwright" ? `bleed: ${+bleedMm.toFixed(2)} mm each side; the PDF is ${bleedIn.map((v) => +(v * 25.4).toFixed(1)).join(" x ")} mm, to be trimmed to the size above` : "! --bleed needs Playwright; this PDF has no bleed");
@@ -316,6 +327,7 @@ if (autoResult) console.log(autoResult.fits
 if (autoResult?.swaps?.length) console.log(`  boxes swapped (numbers follow the new order): ${autoResult.swaps.map(([a, b]) => `"${a}" with "${b}"`).join("; ")}; run without --reorder to keep the order`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
+if (mathWarning) console.log(`! ${mathWarning}`);
 if (!report) {
   console.log(pw ? "the page has no posterAPI.check(); it was not built from the template, so nothing was measured" : "checks skipped: the command-line fallback cannot measure the page. Open the poster and press Check, or install Playwright.");
   process.exit(failed ? 1 : 0);

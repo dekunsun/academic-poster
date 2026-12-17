@@ -172,6 +172,10 @@ The template's conventions, for every draft and for the final poster:
   the rendered PNG before calling the poster done (`render.mjs` decodes them when `jsqr` and `pngjs` are
   installed beside the poster: `npm i jsqr pngjs`).
 - Two parts in one box (when a recipe stacks two topics) each start with an `h3`; it takes the box-title size.
+- Equations are MathML, never images: copy the LaTeX from the source and convert it (`echo '$$...$$' | pandoc
+  -f latex -t html --mathml`, or write the MathML directly). Inline maths goes in the sentence; a key equation
+  gets `<math display="block">`. The template sets the maths font and size; at most one or two equations per
+  poster, each with its symbols explained in words. `render.mjs` warns when the machine has no maths font.
 
 ## 4. Check: render, measure, look
 
