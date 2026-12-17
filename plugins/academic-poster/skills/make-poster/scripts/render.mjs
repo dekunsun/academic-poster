@@ -40,7 +40,7 @@ if (args[0] === "--init") {
   console.log(`wrote ${dest} from ${resolve(template)}`);
   process.exit(0);
 }
-const takesValue = new Set(["--size", "--out", "--palette", "--preset", "--chrome"]);
+const takesValue = new Set(["--size", "--out", "--palette", "--preset", "--chrome", "--bleed"]);
 const values = new Map(), flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
   if (takesValue.has(args[i])) values.set(args[i].slice(2), args[++i]);
@@ -51,7 +51,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => values.get(name);
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape|48x36in|140x90cm] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape|48x36in|140x90cm] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--bleed 3mm] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -83,6 +83,18 @@ function customSize(name) {
   return { mm, px, vars };
 }
 const size = SIZES[sizeName] ?? customSize(sizeName);
+// Print bleed: the PDF grows by this much on every side, and the page background and the header band run out
+// to the new edge, so trimming leaves no white line. The poster itself, and the PNG preview, are unchanged.
+const bleedMm = (() => {
+  if (!opt("bleed")) return 0;
+  const m = String(opt("bleed")).trim().match(/^(\d+(?:\.\d+)?)\s*(mm|cm|in)?$/i);
+  const v = m ? +m[1] * ({ mm: 1, cm: 10, in: 25.4 })[(m[2] || "mm").toLowerCase()] : NaN;
+  if (!(v > 0 && v <= 25)) { console.error("--bleed takes a length up to 25 mm, such as 3mm, 5mm or 0.125in"); process.exit(2); }
+  return v;
+})();
+// With a bleed the sheet is rounded up to Chromium's 0.01 in grid, so the page and the sheet are the same size
+// and nothing is centred; the extra (under 0.25 mm) goes to the right and bottom bleed.
+const bleedIn = bleedMm ? size.mm.map((v) => Math.ceil(((v + 2 * bleedMm) / 25.4) * 100 - 1e-6) / 100) : null;
 if (!size) { console.error(`unknown size ${sizeName}: use A1-portrait, A1-landscape, A0-portrait, A0-landscape, or width x height with a unit (48x36in, 36x48in, 24x36in, 84x42in, 140x90cm), each side 10 cm to 3 m`); process.exit(2); }
 const pdfPath = join(outDir, `${name}.pdf`);
 const pngPath = join(outDir, `${name}-preview.png`);
@@ -202,8 +214,26 @@ async function withPlaywright(pw) {
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
     if (report) report.qr = await decodeQr(page);
+    if (bleedMm && !flag("no-pdf")) await page.evaluate(([b, inch]) => {
+      const p = document.querySelector(".poster"), band = p.querySelector(":scope>.band, :scope>header");
+      const w = Math.floor(inch[0] * 96) - 1, h = Math.floor(inch[1] * 96) - 1; // a pixel short: a fraction over starts a second page
+      const st = document.createElement("style");
+      // The @page size must grow too, or Chromium centres the trimmed page on the sheet and leaves the bleed white.
+      st.textContent = `@page{size:${inch[0]}in ${inch[1]}in;margin:0}
+        html{background:${getComputedStyle(p).backgroundColor}!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        html,body{width:${w}px!important;height:${h}px!important;overflow:hidden!important;margin:0!important;padding:0!important}
+        body{background:transparent!important}
+        .poster{position:absolute!important;left:${b}px!important;top:${b}px!important;margin:0!important;transform:none!important}`;
+      document.head.appendChild(st);
+      const ps = document.getElementById("page-size"); if (ps) ps.textContent = "";
+      if (band && Math.abs(band.getBoundingClientRect().top - p.getBoundingClientRect().top) < 1) { // a header band on the top edge runs out into the top, left and right bleed
+        const d = document.createElement("div");
+        d.style.cssText = `position:fixed;left:0;right:0;top:0;height:${band.offsetHeight + b}px;background:${getComputedStyle(band).backgroundColor};z-index:0`;
+        document.body.insertBefore(d, p); p.style.zIndex = "1";
+      }
+    }, [bleedMm / 25.4 * 96, bleedIn]);
     if (!flag("no-pdf")) // Inches, not mm: Playwright's mm conversion adds up to 0.4 mm; Chromium then rounds to 0.01 in (0.1 mm at most).
-    await page.pdf({ path: pdfPath, width: `${size.mm[0] / 25.4}in`, height: `${size.mm[1] / 25.4}in`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
+    await page.pdf({ path: pdfPath, width: `${bleedIn ? bleedIn[0] : size.mm[0] / 25.4}in`, height: `${bleedIn ? bleedIn[1] : size.mm[1] / 25.4}in`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
     if (!flag("no-png")) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
       await small.addInitScript(() => { window.setVars = (v) => { if (!v) return; for (const [k, x] of Object.entries(v)) document.body.style.setProperty(k, x);
@@ -275,6 +305,7 @@ const failed = (report && !report.ok) || !!fontWarning;
 if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
 console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.map((v) => +v.toFixed(1)).join(" x ")} mm)`);
+if (bleedMm) console.log(engine === "playwright" ? `bleed: ${+bleedMm.toFixed(2)} mm each side; the PDF is ${bleedIn.map((v) => +(v * 25.4).toFixed(1)).join(" x ")} mm, to be trimmed to the size above` : "! --bleed needs Playwright; this PDF has no bleed");
 if (sizeNote) console.log(`! ${sizeNote}`);
 if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${!flag("dry-run") ? `; written to ${basename(html)}` : " (dry run, not written)"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
 if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : " (not written)"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb, or #band,#accent)`);

@@ -181,7 +181,9 @@ Run the script that sits beside this file (Node 18 or later):
 node "$SKILL_DIR/scripts/render.mjs" poster.html
 ```
 
-It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (half scale), and reports:
+It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (half scale). If the print shop asks
+for bleed, add `--bleed 3mm` (or what they ask for): the PDF grows by that much on every side, with the page
+background and the header band running out to the edge, to be trimmed back to the board's size. It reports:
 
 - **body fits the page**: the rows end above the bottom edge. A failure means the bottom of the poster is cut.
 - **no box overflows**: each box's content fits the box. Cut words or shrink a figure's row; never lower

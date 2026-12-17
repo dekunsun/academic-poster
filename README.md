@@ -66,7 +66,8 @@ The empty space is re-laid out after each of these by itself; Undo goes back.
 
 A1 and A0, portrait or landscape (`A1-portrait`, `A0-landscape`, ...), or any board as width x height with a unit:
 `48x36in`, `36x48in`, `72x48in`, `140x90cm`. Set it as `data-size` on `<body>` and pass the same value to
-`render.mjs --size`. The PDF comes out at that exact size; the type scales with the board's area.
+`render.mjs --size`. The PDF comes out at that exact size; the type scales with the board's area. For a print shop that asks for bleed,
+`render.mjs --bleed 3mm` extends the background past the edge on every side.
 
 ## Requirements
 
