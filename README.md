@@ -3,6 +3,8 @@
 An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
 Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
+Why it exists, with the evidence: [three pain points it addresses](docs/pain-points.md).
+
 The poster is a single HTML file: no build step, no CDN, it opens from disk. The agent first asks the board size and
 orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now), your colour (a
 school's or lab's), and whether you have an earlier poster to follow: give one, and the new poster takes its grid,
