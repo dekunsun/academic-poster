@@ -3,11 +3,33 @@
 An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
 Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
-The poster is a single HTML file: no build step, no CDN, it opens from disk. The agent first asks the board size and
-orientation (A0 or A1, portrait or landscape, the venue's own size, or a common size for now), your colour (a
-school's or lab's), and whether you have an earlier poster to follow: give one, and the new poster takes its grid,
-header and colours. With your permission it remembers your colour, board, earlier poster and logo for next time, in a file on your
-own computer. Then you choose by looking rather than by reading:
+## What it does
+
+![From paper to print-ready poster](docs/img/pipeline.png)
+
+- **Settle the board once, then one pass.** Confirm board size, colour and any reference poster up front; reading the
+  paper and building all drafts then run in one go.
+- **Three to five finished drafts side by side.** Compare story-led, results-first and figure-led posters visually —
+  pick a letter or mix two (*"B's layout with D's title"*).
+- **Follow a poster you made before.** Point at an earlier PDF or image to inherit its header band, palette and grid —
+  visual style only, never old text.
+- **Every number traced to the paper.** Each headline metric links to its source (`Table 2`, `Fig. 3b`), and any
+  number edited by hand stays flagged until verified.
+- **Automatic layout, no empty boxes.** Solves row heights, column widths and five fixed type sizes (even swapping
+  adjacent boxes to cut wasted space) for A0 or A1, portrait or landscape.
+- **Edit in any browser — or Poster Studio in Antigravity.** One offline HTML file with seven layout presets, draggable
+  dividers and inline editing, plus inline **Poster Drafts** and **Poster Studio** in the Antigravity App.
+- **Print-flight checks and exact-size PDF.** Catches overflow, `<150 dpi` figures, missing CJK fonts, bad QR codes
+  and unsourced numbers, then exports a PDF within `0.1 mm` of board size.
+- **Remembers your lab's defaults.** With your permission, saves colour, board size, reference poster and logo locally
+  on your computer for next time.
+- **One plugin across three agents, local by design.** Same package for Claude Code, OpenAI Codex and Google
+  Antigravity — MIT-licensed, no server and zero data collection.
+
+## How it works
+
+The output is a single HTML file that opens directly from disk, with no build step and nothing fetched from the
+network. Once the board size, colour and optional reference poster are set, the workflow runs in four steps:
 
 1. **Fact sheet.** The agent reads the paper and lists what a poster may claim: the title as a finding, the key
    finding, every number with where it is in the paper, the figures and the stated limits.
@@ -15,7 +37,8 @@ own computer. Then you choose by looking rather than by reading:
    one hero figure, the numbers, the method) in its own layout, in your colour, all from the same fact sheet.
    With an earlier poster, draft A follows its format.
    `scripts/gallery.mjs` puts them side by side; you pick one by letter or mix two.
-3. **Refine.** The chosen draft becomes `poster.html`; you edit it in the browser or say what to change.
+3. **Refine.** The chosen draft becomes `poster.html`; you edit it in the browser (or in Antigravity's Poster
+   Studio) or say what to change.
 4. **Check.** `scripts/render.mjs` first lays the poster out for the least empty space (row heights, box
    widths, type scale), then prints the PDF at the board's size and a preview PNG, and reports overflow,
    cut-off rows, small type, missing or low-resolution images, missing fonts, boxes under 55% full and numbers

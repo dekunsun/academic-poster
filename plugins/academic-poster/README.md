@@ -2,17 +2,24 @@
 
 Turn a paper into a print-ready academic poster, in Claude Code, OpenAI Codex or Google Antigravity.
 
-- **Every number traced to the paper.** The agent first writes a fact sheet: each number with where it is in the
-  paper. Every poster is built from it, each headline number names its source, and numbers you edit by hand
-  are flagged for checking.
-- **Drafts to pick from.** Three to five finished drafts side by side, in your colour; pick one by its letter,
-  or ask for one that follows a poster you made before.
-- **No empty boxes.** Row heights, box widths and type size are laid out automatically, at five fixed type
-  sizes, A0 or A1, portrait or landscape.
-- **Interactive UI and browser editing.** In the Antigravity App, a bundled MCP App opens an inline Drafts
-  picker card and a side-panel or full-page Poster Studio editor that writes edits back to disk. In any
-  browser, the standalone poster HTML file includes the same toolbar (seven layouts, inline editing, box
-  swaps, brand colour picker, layout checks, and PDF export at the board's exact size).
+- **Settle the board once, then one pass.** Confirm board size, colour and any reference poster up front; reading the
+  paper and building all drafts then run in one go.
+- **Three to five finished drafts side by side.** Compare story-led, results-first and figure-led posters visually —
+  pick a letter or mix two (*"B's layout with D's title"*).
+- **Follow a poster you made before.** Point at an earlier PDF or image to inherit its header band, palette and grid —
+  visual style only, never old text.
+- **Every number traced to the paper.** Each headline metric links to its source (`Table 2`, `Fig. 3b`), and any
+  number edited by hand stays flagged until verified.
+- **Automatic layout, no empty boxes.** Solves row heights, column widths and five fixed type sizes (even swapping
+  adjacent boxes to cut wasted space) for A0 or A1, portrait or landscape.
+- **Edit in any browser — or Poster Studio in Antigravity.** One offline HTML file with seven layout presets, draggable
+  dividers and inline editing, plus inline **Poster Drafts** and **Poster Studio** in the Antigravity App.
+- **Print-flight checks and exact-size PDF.** Catches overflow, `<150 dpi` figures, missing CJK fonts, bad QR codes
+  and unsourced numbers, then exports a PDF within `0.1 mm` of board size.
+- **Remembers your lab's defaults.** With your permission, saves colour, board size, reference poster and logo locally
+  on your computer for next time.
+- **One plugin across three agents, local by design.** Same package for Claude Code, OpenAI Codex and Google
+  Antigravity — MIT-licensed, no server and zero data collection.
 
 The bundled local stdio MCP server (declared in mcp_config.json) runs locally over standard input and output,
 reads and writes only poster HTML files, figures, and previews inside your workspace, and makes no network
