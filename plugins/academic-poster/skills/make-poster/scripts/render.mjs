@@ -1,7 +1,7 @@
 // Render a poster to PDF and a preview PNG, and check it: overflow, sparse boxes, small type,
 // low-resolution images and numbers with no source. Part of the academic-poster plugin.
 //
-//   node render.mjs <poster.html> [--size A1-portrait] [--out <dir>] [--no-pdf] [--no-png] [--json]
+//   node render.mjs <poster.html> [--size A1-portrait|48x36in|140x90cm] [--out <dir>] [--no-pdf] [--no-png] [--json]
 //   node render.mjs --init <poster.html>   (copy the template there to start a poster)
 //
 // It uses Playwright when it can be imported (the project's, or a global install). Without it,
@@ -51,7 +51,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => values.get(name);
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape|48x36in|140x90cm] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -70,8 +70,20 @@ const withBodySize = (src, value) => {
 const declared = bodySizeMatch(readFileSync(html, "utf8"))?.[2];
 const sizeName = opt("size") ?? declared ?? "A1-portrait";
 const sizeNote = opt("size") || declared ? null : "the body tag sets no data-size, so this rendered at A1 portrait: set the board's size there (or use --size) before printing";
-const size = SIZES[sizeName];
-if (!size) { console.error(`unknown size ${sizeName}; one of A1-portrait, A1-landscape, A0-portrait, A0-landscape`); process.exit(2); }
+// Any other board is width x height with its unit (48x36in, 140x90cm, 1189x841mm), as the template reads it.
+function customSize(name) {
+  const m = String(name).trim().replace("×", "x").match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(in|cm|mm)$/i);
+  if (!m) return null;
+  const unit = { in: 25.4, cm: 10, mm: 1 }[m[3].toLowerCase()];
+  const mm = [+m[1] * unit, +m[2] * unit];
+  if (mm.some((v) => v < 100 || v > 3000)) return null;
+  const px = mm.map((v) => Math.round(v / 25.4 * 96));
+  // Set directly as well, so posters built from an older template (which only knows the four A sizes) render too.
+  const vars = { "--pw": `${px[0]}px`, "--ph": `${px[1]}px`, "--pmw": `${+mm[0].toFixed(2)}mm`, "--pmh": `${+mm[1].toFixed(2)}mm`, "--base": Math.sqrt((mm[0] * mm[1]) / (594 * 841)).toFixed(3) };
+  return { mm, px, vars };
+}
+const size = SIZES[sizeName] ?? customSize(sizeName);
+if (!size) { console.error(`unknown size ${sizeName}: use A1-portrait, A1-landscape, A0-portrait, A0-landscape, or width x height with a unit (48x36in, 36x48in, 24x36in, 84x42in, 140x90cm), each side 10 cm to 3 m`); process.exit(2); }
 const pdfPath = join(outDir, `${name}.pdf`);
 const pngPath = join(outDir, `${name}-preview.png`);
 
@@ -173,8 +185,10 @@ async function withPlaywright(pw) {
   catch (e) { const err = new Error(String(e.message).split("\n")[0]); err.launch = true; throw err; }
   try {
     const page = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] } });
+    await page.addInitScript(() => { window.setVars = (v) => { if (!v) return; for (const [k, x] of Object.entries(v)) document.body.style.setProperty(k, x);
+      const r = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" })); r.textContent = `@page{size:${v["--pmw"]} ${v["--pmh"]};margin:0}`; }; });
     await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
-    await page.evaluate(async (s) => { document.body.dataset.size = s; await document.fonts?.ready; }, sizeName);
+    await page.evaluate(async ([s, v]) => { document.body.dataset.size = s; setVars(v); await document.fonts?.ready; }, [sizeName, size.vars ?? null]);
     await page.waitForTimeout(500);
     await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
     if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(...c.split(",")) ?? null, opt("palette"));
@@ -192,8 +206,13 @@ async function withPlaywright(pw) {
     await page.pdf({ path: pdfPath, width: `${size.mm[0] / 25.4}in`, height: `${size.mm[1] / 25.4}in`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
     if (!flag("no-png")) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
+      await small.addInitScript(() => { window.setVars = (v) => { if (!v) return; for (const [k, x] of Object.entries(v)) document.body.style.setProperty(k, x);
+      const r = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" })); r.textContent = `@page{size:${v["--pmw"]} ${v["--pmh"]};margin:0}`; }; });
       await small.goto(pathToFileURL(html).href, { waitUntil: "load" });
-      await small.evaluate(([s, l]) => { document.body.dataset.size = s; if (l) window.posterAPI?.setLayout?.(l); }, [sizeName, autoResult ?? (paletteResult && { palette: paletteResult })]);
+      // A preset changed the rows themselves, so the preview takes the regridded <main> before the sizes.
+      await small.evaluate(([s, v, l, m]) => { document.body.dataset.size = s; setVars(v);
+        if (m) { const cur = document.querySelector("main"), t = document.createElement("div"); t.innerHTML = m; const n = t.firstElementChild; cur.innerHTML = n.innerHTML; cur.setAttribute("style", n.getAttribute("style") || ""); window.posterAPI?.renumber?.(); }
+        if (l) window.posterAPI?.setLayout?.(l); }, [sizeName, size.vars ?? null, autoResult ?? (paletteResult && { palette: paletteResult }), presetResult?.fits ? presetMain : null]);
       await small.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
       await small.waitForTimeout(300);
       await small.screenshot({ path: pngPath, clip: { x: 0, y: 0, width: size.px[0], height: size.px[1] } });
@@ -207,7 +226,7 @@ function withChromeCli(chrome) {
   rmSync(pdfPath, { force: true });
   const tmp = join(outDir, `.poster-browser-${process.pid}`); mkdirSync(tmp, { recursive: true });
   const copy = join(dirname(html), `.${name}.print.html`);
-  const head = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`);
+  const head = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important${size.vars ? Object.entries(size.vars).map(([k, v]) => `;${k}:${v}!important`).join("") : ""}}</style></head>`);
   const src = withBodySize(head, sizeName);
   writeFileSync(copy, src);
   const base = ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${tmp}`, "--virtual-time-budget=4000"];
@@ -255,7 +274,7 @@ const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png")
 const failed = (report && !report.ok) || !!fontWarning;
 if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
-console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
+console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.map((v) => +v.toFixed(1)).join(" x ")} mm)`);
 if (sizeNote) console.log(`! ${sizeNote}`);
 if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${!flag("dry-run") ? `; written to ${basename(html)}` : " (dry run, not written)"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
 if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : " (not written)"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb, or #band,#accent)`);

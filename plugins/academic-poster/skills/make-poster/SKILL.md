@@ -1,6 +1,6 @@
 ---
 name: make-poster
-description: Build a print-ready academic poster (A0 or A1, portrait or landscape) from a paper, a LaTeX or Overleaf project, a preprint, a repository or an existing poster, as one self-contained HTML file that opens in a browser, can be edited there, and prints to PDF. Use whenever someone asks for a research or conference poster, wants a paper turned into a poster, wants a poster's layout fixed (overflow, empty space, small type, blurry figures), or wants a poster exported to PDF, even if they only say "海报", "做个 poster" or "poster for my talk".
+description: Build a print-ready academic poster (A0, A1, 48 x 36 in or any board size, portrait or landscape) from a paper, a LaTeX or Overleaf project, a preprint, a repository or an existing poster, as one self-contained HTML file that opens in a browser, can be edited there, and prints to PDF. Use whenever someone asks for a research or conference poster, wants a paper turned into a poster, wants a poster's layout fixed (overflow, empty space, small type, blurry figures), or wants a poster exported to PDF, even if they only say "海报", "做个 poster" or "poster for my talk".
 ---
 
 # Make a poster
@@ -34,9 +34,11 @@ tall results box), so ask before reading the paper, unless the person has alread
 
 - **A0 portrait** (841 x 1189 mm) or **A0 landscape** (1189 x 841 mm)
 - **A1 portrait** (594 x 841 mm) or **A1 landscape** (841 x 594 mm)
-- **The venue's own size**: ask them to check the call for posters, since a wrong guess wastes a print. The
-  template has only the four sizes above; for any other (48 x 36 in, say), tell the person so and use the one
-  with the same orientation and the closest shape
+- **North American boards**, width x height: **48 x 36 in** (the most common landscape board), **36 x 48 in**
+  portrait, **60 x 36 in**, **72 x 48 in**, or **24 x 36 in** (a small portrait print)
+- **The venue's own size**: ask them to check the call for posters, since a wrong guess wastes a print. Any
+  size works: write it as width x height with a unit, `48x36in`, `140x90cm` or `1000x700mm`. The PDF comes out
+  at exactly that size (inch sizes to the 0.01 inch) and the type scales with the board's area
 - **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
   but the rows and columns then need laying out again
 
@@ -59,7 +61,9 @@ tinted card inside a box can pass for a box title), so open the reference yourse
 pixels cannot say: the header's arrangement, the box-title style, how large the figures are, the tone. The
 reference gives style only: nothing from its content goes on the new poster.
 
-Write the answer into `data-size` on the body tag and repeat it at the top of the fact sheet.
+Write the answer into `data-size` on the body tag (`A0-portrait`, `48x36in`, ...) and repeat it at the top of
+the fact sheet. Render at the same size with `--size`. A landscape board takes a landscape preset: three
+columns, story or hero.
 
 ## 1. Fact sheet: read the source and write down what a poster may claim
 
