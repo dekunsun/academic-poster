@@ -188,7 +188,8 @@ async function withPlaywright(pw) {
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
     if (report) report.qr = await decodeQr(page);
-    if (!flag("no-pdf")) await page.pdf({ path: pdfPath, width: `${size.mm[0]}mm`, height: `${size.mm[1]}mm`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
+    if (!flag("no-pdf")) // Inches, not mm: Playwright's mm conversion adds up to 0.4 mm; Chromium then rounds to 0.01 in (0.1 mm at most).
+    await page.pdf({ path: pdfPath, width: `${size.mm[0] / 25.4}in`, height: `${size.mm[1] / 25.4}in`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
     if (!flag("no-png")) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
       await small.goto(pathToFileURL(html).href, { waitUntil: "load" });
@@ -284,7 +285,7 @@ if (report.qr === null) console.log("- QR codes not decoded (npm i -D jsqr pngjs
 else for (const q of report.qr ?? []) console.log(`${q.data ? "✓" : "✗"} QR ${q.src}: ${q.data ?? "does not decode at print size"}`);
 const oneRow = report.suggest && !String(report.suggest.rows ?? "").trim().includes(" ");
 if ((report.sparse.length || report.letterboxed.length) && report.suggest && oneRow) console.log("  one row: row heights cannot help here; narrow the sparse box (or widen the figure's box) in that row's --cols");
-else if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  showing every figure at its full width would need ${-report.suggest.spare}px more than the page has; the figures are drawn smaller instead (see the frames line above)`);
+else if ((report.sparse.length || report.letterboxed.length) && report.suggest) console.log(report.suggest.fits ? `  suggested row heights: <main style="--rows:${report.suggest.rows}">${report.suggest.sparePct >= 8 ? ` (${report.suggest.sparePct}% of the page is spare: run --fit-type for larger type, or add content)` : ""}` : `  the current layout fits (no overflow); figures are drawn smaller than their full width, which would need ${-report.suggest.spare}px more than the page has (see the frames line above)`);
 if (report.fitType) console.log(report.fitType.fits ? `  type that fills the page: <body style="--k:${report.fitType.fontScale}"> with <main style="--rows:${report.fitType.rows}">` : "  the content does not fit even at type scale 1 (the five sizes): cut words or a figure");
 console.log(report.ok ? "PASS (warnings marked ! are for you to judge)" : "FAIL");
 process.exit(report.ok ? 0 : 1);
