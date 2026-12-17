@@ -3,6 +3,8 @@
 An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
 Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
+Why it exists, the evidence behind it, and what is being built next: [docs/roadmap.md](docs/roadmap.md).
+
 ## What it does
 
 ![From paper to print-ready poster](docs/img/pipeline.png)
@@ -102,6 +104,10 @@ Codex and Antigravity run commands in a sandbox that usually stops the browser f
 command to run outside it when the agent asks.
 
 Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
+
+## Evals
+
+A two-tier cross-platform evaluation suite lives in [evals/](evals/README.md) (kept outside `plugins/academic-poster/` so installs stay small): run `node evals/run-deterministic.mjs` for fast deterministic checks across manifests, PDF dimensions, layout failures, evidence provenance, and the MCP server, or run the 8 behavioural cases (`5` positive, `3` negative) across Claude Code (`claude plugin eval`), OpenAI Codex (`codex exec`), and Google Antigravity (`agy`).
 
 ## Privacy and terms
 

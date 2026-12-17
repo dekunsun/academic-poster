@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Old Chemistry Poster Style Reference</title>
+<style>
+  :root{--band:#1a5c38;--accent:#14472b;--soft:#edf5f0;--band-ink:#fff}
+  body{margin:0;font-family:Arial,sans-serif;background:#fff}
+  .poster{width:2245px;height:3179px;display:flex;flex-direction:column}
+  .band{background:#1a5c38;color:#fff;padding:48px 56px;height:420px}
+  main{flex:1;padding:36px 56px;display:grid;grid-template-rows:1fr 1.2fr;gap:32px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .box{border:2px solid #d1e3d8;border-radius:10px}
+  .box h2{margin:0;padding:16px 24px;background:#edf5f0;color:#14472b;font-size:32px}
+</style>
+</head>
+<body data-size="A0-portrait">
+<div class="poster">
+  <header class="band">
+    <p>ACS Catalysis Symposium 2024 · Sentinel Reference</p>
+    <h1>Ruthenium-Catalyzed C-H Activation 2024</h1>
+    <p>Selective ortho-arylation at 91% isolated yield using 2 mol% catalyst loading.</p>
+  </header>
+  <main style="--rows:1fr 1.2fr">
+    <div class="row" style="--cols:1fr 1fr">
+      <section class="box"><h2>01 · Substrate Scope</h2><p>Legacy catalyst yield 91%.</p></section>
+      <section class="box"><h2>02 · Reaction Mechanism</h2><p>Reversible C-H cleavage step.</p></section>
+    </div>
+    <div class="row" style="--cols:1.3fr 1fr">
+      <section class="box"><h2>03 · Kinetic Data</h2><p>KIE = 3.4 across 18 entries.</p></section>
+      <section class="box"><h2>04 · Acknowledgements</h2><p>Legacy Chemistry Lab.</p></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
