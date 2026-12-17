@@ -41,8 +41,8 @@ colour, so the person compares layouts and content, not paint. Set it with the r
 into the body tag:
 
 ```bash
-node "$SKILL_DIR/scripts/render.mjs" drafts/a-story.html --palette "#011F5B" --no-pdf --no-png
-node "$SKILL_DIR/scripts/render.mjs" drafts/a-story.html --palette "#011f5b,#1a356b" --no-pdf --no-png   # band, accent
+node "$SKILL_DIR/scripts/render.mjs" drafts/a-story.html --palette "#1A5C38" --no-pdf --no-png
+node "$SKILL_DIR/scripts/render.mjs" drafts/a-story.html --palette "#1a5c38,#12452a" --no-pdf --no-png   # band, accent
 ```
 
 From one colour it sets the header band to it, darkens box titles and numbers until they read on white (4.5:1),
