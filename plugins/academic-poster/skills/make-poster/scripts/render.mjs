@@ -1,7 +1,7 @@
 // Render a poster to PDF and a preview PNG, and check it: overflow, sparse boxes, small type,
 // low-resolution images and numbers with no source. Part of the academic-poster plugin.
 //
-//   node render.mjs <poster.html> [--size A1-portrait] [--out <dir>] [--no-pdf] [--no-png] [--json]
+//   node render.mjs <poster.html> [--size A1-portrait|48x36in|140x90cm] [--out <dir>] [--no-pdf] [--no-png] [--json]
 //   node render.mjs --init <poster.html>   (copy the template there to start a poster)
 //
 // It uses Playwright when it can be imported (the project's, or a global install). Without it,
@@ -40,7 +40,7 @@ if (args[0] === "--init") {
   console.log(`wrote ${dest} from ${resolve(template)}`);
   process.exit(0);
 }
-const takesValue = new Set(["--size", "--out", "--palette", "--preset", "--chrome"]);
+const takesValue = new Set(["--size", "--out", "--palette", "--preset", "--chrome", "--bleed"]);
 const values = new Map(), flags = new Set(), positional = [];
 for (let i = 0; i < args.length; i++) {
   if (takesValue.has(args[i])) values.set(args[i].slice(2), args[++i]);
@@ -51,7 +51,7 @@ const flag = (name) => flags.has(name);
 const opt = (name) => values.get(name);
 const file = positional[0];
 if (!file || !existsSync(file)) {
-  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
+  console.error("usage: node render.mjs <poster.html> [--size A1-portrait|A1-landscape|A0-portrait|A0-landscape|48x36in|140x90cm] [--out dir] [--no-pdf] [--no-png] [--preset name] [--palette #hex[,#accent]] [--reorder] [--keep-layout] [--bleed 3mm] [--dry-run] [--fit-type] [--json]\n       node render.mjs --init <poster.html>");
   process.exit(2);
 }
 const html = resolve(file);
@@ -70,8 +70,32 @@ const withBodySize = (src, value) => {
 const declared = bodySizeMatch(readFileSync(html, "utf8"))?.[2];
 const sizeName = opt("size") ?? declared ?? "A1-portrait";
 const sizeNote = opt("size") || declared ? null : "the body tag sets no data-size, so this rendered at A1 portrait: set the board's size there (or use --size) before printing";
-const size = SIZES[sizeName];
-if (!size) { console.error(`unknown size ${sizeName}; one of A1-portrait, A1-landscape, A0-portrait, A0-landscape`); process.exit(2); }
+// Any other board is width x height with its unit (48x36in, 140x90cm, 1189x841mm), as the template reads it.
+function customSize(name) {
+  const m = String(name).trim().replace("×", "x").match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(in|cm|mm)$/i);
+  if (!m) return null;
+  const unit = { in: 25.4, cm: 10, mm: 1 }[m[3].toLowerCase()];
+  const mm = [+m[1] * unit, +m[2] * unit];
+  if (mm.some((v) => v < 100 || v > 3000)) return null;
+  const px = mm.map((v) => Math.round(v / 25.4 * 96));
+  // Set directly as well, so posters built from an older template (which only knows the four A sizes) render too.
+  const vars = { "--pw": `${px[0]}px`, "--ph": `${px[1]}px`, "--pmw": `${+mm[0].toFixed(2)}mm`, "--pmh": `${+mm[1].toFixed(2)}mm`, "--base": Math.sqrt((mm[0] * mm[1]) / (594 * 841)).toFixed(3) };
+  return { mm, px, vars };
+}
+const size = SIZES[sizeName] ?? customSize(sizeName);
+// Print bleed: the PDF grows by this much on every side, and the page background and the header band run out
+// to the new edge, so trimming leaves no white line. The poster itself, and the PNG preview, are unchanged.
+const bleedMm = (() => {
+  if (!opt("bleed")) return 0;
+  const m = String(opt("bleed")).trim().match(/^(\d+(?:\.\d+)?)\s*(mm|cm|in)?$/i);
+  const v = m ? +m[1] * ({ mm: 1, cm: 10, in: 25.4 })[(m[2] || "mm").toLowerCase()] : NaN;
+  if (!(v > 0 && v <= 25)) { console.error("--bleed takes a length up to 25 mm, such as 3mm, 5mm or 0.125in"); process.exit(2); }
+  return v;
+})();
+// With a bleed the sheet is rounded up to Chromium's 0.01 in grid, so the page and the sheet are the same size
+// and nothing is centred; the extra (under 0.25 mm) goes to the right and bottom bleed.
+const bleedIn = bleedMm ? size.mm.map((v) => Math.ceil(((v + 2 * bleedMm) / 25.4) * 100 - 1e-6) / 100) : null;
+if (!size) { console.error(`unknown size ${sizeName}: use A1-portrait, A1-landscape, A0-portrait, A0-landscape, or width x height with a unit (48x36in, 36x48in, 24x36in, 84x42in, 140x90cm), each side 10 cm to 3 m`); process.exit(2); }
 const pdfPath = join(outDir, `${name}.pdf`);
 const pngPath = join(outDir, `${name}-preview.png`);
 
@@ -173,8 +197,10 @@ async function withPlaywright(pw) {
   catch (e) { const err = new Error(String(e.message).split("\n")[0]); err.launch = true; throw err; }
   try {
     const page = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] } });
+    await page.addInitScript(() => { window.setVars = (v) => { if (!v) return; for (const [k, x] of Object.entries(v)) document.body.style.setProperty(k, x);
+      const r = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" })); r.textContent = `@page{size:${v["--pmw"]} ${v["--pmh"]};margin:0}`; }; });
     await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
-    await page.evaluate(async (s) => { document.body.dataset.size = s; await document.fonts?.ready; }, sizeName);
+    await page.evaluate(async ([s, v]) => { document.body.dataset.size = s; setVars(v); await document.fonts?.ready; }, [sizeName, size.vars ?? null]);
     await page.waitForTimeout(500);
     await page.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
     if (opt("palette")) paletteResult = await page.evaluate((c) => window.posterAPI?.setPalette?.(...c.split(",")) ?? null, opt("palette"));
@@ -188,12 +214,35 @@ async function withPlaywright(pw) {
     if (report) report.suggest = await page.evaluate(() => window.posterAPI.suggestRows?.());
     if (report && flag("fit-type")) report.fitType = await page.evaluate(() => window.posterAPI.fitType?.());
     if (report) report.qr = await decodeQr(page);
+    if (bleedMm && !flag("no-pdf")) await page.evaluate(([b, inch]) => {
+      const p = document.querySelector(".poster"), band = p.querySelector(":scope>.band, :scope>header");
+      const w = Math.floor(inch[0] * 96) - 1, h = Math.floor(inch[1] * 96) - 1; // a pixel short: a fraction over starts a second page
+      const st = document.createElement("style");
+      // The @page size must grow too, or Chromium centres the trimmed page on the sheet and leaves the bleed white.
+      st.textContent = `@page{size:${inch[0]}in ${inch[1]}in;margin:0}
+        html{background:${getComputedStyle(p).backgroundColor}!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        html,body{width:${w}px!important;height:${h}px!important;overflow:hidden!important;margin:0!important;padding:0!important}
+        body{background:transparent!important}
+        .poster{position:absolute!important;left:${b}px!important;top:${b}px!important;margin:0!important;transform:none!important}`;
+      document.head.appendChild(st);
+      const ps = document.getElementById("page-size"); if (ps) ps.textContent = "";
+      if (band && Math.abs(band.getBoundingClientRect().top - p.getBoundingClientRect().top) < 1) { // a header band on the top edge runs out into the top, left and right bleed
+        const d = document.createElement("div");
+        d.style.cssText = `position:fixed;left:0;right:0;top:0;height:${band.offsetHeight + b}px;background:${getComputedStyle(band).backgroundColor};z-index:0`;
+        document.body.insertBefore(d, p); p.style.zIndex = "1";
+      }
+    }, [bleedMm / 25.4 * 96, bleedIn]);
     if (!flag("no-pdf")) // Inches, not mm: Playwright's mm conversion adds up to 0.4 mm; Chromium then rounds to 0.01 in (0.1 mm at most).
-    await page.pdf({ path: pdfPath, width: `${size.mm[0] / 25.4}in`, height: `${size.mm[1] / 25.4}in`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
+    await page.pdf({ path: pdfPath, width: `${bleedIn ? bleedIn[0] : size.mm[0] / 25.4}in`, height: `${bleedIn ? bleedIn[1] : size.mm[1] / 25.4}in`, printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
     if (!flag("no-png")) {
       const small = await browser.newPage({ viewport: { width: size.px[0], height: size.px[1] }, deviceScaleFactor: 0.5 });
+      await small.addInitScript(() => { window.setVars = (v) => { if (!v) return; for (const [k, x] of Object.entries(v)) document.body.style.setProperty(k, x);
+      const r = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" })); r.textContent = `@page{size:${v["--pmw"]} ${v["--pmh"]};margin:0}`; }; });
       await small.goto(pathToFileURL(html).href, { waitUntil: "load" });
-      await small.evaluate(([s, l]) => { document.body.dataset.size = s; if (l) window.posterAPI?.setLayout?.(l); }, [sizeName, autoResult ?? (paletteResult && { palette: paletteResult })]);
+      // A preset changed the rows themselves, so the preview takes the regridded <main> before the sizes.
+      await small.evaluate(([s, v, l, m]) => { document.body.dataset.size = s; setVars(v);
+        if (m) { const cur = document.querySelector("main"), t = document.createElement("div"); t.innerHTML = m; const n = t.firstElementChild; cur.innerHTML = n.innerHTML; cur.setAttribute("style", n.getAttribute("style") || ""); window.posterAPI?.renumber?.(); }
+        if (l) window.posterAPI?.setLayout?.(l); }, [sizeName, size.vars ?? null, autoResult ?? (paletteResult && { palette: paletteResult }), presetResult?.fits ? presetMain : null]);
       await small.addStyleTag({ content: ".tools,.grip{display:none!important}body{padding:0!important}" });
       await small.waitForTimeout(300);
       await small.screenshot({ path: pngPath, clip: { x: 0, y: 0, width: size.px[0], height: size.px[1] } });
@@ -207,7 +256,7 @@ function withChromeCli(chrome) {
   rmSync(pdfPath, { force: true });
   const tmp = join(outDir, `.poster-browser-${process.pid}`); mkdirSync(tmp, { recursive: true });
   const copy = join(dirname(html), `.${name}.print.html`);
-  const head = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important}</style></head>`);
+  const head = readFileSync(html, "utf8").replace("</head>", `<style>@page{size:${size.mm[0]}mm ${size.mm[1]}mm;margin:0}.tools,.grip{display:none!important}body{padding:0!important${size.vars ? Object.entries(size.vars).map(([k, v]) => `;${k}:${v}!important`).join("") : ""}}</style></head>`);
   const src = withBodySize(head, sizeName);
   writeFileSync(copy, src);
   const base = ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${tmp}`, "--virtual-time-budget=4000"];
@@ -224,6 +273,16 @@ function cjkFontWarning() {
   if (platform() === "darwin" || platform() === "win32") return null;
   try { return execFileSync("fc-list", [":lang=zh", "family"], { encoding: "utf8" }).trim() ? null : `the poster has CJK text and this machine has no CJK font: ${CJK_FONT_HINT}`; }
   catch { return null; } // no fontconfig to ask; the Playwright check still draws each character
+}
+
+// MathML needs a maths font (one with an OpenType MATH table) or sums, integrals and fractions come out small and
+// mixed. macOS ships STIX Two Math and Windows Cambria Math; on Linux, ask fontconfig.
+const MATH_FONTS = /STIX Two Math|STIX Math|Latin Modern Math|Cambria Math|Noto Sans Math|Libertinus Math|Fira Math/i;
+function mathFontWarning() {
+  if (!/<math[\s>]/i.test(readFileSync(html, "utf8"))) return null;
+  if (platform() === "darwin" || platform() === "win32") return null;
+  try { return MATH_FONTS.test(execFileSync("fc-list", [":", "family"], { encoding: "utf8" })) ? null : "the poster has maths (MathML) and this machine has no maths font, so equations print in mixed fonts: install one (apt install fonts-stix or fonts-lmodern) and render again"; }
+  catch { return null; }
 }
 
 const pw = flag("no-playwright") ? null : loadPlaywright();
@@ -246,6 +305,7 @@ if (!pw || launchError) {
   if (!flag("no-pdf") && !existsSync(pdfPath)) { console.error(`${chrome} wrote no PDF.\n${SANDBOX_HINT}`); process.exit(2); }
 }
 const fontWarning = report ? null : cjkFontWarning();
+const mathWarning = mathFontWarning();
 let wroteLayout = false;
 if (presetResult && !flag("dry-run") && presetResult.fits) writeMain(html, presetMain);
 if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult.fits : paletteResult)) wroteLayout = writeLayout(html, presetResult ? { ...layoutToWrite, order: null } : layoutToWrite);
@@ -253,9 +313,10 @@ if (layoutToWrite && (autoResult ? autoResult.fits : presetResult ? presetResult
 if (report?.qr?.some((q) => !q.data)) report.ok = false;
 const made = [!flag("no-pdf") && existsSync(pdfPath) && pdfPath, !flag("no-png") && existsSync(pngPath) && pngPath].filter(Boolean);
 const failed = (report && !report.ok) || !!fontWarning;
-if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
+if (flag("json")) { console.log(JSON.stringify({ engine, size: sizeName, files: made, report, ...(fontWarning && { fontWarning }), ...(mathWarning && { mathWarning }), ...(sizeNote && { sizeNote }), ...(autoResult && { autoLayout: { ...autoResult, written: wroteLayout } }) }, null, 2)); process.exit(failed ? 1 : 0); }
 
-console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.join(" x ")} mm)`);
+console.log(`engine: ${engine}\nsize: ${sizeName} (${size.mm.map((v) => +v.toFixed(1)).join(" x ")} mm)`);
+if (bleedMm) console.log(engine === "playwright" ? `bleed: ${+bleedMm.toFixed(2)} mm each side; the PDF is ${bleedIn.map((v) => +(v * 25.4).toFixed(1)).join(" x ")} mm, to be trimmed to the size above` : "! --bleed needs Playwright; this PDF has no bleed");
 if (sizeNote) console.log(`! ${sizeNote}`);
 if (opt("preset")) console.log(presetResult ? (presetResult.fits ? `layout: ${presetResult.label}, empty space ${presetResult.emptyAfter}% of the page${!flag("dry-run") ? `; written to ${basename(html)}` : " (dry run, not written)"}` : `layout: ${presetResult.label} does not fit this content (overflow); not written`) : `! --preset ${opt("preset")}: unknown; one of two-columns, three-columns, story, results-first, hero, zigzag, full-width`);
 if (opt("palette")) console.log(paletteResult ? `colours: band ${paletteResult.band}, titles ${paletteResult.accent}, tint ${paletteResult.soft}, header text ${paletteResult.bandInk}${wroteLayout ? `; written to ${basename(html)}` : " (not written)"}` : `! --palette ${opt("palette")}: not a colour (#rrggbb, or #band,#accent)`);
@@ -266,6 +327,7 @@ if (autoResult) console.log(autoResult.fits
 if (autoResult?.swaps?.length) console.log(`  boxes swapped (numbers follow the new order): ${autoResult.swaps.map(([a, b]) => `"${a}" with "${b}"`).join("; ")}; run without --reorder to keep the order`);
 for (const f of made) console.log(`wrote ${f}`);
 if (fontWarning) console.log(`✗ ${fontWarning}`);
+if (mathWarning) console.log(`! ${mathWarning}`);
 if (!report) {
   console.log(pw ? "the page has no posterAPI.check(); it was not built from the template, so nothing was measured" : "checks skipped: the command-line fallback cannot measure the page. Open the poster and press Check, or install Playwright.");
   process.exit(failed ? 1 : 0);

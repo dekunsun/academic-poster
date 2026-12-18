@@ -2,7 +2,8 @@
 <!--
   Academic poster template (academic-poster plugin, ai4s.fyi).
   One self-contained file: no build step, no CDN, works from file://.
-  Size: set data-size on the body tag to A0-portrait, A0-landscape, A1-portrait or A1-landscape.
+  Size: set data-size on the body tag to A0-portrait, A0-landscape, A1-portrait or A1-landscape, or to any
+  board as width x height with its unit: 48x36in, 36x48in, 24x36in, 84x42in, 140x90cm, 1189x841mm.
   Layout: <main> holds .row elements; each row holds .box elements. Row heights are the
   --rows list on <main> (fr units); box widths are the --cols list on each .row.
   Evidence: every number a reader could quote carries data-src="where in the paper"
@@ -22,8 +23,9 @@ body[data-size="A1-portrait"]{--pw:2245px;--ph:3179px;--pmw:594mm;--pmh:841mm;--
 body[data-size="A1-landscape"]{--pw:3179px;--ph:2245px;--pmw:841mm;--pmh:594mm;--base:1}
 body[data-size="A0-portrait"]{--pw:3179px;--ph:4494px;--pmw:841mm;--pmh:1189mm;--base:1.414}
 body[data-size="A0-landscape"]{--pw:4494px;--ph:3179px;--pmw:1189mm;--pmh:841mm;--base:1.414}
-/* Five type sizes, no more: title, numbers, box titles, body, notes (at A1; A0 multiplies by 1.414). */
-body{--t-title:calc(80px*var(--base)*var(--k));--t-num:calc(52px*var(--base)*var(--k));--t-head:calc(32px*var(--base)*var(--k));--t-body:calc(24px*var(--base)*var(--k));--t-note:calc(20px*var(--base)*var(--k));--gap:calc(24px*var(--base))}
+/* Five type sizes, no more: title, numbers, box titles, body, notes (at A1; larger boards multiply them by
+   --base, the square root of the board's area over A1's: 1.414 at A0). */
+body{--t-title:calc(64px*var(--base)*var(--k));--t-num:calc(52px*var(--base)*var(--k));--t-head:calc(28px*var(--base)*var(--k));--t-body:calc(24px*var(--base)*var(--k));--t-note:calc(20px*var(--base)*var(--k));--gap:calc(24px*var(--base))}
 *{box-sizing:border-box}
 html,body{margin:0;background:#e9ebef}
 /* Latin faces first, then a CJK face for each system: macOS, Windows, Linux (Noto/Source Han, then WenQuanYi).
@@ -45,15 +47,21 @@ h1{font-size:var(--t-title);line-height:1.06;margin:0 0 .25em;font-weight:800;te
 main{flex:1;min-height:0;display:grid;grid-template-rows:var(--rows,1fr);gap:var(--gap);padding:var(--gap) calc(var(--gap)*1.6) calc(var(--gap)*1.4)}
 .row{display:grid;grid-template-columns:var(--cols,1fr);gap:var(--gap);min-height:0}
 .box{border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
-.box>h2{margin:0;padding:.45em .7em;background:var(--soft);font-size:var(--t-head);font-weight:700;color:var(--accent)}
+.box>h2{margin:0;padding:.45em calc(var(--gap)*.8);background:var(--soft);font-size:var(--t-head);font-weight:700;color:var(--accent)}
 .box>h2 .n{font-variant-numeric:tabular-nums}
 .box-body{flex:1;min-height:0;padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:calc(var(--gap)*.6);font-size:var(--t-body);line-height:1.38}
 .lede{font-weight:700;margin:0}
 .box-body p{margin:0}
 .box-body h3{margin:0;font-size:var(--t-head);font-weight:700;color:var(--accent)}
 .box-body ul,.box-body ol{margin:0;padding-left:1.2em}
+/* A QR code that ends a box sits at its foot, not straight under the text. */
+.box-body>.qr:last-child{margin-top:auto}
 .box-body li+li{margin-top:.3em}
 .note{font-size:var(--t-note);color:var(--muted)}
+/* Maths: MathML, drawn by the browser in a maths font (macOS STIX Two Math, Windows Cambria Math, Linux fonts-stix
+   or Latin Modern Math). Inline maths takes the size of its text; a display equation sits centred on its own line. */
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIX Math","Noto Sans Math",math;font-size:1.06em}
+math[display=block]{display:block math;margin:calc(var(--gap)*.3) 0;font-size:1.12em}
 .fig{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;margin:0}
 .fig img{flex:1;min-height:0;width:100%;object-fit:contain}
 .fig figcaption{font-size:var(--t-note);color:var(--muted)}
@@ -187,7 +195,19 @@ body.swapping .box{cursor:pointer}body.swapping .box:hover{outline:3px dashed #f
   const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const mix = (a, b, t) => "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
   const pageRule = document.getElementById("page-size") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "page-size" }));
-  const syncPage = () => { const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
+  /* A board given as width x height with its unit (48x36in, 140x90cm) sets the same variables the four named
+     sizes set in CSS: pixels at 96 per inch, millimetres for print, and --base for the type scale. */
+  const UNIT_MM = { in: 25.4, cm: 10, mm: 1 };
+  const applySize = () => {
+    const m = String(body.dataset.size || "").trim().replace("×", "x").match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(in|cm|mm)$/i);
+    for (const v of ["--pw", "--ph", "--pmw", "--pmh", "--base"]) body.style.removeProperty(v);
+    if (!m) return;
+    const [w, h] = [+m[1], +m[2]].map((x) => x * UNIT_MM[m[3].toLowerCase()]);
+    body.style.setProperty("--pw", `${Math.round(w / 25.4 * 96)}px`); body.style.setProperty("--ph", `${Math.round(h / 25.4 * 96)}px`);
+    body.style.setProperty("--pmw", `${+w.toFixed(2)}mm`); body.style.setProperty("--pmh", `${+h.toFixed(2)}mm`);
+    body.style.setProperty("--base", (Math.sqrt((w * h) / (594 * 841))).toFixed(3));
+  };
+  const syncPage = () => { applySize(); const cs = getComputedStyle(body); pageRule.textContent = `@page{size:${cs.getPropertyValue("--pmw").trim()} ${cs.getPropertyValue("--pmh").trim()};margin:0}`; };
   syncPage(); new MutationObserver(syncPage).observe(body, { attributes: true, attributeFilter: ["data-size"] });
   /* Characters no installed font can draw come out as the same empty box, so draw each CJK character and
      compare it with a code point no font has. */

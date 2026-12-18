@@ -55,7 +55,7 @@ if (cmd === "save") {
       if (!HEX.test(val)) { console.error(`--${field} takes a colour like #1a5c38`); process.exit(2); }
       p[field === "accent" ? "accent" : "colour"] = val.toLowerCase();
     } else if (field === "size") {
-      if (!SIZES.includes(val)) { console.error(`--size is one of ${SIZES.join(", ")}`); process.exit(2); }
+      if (!SIZES.includes(val) && !/^\d+(\.\d+)?x\d+(\.\d+)?(in|cm|mm)$/i.test(val)) { console.error(`--size is one of ${SIZES.join(", ")}, or width x height with a unit (48x36in, 140x90cm)`); process.exit(2); }
       p.size = val;
     } else if (field === "reference") {
       if (!existsSync(val)) { console.error(`no such file: ${val}`); process.exit(2); }

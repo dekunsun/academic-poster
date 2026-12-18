@@ -1,6 +1,6 @@
 ---
 name: make-poster
-description: Build a print-ready academic poster (A0 or A1, portrait or landscape) from a paper, a LaTeX or Overleaf project, a preprint, a repository or an existing poster, as one self-contained HTML file that opens in a browser, can be edited there, and prints to PDF. Use whenever someone asks for a research or conference poster, wants a paper turned into a poster, wants a poster's layout fixed (overflow, empty space, small type, blurry figures), or wants a poster exported to PDF, even if they only say "海报", "做个 poster" or "poster for my talk".
+description: Build a print-ready academic poster (A0, A1, 48 x 36 in or any board size, portrait or landscape) from a paper, a LaTeX or Overleaf project, a preprint, a repository or an existing poster, as one self-contained HTML file that opens in a browser, can be edited there, and prints to PDF. Use whenever someone asks for a research or conference poster, wants a paper turned into a poster, wants a poster's layout fixed (overflow, empty space, small type, blurry figures), or wants a poster exported to PDF, even if they only say "海报", "做个 poster" or "poster for my talk".
 ---
 
 # Make a poster
@@ -34,9 +34,11 @@ tall results box), so ask before reading the paper, unless the person has alread
 
 - **A0 portrait** (841 x 1189 mm) or **A0 landscape** (1189 x 841 mm)
 - **A1 portrait** (594 x 841 mm) or **A1 landscape** (841 x 594 mm)
-- **The venue's own size**: ask them to check the call for posters, since a wrong guess wastes a print. The
-  template has only the four sizes above; for any other (48 x 36 in, say), tell the person so and use the one
-  with the same orientation and the closest shape
+- **North American boards**, width x height: **48 x 36 in** (the most common landscape board), **36 x 48 in**
+  portrait, **60 x 36 in**, **72 x 48 in**, or **24 x 36 in** (a small portrait print)
+- **The venue's own size**: ask them to check the call for posters, since a wrong guess wastes a print. Any
+  size works: write it as width x height with a unit, `48x36in`, `140x90cm` or `1000x700mm`. The PDF comes out
+  at exactly that size (inch sizes to the 0.01 inch) and the type scales with the board's area
 - **Start with a common size for now**: build at A1 portrait and say so; changing it later is one attribute,
   but the rows and columns then need laying out again
 
@@ -59,7 +61,9 @@ tinted card inside a box can pass for a box title), so open the reference yourse
 pixels cannot say: the header's arrangement, the box-title style, how large the figures are, the tone. The
 reference gives style only: nothing from its content goes on the new poster.
 
-Write the answer into `data-size` on the body tag and repeat it at the top of the fact sheet.
+Write the answer into `data-size` on the body tag (`A0-portrait`, `48x36in`, ...) and repeat it at the top of
+the fact sheet. Render at the same size with `--size`. A landscape board takes a landscape preset: three
+columns, story or hero.
 
 ## 1. Fact sheet: read the source and write down what a poster may claim
 
@@ -75,6 +79,12 @@ Then write a fact sheet. Every draft is built from it and from nothing else:
   "results/summary.json"). A number with no place in the source does not go on the poster.
 - **The figures**, each with its file and its aspect ratio (pixel width and height). Use the paper's own figures;
   redraw a chart only from the paper's printed numbers, and say so in its caption.
+  Pull them out at print quality with `node "$SKILL_DIR/scripts/figures.mjs" <paper.pdf | latex-folder> --out fig`.
+  From LaTeX it follows each `\includegraphics` to its file (PDF figures kept as SVG and drawn at 300 dpi), with
+  caption and label. From a PDF it crops the region above each "Figure N" caption at 300 dpi and also pulls the
+  embedded images at their own resolution. It lists everything in `fig/figures.json`; open each crop before
+  using it, since a crop is a guess at where the figure starts (figures with text wrapped beside them are the
+  usual misses).
 - **What is not shown**: the scope and the limits the paper itself states. One line on the poster carries them.
 - **The board** from step 0, and whether it is the venue's size or a placeholder still to confirm.
 
@@ -84,8 +94,8 @@ LaTeX sources, read rather than compiled (compiling someone's LaTeX runs their c
   one to its value and keep the macro name in the fact sheet, so the number can be checked against the source.
 - **Places without a PDF.** With no compiled PDF, table and section numbers are unknown: cite the section title
   and the label (`§ Results, tab:flashmax`) rather than guessing a number. With the PDF, use its numbers.
-- **Figures drawn in TikZ** have no image file. Use the paper's PDF page if there is one (crop the figure at
-  print resolution); otherwise leave that figure out and say so, rather than redrawing it.
+- **Figures drawn in TikZ** have no image file. Use the paper's PDF if there is one (`figures.mjs paper.pdf`
+  crops it at print resolution); otherwise leave that figure out and say so, rather than redrawing it.
 - **Resolution.** A figure needs about 150 pixels per inch of printed width: a box 40 cm wide needs about
   2,400 px. Convert PDF figures at a resolution that gets there (`pdftoppm -png -r 600` is not always enough
   for a wide figure on A0).
@@ -158,7 +168,7 @@ The template's conventions, for every draft and for the final poster:
   image fills the space its box leaves (`object-fit: contain`), so a figure never forces overflow. Put several
   figures side by side in `<div class="figs">` (three square charts in one wide box).
 - `.note` for scope, credits and asterisks; `.lost` (red) only for what the poster says goes wrong.
-- Five type sizes and no others: title, numbers, box titles, body, notes. At A1 they are 80, 52, 32, 24 and
+- Five type sizes and no others: title, numbers, box titles, body, notes. At A1 they are 64, 52, 28, 24 and
   20 px (A0 scales them by 1.414). Do not set a font size anywhere else; the checker flags text under the
   note size.
 - Words: about 300 to 450 on an A1 poster, 400 to 600 on A0. Bullets over paragraphs. If a box needs more
@@ -168,6 +178,10 @@ The template's conventions, for every draft and for the final poster:
   the rendered PNG before calling the poster done (`render.mjs` decodes them when `jsqr` and `pngjs` are
   installed beside the poster: `npm i jsqr pngjs`).
 - Two parts in one box (when a recipe stacks two topics) each start with an `h3`; it takes the box-title size.
+- Equations are MathML, never images: copy the LaTeX from the source and convert it (`echo '$$...$$' | pandoc
+  -f latex -t html --mathml`, or write the MathML directly). Inline maths goes in the sentence; a key equation
+  gets `<math display="block">`. The template sets the maths font and size; at most one or two equations per
+  poster, each with its symbols explained in words. `render.mjs` warns when the machine has no maths font.
 
 ## 4. Check: render, measure, look
 
@@ -177,7 +191,9 @@ Run the script that sits beside this file (Node 18 or later):
 node "$SKILL_DIR/scripts/render.mjs" poster.html
 ```
 
-It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (half scale), and reports:
+It writes `poster.pdf` (at the board's exact size) and `poster-preview.png` (half scale). If the print shop asks
+for bleed, add `--bleed 3mm` (or what they ask for): the PDF grows by that much on every side, with the page
+background and the header band running out to the edge, to be trimmed back to the board's size. It reports:
 
 - **body fits the page**: the rows end above the bottom edge. A failure means the bottom of the poster is cut.
 - **no box overflows**: each box's content fits the box. Cut words or shrink a figure's row; never lower
