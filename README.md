@@ -3,6 +3,8 @@
 An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
 Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
 
+Why it exists and how we test it: [product requirements](docs/prd.md) and [evals](docs/evals.md).
+
 ## What it does
 
 ![From paper to print-ready poster](docs/img/pipeline.png)
