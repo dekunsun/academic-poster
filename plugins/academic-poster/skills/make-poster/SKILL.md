@@ -228,6 +228,20 @@ the look does; a poster that passes the script can still be badly composed.
 Repeat build and check until the script prints PASS and the preview reads well. Report the check's result and
 the files' paths; do not call the poster done without having looked at the render.
 
+Before handing over, run the health check, which scores the poster from 0 to 100 against measurable rules: words
+per square metre (300 to 400 is the aim), body type at print size (24 pt or more), the smallest and the title
+type, text contrast (WCAG AA), contrast under simulated colour blindness, one key-finding sentence larger than
+body text, every number's source, overflow and image resolution:
+
+```bash
+node "$SKILL_DIR/scripts/eval.mjs" poster.html
+```
+
+Give the person the score and each line that is not a pass, with its fix. It also checks a PDF of any poster,
+one made in PowerPoint, LaTeX or Canva included (`eval.mjs their-poster.pdf`; needs poppler-utils): words, type
+sizes, contrast and image resolution from page 1. When someone asks you to check or improve a poster they
+already have, run it first.
+
 ### Without Playwright
 
 `render.mjs` uses Playwright when it can import it (from the project, the poster's folder or a global
