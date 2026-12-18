@@ -164,6 +164,8 @@ async function pdfContrast(pw, words, wPt, hPt) {
 
 // ---- Rules ----
 const checks = [];
+// The title floor scales with the board: 48 pt on A1 (0.5 m²), about 68 pt on A0, about 72 pt on 48 x 36 in.
+const titleFloor = (areaM2) => 48 * Math.sqrt(areaM2 / 0.4996);
 const add = (id, title, weight, status, detail, fix) => checks.push({ id, title, weight, status, detail, ...(fix && status !== "pass" && { fix }) });
 const grade = (v, passIf, warnIf) => (passIf(v) ? "pass" : warnIf(v) ? "warn" : "fail");
 
@@ -183,8 +185,9 @@ if (!isPdf) {
   const density = words / areaM2;
   add("density", "Words per square metre", 15, grade(density, (d) => d <= 400, (d) => d <= 780), `${words} words on ${areaM2.toFixed(2)} m² = ${Math.round(density)} words/m² (aim for 300–400; the least-liked posters in one study averaged 782)`, "cut text, or move detail into a QR-linked page");
   add("body-size", "Body type at print size", 15, grade(ptOf(bodyPx), (p) => p >= 24, (p) => p >= 18), `body text ${ptOf(bodyPx).toFixed(1)} pt printed (aim for 24 pt or more)`, "fewer words at a larger type scale (render.mjs --fit-type)");
-  add("smallest", "Smallest and largest text", 5, ptOf(minPx) >= 12 && ptOf(titlePx) >= 72 ? "pass" : ptOf(minPx) >= 9 && ptOf(titlePx) >= 54 ? "warn" : "fail",
-    `smallest ${ptOf(minPx).toFixed(1)} pt, title ${ptOf(titlePx).toFixed(0)} pt (aim for 12 pt or more, title 72 pt or more)`, "enlarge notes and captions, or shorten the title");
+  const tf = titleFloor(areaM2);
+  add("smallest", "Smallest and largest text", 5, ptOf(minPx) >= 12 && ptOf(titlePx) >= tf ? "pass" : ptOf(minPx) >= 9 && ptOf(titlePx) >= tf * 0.75 ? "warn" : "fail",
+    `smallest ${ptOf(minPx).toFixed(1)} pt, title ${ptOf(titlePx).toFixed(0)} pt (aim for 12 pt or more, title ${Math.round(tf)} pt or more on this board)`, "enlarge notes and captions, or the title");
   const measured = r.items.filter((i) => i.contrast !== null);
   const lowC = measured.filter((i) => i.contrast < (i.px >= bodyPx * 1.5 ? 3 : 4.5));
   add("contrast", "Text contrast (WCAG AA)", 15, measured.length ? grade(lowC.length, (n) => n === 0, (n) => n <= 2) : "n/a",
@@ -225,8 +228,9 @@ if (!isPdf) {
     const density = words / areaM2, body = median(sizes), title = Math.max(...sizes.map(([v]) => v)), small = Math.min(...sizes.map(([v]) => v));
     add("density", "Words per square metre", 15, grade(density, (d) => d <= 400, (d) => d <= 780), `${words} words on ${areaM2.toFixed(2)} m² = ${Math.round(density)} words/m² (aim for 300–400; the least-liked posters in one study averaged 782)`, "cut text, or move detail into a QR-linked page");
     add("body-size", "Body type at print size", 15, grade(body, (p) => p >= 24, (p) => p >= 18), `body text about ${body.toFixed(1)} pt printed (aim for 24 pt or more; from the PDF's fonts)`, "fewer words at a larger type size");
-    add("smallest", "Smallest and largest text", 5, small >= 12 && title >= 72 ? "pass" : small >= 9 && title >= 54 ? "warn" : "fail",
-      `smallest about ${small.toFixed(1)} pt, largest about ${title.toFixed(0)} pt (aim for 12 pt or more, title 72 pt or more)`, "enlarge notes and captions");
+    const tf = titleFloor(areaM2);
+    add("smallest", "Smallest and largest text", 5, small >= 12 && title >= tf ? "pass" : small >= 9 && title >= tf * 0.75 ? "warn" : "fail",
+      `smallest about ${small.toFixed(1)} pt, largest about ${title.toFixed(0)} pt (aim for 12 pt or more, title ${Math.round(tf)} pt or more on this board)`, "enlarge notes and captions");
     const cc = pw ? await pdfContrast(pw, r.words, r.wPt, r.hPt) : null;
     if (cc) {
       const low = cc.filter((x) => x.contrast < 4.5).length, lowCvd = cc.filter((x) => x.contrast >= 4.5 && x.cvd < 4.5).length;
