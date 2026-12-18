@@ -47,13 +47,15 @@ h1{font-size:var(--t-title);line-height:1.06;margin:0 0 .25em;font-weight:800;te
 main{flex:1;min-height:0;display:grid;grid-template-rows:var(--rows,1fr);gap:var(--gap);padding:var(--gap) calc(var(--gap)*1.6) calc(var(--gap)*1.4)}
 .row{display:grid;grid-template-columns:var(--cols,1fr);gap:var(--gap);min-height:0}
 .box{border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
-.box>h2{margin:0;padding:.45em .7em;background:var(--soft);font-size:var(--t-head);font-weight:700;color:var(--accent)}
+.box>h2{margin:0;padding:.45em calc(var(--gap)*.8);background:var(--soft);font-size:var(--t-head);font-weight:700;color:var(--accent)}
 .box>h2 .n{font-variant-numeric:tabular-nums}
 .box-body{flex:1;min-height:0;padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:calc(var(--gap)*.6);font-size:var(--t-body);line-height:1.38}
 .lede{font-weight:700;margin:0}
 .box-body p{margin:0}
 .box-body h3{margin:0;font-size:var(--t-head);font-weight:700;color:var(--accent)}
 .box-body ul,.box-body ol{margin:0;padding-left:1.2em}
+/* A QR code that ends a box sits at its foot, not straight under the text. */
+.box-body>.qr:last-child{margin-top:auto}
 .box-body li+li{margin-top:.3em}
 .note{font-size:var(--t-note);color:var(--muted)}
 /* Maths: MathML, drawn by the browser in a maths font (macOS STIX Two Math, Windows Cambria Math, Linux fonts-stix
