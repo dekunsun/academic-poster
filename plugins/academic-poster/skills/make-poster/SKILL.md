@@ -168,7 +168,7 @@ The template's conventions, for every draft and for the final poster:
   image fills the space its box leaves (`object-fit: contain`), so a figure never forces overflow. Put several
   figures side by side in `<div class="figs">` (three square charts in one wide box).
 - `.note` for scope, credits and asterisks; `.lost` (red) only for what the poster says goes wrong.
-- Five type sizes and no others: title, numbers, box titles, body, notes. At A1 they are 80, 52, 32, 24 and
+- Five type sizes and no others: title, numbers, box titles, body, notes. At A1 they are 64, 52, 28, 24 and
   20 px (A0 scales them by 1.414). Do not set a font size anywhere else; the checker flags text under the
   note size.
 - Words: about 300 to 450 on an A1 poster, 400 to 600 on A0. Bullets over paragraphs. If a box needs more
