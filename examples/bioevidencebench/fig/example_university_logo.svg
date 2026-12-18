@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 104" width="320" height="104" role="img" aria-label="Example University">
+  <path d="M10 14 H82 V50 C82 74 46 92 46 92 C46 92 10 74 10 50 Z" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M46 21 L49.5 32.5 L61 36 L49.5 39.5 L46 51 L42.5 39.5 L31 36 L42.5 32.5 Z" fill="#f5a623"/>
+  <path d="M26 57 Q36 53 46 58 L46 73 Q36 69 26 72 Z M66 57 Q56 53 46 58 L46 73 Q56 69 66 72 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <text x="104" y="50" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ffffff">Example</text>
+  <text x="106" y="80" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="4" fill="#dbeafe">UNIVERSITY</text>
+</svg>
