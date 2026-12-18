@@ -6,7 +6,7 @@ The first test of `make-poster`: the BioEvidenceBench poster rebuilt from its ow
 - **Source read:** the repository README (findings 1 to 6, the experiment, scope and limitations). Each headline
   number carries `data-src` naming the README section it is in.
 - **Figures:** the repository's own charts and scan strip (`poster/fig/v5/`, MIT, the scan CC BY 3.0 via the
-  IMPACT ground-truth set), the two QR codes and the University of Pennsylvania logo from the same folder.
+  IMPACT ground-truth set), the two QR codes and a placeholder university logo (`fig/example_university_logo.svg`).
 - **Layout:** five boxes. Row heights, box widths and the type scale (`--k:1.34`) come from
   `render.mjs`'s automatic layout, which left 0.9% of the page empty (2.2% before).
 - **Check:** PASS. Both QR codes decode at print size. Two warnings remain: the charts print at 124 dpi and the scan
