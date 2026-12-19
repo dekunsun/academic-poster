@@ -5,13 +5,13 @@
     "url": "https://ai4s.fyi/about"
   },
   "metadata": {
-    "description": "The Academic Poster plugin for Claude Code, OpenAI Codex and Google Antigravity."
+    "description": "The Academic Poster plugin for Claude Code and OpenAI Codex."
   },
   "plugins": [
     {
       "name": "academic-poster",
       "source": "./plugins/academic-poster",
-      "description": "Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export."
+      "description": "Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources."
     }
   ]
 }

@@ -1,34 +1,31 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "academic-poster",
-  "version": "1.1.0",
-  "description": "Turn a paper into a print-ready academic poster: drafts to pick from, every number traced to the paper, automatic layout, browser editing and PDF export.",
+  "version": "1.2.0",
+  "description": "Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources.",
   "author": {
     "name": "Dekun Sun",
     "url": "https://ai4s.fyi/about"
   },
   "homepage": "https://ai4s.fyi/academic-poster",
   "repository": "https://github.com/dekunsun/academic-poster",
+  "license": "MIT",
   "keywords": [
+    "science",
+    "research",
     "poster",
-    "academic",
     "conference",
-    "paper",
+    "academic",
     "pdf",
-    "research"
+    "latex"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Academic Poster",
-        "shortDescription": "Paper to print-ready poster",
+        "shortDescription": "Research to print-ready poster",
+        "longDescription": "Builds an editable HTML poster and an exact-size PDF from a paper PDF, a LaTeX or Overleaf folder, an abstract, or a research workspace with no finished paper. It asks for the board size and colour first, traces each number on the poster to a quote in your source files, records where every figure came from, shows three drafts and up to a dozen looks side by side, lays the poster out and measures it in a local browser, and reports apart what was checked and what could not be. The plugin has no server and collects no data; what you share with your agent is handled by that agent's provider under its own policy.",
         "developerName": "Dekun Sun",
-        "websiteURL": "https://ai4s.fyi/academic-poster",
-        "longDescription": "Reads your paper and lists every number with its place in the paper, then shows three to five finished drafts side by side to pick from. Lays out the empty space automatically, lets you edit, swap boxes and switch layouts in the browser, can follow a poster you made before, and exports a PDF at the board's exact size. The plugin itself has no server and collects no data; the paper and requests you give your AI agent are handled by that agent's provider under its own privacy policy.",
-        "privacyPolicyURL": "https://ai4s.fyi/academic-poster#privacy",
-        "termsOfServiceURL": "https://ai4s.fyi/academic-poster#terms",
-        "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png",
         "category": "Education & Research",
         "capabilities": [
           "Academic poster generation",
@@ -36,16 +33,20 @@
           "Automatic layout",
           "PDF export"
         ],
-        "brandColor": "#0B2A63",
+        "websiteURL": "https://ai4s.fyi/academic-poster",
         "supportURL": "https://github.com/dekunsun/academic-poster/issues",
+        "privacyPolicyURL": "https://github.com/dekunsun/academic-poster/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/dekunsun/academic-poster/blob/main/TERMS.md",
         "defaultPrompt": [
-          "Make an A0 academic poster from my paper.",
-          "Turn my research paper into three poster drafts.",
-          "Create a poster in my university's colours."
-        ]
+          "Make an A1 portrait poster from paper.pdf",
+          "Build a 48x36in poster from this repository's README and results, without a paper",
+          "Check poster.html: numbers against their sources, overflow and print size"
+        ],
+        "brandColor": "#0B2A63",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
       },
       "requires_local_executor": true
     }
-  },
-  "license": "MIT"
+  }
 }

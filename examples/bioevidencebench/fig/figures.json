@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "created": "2026-12-18T22:53:26.545Z",
+  "inputs": [
+    {
+      "path": "f1-by-text.png",
+      "sha256": "525baca6092fd5647a9849712757d4a0e8e4277cfd2866a3f9637c4f5b12f550"
+    },
+    {
+      "path": "names-vs-f1.png",
+      "sha256": "453e0f47ec9d3adb3024cab7a0be042094b31eef5ee527f885110bd625935338"
+    },
+    {
+      "path": "link-recall.png",
+      "sha256": "8ba8087cf1fe05d30c3eac01825e8e5f8ed06ca0c0c483c03efd8bd750e870e9"
+    },
+    {
+      "path": "hook-scan-grey.png",
+      "sha256": "e2bad7d3bfe76daaf340468f89286bd3fe75d17f1ca4af27f60b32fb9e4943dc"
+    }
+  ],
+  "dpi": 300,
+  "figures": [
+    {
+      "id": "F1",
+      "file": "f1-by-text.png",
+      "sha256": "525baca6092fd5647a9849712757d4a0e8e4277cfd2866a3f9637c4f5b12f550",
+      "kind": "file",
+      "pixels": [
+        900,
+        900
+      ],
+      "origin": {
+        "file": "f1-by-text.png"
+      }
+    },
+    {
+      "id": "F2",
+      "file": "names-vs-f1.png",
+      "sha256": "453e0f47ec9d3adb3024cab7a0be042094b31eef5ee527f885110bd625935338",
+      "kind": "file",
+      "pixels": [
+        900,
+        900
+      ],
+      "origin": {
+        "file": "names-vs-f1.png"
+      }
+    },
+    {
+      "id": "F3",
+      "file": "link-recall.png",
+      "sha256": "8ba8087cf1fe05d30c3eac01825e8e5f8ed06ca0c0c483c03efd8bd750e870e9",
+      "kind": "file",
+      "pixels": [
+        900,
+        900
+      ],
+      "origin": {
+        "file": "link-recall.png"
+      }
+    },
+    {
+      "id": "F4",
+      "file": "hook-scan-grey.png",
+      "sha256": "e2bad7d3bfe76daaf340468f89286bd3fe75d17f1ca4af27f60b32fb9e4943dc",
+      "kind": "file",
+      "pixels": [
+        970,
+        240
+      ],
+      "origin": {
+        "file": "hook-scan-grey.png"
+      }
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,8 @@
+{
+  "name": "academic-poster-evals",
+  "private": true,
+  "description": "Test-only dependencies. Not part of the installed plugin.",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,92 +1,85 @@
-# academic-poster
+# Academic Poster
 
-An agent plugin that turns a paper into a print-ready academic poster. One skill, `make-poster`. It packages for
-Claude Code, OpenAI Codex and Google Antigravity from the same files; see [docs/platforms.md](docs/platforms.md).
+Turn papers, drafts, figures, and research in progress into editable, print-ready academic posters.
 
-Why it exists and how we test it: [product requirements](docs/prd.md) and [evals](docs/evals.md).
+Researchers often work with unpublished results, preliminary findings, and materials that cannot be shared
+publicly. This open-source plugin for Claude Code and OpenAI Codex supports local rendering, source traceability, and
+offline editing, with no additional API keys or hosted backend.
 
-## What it does
+[Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Installation](#install) · [Examples](examples/bioevidencebench/) · [MIT License](LICENSE)
 
-![From paper to print-ready poster](docs/img/pipeline.png)
+![Eight looks of the same checked BioEvidenceBench poster](docs/images/looks.png)
 
-- **Settle the board once, then one pass.** Confirm board size, colour and any reference poster up front; reading the
-  paper and building all drafts then run in one go.
-- **Three to five finished drafts side by side.** Compare story-led, results-first and figure-led posters visually —
-  pick a letter or mix two (*"B's layout with D's title"*).
-- **Follow a poster you made before.** Point at an earlier PDF or image to inherit its header band, palette and grid —
-  visual style only, never old text.
-- **Every number traced to the paper.** Each headline metric links to its source (`Table 2`, `Fig. 3b`), and any
-  number edited by hand stays flagged until verified.
-- **Automatic layout, no empty boxes.** Solves row heights, column widths and five fixed type sizes (even swapping
-  adjacent boxes to cut wasted space) for A0 or A1, portrait or landscape.
-- **Edit in any browser — or Poster Studio in Antigravity.** One offline HTML file with seven layout presets, draggable
-  dividers and inline editing, plus inline **Poster Drafts** and **Poster Studio** in the Antigravity App.
-- **Print-flight checks and exact-size PDF.** Catches overflow, `<150 dpi` figures, missing CJK fonts, bad QR codes
-  and unsourced numbers, then exports a PDF within `0.1 mm` of board size.
-- **Remembers your lab's defaults.** With your permission, saves colour, board size, reference poster and logo locally
-  on your computer for next time.
-- **One plugin across three agents, local by design.** Same package for Claude Code, OpenAI Codex and Google
-  Antigravity — MIT-licensed, no server and zero data collection.
+<sub>Eight looks of the author's own BioEvidenceBench poster (A1 portrait, 34 numbers traced to the source). One command builds styles, palettes and grids of the same checked content; pick one by letter. The poster, its sources and its reports are in [examples/bioevidencebench](examples/bioevidencebench/).</sub>
 
-## How it works
+```text
+# From research in progress
+Build an A1 poster from this repo's README, results/ and figures/
 
-The output is a single HTML file that opens directly from disk, with no build step and nothing fetched from the
-network. Once the board size, colour and optional reference poster are set, the workflow runs in four steps:
+# From a paper
+Make a NeurIPS 2026 poster from paper.pdf
 
-1. **Fact sheet.** The agent reads the paper and lists what a poster may claim: the title as a finding, the key
-   finding, every number with where it is in the paper, the figures and the stated limits.
-2. **Drafts.** Three to five complete posters, each leading with something different (the story, the results,
-   one hero figure, the numbers, the method) in its own layout, in your colour, all from the same fact sheet.
-   With an earlier poster, draft A follows its format.
-   `scripts/gallery.mjs` puts them side by side; you pick one by letter or mix two.
-3. **Refine.** The chosen draft becomes `poster.html`; you edit it in the browser (or in Antigravity's Poster
-   Studio) or say what to change.
-4. **Check.** `scripts/render.mjs` first lays the poster out for the least empty space (row heights, box
-   widths, type scale), then prints the PDF at the board's size and a preview PNG, and reports overflow,
-   cut-off rows, small type, missing or low-resolution images, missing fonts, boxes under 55% full and numbers
-   with no source.
+# From a LaTeX project
+Build a 48x36in poster from ./overleaf-src with 3mm bleed
+```
 
-![Three drafts of the BioEvidenceBench poster side by side](examples/bioevidencebench/drafts/gallery.png)
+Local rendering does not make the whole session offline: whatever you share in a conversation is still seen by
+the agent's model. See [PRIVACY.md](PRIVACY.md).
 
-## Every number traced to the paper
+**How it works:** ask for the board size and colour first → trace numbers and figures back to your source files → show three narrative drafts and up to a dozen looks side by side → export an exact-size PDF alongside an editable HTML file.
 
-![A headline number on the poster linked to the table row it comes from](docs/img/evidence-traceability.png)
+## What it takes care of
 
-Before any layout, the agent writes a fact sheet: each number the poster may use, with where it is in the paper.
-On the poster every headline number carries that place (`data-src="Table 2"`), and the check lists any number
-without one. Numbers edited by hand afterwards are flagged until someone checks them against the paper, and a
-draft may leave a fact out but never adds one, rounds it differently or drops the paper's hedges.
+**1. Numbers that drift from the paper.** The plugin traces numerical findings back to source files and flags
+missing or inconsistent evidence. Where a script cannot judge, the report lists the item for the author to
+confirm.
 
-In the Antigravity App, the bundled **MCP App** opens an inline **Poster Drafts** picker in chat and a side-panel
-or full-page **Poster Studio** (`aux_pane` and `global`) that writes edits back to `poster.html` and runs checks
-live. In any browser (and in Claude Code or Codex), the standalone poster HTML file carries the same toolbar:
-switch between seven preset layouts in one click, edit any text, swap boxes, drag row and column dividers,
-scale the type, set your colour, run the same checks, copy the layout back to the agent, or save the edited HTML.
-The empty space is re-laid out after each of these by itself; Undo goes back.
+![Numbers traced to their sources](docs/images/numbers.png)
 
-## Sizes
+**2. Figures with no provenance.** Figures come from the work itself (LaTeX, PDF or workspace files) at print
+resolution, each recorded with its source, page, crop box and SHA-256.
 
-A1 and A0, portrait or landscape (`A1-portrait`, `A0-landscape`, ...), or any board as width x height with a unit:
-`48x36in`, `36x48in`, `72x48in`, `140x90cm`. Set it as `data-size` on `<body>` and pass the same value to
-`render.mjs --size`. The PDF comes out at that exact size; the type scales with the board's area. For a print shop that asks for bleed,
-`render.mjs --bleed 3mm` extends the background past the edge on every side.
+![Figures come from the work, with a record of where](docs/images/figures.png)
 
-## Requirements
+**3. Clipped text, squeezed figures, the wrong print size.** The poster is laid out and measured in a real
+browser, and the PDF is read back to check its exact page size.
 
-Node 18 or later for the render script. It uses Playwright when it can import it; otherwise it falls back to a
-Chrome, Chromium or Edge on the machine (or `--chrome <path>`), which makes the PDF and the preview but cannot
-measure, so the checks then run from the poster's own **Check** button in a browser.
+![Laid out and measured in a real browser](docs/images/layout.png)
+
+**4. "Looks done" without being checked.** Quality and verification coverage are always reported apart; a
+check that could not run is never counted as a pass. Optional checks, such as decoding the QR code, are listed on their own and do
+not count towards coverage.
+
+![Honest about what was checked](docs/images/verdict.png)
+
+**5. Every venue has its own board.** Pick a common size by name (`A0`, `A1` or `A2`, portrait or landscape),
+use a venue's board from the table below, or give any custom size such as `--size 140x90cm` or `48x36in`. The
+same checked poster is laid out again for that board, with optional `--bleed 3mm`, and printed at its exact
+physical size.
+
+![One poster, every board](docs/images/sizes.png)
+
+## Stays editable in any browser
+
+The delivered `poster.html` carries a screen-only toolbar: edit text inline, swap panels, drag the yellow
+dividers, switch presets or styles, pick a colour (keeping 4.5:1 title contrast), undo, save and print. It
+needs only its `fig/` folder beside it; `--portable` also writes a single file with the images inside. If you
+edit a traced number by hand, it is underlined and reported as user-modified. Update its record and run
+`claims.mjs --accept-edits`: the mark clears only when the new value agrees with the source.
+
+![Offline browser editing toolbar with hand-edit check](docs/images/edit.png)
 
 ## Install
 
 **Claude Code**
 
-```
+```text
 /plugin marketplace add dekunsun/academic-poster
 /plugin install academic-poster@academic-poster
 ```
 
-(or, from a clone of this repository, `claude --plugin-dir plugins/academic-poster`)
+Or, from a clone of this repository, `claude --plugin-dir plugins/academic-poster`. The skill is
+`academic-poster:academic-poster`; asking for a poster is enough to start it.
 
 **OpenAI Codex**
 
@@ -95,25 +88,45 @@ codex plugin marketplace add dekunsun/academic-poster
 codex plugin add academic-poster@academic-poster
 ```
 
-**Google Antigravity**
+Codex runs commands in its own sandbox, which usually stops the browser from starting. When the agent asks,
+allow the render command to run outside it; the plugin still needs Chromium's own sandbox (see
+[SECURITY.md](SECURITY.md#browser-controls)).
 
-```bash
-agy plugin install https://github.com/dekunsun/academic-poster/tree/main/plugins/academic-poster
-```
+Only `plugins/academic-poster/` is installed; the rest of this repository is not.
 
-The plugin itself is `plugins/academic-poster/`; the rest of this repository (examples, notes) is not installed.
+### Prerequisites
 
-Codex and Antigravity run commands in a sandbox that usually stops the browser from starting; allow the render
-command to run outside it when the agent asks.
+| Need | For |
+|---|---|
+| Node.js 18 or later | Every script. No npm packages are installed by the plugin. |
+| Playwright with Chromium | Layout checks, the PDF and the preview, with Chromium's sandbox on. Without a browser, or when the sandbox cannot start, the poster HTML is kept, the layout checks do not run, and the result is reported as `NOT_VERIFIED`. |
+| Poppler (`pdftotext`, `pdftoppm`, `pdftocairo`) | Reading PDF inputs: text, page images and figure crops. Not needed when the input is LaTeX, text or image files. |
 
-Then ask for a poster from a paper. `examples/bioevidencebench/` holds a poster built with it.
+No additional API keys, accounts or developer-operated services.
 
-## Privacy and terms
+## Repository
 
-The plugin itself has no server, collects no data and makes no network requests. The paper and requests you give
-your AI agent are handled by that agent's provider under its own privacy policy. See [PRIVACY.md](PRIVACY.md) and
-[TERMS.md](TERMS.md)
-(also at https://ai4s.fyi/academic-poster).
+| Path | Contents |
+|---|---|
+| `plugins/academic-poster/` | The plugin: the only part that is installed |
+| `examples/bioevidencebench/` | A poster built with the plugin, with its sources, evidence records and reports |
+| `evals/` | The offline test suite and its fixtures; run on every push by [CI](.github/workflows/ci.yml) |
+| `docs/images/` | The pictures on this page |
+| `docs/` | How the plugin packages for [Claude Code and Codex](docs/platforms.md), the [submission sheet](docs/submission.md) and the [product requirements](docs/prd.md) |
+| `scripts/package-openai.py` | Builds and checks the ZIP for the OpenAI plugin directory |
+
+**Status:** version 1.2.0, the same plugin as the Antigravity edition's 1.0.2, packaged for Claude Code and
+Codex. The test suite runs on Ubuntu with Node.js 22, Chromium and Poppler. End-to-end agent runs in Claude Code
+and Codex at this version, and macOS and Windows test results, are not yet documented.
+
+## Security, privacy and terms
+
+- **Security:** what runs, what it reads and writes, network, untrusted input, and what the checks guarantee.
+  See [SECURITY.md](SECURITY.md).
+- **Privacy:** the plugin collects no data and has no backend; rendering blocks web requests. See [PRIVACY.md](PRIVACY.md) and
+  [TERMS.md](TERMS.md).
+- **Independence:** Academic Poster is an independent project, not affiliated with or endorsed by Anthropic or
+  OpenAI.
 
 ## Licence
 
