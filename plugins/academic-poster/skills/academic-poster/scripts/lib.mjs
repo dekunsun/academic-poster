@@ -1,0 +1,202 @@
+// Shared helpers for the academic-poster scripts. No network access, no dependencies beyond Node.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { platform } from "node:os";
+
+export const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
+export const SKILL_DIR = resolve(SCRIPT_DIR, "..");
+export const TEMPLATE = join(SKILL_DIR, "assets", "poster.html");
+
+/* ---------- Arguments ---------- */
+export function parseArgs(argv, valued = []) {
+  const flags = new Set(), values = {}, positional = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith("--")) {
+      const [k, inline] = a.slice(2).split(/=(.*)/s);
+      if (valued.includes(k)) values[k] = inline ?? argv[++i];
+      else flags.add(k);
+    } else positional.push(a);
+  }
+  return { flags, values, positional, has: (k) => flags.has(k), get: (k) => values[k] };
+}
+
+/* ---------- Boards ---------- */
+const PRESET_BOARDS = {
+  "A0-portrait": [841, 1189], "A0-landscape": [1189, 841],
+  "A1-portrait": [594, 841], "A1-landscape": [841, 594],
+  "A2-portrait": [420, 594], "A2-landscape": [594, 420],
+};
+const UNIT_MM = { mm: 1, cm: 10, in: 25.4 };
+
+export function parseBoard(name) {
+  const raw = String(name ?? "").trim();
+  if (PRESET_BOARDS[raw]) return { name: raw, mm: PRESET_BOARDS[raw].slice(), unit: "mm" };
+  const m = raw.replace(/\s+/g, "").replace(/[×X]/g, "x").match(/^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)(mm|cm|in)$/i);
+  if (!m) return null;
+  const unit = m[3].toLowerCase(), f = UNIT_MM[unit];
+  const w = +m[1] * f, h = +m[2] * f;
+  if (!(w >= 100 && h >= 100 && w <= 5000 && h <= 5000)) return null;
+  return { name: raw, mm: [w, h], unit };
+}
+export const boardNames = () => Object.keys(PRESET_BOARDS);
+
+export function boardFromHtml(html) {
+  const m = html.match(/<body\b[^>]*\bdata-board="([^"]+)"/i);
+  return m ? m[1] : null;
+}
+
+// A length such as 3mm, 0.5cm or 0.125in, in mm.
+export function parseLength(s) {
+  const m = String(s ?? "").trim().match(/^(\d+(?:\.\d+)?)\s*(mm|cm|in)?$/i);
+  return m ? +m[1] * UNIT_MM[(m[2] || "mm").toLowerCase()] : NaN;
+}
+
+/* ---------- PDF ---------- */
+// Page boxes of a PDF in points, read from its MediaBox entries (enough for the PDFs Chromium writes).
+export function pdfPages(path) {
+  const buf = readFileSync(path).toString("latin1");
+  const boxes = [...buf.matchAll(/\/MediaBox\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\]/g)]
+    .map((m) => [+m[3] - +m[1], +m[4] - +m[2]]);
+  const count = (buf.match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
+  return { count: count || boxes.length, sizePt: boxes[0] || null };
+}
+export const mmToPt = (mm) => (mm / 25.4) * 72;
+export const ptToMm = (pt) => (pt / 72) * 25.4;
+
+/* ---------- Browsers ---------- */
+export function loadPlaywright(extraDirs = []) {
+  const bases = [process.cwd(), ...extraDirs, SCRIPT_DIR, ...(process.env.NODE_PATH || "").split(":").filter(Boolean)];
+  for (const base of bases) {
+    for (const mod of ["playwright", "playwright-core", "@playwright/test"]) {
+      try {
+        const m = createRequire(join(base, "noop.js"))(mod);
+        if (m?.chromium) return m;
+      } catch {}
+    }
+  }
+  return null;
+}
+
+/* ---------- Fonts ---------- */
+// On Linux, MathML needs an OpenType maths font; macOS and Windows ship one.
+export function mathFontAvailable() {
+  if (platform() !== "linux") return true;
+  try { return /STIX Two Math|STIX Math|Latin Modern Math|Cambria Math|Libertinus Math|Fira Math|Noto Sans Math/i.test(execFileSync("fc-list", [":", "family"], { encoding: "utf8" })); }
+  catch { return null; }
+}
+
+/* ---------- Reports ---------- */
+export const STATES = ["PASS", "ADVICE", "FAIL", "NOT_VERIFIED"];
+export const MARK = { PASS: "✓", ADVICE: "!", FAIL: "✗", NOT_VERIFIED: "?" };
+export function printChecks(checks) {
+  for (const c of checks) console.log(`${MARK[c.state] ?? "-"} ${c.id}: ${c.detail}`);
+}
+
+/* ---------- Galleries (drafts and looks) ---------- */
+// Cards: { letter, name, desc, img (path relative to the gallery), chips: [{ text, tone: "ok" | "bad" | "" }] }
+const escHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export function galleryHtml({ title, lead, cards, cols = 3 }) {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escHtml(title)}</title>
+<style>
+  :root { --ink: #1b2233; --muted: #5d6679; --line: #dfe3ea; --well: #e9ecf2; --bg: #f6f7f9; --ok: #1d6b3a; --bad: #a3261b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: var(--bg); color: var(--ink); font: 16px/1.45 Inter, "Helvetica Neue", Arial, system-ui, sans-serif; }
+  h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  p.lead { margin: 0 0 28px; color: var(--muted); font-size: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: 28px; align-items: start; }
+  .card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .well { background: var(--well); padding: 18px 18px 14px; display: grid; place-items: center; }
+  .well img { width: 100%; height: auto; display: block; box-shadow: 0 2px 10px rgba(20, 30, 50, 0.18); }
+  .body { padding: 16px 20px 18px; }
+  .name { font-size: 22px; font-weight: 800; margin: 0 0 6px; }
+  .desc { color: var(--muted); margin: 0 0 12px; font-size: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 14px; color: var(--ink); background: #fff; }
+  .chip.ok { border-color: var(--ok); color: var(--ok); }
+  .chip.bad { border-color: var(--bad); color: var(--bad); }
+  @media (max-width: 820px) { body { padding: 16px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+</style></head><body>
+<h1>${escHtml(title)}</h1>
+<p class="lead">${escHtml(lead)}</p>
+<div class="grid">${cards.map((c) => `
+  <figure class="card">
+    <div class="well">${c.img ? `<img src="${escHtml(c.img)}" alt="${escHtml(`${c.letter} · ${c.name}`)}">` : ""}</div>
+    <figcaption class="body">
+      <p class="name">${escHtml(c.letter)} · ${escHtml(c.name)}</p>
+      ${c.desc ? `<p class="desc">${escHtml(c.desc)}</p>` : ""}
+      <div class="chips">${(c.chips || []).map((ch) => `<span class="chip ${ch.tone || ""}">${escHtml(ch.text)}</span>`).join("")}</div>
+    </figcaption>
+  </figure>`).join("")}
+</div>
+</body></html>
+`;
+}
+// Plain words for the advice a gallery card can show.
+export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "small figures", whitespace: "empty space", alignment: "uneven columns", density: "many words", type: "small type", contrast: "low contrast", figures: "few figures", colours: "many colours", "key-finding": "no key finding" };
+
+/* ---------- Offline browsing ---------- */
+// Every browser page the scripts open may load local files and inline data only. A poster that points at a
+// web address gets nothing back, so rendering never makes a network request.
+export async function offline(page) {
+  await page.route("**/*", (route) => {
+    const u = route.request().url();
+    return /^(file|data|blob|about):/i.test(u) ? route.continue() : route.abort("blockedbyclient");
+  });
+  return page;
+}
+
+/* ---------- Launching the browser ---------- */
+// Chromium's own sandbox is required. Playwright leaves it off by default, so it is asked for here; when it
+// cannot start (the process is root, or the system refuses it) nothing is rendered. The one way round is for
+// the person to say so themselves: ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1, for an environment that is already
+// isolated, such as a disposable container. The report records which way the browser ran.
+export const SANDBOX_HELP = "Chromium's sandbox could not start, so nothing was rendered. Run as a normal user (not root) on a system that lets Chromium use its sandbox. In an environment that is already isolated, such as a disposable container, set ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1 to render without it; the report will say so.";
+export async function launchBrowser(pw, executablePath) {
+  const opts = executablePath ? { executablePath } : {};
+  let first;
+  try { const b = await pw.chromium.launch({ ...opts, chromiumSandbox: true }); b.sandboxed = true; return b; } catch (e) { first = e; }
+  if (process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED !== "1") {
+    // Tell a missing or broken browser apart from a refused sandbox: only the second is worth the advice above.
+    const text = String(first?.message || "");
+    const missing = /Executable doesn't exist|ENOENT|EACCES|Failed to launch.*spawn/i.test(text) && !/sandbox|root/i.test(text);
+    const err = new Error(missing ? text.split("\n")[0] : SANDBOX_HELP); err.launch = true; err.sandbox = !missing; throw err;
+  }
+  const b = await pw.chromium.launch(opts); b.sandboxed = false; return b;
+}
+
+/* ---------- Active content ---------- */
+// A poster may run exactly one script: this plugin's own, identified by its SHA-256 in a Content-Security-Policy
+// that also forbids loading anything from the web. The policy travels with the file, so it also applies when a
+// person opens the poster in their own browser.
+const POSTER_SCRIPT = /<script id="poster-script">([\s\S]*?)<\/script>/;
+export function withPolicy(html) {
+  const m = html.match(POSTER_SCRIPT);
+  const hash = m ? createHash("sha256").update(m[1], "utf8").digest("base64") : null;
+  const policy = `default-src 'none'; script-src ${hash ? `'sha256-${hash}'` : "'none'"}; style-src 'unsafe-inline'; img-src file: data: blob:; font-src file: data:; base-uri file:; form-action 'none'`;
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
+  const cleaned = html.replace(/\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
+  return /<meta charset=[^>]*>/i.test(cleaned) ? cleaned.replace(/<meta charset=[^>]*>/i, (c) => `${c}\n${meta}`) : cleaned.replace(/<head[^>]*>/i, (h) => `${h}\n${meta}`);
+}
+// Anything else that could run or load: other scripts, inline event handlers, javascript: links, frames,
+// plug-ins, refreshes, forms. Returns a list of findings; an empty list means the file is plain content.
+export function activeContent(html) {
+  const body = html.replace(POSTER_SCRIPT, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  const found = [];
+  const count = (re, what) => { const n = (body.match(re) || []).length; if (n) found.push(`${n} ${what}`); };
+  count(/<script\b/gi, "script(s) that are not the plugin's own");
+  count(/<[a-zA-Z][^>]*\son[a-z]+\s*=/g, "inline event handler(s)");
+  count(/(?:href|src|action|xlink:href)\s*=\s*["']?\s*javascript:/gi, "javascript: link(s)");
+  count(/<(?:iframe|frame|object|embed|applet|portal)\b/gi, "frame(s) or plug-in(s)");
+  count(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh/gi, "page refresh(es)");
+  count(/<form\b/gi, "form(s)");
+  count(/<(?:link|base)\b[^>]*href\s*=\s*["']?\s*(?:https?:)?\/\//gi, "link(s) to the web in the page head");
+  return found;
+}
+export const sha256File = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");

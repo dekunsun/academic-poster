@@ -1,0 +1,594 @@
+{
+  "verdict": "DRAFT",
+  "note": "render.mjs checks layout and print only; run health.mjs for the full verdict and coverage",
+  "engine": "playwright",
+  "browserSandbox": true,
+  "board": {
+    "name": "A1-portrait",
+    "mm": [
+      594,
+      841
+    ],
+    "bleedMm": 0,
+    "sheetIn": null
+  },
+  "round": null,
+  "layout": {
+    "mode": "keep"
+  },
+  "wroteLayout": true,
+  "dryRun": false,
+  "savedAsDraft": false,
+  "skeleton": "2-1-2-1|motivation>method>results>beyond english>proposed framework>conclusion",
+  "style": {
+    "name": "classic",
+    "masthead": "band",
+    "panels": "card",
+    "type": "sans",
+    "paper": "white"
+  },
+  "figures": [
+    {
+      "src": "fig/hook-scan-grey.png",
+      "panel": "Motivation",
+      "hPct": 9,
+      "wPct": 51.49,
+      "ppi": 81
+    },
+    {
+      "src": "fig/f1-by-text.png",
+      "panel": "Results",
+      "hPct": 21.96,
+      "wPct": 31.09,
+      "ppi": 124
+    },
+    {
+      "src": "fig/names-vs-f1.png",
+      "panel": "Results",
+      "hPct": 21.08,
+      "wPct": 29.84,
+      "ppi": 129
+    },
+    {
+      "src": "fig/link-recall.png",
+      "panel": "Results",
+      "hPct": 21.96,
+      "wPct": 31.09,
+      "ppi": 124
+    }
+  ],
+  "source": {
+    "path": "poster.html",
+    "sha256": "755aa9ca97b33a847350f0858647e3fb17d21e56c42bce70b94cd60ef1badef0"
+  },
+  "outputs": {
+    "pdf": {
+      "path": "poster.pdf",
+      "sha256": "d4dbd3899b143f55c5996ec47e968367373cdeb6a044fc0f75b7c28c8c903d54"
+    },
+    "preview": {
+      "path": "poster-preview.png",
+      "sha256": "0015b17f3f7ece6e3df2ebaad06072508edfa5754b9fc5aea9349593d73717db"
+    },
+    "portable": {
+      "path": "poster-portable.html",
+      "sha256": "e3ff208da2e16661a80c5a39388e170bae04c30c217ad542e4748e4695b21c30"
+    }
+  },
+  "backups": [],
+  "files": {
+    "html": "poster.html",
+    "pdf": "poster.pdf",
+    "preview": "poster-preview.png"
+  },
+  "checks": [
+    {
+      "id": "overflow",
+      "state": "PASS",
+      "detail": "no text is clipped, overflows or overlaps"
+    },
+    {
+      "id": "figure-size",
+      "state": "PASS",
+      "detail": "every figure is 9.0% of the page height or more"
+    },
+    {
+      "id": "images",
+      "state": "PASS",
+      "detail": "all 5 images load"
+    },
+    {
+      "id": "fonts",
+      "state": "PASS",
+      "detail": "every character has a font (7 non-ASCII characters checked)"
+    },
+    {
+      "id": "whitespace",
+      "state": "PASS",
+      "detail": "0.71% of the page carries nothing (aim for 12% or less)"
+    },
+    {
+      "id": "alignment",
+      "state": "ADVICE",
+      "detail": "column bottoms within a row differ by 1.12% of the page height"
+    },
+    {
+      "id": "density",
+      "state": "ADVICE",
+      "detail": "460 words on 0.5 m² = 921 per m² (aim for 400 to 600)"
+    },
+    {
+      "id": "type",
+      "state": "ADVICE",
+      "detail": "body 16.6 pt (aim for 17 pt or more on this board); smallest 15.3 pt (note size 16.6 pt)"
+    },
+    {
+      "id": "figures",
+      "state": "PASS",
+      "detail": "4 figures from the work (two or more reads as a research poster)"
+    },
+    {
+      "id": "colours",
+      "state": "PASS",
+      "detail": "1 main hue family besides neutrals (aim for two or fewer)"
+    },
+    {
+      "id": "resolution",
+      "state": "ADVICE",
+      "detail": "under 150 ppi at print size: fig/hook-scan-grey.png 81 ppi, fig/f1-by-text.png 124 ppi, fig/names-vs-f1.png 129 ppi, fig/link-recall.png 124 ppi"
+    },
+    {
+      "id": "key-finding",
+      "state": "PASS",
+      "detail": "key finding: 32 words (aim for 35 or fewer)"
+    },
+    {
+      "id": "contrast",
+      "state": "PASS",
+      "detail": "all 120 text elements meet WCAG AA, also under simulated colour blindness"
+    },
+    {
+      "id": "print-size",
+      "state": "PASS",
+      "detail": "1 page, 594.1 × 841.0 mm; board 594 × 841 mm"
+    },
+    {
+      "id": "qr",
+      "state": "NOT_VERIFIED",
+      "detail": "QR codes not decoded: npm i jsqr pngjs beside the poster to decode them"
+    },
+    {
+      "id": "evidence",
+      "state": "NOT_VERIFIED",
+      "detail": "numbers are checked against their sources by claims.mjs (health.mjs runs everything)"
+    },
+    {
+      "id": "active-content",
+      "state": "PASS",
+      "detail": "no scripts, handlers, frames or forms besides the plugin's own script"
+    }
+  ],
+  "facts": {
+    "board": {
+      "name": "A1-portrait",
+      "mm": [
+        594,
+        841
+      ],
+      "px": [
+        2245,
+        3179
+      ]
+    },
+    "layout": {
+      "board": "A1-portrait",
+      "scale": 1.164,
+      "rows": "0.669fr 1.000fr 0.399fr 0.263fr",
+      "cols": [
+        "1.000fr 0.778fr",
+        "1.000fr",
+        "1.000fr 0.602fr",
+        "1.000fr"
+      ],
+      "masthead": "band",
+      "panels": "card",
+      "type": "sans",
+      "paper": "white",
+      "palette": {
+        "band": "#12305f",
+        "accent": "#12305f",
+        "tint": "#eef2f8",
+        "bandInk": "#ffffff"
+      }
+    },
+    "overflow": [],
+    "gridOverflowPx": 0,
+    "wastePct": 0.71,
+    "figurePct": 24.58,
+    "panels": [
+      {
+        "title": "Motivation",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0.17,
+        "figures": 1
+      },
+      {
+        "title": "Method",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Results",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0.28,
+        "figures": 3
+      },
+      {
+        "title": "Beyond English",
+        "overflowPx": 0,
+        "unusedPct": 0.26,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Proposed framework",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Conclusion",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0,
+        "figures": 0
+      }
+    ],
+    "figures": [
+      {
+        "src": "fig/hook-scan-grey.png",
+        "panel": "Motivation",
+        "hPct": 9,
+        "wPct": 51.49
+      },
+      {
+        "src": "fig/f1-by-text.png",
+        "panel": "Results",
+        "hPct": 21.96,
+        "wPct": 31.09
+      },
+      {
+        "src": "fig/names-vs-f1.png",
+        "panel": "Results",
+        "hPct": 21.08,
+        "wPct": 29.84
+      },
+      {
+        "src": "fig/link-recall.png",
+        "panel": "Results",
+        "hPct": 21.96,
+        "wPct": 31.09
+      }
+    ],
+    "collapsed": 0,
+    "overlapPx": 0,
+    "images": [
+      {
+        "src": "fig/qr_repo.svg",
+        "loaded": true,
+        "ppi": 97,
+        "inFigure": false,
+        "role": "qr"
+      },
+      {
+        "src": "fig/hook-scan-grey.png",
+        "loaded": true,
+        "ppi": 81,
+        "inFigure": true,
+        "role": "figure"
+      },
+      {
+        "src": "fig/f1-by-text.png",
+        "loaded": true,
+        "ppi": 124,
+        "inFigure": true,
+        "role": "figure"
+      },
+      {
+        "src": "fig/names-vs-f1.png",
+        "loaded": true,
+        "ppi": 129,
+        "inFigure": true,
+        "role": "figure"
+      },
+      {
+        "src": "fig/link-recall.png",
+        "loaded": true,
+        "ppi": 124,
+        "inFigure": true,
+        "role": "figure"
+      }
+    ],
+    "claims": [
+      {
+        "id": "F-B-legacy",
+        "text": "0.60",
+        "edited": false,
+        "panel": "masthead",
+        "context": "BioEvidenceBench · open research pilot · preprint, not peer reviewed From historical page to database record: where do AI agents lose evidence? Key finding: modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record. Dekun Sun · University of Pennsylvania Code and data"
+      },
+      {
+        "id": "F-R-legacy",
+        "text": "0.64",
+        "edited": false,
+        "panel": "masthead",
+        "context": "BioEvidenceBench · open research pilot · preprint, not peer reviewed From historical page to database record: where do AI agents lose evidence? Key finding: modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record. Dekun Sun · University of Pennsylvania Code and data"
+      },
+      {
+        "id": "F-B-modern",
+        "text": "0.95",
+        "edited": false,
+        "panel": "masthead",
+        "context": "BioEvidenceBench · open research pilot · preprint, not peer reviewed From historical page to database record: where do AI agents lose evidence? Key finding: modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record. Dekun Sun · University of Pennsylvania Code and data"
+      },
+      {
+        "id": "F-R-modern",
+        "text": "0.98",
+        "edited": false,
+        "panel": "masthead",
+        "context": "BioEvidenceBench · open research pilot · preprint, not peer reviewed From historical page to database record: where do AI agents lose evidence? Key finding: modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record. Dekun Sun · University of Pennsylvania Code and data"
+      },
+      {
+        "id": "Link-fail",
+        "text": "14",
+        "edited": false,
+        "panel": "masthead",
+        "context": "BioEvidenceBench · open research pilot · preprint, not peer reviewed From historical page to database record: where do AI agents lose evidence? Key finding: modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record. Dekun Sun · University of Pennsylvania Code and data"
+      },
+      {
+        "id": "Link-elig",
+        "text": "34",
+        "edited": false,
+        "panel": "masthead",
+        "context": "BioEvidenceBench · open research pilot · preprint, not peer reviewed From historical page to database record: where do AI agents lose evidence? Key finding: modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record. Dekun Sun · University of Pennsylvania Code and data"
+      },
+      {
+        "id": "Pages64",
+        "text": "64 million",
+        "edited": false,
+        "panel": "Motivation",
+        "context": "An agent that quotes the OCR faithfully can still file the wrong species. Reeve, Conchologia iconica, 1849 · BHL page 8966790 · IMPACT ground truth, CC BY 3.0 Printed, 1849BULIMUS CHILENSIS Library OCR ✗BuLlMLS CiilLE.NSls Database needs ✓Bulimus chilensis Errors can enter at every step; on these pages most evidence was lost at two (red): readextractkeep evidencelinkreview The library holds roughly 64 million scanned pages like this one."
+      },
+      {
+        "id": "N-testment",
+        "text": "421",
+        "edited": false,
+        "panel": "Method",
+        "context": "Same pages, three texts: the model points, code writes the value. Library OCRModern OCRdots.mocrExpert transcript Model returns a line number and an exact quote Code checks the quote, slices the value Scored on 421 test mentions {\"line\": 2, \"quote\": \"BULIMUS CHILENSIS\"} 16locked test pages 607mentions on 22 pages, labelled before any output 0.90exact-span agreement, second annotator"
+      },
+      {
+        "id": "N-test",
+        "text": "16",
+        "edited": false,
+        "panel": "Method",
+        "context": "Same pages, three texts: the model points, code writes the value. Library OCRModern OCRdots.mocrExpert transcript Model returns a line number and an exact quote Code checks the quote, slices the value Scored on 421 test mentions {\"line\": 2, \"quote\": \"BULIMUS CHILENSIS\"} 16locked test pages 607mentions on 22 pages, labelled before any output 0.90exact-span agreement, second annotator"
+      },
+      {
+        "id": "N-mentions",
+        "text": "607",
+        "edited": false,
+        "panel": "Method",
+        "context": "Same pages, three texts: the model points, code writes the value. Library OCRModern OCRdots.mocrExpert transcript Model returns a line number and an exact quote Code checks the quote, slices the value Scored on 421 test mentions {\"line\": 2, \"quote\": \"BULIMUS CHILENSIS\"} 16locked test pages 607mentions on 22 pages, labelled before any output 0.90exact-span agreement, second annotator"
+      },
+      {
+        "id": "N-pages",
+        "text": "22",
+        "edited": false,
+        "panel": "Method",
+        "context": "Same pages, three texts: the model points, code writes the value. Library OCRModern OCRdots.mocrExpert transcript Model returns a line number and an exact quote Code checks the quote, slices the value Scored on 421 test mentions {\"line\": 2, \"quote\": \"BULIMUS CHILENSIS\"} 16locked test pages 607mentions on 22 pages, labelled before any output 0.90exact-span agreement, second annotator"
+      },
+      {
+        "id": "Agree",
+        "text": "0.90",
+        "edited": false,
+        "panel": "Method",
+        "context": "Same pages, three texts: the model points, code writes the value. Library OCRModern OCRdots.mocrExpert transcript Model returns a line number and an exact quote Code checks the quote, slices the value Scored on 421 test mentions {\"line\": 2, \"quote\": \"BULIMUS CHILENSIS\"} 16locked test pages 607mentions on 22 pages, labelled before any output 0.90exact-span agreement, second annotator"
+      },
+      {
+        "id": "F-B-legacy",
+        "text": "0.60",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "F-B-modern",
+        "text": "0.95",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "Link",
+        "text": "14 / 34",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "Agreepct",
+        "text": "99–100%",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "AA-B",
+        "text": "50",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "AA-R",
+        "text": "75",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "OCRv",
+        "text": "24",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "CER-B",
+        "text": "−0.11",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "CER-R",
+        "text": "−0.61",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "Recall",
+        "text": "0.59",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "Recall-LLM",
+        "text": "0.91",
+        "edited": false,
+        "panel": "Results",
+        "context": "Where does reliability break down? Reading0.60 → 0.95value F1, Butler, legacy to modern OCR Linking14 / 34correct names a direct GBIF lookup failed to link Review99–100%model agreement, yet the auto-accept sets still held 50 and 75 errors on legacy OCR Value F1 by input text: better OCR matters. Name preservation tracks F1 across 24 OCR versions (exploratory); page CER does not (ρ = −0.11 / −0.61). Plain lookup recall 0.59; LLM-assisted 0.91 (exploratory)."
+      },
+      {
+        "id": "Zh-ref",
+        "text": "0.98",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-cer-opus",
+        "text": "0.03",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-opus",
+        "text": "0.87",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-cer-haiku",
+        "text": "0.15",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-haiku",
+        "text": "0.68",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-cer-paddle",
+        "text": "0.26",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-paddle",
+        "text": "0.72",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Zh-ment",
+        "text": "224",
+        "edited": false,
+        "panel": "Beyond English",
+        "context": "Classical Chinese, Bencao gangmu: names that survive OCR still predict extraction (exploratory). Scan-checked reference0.98 Opus 5.5 reading, CER 0.030.87 Haiku 5.5 reading, CER 0.150.68 PaddleOCR 3.7, CER 0.260.72 Value F1 on 224 mentions labelled by the author before any model ran (exploratory). Fewer character errors did not mean more names kept."
+      },
+      {
+        "id": "Link-fail",
+        "text": "14",
+        "edited": false,
+        "panel": "Proposed framework",
+        "context": "Code owns the text; the model points, quotes and defers. OCR text Model points and quotes Code verifies and slices Resolve the entity14 of 34 not linked Auditable record If the evidence is not sufficient, re-check or defer to a person; never accept on model agreement alone."
+      },
+      {
+        "id": "Link-elig",
+        "text": "34",
+        "edited": false,
+        "panel": "Proposed framework",
+        "context": "Code owns the text; the model points, quotes and defers. OCR text Model points and quotes Code verifies and slices Resolve the entity14 of 34 not linked Auditable record If the evidence is not sufficient, re-check or defer to a person; never accept on model agreement alone."
+      },
+      {
+        "id": "Genus",
+        "text": "8",
+        "edited": false,
+        "panel": "Conclusion",
+        "context": "Gate reading on name survival, not average error: page CER did not predict F1. Link once extraction holds. A plain lookup missed 8 names at genus level alone. Verify against the source, not model consensus. Scope: two English printed books, pre-registered; the Chinese case and LLM linking are exploratory."
+      }
+    ],
+    "untraced": [
+      "0.60 → 0.95"
+    ],
+    "words": 460,
+    "areaM2": 0.5,
+    "wordsPerM2": 921,
+    "bodyPt": 16.6,
+    "minPt": 15.3,
+    "notePt": 16.6,
+    "contrast": {
+      "low": [],
+      "lowCount": 0,
+      "cvdLow": [],
+      "cvdLowCount": 0,
+      "checked": 120
+    },
+    "hueFamilies": 1,
+    "bandSpreadPct": 1.12,
+    "keyFinding": {
+      "present": true,
+      "words": 32
+    },
+    "glyphs": {
+      "missing": [],
+      "checked": 7,
+      "hasMath": false
+    },
+    "skeleton": "2-1-2-1|motivation>method>results>beyond english>proposed framework>conclusion",
+    "style": {
+      "name": "classic",
+      "masthead": "band",
+      "panels": "card",
+      "type": "sans",
+      "paper": "white"
+    },
+    "figuresFromWork": 4
+  }
+}

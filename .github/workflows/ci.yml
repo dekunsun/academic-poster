@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Poppler and fonts
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils fonts-dejavu fonts-stix
+      - name: Playwright and Chromium (test-only)
+        working-directory: evals
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      # Ubuntu 24.04 stops unpackaged programs from creating user namespaces, which Chromium's sandbox needs.
+      # Rather than lower that system-wide setting, grant it to the one browser Playwright installed.
+      - name: AppArmor profile for Playwright's Chromium only
+        run: |
+          sudo tee /etc/apparmor.d/playwright-chromium >/dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile playwright-chromium $HOME/.cache/ms-playwright/chromium*/**/{chrome,headless_shell,chrome-headless-shell} flags=(unconfined) {
+            userns,
+            include if exists <local/playwright-chromium>
+          }
+          EOF
+          sudo apparmor_parser -r /etc/apparmor.d/playwright-chromium
+          sysctl kernel.apparmor_restrict_unprivileged_userns
+      - name: Tests (no network use by the plugin, no API keys, Chromium sandbox required)
+        run: node evals/run.mjs --require-browser --require-poppler --require-sandbox --verbose

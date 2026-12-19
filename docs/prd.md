@@ -14,7 +14,7 @@
 
 ## Users
 
-Graduate students and postdocs who already use Claude Code, Codex or Antigravity; their supervisors edit the
+Graduate students and postdocs who already use Claude Code or Codex; their supervisors edit the
 result in a browser.
 
 ## Requirements
@@ -39,4 +39,4 @@ Not in scope: image-generated posters, a hosted service, PPTX export.
 - Median health score is 85 or higher.
 - At most two questions before the first draft.
 
-The tests are in [evals.md](evals.md).
+The tests are in [evals/run.mjs](../evals/run.mjs), and what they cover is in [SECURITY.md](../SECURITY.md#validation-and-test-coverage).
