@@ -1,40 +1,32 @@
-# Privacy policy
+# Privacy
 
-Academic Poster plugin (academic-poster), by ai4s.fyi. Effective 16 December 2026.
-
-**The plugin collects no data.** It has no server, no account, no analytics and no tracking.
+Academic Poster is a plugin for Claude Code and OpenAI Codex made of instructions and local scripts. It has no
+server and no account.
 
 ## What the plugin does with your files
 
-The plugin is a set of instructions and scripts that run inside the coding agent you already use (Claude Code,
-OpenAI Codex or Google Antigravity), on your computer or in the sandbox that agent provides.
+- **The scripts run on your computer.** They read the files you point them at (a paper, a draft, a results
+  folder, a poster) and write the poster and its reports next to them.
+- **The scripts make no network requests of their own.** The browser they drive for rendering is set to
+  refuse every web request, so a poster cannot load fonts, scripts or images from the internet while it is
+  checked. Once you open a poster in your own browser, that browser's settings apply.
+- **The plugin collects no data.** No analytics, no telemetry, no usage logs.
+- **Saved settings stay on your computer.** If you ask it to remember your colour, board size, logo or
+  reference poster, they are saved in one file:
+  - `~/.config/academic-poster/style.json` (macOS and Linux);
+  - `%APPDATA%\academic-poster\style.json` (Windows).
 
-- **What it reads:** the files you point the agent to. These can be a paper, its figures, a poster you made
-  before, and logos.
-- **What it writes:** the poster and its drafts (HTML), a PDF, preview images and a gallery page. It writes them
-  into your project folder.
-- **What the plugin sends:** nothing. The render and check scripts make no network requests. (What you share
-  with the AI agent itself is covered below.)
-  - Pages load no web fonts, scripts or images from the internet.
-  - QR codes are made on your machine.
-  - PDFs and previews come from a browser running on your machine (Playwright, Chrome, Chromium or Edge).
-- **Saved settings:** only if you agree, the plugin keeps your poster settings in a file on your own computer
-  (`~/.config/academic-poster/style.json`, or `%APPDATA%\academic-poster\style.json` on Windows). These can be your
-  colour, board size, an earlier poster's location, logo files and, only if you agree separately, your name and
-  affiliation. The file is never uploaded. `prefs.mjs forget` deletes it.
+  Delete that file to remove them.
 
-## The AI service you use
+## What the agent does with your material
 
-The plugin runs inside an AI agent. Whatever you share with that agent, such as your paper and your requests,
-is handled by that agent's provider under its own privacy policy:
+The plugin runs inside your agent, Claude Code or Codex. Whatever you share with the agent, or the agent reads
+to build the poster, is processed by that agent and its model provider (Anthropic or OpenAI) under their terms,
+as in any other session. The plugin does not change that.
 
-- Anthropic for Claude
-- OpenAI for Codex
-- Google for Antigravity
+Posters often contain unpublished work. Share only what you are allowed to share with your agent and model
+provider.
 
-The plugin adds no other recipient.
+## Contact
 
-## Changes and contact
-
-Changes to this policy will be posted on this page with a new date. For questions, open an issue at
-https://github.com/dekunsun/academic-poster or use the contact details at https://ai4s.fyi/about.
+Open an issue at https://github.com/dekunsun/academic-poster/issues.

@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "sources": {
+    "root": "source",
+    "repository": "https://github.com/dekunsun/BioEvidenceBench",
+    "commit": "c10bf94"
+  },
+  "claims": [
+    {
+      "id": "F-B-legacy",
+      "value": "0.60",
+      "unit": "value F1, Butler",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 1 table",
+        "quote": "| Legacy BHL OCR | **0.60** | **0.64** |",
+        "cell": 2
+      },
+      "conditions": "16 locked test pages, Claude Opus 5.5",
+      "qualifiers": []
+    },
+    {
+      "id": "F-R-legacy",
+      "value": "0.64",
+      "unit": "value F1, Reeve",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 1 table",
+        "quote": "| Legacy BHL OCR | **0.60** | **0.64** |",
+        "cell": 3
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "F-B-modern",
+      "value": "0.95",
+      "unit": "value F1, Butler",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 1 table",
+        "quote": "| Modern OCR (dots.mocr) | **0.95** | **0.98** |",
+        "cell": 2
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "F-R-modern",
+      "value": "0.98",
+      "unit": "value F1, Reeve",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 1 table",
+        "quote": "| Modern OCR (dots.mocr) | **0.95** | **0.98** |",
+        "cell": 3
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "N-mentions",
+      "value": "607",
+      "unit": "annotated mentions",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "The experiment",
+        "quote": "A human annotator identified **607 mentions on 22 pages**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "N-pages",
+      "value": "22",
+      "unit": "pages",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "The experiment",
+        "quote": "A human annotator identified **607 mentions on 22 pages**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "N-test",
+      "value": "16",
+      "unit": "locked test pages",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "The experiment",
+        "quote": "**16 locked test pages**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "N-testment",
+      "value": "421",
+      "unit": "annotated test mentions",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "The experiment",
+        "quote": "the latter containing **421 annotated mentions**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Agree",
+      "value": "0.90",
+      "unit": "exact-span agreement, second annotator",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "The experiment",
+        "quote": "agreement was **0.90 for exact spans**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "OCRv",
+      "value": "24",
+      "unit": "OCR versions",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 2",
+        "quote": "across **24 OCR versions** of the sampled pages"
+      },
+      "conditions": "",
+      "qualifiers": [
+        "exploratory"
+      ]
+    },
+    {
+      "id": "Rho-B",
+      "value": "0.95",
+      "unit": "Spearman, name preservation vs F1, Butler",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 2",
+        "quote": "were **0.95 (Butler)** and **1.00 (Reeve)**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Rho-R",
+      "value": "1.00",
+      "unit": "Spearman, name preservation vs F1, Reeve",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 2",
+        "quote": "were **0.95 (Butler)** and **1.00 (Reeve)**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "CER-B",
+      "value": "−0.11",
+      "unit": "Spearman, page CER vs F1, Butler",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 2",
+        "quote": "with page CER were **−0.11** and **−0.61**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "CER-R",
+      "value": "−0.61",
+      "unit": "Spearman, page CER vs F1, Reeve",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 2",
+        "quote": "with page CER were **−0.11** and **−0.61**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Link",
+      "value": "14 / 34",
+      "unit": "failed / eligible bird names",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "**34 eligible bird-name mentions** were correct before linking ... failed on **14**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Link-fail",
+      "value": "14",
+      "unit": "failed links",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "failed on **14**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Link-elig",
+      "value": "34",
+      "unit": "eligible names",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "**34 eligible bird-name mentions**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Link-ok",
+      "value": "20",
+      "unit": "correct links",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "linked **20** to the correct taxon"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Recall",
+      "value": "0.59",
+      "unit": "linking recall, plain GBIF lookup",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "a linking recall of **0.59**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Recall-LLM",
+      "value": "0.91",
+      "unit": "linking recall, LLM-assisted",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "raised linking recall on the same material to **0.91**"
+      },
+      "conditions": "",
+      "qualifiers": [
+        "exploratory"
+      ]
+    },
+    {
+      "id": "Genus",
+      "value": "8",
+      "unit": "genus-only matches",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 3",
+        "quote": "**8 genus-only matches, 3 wrong taxa, and 3 without a record**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Agreepct",
+      "value": "99–100%",
+      "unit": "model agreement",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 5",
+        "quote": "The models agreed on **99–100% of predictions**"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "AA-B",
+      "value": "50",
+      "unit": "errors in auto-accept set, Butler, legacy OCR",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 5 table",
+        "quote": "| Legacy OCR | **50** | **75** |",
+        "cell": 2
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "AA-R",
+      "value": "75",
+      "unit": "errors in auto-accept set, Reeve, legacy OCR",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "Finding 5 table",
+        "quote": "| Legacy OCR | **50** | **75** |",
+        "cell": 3
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Pages64",
+      "value": "64 million",
+      "unit": "scanned pages in BHL",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "One misread name",
+        "quote": "roughly 64 million scanned pages"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Zh-ref",
+      "value": "0.98",
+      "unit": "value F1, scan-checked reference",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| Scan-checked reference | 0 | 100% (100%) | 0.98 |",
+        "cell": 4
+      },
+      "conditions": "",
+      "qualifiers": [
+        "exploratory"
+      ]
+    },
+    {
+      "id": "Zh-opus",
+      "value": "0.87",
+      "unit": "value F1, Opus reading the scan",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| Claude Opus 5.5 reading the scan | 0.03 | 88% (98%) | 0.87 |",
+        "cell": 4
+      },
+      "conditions": "",
+      "qualifiers": [
+        "exploratory"
+      ]
+    },
+    {
+      "id": "Zh-haiku",
+      "value": "0.68",
+      "unit": "value F1, Haiku reading the scan",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| Claude Haiku 5.5 reading the scan | 0.15 | 69% (87%) | 0.68 |",
+        "cell": 4
+      },
+      "conditions": "",
+      "qualifiers": [
+        "exploratory"
+      ]
+    },
+    {
+      "id": "Zh-paddle",
+      "value": "0.72",
+      "unit": "value F1, PaddleOCR",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| PaddleOCR 3.7 (open source) | 0.26 | 68% (81%) | 0.72 |",
+        "cell": 4
+      },
+      "conditions": "",
+      "qualifiers": [
+        "exploratory"
+      ]
+    },
+    {
+      "id": "Zh-cer-opus",
+      "value": "0.03",
+      "unit": "CER",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| Claude Opus 5.5 reading the scan | 0.03 | 88% (98%) | 0.87 |",
+        "cell": 2
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Zh-cer-haiku",
+      "value": "0.15",
+      "unit": "CER",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| Claude Haiku 5.5 reading the scan | 0.15 | 69% (87%) | 0.68 |",
+        "cell": 2
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Zh-cer-paddle",
+      "value": "0.26",
+      "unit": "CER",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case table",
+        "quote": "| PaddleOCR 3.7 (open source) | 0.26 | 68% (81%) | 0.72 |",
+        "cell": 2
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Zh-ment",
+      "value": "224",
+      "unit": "labelled mentions",
+      "status": "Verified",
+      "source": {
+        "file": "README.md",
+        "locator": "External case",
+        "quote": "labelled 224 mentions"
+      },
+      "conditions": "",
+      "qualifiers": []
+    },
+    {
+      "id": "Gain",
+      "value": "+0.35",
+      "unit": "value F1 gain, Butler, legacy to modern OCR",
+      "status": "Derived",
+      "derived": {
+        "from": [
+          "F-B-modern",
+          "F-B-legacy"
+        ],
+        "formula": "F-B-modern - F-B-legacy",
+        "decimals": 2
+      },
+      "conditions": "",
+      "qualifiers": []
+    }
+  ]
+}

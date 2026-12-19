@@ -1,0 +1,149 @@
+{
+  "verdict": "PRINT_READY",
+  "why": "every hard gate passed, every check ran and every claim is settled",
+  "stages": {
+    "HTML_VALIDATED": true,
+    "PDF_EXPORTED": true,
+    "PDF_VERIFIED": true
+  },
+  "deliverable": {
+    "pdf": "poster.pdf",
+    "sha256": "d4dbd3899b143f55c5996ec47e968367373cdeb6a044fc0f75b7c28c8c903d54"
+  },
+  "qualityScore": 92,
+  "coverage": 1,
+  "warning": null,
+  "board": {
+    "name": "A1-portrait",
+    "mm": [
+      594,
+      841
+    ],
+    "bleedMm": 0,
+    "sheetIn": null
+  },
+  "claims": {
+    "verified": 33,
+    "derived": 1,
+    "unverified": 0,
+    "conflicting": 0,
+    "userModified": 0,
+    "notVerified": 0
+  },
+  "checks": [
+    {
+      "id": "evidence",
+      "state": "PASS",
+      "detail": "33 verified against their sources, 1 derived; 34 numbers on the poster match"
+    },
+    {
+      "id": "qualifiers",
+      "state": "PASS",
+      "detail": "6 of 6 qualifiers kept beside their numbers"
+    },
+    {
+      "id": "overflow",
+      "state": "PASS",
+      "detail": "no text is clipped, overflows or overlaps"
+    },
+    {
+      "id": "images",
+      "state": "PASS",
+      "detail": "all 5 images load"
+    },
+    {
+      "id": "figure-size",
+      "state": "PASS",
+      "detail": "every figure is 9.0% of the page height or more"
+    },
+    {
+      "id": "figure-provenance",
+      "state": "PASS",
+      "detail": "all 4 figures match figures.json"
+    },
+    {
+      "id": "print-size",
+      "state": "PASS",
+      "detail": "poster.pdf: 1 page, 594.1 × 841.0 mm; board 594 × 841 mm"
+    },
+    {
+      "id": "fonts",
+      "state": "PASS",
+      "detail": "every character has a font (7 non-ASCII characters checked)"
+    },
+    {
+      "id": "active-content",
+      "state": "PASS",
+      "detail": "no scripts, handlers, frames or forms besides the plugin's own script"
+    },
+    {
+      "id": "whitespace",
+      "state": "PASS",
+      "detail": "0.71% of the page carries nothing (aim for 12% or less)"
+    },
+    {
+      "id": "alignment",
+      "state": "ADVICE",
+      "detail": "column bottoms within a row differ by 1.12% of the page height"
+    },
+    {
+      "id": "density",
+      "state": "ADVICE",
+      "detail": "460 words on 0.5 m² = 921 per m² (aim for 400 to 600)"
+    },
+    {
+      "id": "type",
+      "state": "ADVICE",
+      "detail": "body 16.6 pt (aim for 17 pt or more on this board); smallest 15.3 pt (note size 16.6 pt)"
+    },
+    {
+      "id": "contrast",
+      "state": "PASS",
+      "detail": "all 120 text elements meet WCAG AA, also under simulated colour blindness"
+    },
+    {
+      "id": "key-finding",
+      "state": "PASS",
+      "detail": "key finding: 32 words (aim for 35 or fewer)"
+    },
+    {
+      "id": "figures",
+      "state": "PASS",
+      "detail": "4 figures from the work (two or more reads as a research poster)"
+    },
+    {
+      "id": "colours",
+      "state": "PASS",
+      "detail": "1 main hue family besides neutrals (aim for two or fewer)"
+    },
+    {
+      "id": "resolution",
+      "state": "ADVICE",
+      "detail": "under 150 ppi at print size: fig/hook-scan-grey.png 81 ppi, fig/f1-by-text.png 124 ppi, fig/names-vs-f1.png 129 ppi, fig/link-recall.png 124 ppi"
+    }
+  ],
+  "optional": {
+    "qr": {
+      "id": "qr",
+      "state": "NOT_VERIFIED",
+      "detail": "QR codes not decoded: npm i jsqr pngjs beside the poster to decode them"
+    }
+  },
+  "qr": {
+    "id": "qr",
+    "state": "NOT_VERIFIED",
+    "detail": "QR codes not decoded: npm i jsqr pngjs beside the poster to decode them"
+  },
+  "run": {
+    "browserSandbox": true,
+    "exportedWithSandbox": true
+  },
+  "summary": {
+    "requiredChecks": "18/18",
+    "numericEvidence": "34/34",
+    "figureProvenance": "PASS",
+    "pdfDimensions": "verified",
+    "qrDecoding": "not verified",
+    "browserSandbox": "on"
+  }
+}
