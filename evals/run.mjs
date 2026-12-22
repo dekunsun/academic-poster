@@ -189,6 +189,7 @@ const NUMERIC = [
   ["percent sign added (95 as 95%)", "we used 95 samples", "95%", null, "UNIT_DIFFERS"],
   ["inequality flipped (<0.05 as >0.05)", "significant at p < 0.05 in all runs", "> 0.05", null, "COMPARATOR_DIFFERS"],
   ["inequality dropped", "significant at p < 0.05 in all runs", "0.05", null, "COMPARATOR_DIFFERS"],
+  ["approximation sign dropped (∼ 1.68 as 1.68)", "the ratio settles at ∼ 1.68 after warm-up", "1.68", null, "COMPARATOR_DIFFERS"],
   ["inequality kept passes", "significant at p < 0.05 in all runs", "<0.05", "&lt;0.05", null],
   ["exponent sign flipped (10⁻³ as 10³)", "a rate of 10⁻³ per step", "10³", null, "VALUE_NOT_IN_QUOTE"],
   ["exponent kept passes, in either notation", "a rate of 10⁻³ per step", "10^-3", null, null],
@@ -607,6 +608,15 @@ test("health: a failed gate makes NEEDS_REPAIR", () => {
 }, ["browser"]);
 
 /* ---------- 6. Galleries, style, settings ---------- */
+test("variants: every look has a score, the current poster too; --keep-colour keeps the palette", () => {
+  const d = workdir(), out = join(d, "looks");
+  const r = run("variants.mjs", [join(d, "poster.html"), "--count", "2", "--keep-colour", "--out", out, "--json"]);
+  eq(r.code, 0, "exit code");
+  ok(typeof r.json.current?.score === "number", "the current poster has no score");
+  ok(r.json.looks.length >= 1 && r.json.looks.every((l) => typeof l.score === "number" && l.palette === null), "looks lack a score or changed the palette");
+  const saved = JSON.parse(readFileSync(join(out, "variants.json"), "utf8"));
+  ok(saved.looks?.length === r.json.looks.length && typeof saved.current?.score === "number", "scores not saved in variants.json");
+}, ["browser"]);
 test("variants: looks are made; unrelated files in --out survive; pick removes the base pointer", () => {
   const d = workdir();
   writeFileSync(join(d, "keep-me.txt"), "mine");

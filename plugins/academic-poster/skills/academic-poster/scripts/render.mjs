@@ -408,6 +408,7 @@ else {
   for (const b of backups) console.log(`kept the file that was there as ${b}`);
   if (report.savedAsDraft) console.log(`a check failed: ${basename(htmlPath)} and its earlier PDF and preview were left as they were; this version is saved under "-draft" names`);
   printChecks(checks);
-  console.log(`${verdict}${report.stop ? ` · ${report.stop}` : ""}${!dryRun && facts ? ` (report: ${writtenReportPath})` : dryRun ? " (dry run: nothing written)" : ""}`);
+  // This script checks layout and print only, so its own verdict is never more than DRAFT. Say what that means.
+  console.log(`${verdict === "DRAFT" ? "LAYOUT AND PRINT CHECKS PASS · no verdict yet: run health.mjs, which also checks the evidence" : verdict}${report.stop ? ` · ${report.stop}` : ""}${!dryRun && facts ? ` (report: ${writtenReportPath})` : dryRun ? " (dry run: nothing written)" : ""}`);
 }
 process.exit(!facts ? 3 : failed.length ? 1 : 0);

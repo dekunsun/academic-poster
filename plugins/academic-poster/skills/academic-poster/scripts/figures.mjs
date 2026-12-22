@@ -146,9 +146,23 @@ function trimBox(pdf, page, box) {
   let minX = w, maxX = -1, minY = h, maxY = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (buf[off + y * w + x] < 235) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
   if (maxX < 0) return null;
+  // A thin strip of ink on the top or bottom edge, with blank rows between it and the picture, is the edge of a
+  // neighbouring line of text (the tops of the caption's letters, the tails of the paragraph above): cut it off.
+  const inked = (y) => { for (let x = 0; x < w; x++) if (buf[off + y * w + x] < 235) return true; return false; };
+  let cut = false;
+  for (const dir of [1, -1]) {
+    const edge = dir === 1 ? minY : maxY;
+    if (dir === 1 ? edge > 1 : edge < h - 2) continue; // the ink does not touch this edge of the box
+    let run = 0; while (run < 8 && inked(edge + dir * run)) run++;
+    if (run >= 8) continue;
+    let gap = 0; while (gap < 40 && edge + dir * (run + gap) >= 0 && edge + dir * (run + gap) < h && !inked(edge + dir * (run + gap))) gap++;
+    if (gap >= 2 && gap < 40) { if (dir === 1) minY = edge + run + gap; else maxY = edge - run - gap; cut = true; }
+  }
+  if (cut) { minX = w; maxX = -1; for (let y = minY; y <= maxY; y++) for (let x = 0; x < w; x++) if (buf[off + y * w + x] < 235) { if (x < minX) minX = x; if (x > maxX) maxX = x; } if (maxX < 0) return null; }
   const m = 4, nb = [X0 + Math.max(0, minX - m), Y0 + Math.max(0, minY - m), X0 + Math.min(w, maxX + 1 + m), Y0 + Math.min(h, maxY + 1 + m)];
   const saved = 1 - ((nb[2] - nb[0]) * (nb[3] - nb[1])) / ((X1 - X0) * (Y1 - Y0));
-  return saved > 0.08 ? nb : null;
+  if (cut) { nb[1] = Math.max(nb[1], Y0 + minY - (minY > 0 ? Math.min(m, 1) : 0)); nb[3] = Math.min(nb[3], Y0 + maxY + 1 + 1); }
+  return cut || saved > 0.08 ? nb : null;
 }
 
 function cropPage(pdf, page, box, name, origin) {
@@ -190,13 +204,17 @@ function fromPdf(pdf) {
   // The document's usual top margin, for figures that start at the top of a page.
   const bodyTops = pages.flatMap((p) => p.lines.filter(isBody).map((l) => l.y0)).sort((a, b) => a - b);
   const docTop = (bodyTops[Math.floor(bodyTops.length * 0.01)] ?? 58) - 8;
+  const bodyLines = (mainPages.length ? mainPages : pages).flatMap((p) => p.lines.filter(isBody));
+  const pct = (v, q) => v.sort((a, b) => a - b)[Math.min(v.length - 1, Math.floor(v.length * q))];
+  const docLeft = bodyLines.length ? pct(bodyLines.map((l) => l.x0), 0.02) : Infinity, docRight = bodyLines.length ? pct(bodyLines.map((l) => l.x1), 0.98) : -Infinity;
   const candidates = new Map(); // figure number -> [{page, box, caption, textCover}]
   const mentioned = new Set();
   for (const p of pages) {
     for (const l of p.lines) for (const m of l.text.matchAll(/\b(?:Figure|Fig\.?)\s*(\d+)/gi)) if (p.n < refPage) mentioned.add(m[1]);
     const text = p.lines.filter(isBody);
     if (!text.length) continue;
-    const left = Math.min(...text.map((l) => l.x0)), right = Math.max(...text.map((l) => l.x1));
+    // A page whose text sits beside a column of figures is narrower than the document's text block.
+    const left = Math.min(docLeft, ...text.map((l) => l.x0)), right = Math.max(docRight, ...text.map((l) => l.x1));
     const mid = (left + right) / 2, width = right - left;
     const twoCol = text.filter((l) => l.x1 < mid + 4 || l.x0 > mid - 4).length > text.length * 0.6;
     for (const cap of p.lines) {
@@ -271,7 +289,14 @@ function fromPdf(pdf) {
         // How much of the region is running text: a real figure has little; an in-text "Figure 2." has a lot.
         const area = (x1 - x0) * (y1 - y0);
         const covered = text.filter((l) => l.y0 >= y0 && l.y1 <= y1 && l.x0 >= x0 - 2 && l.x1 <= x1 + 2 && sentenceLike(l) && (l.x1 - l.x0) > (x1 - x0) * 0.25).reduce((t, l) => t + (l.x1 - l.x0) * (l.y1 - l.y0), 0);
-        const pad = 3, X = Math.max(0, x0 - pad), X1 = Math.min(p.w, x1 + pad);
+        // A wrap figure can be wider than its caption: it runs from the text beside it to the edge of the text block.
+        let fx0 = x0, fx1 = x1;
+        if (narrow) {
+          const beside = text.filter((l) => l.y1 > y0 && l.y0 < y1);
+          fx0 = Math.min(x0, Math.max(left, ...beside.filter((l) => l.x1 <= cx0 + 2).map((l) => l.x1 + 4)));
+          fx1 = Math.max(x1, Math.min(right, ...beside.filter((l) => l.x0 >= cx1 - 2).map((l) => l.x0 - 4)));
+        }
+        const pad = 3, X = Math.max(0, fx0 - pad), X1 = Math.min(p.w, fx1 + pad);
         found.push({ page: p.n, box: [X, y0, X1, y1], caption: capLines.map((l) => l.text).join(" ").slice(0, 300), textCover: covered / area, narrow });
       }
       if (!found.length) continue;

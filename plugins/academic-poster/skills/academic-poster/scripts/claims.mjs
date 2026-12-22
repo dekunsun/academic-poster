@@ -74,7 +74,8 @@ function numberParts(raw) {
     const named = /[\p{L}@#_]/u.test(before); // GPT-4, L2, x86, rank-256, hit@50
     // What qualifies the number: a comparison sign before it, a percent sign or a unit word after it.
     const lead = s.slice(Math.max(0, m.index - 3), m.index + (m[1] && !minus ? 0 : 0));
-    const cmp = (lead.match(/(<=|>=|<|>|≈|~)\s?$/) || [])[1] || "";
+    // The signs a source may write differently are read as one: ∼ and ≃ as ≈, ≤ as <=, ≥ as >=.
+    const cmp = ({ "∼": "≈", "~": "≈", "≃": "≈", "≤": "<=", "≥": ">=", "≲": "<=", "≳": ">=" })[(lead.match(/(<=|>=|≤|≥|≲|≳|<|>|≈|≃|∼|~)\s?$/) || [])[1]] ?? ((lead.match(/(<=|>=|<|>|≈)\s?$/) || [])[1] || "");
     const tail = s.slice(m.index + m[0].length, m.index + m[0].length + 14);
     const pct = /^\s?%/.test(tail);
     const unit = pct ? "%" : (tail.match(/^\s?([\p{L}µ°][\p{L}µ°/]{0,11})/u) || [])[1] || "";
@@ -282,7 +283,7 @@ if (ledger) {
   const claimValues = new Set((ledger.claims || []).flatMap((c) => numbers(c.value || "")));
   const SKIP_TAGS = new Set(["script", "style", "math", "svg", "img", "title", "head", "template", "noscript"]);
   const skip = (n) => (n.tag && SKIP_TAGS.has(n.tag)) || n.tag === "sub" || (n.tag === "sup" && /^\^?[\d\s,;*†‡§¶]{1,12}$/.test(textOf(n).trim()) && closest(n, (p) => hasClass(p, "masthead") || hasClass(p, "authors") || hasClass(p, "byline") || p.tag === "header")) || (n.attrs && ("data-claim" in n.attrs || "data-noclaim" in n.attrs || hasClass(n, "num") || hasClass(n, "toolbar") || hasClass(n, "qr") || (n.attrs["aria-hidden"] === "true")));
-  const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|prop(?:osition)?|def(?:inition)?|step|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version)\.?)\s*$/;
+  const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|prop(?:osition)?|def(?:inition)?|step|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version|label|seed|fold|layer|class|subject|config)\.?)\s*$/;
   const LABEL_LIST = /\b(?:figs?|figures?|tabs?|tables?|eqs?|equations?|secs?|sections?|appendix|appendices|algs?|algorithms?|theorems?|lemmas?|steps?|stages?|panels?|rows?|cols?|columns?|lines?)\.?\s*\d+[a-z]?(?:\s*(?:,|and|&|or|to|–|-)\s*\d+[a-z]?)*\s*(?:,|and|&|or|to|–|-|,\s*and)\s*$/i;
   const untraced = [];
   const visit = (n) => {

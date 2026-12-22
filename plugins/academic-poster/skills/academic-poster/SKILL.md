@@ -131,6 +131,11 @@ node "$SKILL_DIR/scripts/variants.mjs" pick poster.html <letter>
 ```
 
 Looks that do not fit are dropped before the person sees them. Show `variants/index.png` and let them choose.
+- Once the colour is settled, add `--keep-colour` so every look keeps it; `--keep-grid` keeps the grid.
+- Each look has a score (lower is better) and the poster as it is now has one too; both are printed and saved
+  in `variants/variants.json`. A look that does not beat the current score is not an improvement: say so.
+- A look marked "panels reordered" changes the order of the story. Check that the order still reads right.
+- Rendering a dozen looks takes a few minutes; give the command time.
 
 ### 4. Render and check
 
