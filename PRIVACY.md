@@ -14,7 +14,7 @@ server and no account.
 - **Saved settings stay on your computer.** If you ask it to remember your colour, board size, logo or
   reference poster, they are saved in one file:
   - `~/.config/academic-poster/style.json` (macOS and Linux);
-  - `%APPDATA%\academic-poster\style.json` (Windows).
+  - `AppData\Roaming\academic-poster\style.json` in your home folder (Windows).
 
   Delete that file to remove them.
 

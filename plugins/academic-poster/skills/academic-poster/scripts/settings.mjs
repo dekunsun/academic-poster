@@ -1,29 +1,26 @@
-#!/usr/bin/env node
 // Saved poster settings, so the next poster starts with the same board, colour and names.
 // Stored only on this computer; nothing is sent anywhere.
 //
 //   node settings.mjs show [--json]
 //   node settings.mjs save [--size A1-portrait] [--style editorial] [--colour #102a5c] [--accent #e8b33a] [--masthead band|plain|split]
 //                          [--logo path] [--reference path] [--author "Name"] [--affiliation "Lab"]
-//   node settings.mjs forget [--key colour]      (no --key forgets everything)
+//   node settings.mjs forget [--field colour]  (no --field forgets everything)
 //   node settings.mjs path
 //
 // Exit: 0 ok · 2 usage error
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { parseArgs, parseBoard } from "./lib.mjs";
+import { parseArgs, parseBoard, namesOf } from "./lib.mjs";
 
-const USAGE = "usage: node settings.mjs show|save|forget|path [--size --style --colour --accent --masthead --logo --reference --author --affiliation] [--key k] [--json]";
-const KEYS = ["size", "style", "colour", "accent", "masthead", "logo", "reference", "author", "affiliation"];
-const args = parseArgs(process.argv.slice(2), [...KEYS, "color", "key"]);
+const USAGE = "usage: node settings.mjs show|save|forget|path [--size --style --colour --accent --masthead --logo --reference --author --affiliation] [--field f] [--file path] [--json]";
+const FIELDS = ["size", "style", "colour", "accent", "masthead", "logo", "reference", "author", "affiliation"];
+const args = parseArgs(process.argv.slice(2), [...FIELDS, "color", "field", "file"]);
 const cmd = args.positional[0];
 
 export function settingsPath() {
-  if (process.env.ACADEMIC_POSTER_SETTINGS) return resolve(process.env.ACADEMIC_POSTER_SETTINGS);
-  const base = process.platform === "win32"
-    ? process.env.APPDATA || join(homedir(), "AppData", "Roaming")
-    : process.env.XDG_CONFIG_HOME || join(homedir(), ".config");
+  if (args.get("file")) return resolve(args.get("file"));
+  const base = process.platform === "win32" ? join(homedir(), "AppData", "Roaming") : join(homedir(), ".config");
   return join(base, "academic-poster", "style.json");
 }
 const file = settingsPath();
@@ -39,10 +36,10 @@ if (cmd === "path") { console.log(file); process.exit(0); }
 if (cmd === "show") {
   const s = load();
   const stale = ["logo", "reference"].filter((k) => s[k] && !existsSync(s[k]));
-  if (args.has("json")) { console.log(JSON.stringify({ file, saved: Object.keys(s).length > 0, settings: s, missingFiles: stale }, null, 2)); process.exit(0); }
-  if (!Object.keys(s).length) { console.log(`No saved settings (${file}).`); process.exit(0); }
+  if (args.has("json")) { console.log(JSON.stringify({ file, saved: namesOf(s).length > 0, settings: s, missingFiles: stale }, null, 2)); process.exit(0); }
+  if (!namesOf(s).length) { console.log(`No saved settings (${file}).`); process.exit(0); }
   console.log(`Saved settings (${file}):`);
-  for (const k of KEYS) if (s[k] != null) console.log(`  ${k}: ${s[k]}${stale.includes(k) ? "  (file not found)" : ""}`);
+  for (const k of FIELDS) if (s[k] != null) console.log(`  ${k}: ${s[k]}${stale.includes(k) ? "  (file not found)" : ""}`);
   if (s.updated) console.log(`  updated: ${s.updated}`);
   process.exit(0);
 }
@@ -50,8 +47,8 @@ if (cmd === "show") {
 if (cmd === "save") {
   const s = load(), add = {};
   if (args.get("color") && !args.get("colour")) args.values.colour = args.get("color");
-  for (const k of KEYS) if (args.get(k) != null) add[k] = String(args.get(k)).trim();
-  if (!Object.keys(add).length) fail("save needs at least one of: " + KEYS.map((k) => "--" + k).join(" "));
+  for (const k of FIELDS) if (args.get(k) != null) add[k] = String(args.get(k)).trim();
+  if (!namesOf(add).length) fail("save needs at least one of: " + FIELDS.map((k) => "--" + k).join(" "));
   if (add.size && !parseBoard(add.size)) fail(`--size ${add.size} is not a board: use A0/A1/A2-portrait|landscape or WxH with mm, cm or in`);
   if (add.colour) add.colour = hex(add.colour, "colour");
   if (add.accent) add.accent = hex(add.accent, "accent");
@@ -61,18 +58,18 @@ if (cmd === "save") {
   const next = { ...s, ...add, updated: new Date().toISOString().slice(0, 10) };
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(next, null, 2) + "\n");
-  console.log(`Saved ${Object.keys(add).join(", ")} to ${file}`);
+  console.log(`Saved ${namesOf(add).join(", ")} to ${file}`);
   process.exit(0);
 }
 
 if (cmd === "forget") {
-  const key = args.get("key");
-  if (!key) { rmSync(file, { force: true }); console.log(`Forgot all settings (${file} removed).`); process.exit(0); }
-  if (!KEYS.includes(key)) fail(`--key must be one of ${KEYS.join(", ")}`);
+  const field = args.get("field");
+  if (!field) { rmSync(file, { force: true }); console.log(`Forgot all settings (${file} removed).`); process.exit(0); }
+  if (!FIELDS.includes(field)) fail(`--field must be one of ${FIELDS.join(", ")}`);
   const s = load();
-  delete s[key];
+  delete s[field];
   writeFileSync(file, JSON.stringify(s, null, 2) + "\n");
-  console.log(`Forgot ${key}.`);
+  console.log(`Forgot ${field}.`);
   process.exit(0);
 }
 

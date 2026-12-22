@@ -39,8 +39,9 @@ unpublished findings. `claims.json` can include verbatim source excerpts, and `f
 files. Share only the intended deliverables. Generated files remain in the workspace until removed.
 
 Optional preferences are written by `settings.mjs save` and deleted by `settings.mjs forget`. The default file
-is `~/.config/academic-poster/style.json` on macOS and Linux or `%APPDATA%\academic-poster\style.json` on
-Windows. Set `ACADEMIC_POSTER_SETTINGS` to override its location. Removing preferences leaves generated posters
+is `~/.config/academic-poster/style.json` on macOS and Linux or `AppData\Roaming\academic-poster\style.json`
+in the home folder on Windows. Pass `--file <path>` to use another location. The scripts read no environment
+variables. Removing preferences leaves generated posters
 and evidence files intact.
 
 ## Execution and dependencies
@@ -63,7 +64,7 @@ External programs are started with argument lists, never through a shell.
 
 | Script | Reads | Writes and side effects |
 | --- | --- | --- |
-| `render.mjs` | Poster HTML and referenced images | Builds the PDF and preview in a temporary folder and moves them beside the poster (or under `--out`) only when its checks pass, then updates the poster's layout and writes the report. `--dry-run` changes nothing. `--portable` also writes `<name>-portable.html` with the images inside. Uses hidden temporary HTML copies beside the poster while it measures. |
+| `render.mjs` | Poster HTML and referenced images | Builds the PDF and preview in a hidden temporary folder inside the output folder and moves them beside the poster (or under `--out`) only when its checks pass, then updates the poster's layout and writes the report. `--dry-run` changes nothing. `--portable` also writes `<name>-portable.html` with the images inside. Uses hidden temporary HTML copies beside the poster while it measures. |
 | `claims.mjs` | Poster, claim records and referenced sources inside the sources folder | Prints a report. With `--accept-edits`, removes the hand-edit mark from numbers whose record now agrees with the source. |
 | `figures.mjs` | PDF, LaTeX folder or image files. Folder scans skip symbolic links and hidden files. | Extraction writes images and `figures.json` to the output directory. |
 | `health.mjs` | Poster, evidence and figure records, the last render report (beside the poster, or named with `--report`) and the exported PDF | Prints a report. Writes nothing. |
@@ -123,7 +124,7 @@ A poster is HTML, and HTML can carry code. The renderer applies three controls b
 
 | Topic | Controls and limitations |
 | --- | --- |
-| **Chromium sandbox** | Required. The helper asks for Chromium's own sandbox, and when it cannot start (the process is root, or the system refuses it) nothing is rendered: the poster HTML is kept and the checks are `NOT_VERIFIED`. There is no automatic fallback. A person can choose to render without it by setting `ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1`, meant for an environment that is already isolated, such as a disposable container; the skill tells the agent not to set it. Every report records how the browser ran (`browserSandbox`), and the full report prints it. An automated test uses a stand-in browser that refuses its sandbox and confirms that nothing is written. |
+| **Chromium sandbox** | Required. The helper asks for Chromium's own sandbox, and when it cannot start (the process is root, or the system refuses it) nothing is rendered: the poster HTML is kept and the checks are `NOT_VERIFIED`. There is no automatic fallback. A person can choose to render without it by passing `--allow-unsandboxed`, meant for an environment that is already isolated, such as a disposable container; the skill tells the agent not to add it. Every report records how the browser ran (`browserSandbox`), and the full report prints it. An automated test uses a stand-in browser that refuses its sandbox and confirms that nothing is written. |
 | **Systems that restrict the sandbox** | Some Linux systems (Ubuntu 23.10 and later) stop unpackaged browsers from creating the namespaces the sandbox needs. The plugin does not ask users to lower a system-wide setting. Use a browser installed from the system's packages through `--chrome`, or grant that one browser binary the permission with an AppArmor profile, as the [CI workflow](.github/workflows/ci.yml) does. |
 | **No other rendering path** | The plugin does not start a browser any other way. `--chrome <path>` only tells Playwright which Chromium-family browser to drive. |
 | **Local files** | The policy and the request rules allow local files, because a poster's figures are local files. A hostile poster could therefore show a local image it names. Render only posters from sources you trust, and review externally modified HTML first. |
@@ -168,7 +169,7 @@ performance in Claude Code or Codex.
 
 | Check | Evidence and scope |
 | --- | --- |
-| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-19 at 1.2.0). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
+| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-22 at 1.2.1, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
 | **Automated regression** | The plugin code is the Antigravity edition's 1.0.2, whose 86 tests and CI history are in [that repository's workflow runs](https://github.com/dekunsun/academic-poster-antigravity/actions/workflows/ci.yml). In this repository the same suite runs with two package tests changed for Claude Code and Codex (the manifests, and `claude plugin validate` in place of `agy`); see [this repository's workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) for the result at each commit. |
 | **Mutation checks** | For the main controls (untraced numbers, the source-folder boundary, displayed-value matching, request blocking, the Content Security Policy), the maintainer removed the control and confirmed that the matching test then fails. |
 | **Clean install** | A test copies only the plugin folder to an empty location, builds a poster there from material with no paper, and confirms that no output contains a path from the development machine. |

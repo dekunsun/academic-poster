@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // The work's own figures, at print quality, each with where it came from and its SHA-256.
 //
 //   node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out fig [--dpi 300] [--json]

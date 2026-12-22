@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // The full check: layout and print (render.mjs), evidence (claims.mjs) and figure provenance (figures.mjs).
 // Reports a quality score and the verification coverage separately, and the verdict:
 // PRINT_READY only when nothing failed, every check ran and every claim is settled.
@@ -7,10 +6,9 @@
 //
 // Exit: 0 PRINT_READY · 1 NEEDS_REPAIR · 2 usage error · 3 DRAFT
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import { SCRIPT_DIR, mmToPt, parseArgs, pdfPages, printChecks, sha256File } from "./lib.mjs";
+import { SCRIPT_DIR, mmToPt, parseArgs, pdfPages, printChecks, sha256File, namesOf } from "./lib.mjs";
 
 const USAGE = "usage: node health.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--manifest fig/figures.json] [--report <poster-report.json>] [--chrome <path>] [--json]\n  --report  the report render.mjs wrote, when it is not beside the poster (render.mjs --out <folder>)";
 const args = parseArgs(process.argv.slice(2), ["claims", "sources", "manifest", "chrome", "report"]);
@@ -25,7 +23,7 @@ const runJson = (script, argv) => {
 };
 
 // Render into a scratch folder with the layout kept, so the check changes nothing.
-const render = runJson("render.mjs", [poster, "--layout", "keep", "--dry-run", "--no-png", ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])]);
+const render = runJson("render.mjs", [poster, "--layout", "keep", "--dry-run", "--no-png", ...(args.has("allow-unsandboxed") ? ["--allow-unsandboxed"] : []), ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])]);
 const claims = runJson("claims.mjs", [poster, ...(args.get("claims") ? ["--claims", args.get("claims")] : []), ...(args.get("sources") ? ["--sources", args.get("sources")] : [])]);
 const figs = runJson("figures.mjs", ["--check", poster, ...(args.get("manifest") ? ["--manifest", args.get("manifest")] : [])]);
 
@@ -95,7 +93,7 @@ const WEIGHTS = {
   "active-content": 4, whitespace: 4, alignment: 4, density: 4, type: 6, contrast: 10, "key-finding": 4, figures: 1.5, colours: 1, resolution: 1.5,
 };
 const VALUE = { PASS: 1, ADVICE: 0.5, FAIL: 0 };
-const list = Object.keys(WEIGHTS).map((id) => checks.get(id) || { id, state: "NOT_VERIFIED", detail: "not run" });
+const list = namesOf(WEIGHTS).map((id) => checks.get(id) || { id, state: "NOT_VERIFIED", detail: "not run" });
 const ran = list.filter((c) => c.state !== "NOT_VERIFIED");
 const wRan = ran.reduce((t, c) => t + WEIGHTS[c.id], 0);
 const qualityScore = wRan ? Math.round((100 * ran.reduce((t, c) => t + WEIGHTS[c.id] * VALUE[c.state], 0)) / wRan) : null;
@@ -129,7 +127,7 @@ const report = {
     figureProvenance: checks.get("figure-provenance")?.state ?? "NOT_VERIFIED",
     pdfDimensions: stages.PDF_VERIFIED ? "verified" : "not verified",
     qrDecoding: qr ? (qr.state === "PASS" ? "verified" : qr.state === "FAIL" ? "failed" : "not verified") : "no QR code checked",
-    browserSandbox: render.out?.browserSandbox === true ? "on" : render.out?.browserSandbox === false ? "off (allowed by ACADEMIC_POSTER_ALLOW_UNSANDBOXED)" : "not started",
+    browserSandbox: render.out?.browserSandbox === true ? "on" : render.out?.browserSandbox === false ? "off (allowed by --allow-unsandboxed)" : "not started",
   },
 };
 if (args.has("json")) console.log(JSON.stringify(report, null, 2));

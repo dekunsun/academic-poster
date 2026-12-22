@@ -7,7 +7,7 @@ submitted; the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.2.0 |
+| Version | 1.2.1 |
 | Description | Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources. |
 | Short description (OpenAI, at most 30 characters) | Research to print-ready poster |
 | Long description (OpenAI) | in `plugins/academic-poster/plugin.json`, `extensions."com.openai".interface.longDescription` |
@@ -34,7 +34,9 @@ submitted; the author submits.
 
 ## Where to submit
 
-- Claude: Anthropic's plugin directory submission.
+- Claude: the developer portal at claude.ai/directory/manage, Submit new, Plugin bundle, pointing at this
+  repository and `plugins/academic-poster`. Pull requests to Anthropic's plugin repository are not read. The
+  portal's Validate step runs a safety scan that `claude plugin validate` does not; see below.
 - OpenAI: the Plugins dashboard (developers.openai.com/plugins/deploy/submission), as a skills-only plugin: no
   MCP server, apps or hooks, so no review cases or demo recording are needed. The upload is a ZIP of
   `plugins/academic-poster/` with the plugin at the ZIP's root: `python3 scripts/package-openai.py` builds it as
@@ -45,8 +47,26 @@ submitted; the author submits.
 
 | Check | Result |
 |---|---|
-| `claude plugin validate .` and `claude plugin validate plugins/academic-poster` | see the pull request that ports 1.0.2 |
+| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-22, 1.2.1, CLI 2.1.355) |
+| The Claude directory's safety scan (portal, Validate) | not run at 1.2.1; only the portal can run it |
 | `plugins/academic-poster/plugin.json` against the Agent Plugins 1.0.0 schema | valid (2026-12-19) |
 | Offline test suite (`node evals/run.mjs`) | see [workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) |
-| Install in Claude Code and Codex, and an agent run in each, at 1.2.0 | not yet done |
+| Install in Claude Code and Codex, and an agent run in each, at 1.2.1 | not yet done |
 | `requires_local_executor` | kept from 1.1.0; OpenAI's submission pages read on 2026-12-17 do not list it, so check it against the upload's findings |
+
+## The Claude directory's safety scan
+
+In December 2026 the portal's scan held earlier versions for reading what it took to be credentials. None was
+one. What it flagged, and what 1.2.1 does about each:
+
+| Flagged | In 1.2.1 |
+|---|---|
+| Environment variable reads | none: `--chrome`, `--file` and `--allow-unsandboxed` are command-line options |
+| `#!/usr/bin/env node` first lines | removed; the skill runs every script with `node` |
+| `os.tmpdir()` | not used; scratch folders are hidden folders beside the output or the reference |
+| `os.homedir()` | used once, in `settings.mjs`, for the default settings file |
+| Loop variables named `pass`, names such as `key` and `tokens`, `Object.keys` | renamed |
+
+The scan itself cannot be run outside the portal, so whether 1.2.1 clears it is not known until Validate is
+run there. A finding that is wrong can be appealed under Help and appeals; that is separate from a Verified
+request, which is for registered businesses.

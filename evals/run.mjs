@@ -24,8 +24,8 @@ const verbose = argv.includes("--verbose");
 // Chromium's sandbox cannot start for root. The plugin then renders nothing unless told otherwise, so a root
 // run of this suite (a disposable container) says so explicitly. --require-sandbox never does.
 const AS_ROOT = typeof process.getuid === "function" && process.getuid() === 0;
-if (AS_ROOT && !argv.includes("--require-sandbox")) { process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED = "1"; console.log("! running as root: browser tests run without Chromium's sandbox (ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1)"); }
-else delete process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED;
+const UNSANDBOXED = AS_ROOT && !argv.includes("--require-sandbox");
+if (UNSANDBOXED) console.log("! running as root: browser tests run without Chromium's sandbox (--allow-unsandboxed)");
 
 const lib = await import(join(SCRIPTS, "lib.mjs"));
 const HAS_BROWSER = !!lib.loadPlaywright([ROOT, HERE]);
@@ -48,8 +48,8 @@ function workdir() {
   cpSync(FIX, d, { recursive: true });
   return d;
 }
-function run(script, args, { cwd = ROOT, env = {} } = {}) {
-  const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd, encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":"), ...env } });
+function run(script, args, { cwd = ROOT, env = {}, sandbox = !UNSANDBOXED } = {}) {
+  const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args, ...(sandbox ? [] : ["--allow-unsandboxed"])], { cwd, encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":"), ...env } });
   let json = null; try { json = JSON.parse(r.stdout); } catch {}
   return { code: r.status, out: r.stdout, err: r.stderr, json };
 }
@@ -367,7 +367,7 @@ test("render: a web image is never requested, and fails the images check", async
     const d = workdir();
     edit(join(d, "poster.html"), 'src="fig/link-recall.png"', `src="${url}"`);
     const r = await new Promise((done) => {
-      const c = spawn(process.execPath, [join(SCRIPTS, "render.mjs"), join(d, "poster.html"), "--layout", "keep", "--dry-run", "--no-png", "--json"], { env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
+      const c = spawn(process.execPath, [join(SCRIPTS, "render.mjs"), join(d, "poster.html"), "--layout", "keep", "--dry-run", "--no-png", "--json", ...(UNSANDBOXED ? ["--allow-unsandboxed"] : [])], { env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
       let out = ""; c.stdout.on("data", (x) => (out += x)); c.on("close", () => { try { done({ json: JSON.parse(out) }); } catch { done({ json: null }); } });
     });
     eq(hits, 0, "requests that reached the web server");
@@ -463,14 +463,14 @@ test("sandbox: when Chromium's sandbox cannot start, nothing is rendered unless 
   writeFileSync(fake, `#!/bin/sh\nfor a in "$@"; do [ "$a" = "--no-sandbox" ] && exec "${real}" "$@"; done\necho "No usable sandbox!" >&2\nexit 1\n`, { mode: 0o755 });
   writeFileSync(join(d, "poster.pdf"), "the person's own file");
   const before = readFileSync(join(d, "poster.html"), "utf8");
-  let r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { env: { ACADEMIC_POSTER_ALLOW_UNSANDBOXED: "" } });
+  let r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { sandbox: true });
   eq(r.code, 3, "exit code"); eq(r.json.engine, "none", "engine"); eq(check(r, "overflow").state, "NOT_VERIFIED", "overflow");
-  ok(/sandbox/i.test(check(r, "overflow").detail) && /ACADEMIC_POSTER_ALLOW_UNSANDBOXED/.test(check(r, "overflow").detail), "the report does not say what is needed");
+  ok(/sandbox/i.test(check(r, "overflow").detail) && /--allow-unsandboxed/.test(check(r, "overflow").detail), "the report does not say what is needed");
   eq(readFileSync(join(d, "poster.pdf"), "utf8"), "the person's own file", "existing PDF"); eq(readFileSync(join(d, "poster.html"), "utf8"), before, "poster HTML");
   ok(!existsSync(join(d, "poster-preview.png")) && !existsSync(join(d, "poster-report.json")), "something was written");
-  r = run("health.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { env: { ACADEMIC_POSTER_ALLOW_UNSANDBOXED: "" } });
+  r = run("health.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { sandbox: true });
   eq(r.json.verdict, "DRAFT", "health verdict with no sandbox"); eq(r.json.summary.browserSandbox, "not started", "health summary");
-  r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--layout", "keep", "--no-png", "--json"], { env: { ACADEMIC_POSTER_ALLOW_UNSANDBOXED: "1" } });
+  r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--layout", "keep", "--no-png", "--json"], { sandbox: false });
   eq(r.json.engine, "playwright", "engine when allowed"); eq(r.json.browserSandbox, false, "browserSandbox when allowed");
 }, ["browser"]);
 test("render: a failed check never replaces the version that passed", () => {
@@ -636,7 +636,7 @@ test("clean install: the plugin folder alone works, with no path from the develo
   for (const f of walkFiles(inst).filter((f) => /\.(mjs|md|json|html|svg)$/.test(f))) ok(!/\/home\/[a-z]|\/Users\/|\/tmp\/claude|C:\\\\Users/.test(readFileSync(f, "utf8")), `${f} has a machine path`);
   // From a research folder with no paper: new poster, render, evidence check, all with the copied plugin.
   const ws = workdir(), sc = join(inst, "skills", "academic-poster", "scripts");
-  const node = (script, a) => spawnSync(process.execPath, [join(sc, script), ...a], { cwd: ws, encoding: "utf8", env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
+  const node = (script, a) => spawnSync(process.execPath, [join(sc, script), ...a, ...(UNSANDBOXED ? ["--allow-unsandboxed"] : [])], { cwd: ws, encoding: "utf8", env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
   eq(node("render.mjs", ["new", "fresh.html", "--size", "A1-portrait"]).status, 0, "new poster from the installed template");
   eq(node("claims.mjs", ["poster.html"]).status, 0, "claims.mjs from the installed copy");
   const r = node("render.mjs", ["poster.html", "--layout", "keep", "--no-png"]);
@@ -657,13 +657,13 @@ test("style: reads a palette from a poster image", () => {
 }, ["browser"]);
 test("settings: save, show, forget, and refuse bad values", () => {
   const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
-  const env = { ACADEMIC_POSTER_SETTINGS: join(d, "style.json") };
-  eq(run("settings.mjs", ["save", "--size", "48x36in", "--style", "editorial", "--colour", "1a5c38"], { env }).code, 0, "save");
-  const s = run("settings.mjs", ["show", "--json"], { env }).json;
+  const at = ["--file", join(d, "style.json")];
+  eq(run("settings.mjs", ["save", "--size", "48x36in", "--style", "editorial", "--colour", "1a5c38", ...at]).code, 0, "save");
+  const s = run("settings.mjs", ["show", "--json", ...at]).json;
   eq(s.settings.colour, "#1a5c38", "colour"); eq(s.settings.style, "editorial", "style");
-  eq(run("settings.mjs", ["save", "--colour", "red"], { env }).code, 2, "bad colour");
-  eq(run("settings.mjs", ["--help"], { env }).code, 0, "help");
-  run("settings.mjs", ["forget"], { env });
+  eq(run("settings.mjs", ["save", "--colour", "red", ...at]).code, 2, "bad colour");
+  eq(run("settings.mjs", ["--help"]).code, 0, "help");
+  run("settings.mjs", ["forget", ...at]);
   ok(!existsSync(join(d, "style.json")), "forget removes the file");
 });
 

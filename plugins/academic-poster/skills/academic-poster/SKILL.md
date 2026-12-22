@@ -191,7 +191,7 @@ If a check failed, `render.mjs` left the earlier poster, PDF and preview as they
 version under `-draft` names. Say which files are the drafts; never present a `-draft` file as the poster.
 
 If Chromium's sandbox could not start, `render.mjs` rendered nothing. Tell the person what it printed. Do not
-set `ACADEMIC_POSTER_ALLOW_UNSANDBOXED` yourself: that is the person's decision about their own machine.
+add `--allow-unsandboxed` yourself: that is the person's decision about their own machine.
 
 Call the poster **print-ready** only when all three hold:
 - every hard gate passes;

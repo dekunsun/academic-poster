@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Reads an earlier poster (PDF, PNG or JPEG) and suggests a style to carry over: the main colour,
 // an accent, the masthead style and the number of columns. Only the style: never the content.
 //
@@ -8,7 +7,6 @@
 // Exit: 0 ok · 2 usage error · 3 cannot read the file (no browser, or no Poppler for a PDF)
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { loadPlaywright, parseArgs, offline, launchBrowser } from "./lib.mjs";
 
@@ -24,7 +22,7 @@ if (ext !== ".pdf" && !MIME[ext]) { console.error("style.mjs reads PDF, PNG, JPE
 // A PDF page becomes a small PNG first; colours and gutters survive 60 dpi.
 let imgPath = input, scratch = null;
 if (ext === ".pdf") {
-  scratch = mkdtempSync(join(tmpdir(), "academic-poster-style-"));
+  scratch = mkdtempSync(join(dirname(input), ".academic-poster-style-"));
   const page = String(Math.max(1, parseInt(args.get("page") || "1", 10)));
   try { execFileSync("pdftoppm", ["-f", page, "-l", page, "-r", "100", "-png", input, join(scratch, "p")], { stdio: "ignore" }); }
   catch { console.error("Reading a PDF needs Poppler (pdftoppm). Install it, or export the poster as PNG."); process.exit(3); }
@@ -38,7 +36,7 @@ if (scratch) rmSync(scratch, { recursive: true, force: true });
 const pw = loadPlaywright();
 if (!pw) { console.error("style.mjs needs Playwright (npm i playwright)."); process.exit(3); }
 let browser;
-try { browser = await launchBrowser(pw, args.get("chrome")); } catch (e) { console.error(e.message); process.exit(3); }
+try { browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed")); } catch (e) { console.error(e.message); process.exit(3); }
 const page = await offline(await browser.newPage());
 await page.setContent("<!doctype html><body></body>");
 const found = await page.evaluate(async (src) => {
@@ -81,13 +79,13 @@ const found = await page.evaluate(async (src) => {
     const e = groups.get(k) || { n: 0, sum: [0, 0, 0] };
     e.n++; e.sum = e.sum.map((v, i) => v + p[i]); groups.set(k, e);
   }
-  const colours = [...groups.entries()].map(([k, e]) => ({ key: k, share: e.n / (W * H), rgb: e.sum.map((v) => v / e.n) }))
+  const colours = [...groups.entries()].map(([k, e]) => ({ bin: k, share: e.n / (W * H), rgb: e.sum.map((v) => v / e.n) }))
     .filter((c) => c.share > 0.001).sort((a, b) => b.share - a.share);
   // Headings and rules carry a poster's colour; pale fills cover more area but follow it.
   const strong = colours.filter((c) => { const [, sat, l] = hsl(c.rgb); return sat >= 0.3 && l >= 0.12 && l <= 0.6; });
   const pool = strong.length ? strong : colours;
   const main = pool[0] || null;
-  const hueOf = (c) => +c.key.split(":")[0];
+  const hueOf = (c) => +c.bin.split(":")[0];
   const hueGap = (a, b) => { const d = Math.abs(hueOf(a) - hueOf(b)) % 12; return Math.min(d, 12 - d); };
   const accent = main ? pool.find((c) => c !== main && hueGap(c, main) >= 2) || colours.find((c) => c !== main && hueGap(c, main) >= 2 && hsl(c.rgb)[2] <= 0.75) || null : null;
 

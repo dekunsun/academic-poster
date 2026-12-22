@@ -29,9 +29,9 @@
   `--chrome <path>` makes Playwright drive another Chrome, Chromium or Edge.
 - **If the sandbox cannot start** (the process is root, or the system refuses it), nothing is rendered: same
   result as having no browser. The person can run as a normal user, or point `--chrome` at a browser installed
-  from their system's packages. Only the person may decide to render without the sandbox, by setting
-  `ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1` in an environment that is already isolated; the report then records
-  `browserSandbox: false`. Never set it for them.
+  from their system's packages. Only the person may decide to render without the sandbox, by asking for
+  `--allow-unsandboxed` in an environment that is already isolated; the report then records
+  `browserSandbox: false`. Never add it for them.
 - **Without Playwright:**
   - nothing is rendered and no existing file is changed;
   - every measured check is reported **NOT VERIFIED**;

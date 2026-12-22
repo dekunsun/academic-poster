@@ -10,11 +10,27 @@ a research workspace. The skill:
 - renders the one you pick to an exact-size PDF;
 - traces the numbers on it to their sources and reports what could not be checked.
 
+## Install
+
+In Claude Code:
+
+```text
+/plugin install academic-poster --marketplace dekunsun/academic-poster
+```
+
+## Try it
+
+- "Make an A1 portrait poster from paper.pdf."
+- "Build a 48x36in poster from this repository's README and results, without a paper."
+- "Check poster.html: numbers against their sources, overflow and print size."
+
+## What is inside
+
 Instructions are in `skills/academic-poster/SKILL.md` and the scripts are in
 `skills/academic-poster/scripts/`.
 
 - **Requirements:** Node 18 or later; Playwright with Chromium for rendering, PDF export and layout checks;
-  Poppler only for PDF inputs. No extra accounts or API keys.
+  Poppler only for PDF inputs. No extra accounts or sign-ups.
 - **Privacy:** no developer-operated service and no telemetry. Rendering blocks web requests. Whatever you
   share in a session is still processed by your agent (Claude Code or Codex) and its model provider.
 

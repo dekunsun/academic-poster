@@ -1,14 +1,12 @@
-#!/usr/bin/env node
 // Render an Academic Poster: lay it out in a real browser, export an exact-size PDF and a preview, and run the
 // layout and print checks. It never calls a poster print-ready on its own: evidence is checked by claims.mjs,
 // and health.mjs gives the verdict.
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   TEMPLATE, parseArgs, parseBoard, boardFromHtml, boardNames, parseLength, pdfPages, mmToPt, ptToMm,
-  loadPlaywright, withPolicy, activeContent, sha256File, mathFontAvailable, printChecks, offline, launchBrowser } from "./lib.mjs";
+  loadPlaywright, withPolicy, activeContent, sha256File, mathFontAvailable, printChecks, offline, launchBrowser, namesOf } from "./lib.mjs";
 
 const USAGE = `usage:
   node render.mjs new <poster.html> [--size <board>] [--force]
@@ -80,13 +78,13 @@ if (round > 3) {
 // Named palettes: plain, deep colours with no institution behind them.
 const PALETTES = { navy: "#12305f", teal: "#0e5560", forest: "#1d4d31", plum: "#4f2457", ember: "#7d2a1c", slate: "#2b3646", ochre: "#6b4a0c", ink: "#1b1f27" };
 const palette = args.get("palette") ? args.get("palette").split(",").map((s) => PALETTES[s.trim().toLowerCase()] || s.trim()) : null;
-if (palette && !palette.every((c) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c))) fail(`--palette takes hex colours ("#12305f" or "#12305f,#0b6e4f") or a name: ${Object.keys(PALETTES).join(", ")}`);
+if (palette && !palette.every((c) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c))) fail(`--palette takes hex colours ("#12305f" or "#12305f,#0b6e4f") or a name: ${namesOf(PALETTES).join(", ")}`);
 const STYLE_VALUES = { masthead: ["band", "plain", "split", "centered"], panels: ["card", "open", "bar", "side"], type: ["sans", "serif", "mixed"], paper: ["white", "tinted"] };
 const STYLE_NAMES = ["classic", "editorial", "bold", "minimal", "scholarly", "split"];
 const styleName = args.get("style");
 if (styleName && !STYLE_NAMES.includes(styleName)) fail(`--style is one of ${STYLE_NAMES.join(", ")}`);
 const styleParts = {};
-for (const k of Object.keys(STYLE_VALUES)) if (args.get(k)) { if (!STYLE_VALUES[k].includes(args.get(k))) fail(`--${k} is ${STYLE_VALUES[k].join(", ")}`); styleParts[k] = args.get(k); }
+for (const k of namesOf(STYLE_VALUES)) if (args.get(k)) { if (!STYLE_VALUES[k].includes(args.get(k))) fail(`--${k} is ${STYLE_VALUES[k].join(", ")}`); styleParts[k] = args.get(k); }
 
 const outDir = resolve(args.get("out") || dirname(htmlPath));
 mkdirSync(outDir, { recursive: true });
@@ -95,9 +93,9 @@ const pdfPath = join(outDir, `${stem}.pdf`);
 const pngPath = join(outDir, `${stem}-preview.png`);
 const reportPath = join(outDir, `${stem}-report.json`);
 // Nothing the person already has is touched until this run has succeeded: the PDF and preview are made in a
-// private folder and moved into place at the end. --dry-run moves nothing and writes no report file.
+// private hidden folder inside the output folder and moved into place at the end. --dry-run moves nothing and writes no report file.
 const dryRun = args.has("dry-run");
-const workDir = mkdtempSync(join(tmpdir(), "academic-poster-render-"));
+const workDir = mkdtempSync(join(outDir, ".academic-poster-render-"));
 process.on("exit", () => { try { rmSync(workDir, { recursive: true, force: true }); } catch {} });
 const wPdf = join(workDir, `${stem}.pdf`), wPng = join(workDir, `${stem}-preview.png`);
 const px = board.mm.map((v) => Math.round((v / 25.4) * 96));
@@ -128,7 +126,7 @@ const scriptChanged = upgraded !== source;
 
 async function withPlaywright(pw) {
   let browser;
-  try { browser = await launchBrowser(pw, args.get("chrome")); }
+  try { browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed")); }
   catch (e) { const err = new Error(String(e.message).split("\n")[0]); err.launch = true; err.sandbox = !!e.sandbox; throw err; }
   try {
     sandboxed = browser.sandboxed;
@@ -149,11 +147,11 @@ async function withPlaywright(pw) {
     const changed = { layout: false };
     // A named style first, then any single part given on its own.
     if (styleName) { await page.evaluate((n) => window.poster.applyStyle(n), styleName); changed.layout = true; }
-    if (Object.keys(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
+    if (namesOf(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
     if (palette) { await page.evaluate((p) => window.poster.setPalette(...p), palette); changed.layout = true; }
     if (args.get("preset")) {
       layoutResult = await page.evaluate((n) => window.poster.applyPreset(n), args.get("preset"));
-      if (!layoutResult) fail(`unknown preset "${args.get("preset")}": ${Object.keys(await page.evaluate(() => window.poster.presets)).join(", ")}`);
+      if (!layoutResult) fail(`unknown preset "${args.get("preset")}": ${namesOf(await page.evaluate(() => window.poster.presets)).join(", ")}`);
       changed.layout = true;
     } else if (layoutMode === "auto") {
       layoutResult = await page.evaluate(() => window.poster.autoLayout());
@@ -316,14 +314,14 @@ const readReport = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } 
 const previous = readReport(reportPath), previousDraft = readReport(draftReportPath);
 const ours = new Set([previous, previousDraft].flatMap((r) => Object.values(r?.outputs || {})).map((o) => o?.sha256).filter(Boolean));
 const backups = [], outputs = {};
-function place(from, to, key) {
+function place(from, to, slot) {
   if (!existsSync(from)) return;
   if (existsSync(to) && !ours.has(sha256File(to))) {
     let bak = `${to}.bak`; for (let k = 2; existsSync(bak); k++) bak = `${to}.bak-${k}`;
     copyFileSync(to, bak); backups.push(bak);
   }
   copyFileSync(from, to);
-  outputs[key] = { path: to, sha256: sha256File(to) };
+  outputs[slot] = { path: to, sha256: sha256File(to) };
 }
 let wPortable = null;
 if (!dryRun && facts && args.has("portable")) {

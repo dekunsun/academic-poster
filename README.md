@@ -115,7 +115,7 @@ No additional API keys, accounts or developer-operated services.
 | `docs/` | How the plugin packages for [Claude Code and Codex](docs/platforms.md), the [submission sheet](docs/submission.md) and the [product requirements](docs/prd.md) |
 | `scripts/package-openai.py` | Builds and checks the ZIP for the OpenAI plugin directory |
 
-**Status:** version 1.2.0, the same plugin as the Antigravity edition's 1.0.2, packaged for Claude Code and
+**Status:** version 1.2.1, the plugin of the Antigravity edition's 1.0.2 with the changes in [docs/platforms.md](docs/platforms.md), packaged for Claude Code and
 Codex. The test suite runs on Ubuntu with Node.js 22, Chromium and Poppler. End-to-end agent runs in Claude Code
 and Codex at this version, and macOS and Windows test results, are not yet documented.
 

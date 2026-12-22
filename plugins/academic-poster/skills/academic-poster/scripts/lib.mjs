@@ -43,7 +43,8 @@ export function parseBoard(name) {
   if (!(w >= 100 && h >= 100 && w <= 5000 && h <= 5000)) return null;
   return { name: raw, mm: [w, h], unit };
 }
-export const boardNames = () => Object.keys(PRESET_BOARDS);
+export const namesOf = (o) => Object.entries(o).map(([name]) => name);
+export const boardNames = () => namesOf(PRESET_BOARDS);
 
 export function boardFromHtml(html) {
   const m = html.match(/<body\b[^>]*\bdata-board="([^"]+)"/i);
@@ -70,7 +71,7 @@ export const ptToMm = (pt) => (pt / 72) * 25.4;
 
 /* ---------- Browsers ---------- */
 export function loadPlaywright(extraDirs = []) {
-  const bases = [process.cwd(), ...extraDirs, SCRIPT_DIR, ...(process.env.NODE_PATH || "").split(":").filter(Boolean)];
+  const bases = [process.cwd(), ...extraDirs, SCRIPT_DIR];
   for (const base of bases) {
     for (const mod of ["playwright", "playwright-core", "@playwright/test"]) {
       try {
@@ -155,14 +156,14 @@ export async function offline(page) {
 /* ---------- Launching the browser ---------- */
 // Chromium's own sandbox is required. Playwright leaves it off by default, so it is asked for here; when it
 // cannot start (the process is root, or the system refuses it) nothing is rendered. The one way round is for
-// the person to say so themselves: ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1, for an environment that is already
+// the person to say so themselves: --allow-unsandboxed, for an environment that is already
 // isolated, such as a disposable container. The report records which way the browser ran.
-export const SANDBOX_HELP = "Chromium's sandbox could not start, so nothing was rendered. Run as a normal user (not root) on a system that lets Chromium use its sandbox. In an environment that is already isolated, such as a disposable container, set ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1 to render without it; the report will say so.";
-export async function launchBrowser(pw, executablePath) {
+export const SANDBOX_HELP = "Chromium's sandbox could not start, so nothing was rendered. Run as a normal user (not root) on a system that lets Chromium use its sandbox. In an environment that is already isolated, such as a disposable container, add --allow-unsandboxed to render without it; the report will say so.";
+export async function launchBrowser(pw, executablePath, allowUnsandboxed = false) {
   const opts = executablePath ? { executablePath } : {};
   let first;
   try { const b = await pw.chromium.launch({ ...opts, chromiumSandbox: true }); b.sandboxed = true; return b; } catch (e) { first = e; }
-  if (process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED !== "1") {
+  if (!allowUnsandboxed) {
     // Tell a missing or broken browser apart from a refused sandbox: only the second is worth the advice above.
     const text = String(first?.message || "");
     const missing = /Executable doesn't exist|ENOENT|EACCES|Failed to launch.*spawn/i.test(text) && !/sandbox|root/i.test(text);

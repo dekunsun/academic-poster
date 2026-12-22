@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Many looks for one finished poster, side by side, so the person can pick one. The content never changes:
 // only the style, the palette and the grid. Numbers checked once stay checked.
 //
@@ -89,6 +88,7 @@ const runRender = (file, look) => new Promise((done) => {
   const a = [join(SCRIPT_DIR, "render.mjs"), file, "--style", look.style, "--palette", look.palette, "--no-pdf", "--draft", "--json", "--out", outDir];
   if (look.preset) a.push("--preset", look.preset);
   if (args.get("chrome")) a.push("--chrome", args.get("chrome"));
+  if (args.has("allow-unsandboxed")) a.push("--allow-unsandboxed");
   const child = spawn(process.execPath, a, { stdio: ["ignore", "pipe", "pipe"] });
   let out = "";
   child.stdout.on("data", (d) => (out += d));
@@ -129,8 +129,8 @@ const gridsSeen = new Map();
 // Only a clean look (no small figures, no empty space, no part-empty panel) earns its place by being a new
 // grid. Clean looks from every style are used up first; the rest fill in only if there are too few.
 const clean = (o) => !o.advice.includes("figure-size") && !o.advice.includes("whitespace") && o.hole <= HOLE_MAX;
-for (const pass of ["clean", "rest"]) {
-  const left = (l) => l.filter((o) => (pass === "clean" ? clean(o) : true));
+for (const stage of ["clean", "rest"]) {
+  const left = (l) => l.filter((o) => (stage === "clean" ? clean(o) : true));
   while (chosen.length < count && [...byStyle.values()].some((l) => left(l).length)) for (const l of byStyle.values()) {
     const c = left(l);
     if (!c.length || chosen.length >= count) continue;
@@ -180,7 +180,7 @@ writeFileSync(indexHtml, html);
 const pw = loadPlaywright([dirname(poster)]);
 if (pw && kept.length) {
   try {
-    const browser = await launchBrowser(pw, args.get("chrome"));
+    const browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed"));
     const page = await offline(await browser.newPage({ viewport: { width: cols * 480 + 60, height: 900 }, deviceScaleFactor: 1 }));
     await page.goto("file://" + indexHtml, { waitUntil: "load" });
     await page.screenshot({ path: indexPng, fullPage: true });

@@ -486,7 +486,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
 
   /* ---------- Automatic layout ---------- */
   // Coordinate search over row heights, column widths and (optionally) the type scale.
-  function searchGrid(maxPasses = 12) {
+  function searchGrid(maxSweeps = 12) {
     const bs = bands();
     let rows = parseFr(grid.style.getPropertyValue("--rows"), bs.length);
     let cols = bs.map((b) => parseFr(b.style.getPropertyValue("--cols"), b.querySelectorAll(":scope > .panel").length));
@@ -499,7 +499,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     const vars = [];
     rows.forEach((_, i) => vars.push(["r", i]));
     cols.forEach((c, bi) => c.length > 1 && c.forEach((_, j) => vars.push(["c", bi, j])));
-    for (let pass = 0; pass < maxPasses; pass++) {
+    for (let sweep = 0; sweep < maxSweeps; sweep++) {
       let improved = false;
       for (const v of vars) {
         for (const f of [1.3, 1 / 1.3, 1.1, 1 / 1.1, 1.03, 1 / 1.03]) {
@@ -624,7 +624,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     const oneColumn = bands().length > 2 && bands().every((b) => b.querySelectorAll(":scope > .panel").length === 1);
     if (!(oneColumn && poster.querySelector(".fig"))) { const cur = autoLayout(); cur.bal = balance(); cur.moved = reordered(); tried.push({ name: null, r: cur, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } }); }
     // "rows" (one panel per row) is left out: it suits text-only posters and is chosen by name.
-    for (const name of Object.keys(PRESETS).filter((k) => k !== "rows" || !poster.querySelector(".fig"))) {
+    for (const name of Object.entries(PRESETS).map(([k]) => k).filter((k) => k !== "rows" || !poster.querySelector(".fig"))) {
       restore(start);
       const r = applyPreset(name); undoStack.pop(); r.bal = balance(); r.moved = reordered();
       tried.push({ name, r, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } });

@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Check every number on a poster against claims.json, and every Verified claim against its source file.
 //
 //   node claims.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--json]
@@ -9,7 +8,7 @@
 // Exit: 0 pass · 1 a check failed · 2 usage error · 3 nothing failed but something could not be verified.
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
-import { parseArgs } from "./lib.mjs";
+import { parseArgs, namesOf } from "./lib.mjs";
 
 const USAGE = "usage: node claims.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--accept-edits] [--json]";
 const args = parseArgs(process.argv.slice(2), ["claims", "sources"]);
@@ -60,8 +59,8 @@ const plain = (s) => String(s)
 // A minus counts only when it is not a hyphen inside a name: "GPT-4" and "rank-256" are 4 and 256.
 // Number words (one … twenty, thirty … ninety, hundred) count as numbers, so "nine" never matches "eight".
 const WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, twice: 2, thrice: 3, half: 0.5, single: 1, double: 2, triple: 3 };
-const WORD_RE = new RegExp(`\\b(${Object.keys(WORDS).join("|")})\\b`, "g");
-function numberTokens(raw) {
+const WORD_RE = new RegExp(`\\b(${namesOf(WORDS).join("|")})\\b`, "g");
+function numberParts(raw) {
   const s = plain(String(raw).replace(/(\d)[\u2009\u202f](?=\d{3}\b)/g, "$1")).replace(/(?<![\d.])(\d{1,3})((?:,\d{3})+)(?![\d])/g, (_, a, b) => a + b.replace(/,/g, ""));
   const out = [];
   // A number, with an exponent if it has one: 1e-3, 2 × 10^-3, 10^-3 (superscripts were turned into ^).
@@ -82,9 +81,9 @@ function numberTokens(raw) {
     out.push({ value: (minus ? "-" : "") + num, index: m.index, length: m[0].length, named: !!named, unitAfter: after, cmp, pct, unit });
   }
   for (const m of s.matchAll(WORD_RE)) out.push({ value: String(WORDS[m[1]]), index: m.index, length: m[0].length, named: false, word: true, cmp: "", pct: false, unit: "" });
-  return { text: s, tokens: out };
+  return { text: s, parts: out };
 }
-const numbers = (s) => numberTokens(s).tokens.map((t) => t.value);
+const numbers = (s) => numberParts(s).parts.map((t) => t.value);
 
 /* ---------- Load ---------- */
 const html = readFileSync(posterPath, "utf8");
@@ -172,16 +171,16 @@ if (ledger) {
         // Every number of the value must be in the quote exactly as written: same digits, same sign, same
         // exponent, with the same comparison sign and the same percent sign or unit word. Rounding is accepted
         // only when the record says so ("rounded": true in source).
-        const want = numberTokens(c.value).tokens, have = numberTokens(src.quote).tokens;
+        const want = numberParts(c.value).parts, have = numberParts(src.quote).parts;
         const dec = (v) => (v.split("e")[0].split(".")[1] || "").length;
         const roundsTo = (q, w) => src.rounded === true && !/[e^]/.test(q + w) && dec(q) > dec(w) && Math.abs(+(+q).toFixed(dec(w)) - +w) < 1e-9 && (+q < 0) === (+w < 0);
         const problems = [];
-        const matchIn = (tokens) => {
+        const matchIn = (parts) => {
           for (const w of want) {
-            const same = tokens.filter((q) => q.value === w.value || roundsTo(q.value, w.value));
+            const same = parts.filter((q) => q.value === w.value || roundsTo(q.value, w.value));
             if (!same.length) {
-              const flipped = tokens.some((q) => q.value.replace(/^-/, "") === w.value.replace(/^-/, ""));
-              const near = tokens.some((q) => !/[e^]/.test(q.value + w.value) && dec(q.value) > dec(w.value) && Math.abs(+(+q.value).toFixed(dec(w.value)) - +w.value) < 1e-9);
+              const flipped = parts.some((q) => q.value.replace(/^-/, "") === w.value.replace(/^-/, ""));
+              const near = parts.some((q) => !/[e^]/.test(q.value + w.value) && dec(q.value) > dec(w.value) && Math.abs(+(+q.value).toFixed(dec(w.value)) - +w.value) < 1e-9);
               problems.push(["VALUE_NOT_IN_QUOTE", `${w.value} is not in its quote from ${src.file}${flipped ? " (the quote has it with the other sign)" : near ? ' (the quote has a longer number: record "rounded": true in source if rounding is intended)' : ""}`]);
               continue;
             }
@@ -198,7 +197,7 @@ if (ledger) {
           if (!problems.length) {
             const before = problems.length;
             if (cell == null) problems.push(["WRONG_CELL", `cell ${src.cell} of the quoted row is missing`]);
-            else { const inCell = numberTokens(cell).tokens; const saved = problems.length; matchIn(inCell); if (problems.length > saved) { problems.length = before; problems.push(["WRONG_CELL", `cell ${src.cell} of the quoted row is "${cell}", not ${c.value}`]); } }
+            else { const inCell = numberParts(cell).parts; const saved = problems.length; matchIn(inCell); if (problems.length > saved) { problems.length = before; problems.push(["WRONG_CELL", `cell ${src.cell} of the quoted row is "${cell}", not ${c.value}`]); } }
           }
         } else matchIn(have);
         if (problems.length) { add("FAIL", problems[0][0], `${label}: ${problems[0][1]}`, { id: c.id }); counts.conflicting++; break; }
@@ -216,7 +215,7 @@ if (ledger) {
   // Derived claims: the formula must reproduce the value from settled inputs.
   const numOf = (c) => { const n = numbers(c.value); return n.length === 1 ? +n[0] : NaN; };
   let pending = claims.filter((c) => c.status === "Derived");
-  for (let pass = 0; pass < 5 && pending.length; pass++) {
+  for (let sweep = 0; sweep < 5 && pending.length; sweep++) {
     const next = [];
     for (const c of pending) {
       const d = c.derived || {}, label = `${c.id} (${c.value})`;
@@ -287,8 +286,8 @@ if (ledger) {
   const untraced = [];
   const visit = (n) => {
     if (n.text !== undefined) {
-      const { text, tokens } = numberTokens(decode(n.text));
-      for (const t of tokens) {
+      const { text, parts } = numberParts(decode(n.text));
+      for (const t of parts) {
         if (t.named || t.word) continue;
         if (/^\p{L}/u.test(t.unitAfter) && !/^[x×]\b/i.test(t.unitAfter + text.slice(t.index + t.length + 1, t.index + t.length + 2))) continue; // 3D, 27B, 4o are names; 2x counts
         const lead = text.slice(Math.max(0, t.index - 14), t.index);

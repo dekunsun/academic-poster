@@ -2,7 +2,7 @@
 
 How `academic-poster` packages for Claude Code and OpenAI Codex from one set of files. The Google Antigravity
 edition is a separate repository, [academic-poster-antigravity](https://github.com/dekunsun/academic-poster-antigravity);
-this one carries the same plugin code (its 1.0.2) under version 1.2.0.
+this one carries that plugin code (its 1.0.2), at version 1.2.1 with the differences below.
 
 ## Layout
 
@@ -20,7 +20,7 @@ evals/, examples/, docs/                      not installed
 
 | | Antigravity edition 1.0.2 | This repository, 1.2.0 |
 |---|---|---|
-| Skill, scripts, template, references | as published there | the same files |
+| Skill, scripts, template, references | as published there | the same, except: no environment variables are read (`--allow-unsandboxed` and `settings.mjs --file` replace `ACADEMIC_POSTER_ALLOW_UNSANDBOXED` and `ACADEMIC_POSTER_SETTINGS`; `settings.mjs forget --field` replaces `--key`), no `#!` first lines, and scratch folders sit beside the output instead of the system's temporary folder |
 | Manifests | `plugin.json` in Antigravity's own schema | `.claude-plugin/plugin.json`, and `plugin.json` in the Agent Plugins 1.0.0 schema with OpenAI's listing under `extensions."com.openai"` |
 | Install | `agy plugin install ./plugins/academic-poster` | Claude Code and Codex marketplaces (`.claude-plugin/marketplace.json`) |
 | Validator in the tests | `agy plugin validate --strict` | `claude plugin validate` |
