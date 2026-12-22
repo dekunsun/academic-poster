@@ -2,7 +2,7 @@
 // Writes <out> (an HTML page) and <out stem>.png (the same page as one image).
 //
 //   node drafts.mjs drafts/a.html drafts/b.html drafts/c.html [--out drafts/index.html]
-//        [--layout auto|keep] [--require-distinct] [--chrome <path>] [--json]
+//        [--layout auto|keep] [--require-distinct] [--chrome <path>] [--allow-unsandboxed] [--json]
 //
 // --require-distinct fails when two drafts have the same grid and panel order: three recolours of
 // one layout are not three drafts.

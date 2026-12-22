@@ -14,7 +14,7 @@ import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser } from "./lib.mjs";
 
 const USAGE = `usage:
-  node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--colour "#hex"] [--json]
+  node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--colour "#hex"] [--chrome <path>] [--allow-unsandboxed] [--json]
   node variants.mjs pick <poster.html> <letter> [--out variants]`;
 const args = parseArgs(process.argv.slice(2), ["count", "out", "colour", "color", "chrome"]);
 if (args.has("help")) { console.log(USAGE); process.exit(0); }

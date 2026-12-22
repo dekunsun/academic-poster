@@ -10,7 +10,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node
 import { extname, join, resolve } from "node:path";
 import { loadPlaywright, parseArgs, offline, launchBrowser } from "./lib.mjs";
 
-const USAGE = "usage: node style.mjs <old-poster.pdf|png|jpg> [--page 1] [--chrome <path>] [--json]";
+const USAGE = "usage: node style.mjs <old-poster.pdf|png|jpg> [--page 1] [--chrome <path>] [--allow-unsandboxed] [--json]";
 const args = parseArgs(process.argv.slice(2), ["page", "chrome"]);
 if (args.has("help")) { console.log(USAGE); process.exit(0); }
 const input = args.positional[0] && resolve(args.positional[0]);

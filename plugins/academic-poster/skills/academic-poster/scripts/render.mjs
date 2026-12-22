@@ -30,6 +30,8 @@ options:
                         that were there are left as they were)
   --no-pdf, --no-png    skip an output
   --chrome <path>       a Chrome, Chromium or Edge binary for Playwright to drive, instead of its own
+  --allow-unsandboxed   render although Chromium's sandbox cannot start; for the person to decide, in an
+                        environment that is already isolated. The report records it
   --json                print the report as JSON
 
 exit codes: 0 no failed check · 1 a check failed · 2 usage error · 3 could not verify (no browser)`;
