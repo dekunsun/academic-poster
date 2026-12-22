@@ -4,7 +4,13 @@ Read sources; do not compile LaTeX or run code to get numbers: running someone's
 contains. Record every file you take a number from in `claims.json`.
 
 ## Paper PDF
-- Take the text with `pdftotext -layout`, and the figures with `figures.mjs paper.pdf --out fig`.
+- Take the text with `pdftotext -layout paper.pdf paper.txt`, saved beside `claims.json`: `claims.mjs` reads
+  text, not PDF, so `paper.txt` is the file the claims cite. Wrapped lines and table rows can interleave in
+  it; quote a run of words that sits on one line.
+- Take the figures with `figures.mjs paper.pdf --out fig`. Open each crop before using it: a figure that
+  text wraps around, or one beside a table, can come out wrong or be missed.
+- Crops are drawn at 600 dpi. For a figure printed across a large board, raise it with `--dpi 900` when the
+  render reports the image under 150 ppi (`--dpi` works with `--crop` too).
 - `figures.mjs` lists the figures the text mentions but it could not find, and Poppler font errors that can
   leave labels blank. Crop a missing one by hand, with its provenance recorded:
   `figures.mjs paper.pdf --crop <page>:<x0>,<y0>,<x1>,<y1> --name fig-3 --out fig` (PDF points from the

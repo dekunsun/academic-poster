@@ -438,14 +438,21 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
       // Blocks that sit on top of each other (text over a figure in a .split, a table over a note) overflow too.
       const ov = overlapIn(pb) / zoom;
       overlapPx += ov;
-      const o = Math.max(0, pb.scrollHeight - pb.clientHeight, p.scrollHeight - p.clientHeight) + Math.max(0, pb.scrollWidth - pb.clientWidth) + ov;
+      // Text that runs out of a flow node, a headline number's card or one half of a split is clipped or lands
+      // on its neighbour, although the panel itself still fits.
+      let inner = 0;
+      for (const el of pb.querySelectorAll(".node, .stat, .split > *")) {
+        const dx = el.scrollWidth - el.clientWidth, dy = el.scrollHeight - el.clientHeight;
+        if (dx > 2) inner += dx; if (dy > 2) inner += dy;
+      }
+      const o = Math.max(0, pb.scrollHeight - pb.clientHeight, p.scrollHeight - p.clientHeight) + Math.max(0, pb.scrollWidth - pb.clientWidth) + ov + inner / zoom;
       over += o * pb.clientWidth;
       let unused = 0, letterbox = 0, figs = 0;
       const imgs = [...pb.querySelectorAll(".fig img, .fig svg")];
       if (imgs.length) {
         for (const img of imgs) {
           const d = drawnSize(img);
-          figList.push({ src: img.getAttribute("src") || "(inline svg)", panel: titleOf(p), hPct: +(100 * d.h / pageH).toFixed(2), wPct: +(100 * d.w / poster.offsetWidth).toFixed(2) });
+          figList.push({ src: img.getAttribute("src") || "(inline svg)", panel: titleOf(p), hPct: +(100 * d.h / pageH).toFixed(2), wPct: +(100 * d.w / poster.offsetWidth).toFixed(2), areaPct: +(100 * d.w * d.h / pageArea).toFixed(2), boxPct: d.fw && d.fh ? +(100 * d.w * d.h / (d.fw * d.fh)).toFixed(0) : 0 });
           if (!d.w || d.h < 0.03 * pageH) collapsed++;
           if (!d.w || d.h < 2) { small += 0.12 * pageH * Math.max(d.fw || pb.clientWidth, 0.25 * poster.offsetWidth); continue; }
           letterbox += d.fw * d.fh - d.w * d.h;
@@ -527,13 +534,12 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
 
   // Type may grow to fill spare space, up to 1.6x for text and headings (the title and big numbers grow half
   // as fast), and only while every figure keeps its room.
-  // Supporting figures (outside the results panel) stay small: at most 9% of the page height, so the results
-  // are what the eye lands on. Mark a panel data-role="results" to choose which one that is.
+  // Every figure takes the room its panel leaves. A panel marked data-figures="small" keeps its figures to at
+  // most 9% of the page height, for a supporting picture that should not compete with the results.
   function capSupporting() {
-    const ps = panels(), r = ps[resultsIndex(ps)];
-    for (const p of ps) {
-      if (p === r || p.dataset.figures === "large") p.style.removeProperty("--fig-max");
-      else if (p.querySelector(".fig")) p.style.setProperty("--fig-max", `${Math.round(0.09 * poster.offsetHeight)}px`);
+    for (const p of panels()) {
+      if (p.dataset.figures === "small" && p.querySelector(".fig")) p.style.setProperty("--fig-max", `${Math.round(0.09 * poster.offsetHeight)}px`);
+      else p.style.removeProperty("--fig-max");
     }
   }
   function autoLayout({ fitType = true, minScale = 0.7, maxScale = 1.6 } = {}) {

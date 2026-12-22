@@ -1,6 +1,6 @@
 // The work's own figures, at print quality, each with where it came from and its SHA-256.
 //
-//   node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out fig [--dpi 300] [--json]
+//   node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out fig [--dpi 600] [--json]
 //   node figures.mjs <paper.pdf> --crop <page>:<x0>,<y0>,<x1>,<y1> [--name fig-3] --out fig
 //   node figures.mjs --check <poster.html> [--manifest fig/figures.json] [--json]
 //
@@ -15,7 +15,7 @@ import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { parseArgs } from "./lib.mjs";
 
 const USAGE = `usage:
-  node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out <dir> [--dpi 300] [--json]
+  node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out <dir> [--dpi 600] [--json]
   node figures.mjs <paper.pdf> --crop <page>:<x0>,<y0>,<x1>,<y1> [--name fig-3] --out <dir>
   node figures.mjs --check <poster.html> [--manifest <dir>/figures.json] [--json]`;
 const args = parseArgs(process.argv.slice(2), ["out", "dpi", "manifest", "crop", "name"]);
@@ -95,7 +95,7 @@ if (!inputs.length || !args.get("out")) bad(USAGE);
 for (const i of inputs) if (!existsSync(i)) bad(`no such file or folder: ${i}`);
 const outDir = resolve(args.get("out"));
 mkdirSync(outDir, { recursive: true });
-const dpi = Math.max(72, Math.min(1200, parseInt(args.get("dpi") || "300", 10) || 300));
+const dpi = Math.max(72, Math.min(1200, parseInt(args.get("dpi") || "600", 10) || 600));
 const figures = [];
 const used = new Set();
 const uniqueName = (base, ext) => { let n = `${base}${ext}`, k = 2; while (used.has(n)) n = `${base}-${k++}${ext}`; used.add(n); return n; };
@@ -172,6 +172,13 @@ function cropPage(pdf, page, box, name, origin) {
 function fromPdf(pdf) {
   needPoppler("pdftotext"); needPoppler("pdftocairo"); needPoppler("pdftoppm");
   const pages = readPdfPages(pdf);
+  // Running heads and page numbers sit at the same height on most pages; they are not part of any figure.
+  if (pages.length >= 4) {
+    const seen = new Map();
+    for (const p of pages) for (const y of new Set(p.lines.filter((l) => l.y1 < p.h * 0.1 || l.y0 > p.h * 0.92).map((l) => Math.round(l.y0)))) seen.set(y, (seen.get(y) || 0) + 1);
+    const fixed = new Set([...seen].filter(([, n]) => n >= pages.length * 0.5).map(([y]) => y));
+    for (const p of pages) { p.headBottom = Math.max(0, ...p.lines.filter((l) => l.y1 < p.h * 0.1 && fixed.has(Math.round(l.y0))).map((l) => l.y1)); p.lines = p.lines.filter((l) => !fixed.has(Math.round(l.y0)) || (l.y1 >= p.h * 0.1 && l.y0 <= p.h * 0.92)); }
+  }
   // Body text size from the pages before the references, so a long small-type appendix does not skew it.
   const refPage = pages.find((p) => p.n > 1 && p.lines.some((l) => /^\s*(references|bibliography)\s*$/i.test(l.text)))?.n || pages.length + 1;
   const mainPages = pages.filter((p) => p.n < refPage);
@@ -180,7 +187,7 @@ function fromPdf(pdf) {
   const isBody = (l) => l.words >= 6 && Math.abs(l.h - bodyH) <= bodyH * 0.18;
   // The document's usual top margin, for figures that start at the top of a page.
   const bodyTops = pages.flatMap((p) => p.lines.filter(isBody).map((l) => l.y0)).sort((a, b) => a - b);
-  const docTop = bodyTops[Math.floor(bodyTops.length * 0.05)] ?? 50;
+  const docTop = (bodyTops[Math.floor(bodyTops.length * 0.01)] ?? 58) - 8;
   const candidates = new Map(); // figure number -> [{page, box, caption, textCover}]
   const mentioned = new Set();
   for (const p of pages) {
@@ -198,30 +205,71 @@ function fromPdf(pdf) {
       for (const n of cap.block.slice(cap.index + 1)) { if (Math.abs(n.x0 - cap.x0) > 14) break; capLines.push(n); }
       const cx0 = Math.min(...capLines.map((l) => l.x0)), cx1 = Math.max(...capLines.map((l) => l.x1));
       const wide = cx1 - cx0 > width * 0.55 || (twoCol && cx0 < mid - 20 && cx1 > mid + 20);
-      // A short centred caption still belongs to a figure as wide as its column.
-      const [x0, x1] = wide || !twoCol ? [left, right] : cx1 <= mid + 6 ? [left, mid] : [mid, right];
-      // Up from the caption to the nearest running text, heading or title line across the figure's column.
-      // Stops: a sentence of running text (even a short last line of a paragraph), a heading or title, a table
-      // row, a link or address line. Labels inside a figure are short, smaller, or not sentences.
-      // Sub-figure labels such as "(c) Auto-labeled vs. human-labeled" sit inside the figure.
-      const sentence = (l) => isBody(l) && !/^\(?[a-h]\)|\s\([a-h]\)\s/.test(l.text) && (l.text.match(/\b[a-z]{3,}\b/g) || []).length >= 4;
-      // A table row: pdftotext gives each cell as its own line, so join the lines at the same height.
-      const rowOf = (l) => p.lines.filter((o) => Math.abs((o.y0 + o.y1) / 2 - (l.y0 + l.y1) / 2) < 2.5 && Math.min(o.x1, x1) - Math.max(o.x0, x0) > 0).map((o) => o.text).join(" ");
-      const tableRow = (l) => { if (l.h < bodyH * 0.6) return false; const t = rowOf(l); return t.split(/\s+/).length >= 4 && (t.match(/(?<![\w.])-?\d+\.\d+(?![\w.])/g) || []).length >= 3; };
-      const overlapX = (l) => Math.min(l.x1, x1) - Math.max(l.x0, x0);
-      const stop = (l) => l.y1 <= cap.y0 - 1 && !capLines.includes(l) && overlapX(l) > 0
-        && (sentence(l) || tableRow(l) || /https?:|www\.|@|github\.|project page/i.test(l.text)
-          || (overlapX(l) > (x1 - x0) * 0.3 && ((l.h >= bodyH * 1.15 && l.words >= 2) || /^(abstract|table\s*\d+|\d+(\.\d+)*\s+[A-Z])/i.test(l.text))));
-      const above = p.lines.filter(stop).sort((a, b) => b.y1 - a.y1)[0];
-      const y0 = above ? above.y1 + 2 : Math.max(0, Math.min(docTop, ...p.lines.filter((l) => l.y1 <= cap.y0).map((l) => l.y0)) - 4);
-      const y1 = cap.y0 - 2;
-      if (y1 - y0 < 36) continue;
-      // How much of the region is running text: a real figure has little; an in-text "Figure 2." has a lot.
-      const area = (x1 - x0) * (y1 - y0);
-      const covered = text.filter((l) => l.y0 >= y0 && l.y1 <= y1 && l.x0 >= x0 - 2 && l.x1 <= x1 + 2).reduce((t, l) => t + (l.x1 - l.x0) * (l.y1 - l.y0), 0);
-      const pad = 3, X = Math.max(0, x0 - pad), X1 = Math.min(p.w, x1 + pad);
+      // A short centred caption still belongs to a figure as wide as its column. A short caption at one side
+      // of a one-column page can also sit under a figure that text wraps around, so that narrower region is
+      // tried as well and the one holding less running text wins.
+      let regions = [wide || !twoCol ? [left, right] : cx1 <= mid + 6 ? [left, mid] : [mid, right]];
+      if (!wide && !twoCol && (cx0 > left + width * 0.3 || cx1 < right - width * 0.3)) regions.push([Math.max(left, cx0 - 6), Math.min(right, cx1 + 6)]);
+      // Two captions side by side (a figure beside a figure or a table): each keeps its own side.
+      const beside = p.lines.filter((l) => l !== cap && !capLines.includes(l) && /^(?:Figure|Fig\.?|Table)\s*\d+\s*[:.|]/i.test(l.text) && Math.abs(l.y0 - cap.y0) < 60 && (l.x0 > cx1 || l.x1 < cx0 || l.block !== cap.block && (l.x0 > cx0 + 60 || l.x0 < cx0 - 60)));
+      if (beside.length && !wide) {
+        const lefts = beside.filter((l) => l.x0 < cx0).map((l) => Math.max(...l.block.filter((o) => Math.abs(o.x0 - l.x0) < 14).map((o) => o.x1)));
+        const rights = beside.filter((l) => l.x0 > cx0).map((l) => l.x0);
+        const a = lefts.length ? (Math.max(...lefts) + cx0) / 2 : left, b = rights.length ? (cx1 + Math.min(...rights)) / 2 : right;
+        if (b - a > 60) regions = [[Math.max(left, a), Math.min(right, b)]];
+      }
+      const found = [];
+      for (const [x0, x1] of regions) {
+        const narrow = x1 - x0 < width * 0.7 && !twoCol;
+        const overlapX = (l) => Math.min(l.x1, x1) - Math.max(l.x0, x0);
+        // Running text reaches both edges of its column; the last line of a paragraph follows a line that does,
+        // and its first line may be indented. Labels inside a figure do neither, however long they are.
+        const reaches = (l) => l.x1 >= x1 - 10 && l.x0 <= x0 + 28;
+        const sentenceLike = (l) => isBody(l) && !/^\(?[a-h]\)|\s\([a-h]\)\s/.test(l.text) && (l.text.match(/\b[a-z]{3,}\b/g) || []).length >= 4;
+        const running = (l) => {
+          // The short last line of a paragraph: body-sized, at the column's left edge, straight under a full line.
+          const up = l.block[l.index - 1];
+          if (!narrow && Math.abs(l.h - bodyH) <= bodyH * 0.18 && l.x0 <= x0 + 10 && up && isBody(up) && reaches(up) && l.y0 - up.y0 < bodyH * 2.2 && l.y0 > up.y0) return true;
+          if (!sentenceLike(l)) return false;
+          if (narrow) return overlapX(l) > (x1 - x0) * 0.5 && l.x1 - l.x0 > (x1 - x0) * 0.9;
+          if (reaches(l)) return true;
+          const prev = l.block[l.index - 1], next = l.block[l.index + 1];
+          const near = (o) => o && Math.abs(o.y0 - l.y0) < bodyH * 2.2 && isBody(o) && reaches(o);
+          if (l.x0 <= x0 + 28 && (near(prev) || near(next))) return true;
+          // A justified block set in from the column edges, such as an abstract: three lines with the same two edges.
+          return l.x1 - l.x0 > (x1 - x0) * 0.5 && l.block.filter((o) => isBody(o) && Math.abs(o.x0 - l.x0) < 3 && Math.abs(o.x1 - l.x1) < 3).length >= 3;
+        };
+        // A table is a stop only when the page has a table caption above this figure: rows of numbers with no
+        // such caption are a heat map or a labelled chart, which belong to the figure.
+        const tableCap = p.lines.filter((l) => /^Table\s*\d+\s*[:.|]/i.test(l.text) && l.y1 < cap.y0 && overlapX(l) > 0).sort((a, b) => b.y0 - a.y0)[0];
+        const rowOf = (l) => p.lines.filter((o) => Math.abs((o.y0 + o.y1) / 2 - (l.y0 + l.y1) / 2) < 2.5 && Math.min(o.x1, x1) - Math.max(o.x0, x0) > 0).map((o) => o.text).join(" ");
+        const tableRow = (l) => { if (!tableCap || l.y0 < tableCap.y0 || l.h < bodyH * 0.6) return false; const t = rowOf(l); return t.split(/\s+/).length >= 4 && (t.match(/(?<![\w.])-?\d+\.\d+(?![\w.])/g) || []).length >= 3; };
+        const atLeft = (l) => l.x0 <= x0 + 10;
+        const stop = (l) => l.y1 <= cap.y0 - 1 && !capLines.includes(l) && overlapX(l) > 0
+          && (running(l) || tableRow(l) || l === tableCap || (isBody(l) && /https?:|www\.|github\.|project page/i.test(l.text) && atLeft(l))
+            || (!narrow && atLeft(l) && overlapX(l) > (x1 - x0) * 0.3 && ((l.h >= bodyH * 1.15 && l.words >= 2 && /^(\d+(\.\d+)*\s+)?[A-Z]/.test(l.text) && !l.block.some((o) => o !== l && o.h < bodyH * 0.9)) || /^(abstract|\d+(\.\d+)*\s+[A-Z])/i.test(l.text) && l.h >= bodyH * 0.98))
+            // Another figure's caption above this one ends this figure's room.
+            || (/^(?:Figure|Fig\.?)\s*\d+\s*[:.|]/i.test(l.text) && l !== cap));
+        const stops = p.lines.filter(stop).sort((a, b) => b.y1 - a.y1);
+        let above = stops[0];
+        // A caption above runs on for several lines: start below its last line.
+        if (above && /^(?:Figure|Fig\.?|Table)\s*\d+\s*[:.|]/i.test(above.text)) {
+          for (const n of above.block.slice(above.index + 1)) { if (Math.abs(n.x0 - above.x0) > 14 || n.y1 > cap.y0 - 36) break; above = n; }
+        }
+        const y0 = above ? above.y1 + 2 : Math.max(p.headBottom ? p.headBottom + 2 : 0, Math.min(docTop, ...p.lines.filter((l) => l.y1 <= cap.y0 && overlapX(l) > 0 && l.y0 > docTop - 30).map((l) => l.y0 - 4)));
+        const y1 = cap.y0 - 2;
+        if (y1 - y0 < 36) continue;
+        // How much of the region is running text: a real figure has little; an in-text "Figure 2." has a lot.
+        const area = (x1 - x0) * (y1 - y0);
+        const covered = text.filter((l) => l.y0 >= y0 && l.y1 <= y1 && l.x0 >= x0 - 2 && l.x1 <= x1 + 2 && sentenceLike(l) && (l.x1 - l.x0) > (x1 - x0) * 0.25).reduce((t, l) => t + (l.x1 - l.x0) * (l.y1 - l.y0), 0);
+        const pad = 3, X = Math.max(0, x0 - pad), X1 = Math.min(p.w, x1 + pad);
+        found.push({ page: p.n, box: [X, y0, X1, y1], caption: capLines.map((l) => l.text).join(" ").slice(0, 300), textCover: covered / area, narrow });
+      }
+      if (!found.length) continue;
+      // The full-width region unless running text fills part of it and the narrower one is clean.
+      const pick = found.length > 1 && found[0].textCover > 0.12 && found[1].textCover < found[0].textCover ? found[1] : found[0];
       const list = candidates.get(m[1]) || [];
-      list.push({ page: p.n, box: [X, y0, X1, y1], caption: capLines.map((l) => l.text).join(" ").slice(0, 300), textCover: covered / area });
+      list.push(pick);
       candidates.set(m[1], list);
     }
   }

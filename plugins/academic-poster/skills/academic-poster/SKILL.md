@@ -100,8 +100,11 @@ before using it.
 Start from the template:
 
 ```bash
-node "$SKILL_DIR/scripts/render.mjs" new drafts/a.html --size A1-portrait
+node "$SKILL_DIR/scripts/render.mjs" new draft-a.html --size A1-portrait
 ```
+
+Keep the drafts in the same folder as `fig/` and `claims.json`, where the poster will be, so image paths
+(`fig/figure-1.png`) are the same in a draft and in the poster made from it.
 
 Build three drafts that tell the story in different orders. For example:
 - problem first;
@@ -114,7 +117,7 @@ work asks one clear question, put it in a `p.question` line under the masthead o
 show them side by side:
 
 ```bash
-node "$SKILL_DIR/scripts/drafts.mjs" drafts/a.html drafts/b.html drafts/c.html --out drafts/index.html
+node "$SKILL_DIR/scripts/drafts.mjs" draft-a.html draft-b.html draft-c.html --out drafts.html
 ```
 
 The person picks one by letter.
@@ -155,6 +158,8 @@ node "$SKILL_DIR/scripts/health.mjs" poster.html
 ```
 
 `claims.mjs` opens each source file and checks that the quote is there and that the number is in the quote.
+It reads text files only. For a paper PDF, save `pdftotext -layout paper.pdf paper.txt` beside `claims.json`
+and cite `paper.txt`; for a repository, pass its folder with `--sources` to both commands.
 A source that cannot be opened is **NOT VERIFIED**, never a pass.
 
 `render.mjs` must have exported the PDF first: `health.mjs` verifies that exported file, and withdraws

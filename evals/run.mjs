@@ -123,6 +123,16 @@ test("claims: a number with no record in the text fails", () => {
   const r = run("claims.mjs", [join(d, "poster.html"), "--json"]);
   eq(r.code, 1, "exit code"); ok(codes(r).includes("UNTRACED_NUMBER"), "UNTRACED_NUMBER");
 });
+test("claims: label lists, names with a slash and affiliation marks are not findings; a bare number still is", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  edit(p, "Where does reliability break down?", "Where does reliability break down? See Tables 1 and 2 and Figs. 3, 4 and 5, with a ViT-B/16 encoder.");
+  edit(p, "<strong>Dekun Sun</strong>", "<strong>Dekun Sun</strong><sup>1,2</sup>");
+  let r = run("claims.mjs", [p, "--json"]);
+  ok(!codes(r).includes("UNTRACED_NUMBER"), `flagged: ${JSON.stringify((r.json.items || []).filter((i) => i.code === "UNTRACED_NUMBER").map((i) => i.message.slice(0, 60)))}`);
+  edit(p, "with a ViT-B/16 encoder.", "with a ViT-B/16 encoder, scores 3 and 2.");
+  r = run("claims.mjs", [p, "--json"]);
+  ok(codes(r).includes("UNTRACED_NUMBER"), "bare numbers after a word that is not a label must still be flagged");
+});
 test("claims: model names with digits are not numbers", () => {
   const d = workdir();
   edit(join(d, "poster.html"), "Where does reliability break down?", "Where does reliability break down? Unlike GPT-4, Llama-3 70B or hit@50 lookups.");
@@ -355,6 +365,24 @@ test("render: a squeezed figure fails figure-size", () => {
   const p = join(d, "poster.html"); writeFileSync(p, readFileSync(p, "utf8").replace(/--rows:[^;"]*/, "--rows: 1fr 0.05fr 1fr"));
   const r = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
   eq(check(r, "figure-size").state, "FAIL", "figure-size");
+}, ["browser"]);
+test("render: a figure that is small on the page is advised, and is not capped unless the panel asks", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const base = run("render.mjs", [p, "--layout", "auto", "--dry-run", "--no-png", "--json"]);
+  const first = base.json.figures.find((f) => /hook-scan/.test(f.src));
+  ok(first && first.areaPct !== undefined, "figures report their share of the page area");
+  writeFileSync(p, readFileSync(p, "utf8").replace('<section class="panel" style="--fig-max: 286px;">', '<section class="panel" data-figures="small">'));
+  const small = run("render.mjs", [p, "--layout", "auto", "--dry-run", "--no-png", "--json"]);
+  const capped = small.json.figures.find((f) => /hook-scan/.test(f.src));
+  ok(capped.hPct <= 9.2, `data-figures="small" caps the figure: ${capped.hPct}%`);
+  ok(first.hPct > capped.hPct, `uncapped by default: ${first.hPct}% against ${capped.hPct}%`);
+  if (capped.areaPct < 2.5) eq(check(small, "figure-size").state, "ADVICE", "figure-size for a figure under 2.5% of the page");
+}, ["browser"]);
+test("render: text running out of a flow node is overflow", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  edit(p, '<span class="mono">BULIMUS CHILENSIS</span>', '<span class="mono" style="white-space:nowrap">BULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSIS</span>');
+  const r = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
+  eq(check(r, "overflow").state, "FAIL", "overflow");
 }, ["browser"]);
 test("render: a web image is never requested, and fails the images check", async () => {
   // A local web server stands in for the internet: rendering must not send it a single request.

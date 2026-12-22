@@ -36,7 +36,7 @@
 |---|---|
 | `<p class="lede">` | The panel's point in one sentence, in bold |
 | `<div class="stats">` of `<div class="stat"><span class="stat-value" data-claim="C1">0.95</span><span class="stat-label">value F1</span></div>` | Headline numbers. Every `.stat-value` needs `data-claim` |
-| `<figure class="fig"><img …><figcaption>…</figcaption></figure>` | A figure; the image fills the space the panel leaves, without distortion |
+| `<figure class="fig"><img …><figcaption>…</figcaption></figure>` | A figure; the image fills the space the panel leaves, without distortion. On a panel, `data-figures="small"` keeps its figures to 9% of the page height, for a supporting picture |
 | `<div class="fig-row">` of figures | Figures side by side |
 | `<div class="split">` with two children | Text beside a figure |
 | `<ul>`, `<ol>` | Bullets; prefer them to paragraphs |
