@@ -153,9 +153,11 @@ function trimBox(pdf, page, box) {
 
 function cropPage(pdf, page, box, name, origin) {
   const [X0, Y0, X1, Y1] = box, k = dpi / 72;
+  if (!(X1 - X0 >= 8 && Y1 - Y0 >= 8)) { warnings.push(`${name}.png (page ${page}): the region found is too small to draw; crop it by hand with --crop`); return false; }
   const out = runPoppler("pdftocairo", ["-png", "-r", String(dpi), "-singlefile", "-f", String(page), "-l", String(page),
     "-x", String(Math.round(X0 * k)), "-y", String(Math.round(Y0 * k)), "-W", String(Math.round((X1 - X0) * k)), "-H", String(Math.round((Y1 - Y0) * k)), pdf, join(outDir, name)], `${name}.png (page ${page})`);
-  if (out === null || !existsSync(join(outDir, `${name}.png`))) return false;
+  // A failed draw can leave an empty file behind; it is not a figure.
+  if (out === null || !existsSync(join(outDir, `${name}.png`)) || statSync(join(outDir, `${name}.png`)).size === 0) { try { unlinkSync(join(outDir, `${name}.png`)); } catch {} return false; }
   // Trim white margins, found on a small grey render of the same box; redraw if they are worth removing.
   const trimmed = origin.manual ? null : trimBox(pdf, page, box);
   if (trimmed) {
@@ -245,8 +247,14 @@ function fromPdf(pdf) {
         const rowOf = (l) => p.lines.filter((o) => Math.abs((o.y0 + o.y1) / 2 - (l.y0 + l.y1) / 2) < 2.5 && Math.min(o.x1, x1) - Math.max(o.x0, x0) > 0).map((o) => o.text).join(" ");
         const tableRow = (l) => { if (!tableCap || l.y0 < tableCap.y0 || l.h < bodyH * 0.6) return false; const t = rowOf(l); return t.split(/\s+/).length >= 4 && (t.match(/(?<![\w.])-?\d+\.\d+(?![\w.])/g) || []).length >= 3; };
         const atLeft = (l) => l.x0 <= x0 + 10;
+        // A numbered heading can come as two lines at one height: "3.3" and its title.
+        const headingRow = (l) => {
+          if (l.h < bodyH * 0.95) return false;
+          const row = p.lines.filter((o) => Math.abs((o.y0 + o.y1) / 2 - (l.y0 + l.y1) / 2) < 2.5).sort((a, b) => a.x0 - b.x0);
+          return row[0].x0 <= x0 + 10 && row.length <= 3 && /^\d+(\.\d+)*\.?\s+[A-Z]/.test(row.map((o) => o.text).join(" "));
+        };
         const stop = (l) => l.y1 <= cap.y0 - 1 && !capLines.includes(l) && overlapX(l) > 0
-          && (running(l) || tableRow(l) || l === tableCap || (isBody(l) && /https?:|www\.|github\.|project page/i.test(l.text) && atLeft(l))
+          && (running(l) || tableRow(l) || l === tableCap || headingRow(l) || (isBody(l) && /https?:|www\.|github\.|project page/i.test(l.text) && atLeft(l))
             || (!narrow && atLeft(l) && overlapX(l) > (x1 - x0) * 0.3 && ((l.h >= bodyH * 1.15 && l.words >= 2 && /^(\d+(\.\d+)*\s+)?[A-Z]/.test(l.text) && !l.block.some((o) => o !== l && o.h < bodyH * 0.9)) || /^(abstract|\d+(\.\d+)*\s+[A-Z])/i.test(l.text) && l.h >= bodyH * 0.98))
             // Another figure's caption above this one ends this figure's room.
             || (/^(?:Figure|Fig\.?)\s*\d+\s*[:.|]/i.test(l.text) && l !== cap));
@@ -254,7 +262,8 @@ function fromPdf(pdf) {
         let above = stops[0];
         // A caption above runs on for several lines: start below its last line.
         if (above && /^(?:Figure|Fig\.?|Table)\s*\d+\s*[:.|]/i.test(above.text)) {
-          for (const n of above.block.slice(above.index + 1)) { if (Math.abs(n.x0 - above.x0) > 14 || n.y1 > cap.y0 - 36) break; above = n; }
+          // Its later lines may be centred, so they are followed by their spacing, not their left edge.
+          for (const n of above.block.slice(above.index + 1)) { if (n.y0 - above.y1 > bodyH * 0.9 || n.y1 > cap.y0 - 36 || n.h > bodyH * 1.2) break; above = n; }
         }
         const y0 = above ? above.y1 + 2 : Math.max(p.headBottom ? p.headBottom + 2 : 0, Math.min(docTop, ...p.lines.filter((l) => l.y1 <= cap.y0 && overlapX(l) > 0 && l.y0 > docTop - 30).map((l) => l.y0 - 4)));
         const y1 = cap.y0 - 2;
