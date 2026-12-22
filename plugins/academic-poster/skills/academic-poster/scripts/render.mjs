@@ -242,7 +242,7 @@ const noBrowser = !facts;
 const why = active.length ? "not rendered: the file contains active content" : browserNote || "Playwright with Chromium is needed to render and measure: npm i -D playwright && npx playwright install chromium";
 
 if (noBrowser) {
-  for (const id of ["overflow", "images", "figure-size", "fonts", "whitespace", "alignment", "density", "type", "figures", "colours", "resolution", "key-finding", "contrast"])
+  for (const id of ["overflow", "images", "figure-size", "fonts", "whitespace", "alignment", "density", "type", "figures", "colours", "resolution", "main-finding", "contrast"])
     notVerified(id, why);
 } else {
   const f = facts;
@@ -274,7 +274,7 @@ if (noBrowser) {
   add("colours", f.hueFamilies > 2 ? "ADVICE" : "PASS", `${f.hueFamilies} main hue famil${f.hueFamilies === 1 ? "y" : "ies"} besides neutrals (aim for two or fewer)`);
   const lowRes = f.images.filter((i) => i.role === "figure" && i.loaded && i.ppi && i.ppi < 150);
   add("resolution", lowRes.length ? "ADVICE" : "PASS", lowRes.length ? `under 150 ppi at print size: ${lowRes.map((i) => `${i.src} ${i.ppi} ppi`).join(", ")}` : "every figure has 150 ppi or more at print size");
-  add("key-finding", !f.keyFinding.present || f.keyFinding.words > 35 ? "ADVICE" : "PASS", f.keyFinding.present ? `key finding: ${f.keyFinding.words} words (aim for 35 or fewer)` : "no key finding in the masthead (.lead)");
+  add("main-finding", !f.mainFinding.present || f.mainFinding.words > 35 ? "ADVICE" : "PASS", f.mainFinding.present ? `main finding: ${f.mainFinding.words} words (aim for 35 or fewer)` : "no main finding in the masthead (.lead)");
   const cLow = f.contrast.lowCount, cvd = f.contrast.cvdLowCount;
   add("contrast", cLow || cvd ? "ADVICE" : "PASS", cLow || cvd ? `${cLow} text element(s) under WCAG AA; ${cvd} more only under simulated colour blindness${f.contrast.low[0] ? ` (e.g. "${f.contrast.low[0].text}" ${f.contrast.low[0].ratio}:1)` : ""}` : `all ${f.contrast.checked} text elements meet WCAG AA, also under simulated colour blindness`);
 }

@@ -161,7 +161,7 @@ const STYLE_DESC = {
   bold: "Solid title bars on a tinted page: strong from across the room.",
   minimal: "Centred title and a thin rule per panel: the figures lead.",
   scholarly: "All serif, centred and ruled: quiet, for theory and position papers.",
-  split: "The key finding sits beside the title, on a tinted page.",
+  split: "The main finding sits beside the title, on a tinted page.",
 };
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const cols = landscape ? 3 : 4;

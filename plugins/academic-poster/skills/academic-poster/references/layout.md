@@ -9,7 +9,7 @@
     <div class="masthead-text">
       <p class="eyebrow">Project · context</p>
       <h1>The title states the finding</h1>
-      <p class="lead"><strong>Key finding:</strong> one sentence with its number.</p>
+      <p class="lead"><strong>Main finding:</strong> one sentence with its number.</p>
       <p class="byline"><strong>Author Name</strong> · Affiliation</p>
     </div>
     <div class="marks"><figure class="qr"><img src="fig/qr.svg" alt="QR code to the code"><figcaption>Code</figcaption></figure></div>
@@ -54,7 +54,7 @@ There are five sizes and no others:
 |---|---|---|
 | Title | `--t-title` | 66 px |
 | Numbers | `--t-stat` | 54 px |
-| Panel titles and the key finding | `--t-head` | 30 px |
+| Panel titles and the main finding | `--t-head` | 30 px |
 | Body | `--t-body` | 24 px |
 | Notes and captions | `--t-note` | 19 px |
 
@@ -106,7 +106,7 @@ Explain with diagrams, not only bullets. They print sharp, stay editable, and an
 
 | Component | Markup | Use for |
 |---|---|---|
-| Flow | `<div class="flow">` with `<div class="node">` children; `.flow.down` runs top to bottom | a pipeline or method; `.node.bad` marks a failure, `.node.good` the target, `.node.key` the outcome |
+| Flow | `<div class="flow">` with `<div class="node">` children; `.flow.down` runs top to bottom | a pipeline or method; `.node.bad` marks a failure, `.node.good` the target, `.node.main` the outcome |
 | Parallel set | `<div class="flow set">` | inputs side by side, with no arrows |
 | Step chain | `<ol class="chain">` with `<li>`; `<li class="lost">` in red | where something breaks along a sequence |
 | Bars | `<div class="bars">`: label, `<i class="bar" style="--v:0.87"></i>`, value | a short comparison; `--v` is the value on a 0–1 scale |
@@ -125,7 +125,7 @@ Explain with diagrams, not only bullets. They print sharp, stay editable, and an
 | `bold` | coloured band | solid title bars | sans | tinted |
 | `minimal` | centred, white | an accent rule down the left | sans | white |
 | `scholarly` | centred, white | no boxes; ruled titles | serif | white |
-| `split` | band beside the key finding | cards | serif titles, sans text | tinted |
+| `split` | band beside the main finding | cards | serif titles, sans text | tinted |
 
 - Pick a style for the content, not at random: `scholarly` or `editorial` suits theory and position papers;
   `bold` or `classic` suits benchmarks with headline numbers; `minimal` suits figure-led posters.
@@ -180,4 +180,4 @@ render with `--layout keep` and run `health.mjs` again.
 |---|---|
 | `band` | Solid colour band |
 | `plain` | White, with a coloured rule |
-| `split` | Colour block with the title, and a white side for the key finding |
+| `split` | Colour block with the title, and a white side for the main finding |

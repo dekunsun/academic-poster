@@ -34,7 +34,7 @@ Every check ends in one of four states:
 | `density` | More than 600 words per square metre (aim for 400–600) |
 | `type` | Body text under 24 pt × √(board area ÷ A0 area) printed: 24 pt on A0, 17 pt on A1. Or any text under the note size, except maths, subscripts and superscripts |
 | `resolution` | An image under 150 ppi at print size |
-| `key-finding` | The key finding is missing, or longer than 35 words |
+| `main-finding` | The main finding is missing, or longer than 35 words |
 | `contrast` | Text under WCAG AA (4.5:1, or 3:1 for large text), in normal or simulated colour-blind vision |
 
 ## Quality score and coverage
@@ -63,7 +63,7 @@ Every check ends in one of four states:
 | density | 4 |
 | type | 6 |
 | contrast | 10 |
-| key finding | 4 |
+| main finding | 4 |
 | figures, colours, resolution | 1.5 + 1 + 1.5 |
 
 A high score with low coverage is not a verified poster; the report says so on its first line.

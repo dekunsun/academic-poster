@@ -30,7 +30,7 @@ const figs = runJson("figures.mjs", ["--check", poster, ...(args.get("manifest")
 const checks = new Map();
 const put = (id, state, detail) => checks.set(id, { id, state, detail });
 if (render.out) { for (const c of render.out.checks) if (!["evidence", "qr", "print-size"].includes(c.id)) put(c.id, c.state, c.detail); }
-else for (const id of ["overflow", "images", "figure-size", "fonts", "active-content", "whitespace", "alignment", "density", "type", "figures", "colours", "resolution", "key-finding", "contrast"]) put(id, "NOT_VERIFIED", `render.mjs failed: ${render.err || "no output"}`);
+else for (const id of ["overflow", "images", "figure-size", "fonts", "active-content", "whitespace", "alignment", "density", "type", "figures", "colours", "resolution", "main-finding", "contrast"]) put(id, "NOT_VERIFIED", `render.mjs failed: ${render.err || "no output"}`);
 
 // The PDF that will be printed is the file render.mjs exported, not a fresh render made for this check. It
 // counts only if it is still the file that was exported and the poster has not changed since.
@@ -90,7 +90,7 @@ else put("figure-provenance", "NOT_VERIFIED", `figures.mjs failed: ${figs.err}`)
 // Weights from references/checks.md; they sum to 100.
 const WEIGHTS = {
   evidence: 20, qualifiers: 8, overflow: 10, images: 4, "figure-size": 4, "figure-provenance": 4, "print-size": 6, fonts: 4,
-  "active-content": 4, whitespace: 4, alignment: 4, density: 4, type: 6, contrast: 10, "key-finding": 4, figures: 1.5, colours: 1, resolution: 1.5,
+  "active-content": 4, whitespace: 4, alignment: 4, density: 4, type: 6, contrast: 10, "main-finding": 4, figures: 1.5, colours: 1, resolution: 1.5,
 };
 const VALUE = { PASS: 1, ADVICE: 0.5, FAIL: 0 };
 const list = namesOf(WEIGHTS).map((id) => checks.get(id) || { id, state: "NOT_VERIFIED", detail: "not run" });

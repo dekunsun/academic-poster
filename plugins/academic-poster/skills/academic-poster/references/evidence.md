@@ -57,7 +57,7 @@ wrap it in `<span data-noclaim>`. Use that sparingly: a result is never a non-fi
 | `value` | yes | Exactly as it will be shown (`0.95`, `14 / 34`, `−0.0053`, `198:1`) |
 | `unit` | yes | What the number measures |
 | `status` | yes | See below |
-| `source` | yes, except Derived | `file` (relative to the sources root), `locator` (table, section, line, key), `quote` (copied from the file, unchanged), and for a table row `cell` (see below) |
+| `source` | yes, except Derived | `file` (relative to the sources root), `locator` (table, section, line, field), `quote` (copied from the file, unchanged), and for a table row `cell` (see below) |
 | `conditions` | yes | Baseline, dataset, split, setting: whatever the number depends on |
 | `qualifiers` | no | Words that must stay next to the number on the poster ("exploratory", "single run", "in 2 of 3 settings") |
 | `derived` | Derived only | `from` (claim ids), `formula` (`+ - * / ( )`, ids, numbers), `decimals` |

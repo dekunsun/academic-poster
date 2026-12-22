@@ -257,7 +257,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     <div class="masthead-text">
       <p class="eyebrow">BioEvidenceBench · open research pilot · preprint, not peer reviewed</p>
       <h1>From historical page to database record: where do AI agents lose evidence?</h1>
-      <p class="lead"><strong>Key finding:</strong> modern OCR lifted value F1 from <span data-claim="F-B-legacy">0.60</span>–<span data-claim="F-R-legacy">0.64</span> to <span data-claim="F-B-modern">0.95</span>–<span data-claim="F-R-modern">0.98</span>, yet <span data-claim="Link-fail">14</span> of <span data-claim="Link-elig">34</span> correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record.</p>
+      <p class="lead"><strong>Main finding:</strong> modern OCR lifted value F1 from <span data-claim="F-B-legacy">0.60</span>–<span data-claim="F-R-legacy">0.64</span> to <span data-claim="F-B-modern">0.95</span>–<span data-claim="F-R-modern">0.98</span>, yet <span data-claim="Link-fail">14</span> of <span data-claim="Link-elig">34</span> correctly extracted bird names still failed a direct database link. Accurate extraction is not enough for a trustworthy record.</p>
       <p class="byline"><strong>Dekun Sun</strong> · University of Pennsylvania</p>
     </div>
     <div class="marks"><figure class="qr"><img src="fig/qr_repo.svg" alt="QR code to the repository"><figcaption>Code and data</figcaption></figure></div>
@@ -290,7 +290,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
           <div class="flow down">
             <div class="node">Model returns a line number and an exact quote</div>
             <div class="node">Code checks the quote, slices the value</div>
-            <div class="node key">Scored on <span data-claim="N-testment">421</span> test mentions</div>
+            <div class="node main">Scored on <span data-claim="N-testment">421</span> test mentions</div>
           </div>
           <pre class="code" data-noclaim="">{"line": 2, "quote": "BULIMUS CHILENSIS"}</pre>
           <div class="stats">
@@ -335,7 +335,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
             <div class="node">Model points and quotes</div>
             <div class="node">Code verifies and slices</div>
             <div class="node bad">Resolve the entity<span class="k"><span data-claim="Link-fail">14</span> of <span data-claim="Link-elig">34</span> not linked</span></div>
-            <div class="node key">Auditable record</div>
+            <div class="node main">Auditable record</div>
           </div>
           <p class="note">If the evidence is not sufficient, re-check or defer to a person; never accept on model agreement alone.</p>
         </div>

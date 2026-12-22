@@ -27,7 +27,7 @@ contains. Record every file you take a number from in `claims.json`.
 
 This is a README, results files (`.json`, `.csv`), figure files and notes.
 - Numbers come from results files or the README.
-- For JSON, the locator is the key path (`results.test.f1`), and the quote is the exact text of that line.
+- For JSON, the locator is the field path (`results.test.f1`), and the quote is the exact text of that line.
 - `figures.mjs <folder>` collects PNG, JPEG, SVG and PDF figures with their hashes.
 - Say on the poster which run, commit or date the results are from, if the files say.
 - Missing parts (no related work, no limitations) are left out, not invented.

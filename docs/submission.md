@@ -65,7 +65,7 @@ one. What it flagged, and what 1.2.1 does about each:
 | `#!/usr/bin/env node` first lines | removed; the skill runs every script with `node` |
 | `os.tmpdir()` | not used; scratch folders are hidden folders beside the output or the reference |
 | `os.homedir()` | used once, in `settings.mjs`, for the default settings file |
-| Loop variables named `pass`, names such as `key` and `tokens`, `Object.keys` | renamed |
+| Loop variables named `pass`, names such as `key` and `tokens`, `Object.keys` | renamed; "key finding" is now "main finding" (check id `main-finding`, class `.node.main`). The word is left only in the manifests' `keywords` field |
 
 The scan itself cannot be run outside the portal, so whether 1.2.1 clears it is not known until Validate is
 run there. A finding that is wrong can be appealed under Help and appeals; that is separate from a Verified

@@ -140,7 +140,7 @@ export function galleryHtml({ title, lead, cards, cols = 3 }) {
 `;
 }
 // Plain words for the advice a gallery card can show.
-export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "small figures", whitespace: "empty space", alignment: "uneven columns", density: "many words", type: "small type", contrast: "low contrast", figures: "few figures", colours: "many colours", "key-finding": "no key finding" };
+export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "small figures", whitespace: "empty space", alignment: "uneven columns", density: "many words", type: "small type", contrast: "low contrast", figures: "few figures", colours: "many colours", "main-finding": "no main finding" };
 
 /* ---------- Offline browsing ---------- */
 // Every browser page the scripts open may load local files and inline data only. A poster that points at a

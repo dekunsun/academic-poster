@@ -20,7 +20,7 @@ evals/, examples/, docs/                      not installed
 
 | | Antigravity edition 1.0.2 | This repository, 1.2.0 |
 |---|---|---|
-| Skill, scripts, template, references | as published there | the same, except: no environment variables are read (`--allow-unsandboxed` and `settings.mjs --file` replace `ACADEMIC_POSTER_ALLOW_UNSANDBOXED` and `ACADEMIC_POSTER_SETTINGS`; `settings.mjs forget --field` replaces `--key`), no `#!` first lines, and scratch folders sit beside the output instead of the system's temporary folder |
+| Skill, scripts, template, references | as published there | the same, except: no environment variables are read (`--allow-unsandboxed` and `settings.mjs --file` replace `ACADEMIC_POSTER_ALLOW_UNSANDBOXED` and `ACADEMIC_POSTER_SETTINGS`; `settings.mjs forget --field` replaces `--key`), no `#!` first lines, scratch folders sit beside the output instead of the system's temporary folder, and the poster's "key finding" is the "main finding" (check id `main-finding`, class `.node.main`; a poster made earlier that uses `class="node key"` loses that box's accent until the class is renamed) |
 | Manifests | `plugin.json` in Antigravity's own schema | `.claude-plugin/plugin.json`, and `plugin.json` in the Agent Plugins 1.0.0 schema with OpenAI's listing under `extensions."com.openai"` |
 | Install | `agy plugin install ./plugins/academic-poster` | Claude Code and Codex marketplaces (`.claude-plugin/marketplace.json`) |
 | Validator in the tests | `agy plugin validate --strict` | `claude plugin validate` |
