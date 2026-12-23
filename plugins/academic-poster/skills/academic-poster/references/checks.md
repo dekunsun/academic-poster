@@ -30,7 +30,7 @@ Every check ends in one of four states:
 | `figures` | Fewer than two figures from the work |
 | `colours` | More than two main hue families besides neutrals |
 | `alignment` | Column bottoms in a band differ by more than 1% of the page height (text and figure panels alike) |
-| `whitespace` | More than 12% of the page is unused |
+| `whitespace` | More than 12% of the page carries nothing; or blank blocks inside the panels (the largest empty rectangles, measured on the laid-out page) take 6% of the page in all, or one takes 3% |
 | `density` | More than 600 words per square metre (aim for 400–600) |
 | `type` | Body text under 24 pt × √(board area ÷ A0 area) printed: 24 pt on A0, 17 pt on A1. Or any text under the note size, except maths, subscripts and superscripts |
 | `resolution` | An image under 150 ppi at print size |

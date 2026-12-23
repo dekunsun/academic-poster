@@ -388,6 +388,16 @@ test("render: laying a poster out twice gives the same layout", () => {
   eq(key(third), key(second), "the third layout differs from the second");
   ok(first.json.layout && second.json.layout, "layout reported");
 }, ["browser"]);
+test("render: a blank block inside a panel is measured and named", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const base = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
+  ok(Array.isArray(base.json.facts.holes), "holes are reported");
+  // Give the last band, one text panel, far more height than its text needs.
+  writeFileSync(p, readFileSync(p, "utf8").replace(/--rows:[^;"]*/, "--rows: 1fr 1fr 1fr 2.5fr"));
+  const r = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
+  ok(r.json.facts.holesPct > base.json.facts.holesPct + 1.5, `blank blocks ${base.json.facts.holesPct}% before, ${r.json.facts.holesPct}% after`);
+  eq(check(r, "whitespace").state, "ADVICE", "whitespace"); ok(/blank blocks/.test(check(r, "whitespace").detail), "the advice does not name the blank blocks");
+}, ["browser"]);
 test("render: text running out of a flow node is overflow", () => {
   const d = workdir(), p = join(d, "poster.html");
   edit(p, '<span class="mono">BULIMUS CHILENSIS</span>', '<span class="mono" style="white-space:nowrap">BULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSIS</span>');

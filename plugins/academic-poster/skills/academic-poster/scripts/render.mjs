@@ -271,9 +271,14 @@ if (noBrowser) {
       : mathOk === false ? "MathML on a machine with no maths font: equations will print in mixed fonts (apt install fonts-stix)"
         : `every character has a font (${f.glyphs.checked} non-ASCII characters checked)`);
   // Advice.
-  // One panel left part empty shows, even when the page as a whole is well filled.
-  const holes = (f.panels || []).map((p) => ({ title: p.title, pct: +((p.unusedPct || 0) + (p.sideEmptyPct || 0)).toFixed(2) })).filter((p) => p.pct > 4);
-  add("whitespace", f.wastePct > 12 || holes.length ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${holes.length ? `; part empty: ${holes.map((h) => `"${h.title}" leaves ${h.pct}% of the page blank`).join(", ")} (narrow the panel, add to it, or merge it with a neighbour)` : ""}`);
+  // Blank blocks a person would see: the largest empty rectangles inside the panels. One of 3% of the page, or
+  // 6% in all, shows even when the page as a whole is well filled.
+  const blanks = (f.holes || []).slice().sort((x, y) => y.pct - x.pct);
+  const blankAll = f.holesPct || 0, blankBig = blanks.filter((h) => h.pct >= 3);
+  const blankNote = blankBig.length || blankAll >= 6
+    ? `; blank blocks take ${blankAll}% of the page: ${(blankBig.length ? blankBig : blanks.slice(0, 3)).map((h) => `"${h.panel}" ${h.pct}% (${h.wPct}% of the panel's width by ${h.hPct}% of its height)`).join(", ")}. Give that panel less room, add to it, or let its figure or table grow`
+    : "";
+  add("whitespace", f.wastePct > 12 || blankNote ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${blankNote}`);
   add("alignment", f.bandSpreadPct > 1 ? "ADVICE" : "PASS", `column bottoms within a row differ by ${f.bandSpreadPct}% of the page height`);
   add("density", f.wordsPerM2 > 600 ? "ADVICE" : "PASS", `${f.words} words on ${f.areaM2} m² = ${f.wordsPerM2} per m² (aim for 400 to 600)`);
   const bodyFloor = +(24 * Math.sqrt((board.mm[0] * board.mm[1]) / (841 * 1189))).toFixed(1);

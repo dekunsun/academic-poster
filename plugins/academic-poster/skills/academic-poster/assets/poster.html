@@ -884,13 +884,69 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
         const rec = m.panels.find((x) => x.title === titleOf(p)); if (rec) rec.sideEmptyPct = +pct.toFixed(2);
       }
     }
+    // Blank blocks: what a person sees as a hole. Each panel's content box is laid on a coarse grid; text lines,
+    // pictures as drawn, and anything with a fill or a border mark their cells; the largest empty rectangles
+    // that are big enough to notice are the holes. Measured once here, not during the layout search.
+    const holes = [];
+    for (const p of panels()) {
+      const pb = p.querySelector(":scope > .panel-body") || p;
+      const box = pb.getBoundingClientRect(), cs = getComputedStyle(pb);
+      const x0 = box.left + (parseFloat(cs.paddingLeft) || 0), x1 = box.right - (parseFloat(cs.paddingRight) || 0);
+      const y0 = box.top + (parseFloat(cs.paddingTop) || 0), y1 = box.bottom - (parseFloat(cs.paddingBottom) || 0);
+      const W = x1 - x0, H = y1 - y0;
+      if (W < 20 || H < 20) continue;
+      const cols = 48, cell = W / cols, rowsN = Math.max(1, Math.round(H / cell));
+      const occ = new Uint8Array(cols * rowsN);
+      const mark = (r, pad) => {
+        const a = Math.max(0, Math.floor((r.left - pad - x0) / cell)), b = Math.min(cols - 1, Math.floor((r.right + pad - x0) / cell));
+        const c = Math.max(0, Math.floor((r.top - pad - y0) / cell)), d = Math.min(rowsN - 1, Math.floor((r.bottom + pad - y0) / cell));
+        for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) occ[y * cols + x] = 1;
+      };
+      const pad = cell * 0.6;
+      const w = document.createTreeWalker(pb, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { if (!w.currentNode.nodeValue.trim()) continue; range.selectNodeContents(w.currentNode); for (const q of range.getClientRects()) if (q.width > 0 && q.height > 0) mark(q, pad); }
+      for (const el of pb.querySelectorAll("*")) {
+        if (el.matches("img, svg")) {
+          const d = drawnSize(el), r = el.getBoundingClientRect();
+          if (d.w && d.h) { const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, hw = d.w * zoom / 2, hh = d.h * zoom / 2; mark({ left: cx - hw, right: cx + hw, top: cy - hh, bottom: cy + hh }, pad); }
+          continue;
+        }
+        if (el.closest("svg")) continue;
+        const s = getComputedStyle(el);
+        const filled = s.backgroundColor && !/rgba?\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)|transparent/.test(s.backgroundColor);
+        const bordered = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none");
+        if (el.tagName === "TABLE" || filled || bordered) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) mark(r, 0); }
+      }
+      // The largest empty rectangle, up to three times; one counts when it is at least 4 cells each way and
+      // 0.5% of the page.
+      const pageAreaPx = poster.getBoundingClientRect().width * poster.getBoundingClientRect().height;
+      for (let n = 0; n < 3; n++) {
+        const h = new Int32Array(cols); let best = null;
+        for (let y = 0; y < rowsN; y++) {
+          for (let x = 0; x < cols; x++) h[x] = occ[y * cols + x] ? 0 : h[x] + 1;
+          const st = [];
+          for (let x = 0; x <= cols; x++) {
+            const cur = x < cols ? h[x] : 0; let startX = x;
+            while (st.length && st[st.length - 1][1] > cur) { const [sx, sh] = st.pop(); const area = sh * (x - sx); if (!best || area > best.area) best = { area, x: sx, y: y - sh + 1, w: x - sx, h: sh }; startX = sx; }
+            if (!st.length || st[st.length - 1][1] < cur) st.push([startX, cur]);
+          }
+        }
+        if (!best || best.w < 4 || best.h < 4) break;
+        const pct = 100 * best.area * cell * cell / pageAreaPx;
+        if (pct < 0.5) break;
+        const pr = poster.getBoundingClientRect();
+        holes.push({ panel: titleOf(p), pct: +pct.toFixed(2), wPct: +(100 * best.w / cols).toFixed(0), hPct: +(100 * best.h / rowsN).toFixed(0), page: [(x0 + best.x * cell - pr.left) / pr.width, (y0 + best.y * cell - pr.top) / pr.height, best.w * cell / pr.width, best.h * cell / pr.height].map((v) => +(100 * v).toFixed(1)) });
+        for (let y = best.y; y < best.y + best.h; y++) for (let x = best.x; x < best.x + best.w; x++) occ[y * cols + x] = 1;
+      }
+    }
+    const holesPct = +holes.reduce((t, h) => t + h.pct, 0).toFixed(2);
     const lead = poster.querySelector(".lead");
     const leadText = lead ? lead.textContent.replace(/^\s*\w+ finding:\s*/i, "").trim() : "";
     return {
       board: { name: board.name, mm: pageMm, px: [poster.offsetWidth, poster.offsetHeight] },
       layout: getLayout(),
       overflow, gridOverflowPx: Math.round(gridOver),
-      wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
+      wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), holes, holesPct, figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
       images,
       claims, untraced,
       words: Math.round(words), areaM2: +areaM2.toFixed(3), wordsPerM2: Math.round(words / areaM2),
