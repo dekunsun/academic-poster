@@ -123,9 +123,10 @@ node "$SKILL_DIR/scripts/drafts.mjs" draft-a.html draft-b.html draft-c.html --ou
 ```
 
 `drafts.mjs` shows a draft that `render.mjs` has already laid out as it is, and lays out one that has not
-been. `story`, `results-first`, `hero` and `side-by-side` move panels: after using one, read the panel order
-that `render.mjs` prints and renumber or retitle if the story no longer reads in order. `columns-2`,
-`columns-3` and `rows` keep the order you wrote.
+been. `story`, `results-first`, `hero` and `side-by-side` move panels. When a draft's panels are already in the
+order its story needs, add `--keep-order`: the preset then shapes the grid around the results panel where it
+stands. Without it, read the panel order that `render.mjs` prints. `columns-2`, `columns-3` and `rows`
+always keep the order you wrote.
 
 The person picks one by letter.
 
@@ -133,7 +134,7 @@ The person picks one by letter.
 (styles, palettes and grids; never different content):
 
 ```bash
-node "$SKILL_DIR/scripts/variants.mjs" poster.html --count 12 --keep-colour
+node "$SKILL_DIR/scripts/variants.mjs" poster.html --count 12 --keep-colour --keep-order
 node "$SKILL_DIR/scripts/variants.mjs" pick poster.html <letter>
 ```
 
@@ -142,7 +143,8 @@ Looks that do not fit are dropped before the person sees them. Show `variants/in
   other palettes. `--keep-grid` keeps the grid.
 - Each look has a score (lower is better) and the poster as it is now has one too; both are printed and saved
   in `variants/variants.json`. A look that does not beat the current score is not an improvement: say so.
-- A look marked "panels reordered" changes the order of the story. Check that the order still reads right.
+- `--keep-order` keeps the panels in the order of the story; leave it out only to see looks that move them,
+  which are marked "panels reordered".
 - Rendering a dozen looks takes a few minutes; give the command time.
 
 ### 4. Render and check

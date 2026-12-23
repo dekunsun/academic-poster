@@ -609,22 +609,30 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     "columns-2": { label: "Two columns", groups: (ps) => chunk(ps, 2) },
     "columns-3": { label: "Three columns", groups: (ps) => chunk(ps, 3) },
     rows: { label: "One panel per row", groups: (ps) => ps.map((p) => [p]) },
-    "results-first": { label: "Results first", groups: (ps, land, r) => [[ps[r]], ...chunk(ps.filter((_, i) => i !== r), land ? 3 : 2)] },
-    story: { label: "Story", groups: (ps, land, r) => r > 1 ? [ps.slice(0, 2), [ps[r]], ...chunk(ps.filter((_, i) => i > 1 && i !== r), land ? 3 : 2)] : chunk(ps, land ? 3 : 2) },
+    // "ordered" is the same idea with the panels left in the order the author wrote them: the results panel
+    // keeps its place and gets the band to itself, or the wide share of a band.
+    "results-first": { label: "Results first", groups: (ps, land, r) => [[ps[r]], ...chunk(ps.filter((_, i) => i !== r), land ? 3 : 2)],
+      ordered: (ps, land, r) => [...chunk(ps.slice(0, r), land ? 3 : 2), [ps[r]], ...chunk(ps.slice(r + 1), land ? 3 : 2)] },
+    story: { label: "Story", groups: (ps, land, r) => r > 1 ? [ps.slice(0, 2), [ps[r]], ...chunk(ps.filter((_, i) => i > 1 && i !== r), land ? 3 : 2)] : chunk(ps, land ? 3 : 2),
+      ordered: (ps, land, r) => r > 0 ? [...chunk(ps.slice(0, r), land ? 3 : 2), [ps[r]], ...chunk(ps.slice(r + 1), land ? 3 : 2)] : chunk(ps, land ? 3 : 2) },
     hero: { label: "Hero figure", groups: (ps, land, r) => {
       // The opener beside a large results panel, then everything else in one or two rows.
       const first = r === 0 ? 1 : 0, rest = ps.filter((_, i) => i !== r && i !== first);
       return [[ps[first], ps[r]], ...chunk(rest, land ? 4 : 3)];
+    }, ordered: (ps, land, r) => {
+      // The results panel beside the panel before it (or after it, when it comes first).
+      const mate = r === 0 ? 1 : r - 1, a = Math.min(r, mate), b = Math.max(r, mate);
+      return [...chunk(ps.slice(0, a), land ? 4 : 3), [ps[a], ps[b]].filter(Boolean), ...chunk(ps.slice(b + 1), land ? 4 : 3)];
     }, weights: (g, ps, r) => g.map((p) => (p === ps[r] ? 2.2 : 1)) },
     "side-by-side": { label: "Figure beside text", groups: (ps) => {
       const f = ps.filter(hasFigure), t = ps.filter((p) => !hasFigure(p)), out = [];
       while (f.length || t.length) { const g = [f.shift(), t.shift()].filter(Boolean); out.push(out.length % 2 ? g.reverse() : g); }
       return out;
-    } },
+    }, ordered: (ps) => chunk(ps, 2) },
   };
   // Try the presets (and the current grid) and keep the one with the least empty space and no collapsed
   // or overflowing content; bigger figures break ties.
-  function bestPreset() {
+  function bestPreset(opts = {}) {
     const start = { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" };
     const restore = (st) => { grid.innerHTML = st.grid; grid.setAttribute("style", st.gridStyle); body.setAttribute("style", st.bodyStyle); };
     // The results figures should be the largest thing on the page: reward their area, and penalise any other
@@ -649,7 +657,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     // "rows" (one panel per row) is left out: it suits text-only posters and is chosen by name.
     for (const name of Object.entries(PRESETS).map(([k]) => k).filter((k) => k !== "rows" || !poster.querySelector(".fig"))) {
       restore(start);
-      const r = applyPreset(name); undoStack.pop(); r.bal = balance(); r.moved = reordered();
+      const r = applyPreset(name, opts); undoStack.pop(); r.bal = balance(); r.moved = reordered();
       tried.push({ name, r, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } });
     }
     tried.sort((a, b) => score(a.r) - score(b.r));
@@ -657,14 +665,14 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     restore(tried[0].st); renumber(); placeGrips();
     return { preset: tried[0].name || "current", ...tried[0].r, tried: tried.map((t) => ({ preset: t.name || "current", wastePct: t.r.after.wastePct, figurePct: t.r.after.figurePct, fits: t.r.fits })) };
   }
-  function applyPreset(name) {
-    if (name === "best") return bestPreset();
+  function applyPreset(name, opts = {}) {
+    if (name === "best") return bestPreset(opts);
     const pr = PRESETS[name]; if (!pr) return null;
     snapshot();
     const ps = panels();
     const land = poster.offsetWidth > poster.offsetHeight;
     const resIdx = resultsIndex(ps);
-    const groups = pr.groups(ps, land, resIdx).filter((g) => g.length);
+    const groups = (opts.keepOrder && pr.ordered ? pr.ordered : pr.groups)(ps, land, resIdx).filter((g) => g.length);
     bands().forEach((b) => b.remove());
     for (const g of groups) {
       const b = doc.createElement("div"); b.className = "band";

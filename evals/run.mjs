@@ -398,6 +398,17 @@ test("render: a blank block inside a panel is measured and named", () => {
   ok(r.json.facts.holesPct > base.json.facts.holesPct + 1.5, `blank blocks ${base.json.facts.holesPct}% before, ${r.json.facts.holesPct}% after`);
   eq(check(r, "whitespace").state, "ADVICE", "whitespace"); ok(/blank blocks/.test(check(r, "whitespace").detail), "the advice does not name the blank blocks");
 }, ["browser"]);
+test("render: --keep-order regrids without moving a panel; without it the report says what moved", () => {
+  const order = (r) => r.json.facts.panels.map((x) => x.title).join(" > ");
+  const d0 = workdir(), start = order(run("render.mjs", [join(d0, "poster.html"), "--layout", "keep", "--dry-run", "--no-png", "--json"]));
+  for (const preset of ["results-first", "story", "hero", "side-by-side"]) {
+    const d = workdir();
+    const kept = run("render.mjs", [join(d, "poster.html"), "--preset", preset, "--keep-order", "--dry-run", "--no-png", "--json"]);
+    eq(order(kept), start, `${preset} --keep-order changed the order`); eq(kept.json.reordered, null, `${preset} --keep-order reported a reorder`);
+    const moved = run("render.mjs", [join(d, "poster.html"), "--preset", preset, "--dry-run", "--no-png", "--json"]);
+    eq(!!moved.json.reordered, order(moved) !== start, `${preset}: the report and the page disagree about the order`);
+  }
+}, ["browser"]);
 test("render: text running out of a flow node is overflow", () => {
   const d = workdir(), p = join(d, "poster.html");
   edit(p, '<span class="mono">BULIMUS CHILENSIS</span>', '<span class="mono" style="white-space:nowrap">BULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSIS</span>');

@@ -16,6 +16,7 @@ options:
   --size <board>        A0-portrait, A1-landscape, ... or width x height with a unit: 48x36in, 140x90cm
   --layout auto|keep    auto (default) sets rows, columns and type for the least empty space; keep leaves them
   --preset <name>       columns-2, columns-3, rows, results-first, story, hero, side-by-side, or best (tries all)
+  --keep-order          with --preset: regrid without moving any panel out of the order it was written in
   --style <name>        classic, editorial, bold, minimal, scholarly, split (masthead, panels, type, page tone)
   --palette <colours>   "#band[,#accent]", or a name: navy, teal, forest, plum, ember, slate, ochre, ink
   --masthead band|plain|split|centered     --panels card|open|bar|side
@@ -153,7 +154,7 @@ async function withPlaywright(pw) {
     if (namesOf(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
     if (palette) { await page.evaluate((p) => window.poster.setPalette(...p), palette); changed.layout = true; }
     if (args.get("preset")) {
-      layoutResult = await page.evaluate((n) => window.poster.applyPreset(n), args.get("preset"));
+      layoutResult = await page.evaluate(([n, keepOrder]) => window.poster.applyPreset(n, { keepOrder }), [args.get("preset"), args.has("keep-order")]);
       if (!layoutResult) fail(`unknown preset "${args.get("preset")}": ${namesOf(await page.evaluate(() => window.poster.presets)).join(", ")}`);
       changed.layout = true;
     } else if (layoutMode === "auto") {
@@ -414,7 +415,7 @@ if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
   if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
-  if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or use --layout keep.`);
+  if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or add --keep-order.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);
   for (const b of backups) console.log(`kept the file that was there as ${b}`);
