@@ -110,7 +110,7 @@ const sheetIn = bleedMm
 
 const checks = [];
 const add = (id, state, detail, extra = {}) => checks.push({ id, state, detail, ...extra });
-let facts = null, layoutResult = null, reorder = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
+let facts = null, layoutResult = null, reorder = null, gridBefore = null, gridAfter = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
 
 // The layout code and the checks always come from this skill's template, never from the poster file: an old
 // or hand-edited copy of the script inside a poster must not decide whether that poster passes.
@@ -149,6 +149,7 @@ async function withPlaywright(pw) {
 
     const changed = { layout: false };
     const orderBefore = await page.evaluate(() => window.poster.check().panels.map((p) => p.title));
+    gridBefore = (await page.evaluate(() => window.poster.skeleton())).split("|")[0];
     // A named style first, then any single part given on its own.
     if (styleName) { await page.evaluate((n) => window.poster.applyStyle(n), styleName); changed.layout = true; }
     if (namesOf(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
@@ -164,6 +165,7 @@ async function withPlaywright(pw) {
     if (boardName !== boardFromHtml(source) || scriptChanged) changed.layout = true;
     facts = await page.evaluate(() => window.poster.check());
     const orderAfter = facts.panels.map((p) => p.title);
+    gridAfter = (await page.evaluate(() => window.poster.skeleton())).split("|")[0];
     if (orderAfter.join("\n") !== orderBefore.join("\n")) reorder = { before: orderBefore, after: orderAfter };
 
     // Write the layout back, so the HTML, the PDF and the preview agree.
@@ -301,7 +303,8 @@ if (noBrowser) {
   add("type", typeBad ? "ADVICE" : "PASS", `body ${f.bodyPt} pt (aim for ${bodyFloor} pt or more on this board); smallest ${f.minPt} pt (note size ${f.notePt} pt)`);
   add("figures", f.figuresFromWork < 2 ? "ADVICE" : "PASS", `${f.figuresFromWork} figure${f.figuresFromWork === 1 ? "" : "s"} from the work (two or more reads as a research poster)`);
   add("colours", f.hueFamilies > 2 ? "ADVICE" : "PASS", `${f.hueFamilies} main hue famil${f.hueFamilies === 1 ? "y" : "ies"} besides neutrals (aim for two or fewer)`);
-  const lowRes = f.images.filter((i) => i.role === "figure" && i.loaded && i.ppi && i.ppi < 150);
+  // A vector file has no pixels to run short of: its nominal size says nothing about how it prints.
+  const lowRes = f.images.filter((i) => i.role === "figure" && i.loaded && i.ppi && i.ppi < 150 && !/\.svg(\?|#|$)/i.test(i.src));
   add("resolution", lowRes.length ? "ADVICE" : "PASS", lowRes.length ? `under 150 ppi at print size: ${lowRes.map((i) => `${i.src} ${i.ppi} ppi`).join(", ")}` : "every figure has 150 ppi or more at print size");
   add("main-finding", !f.mainFinding.present || f.mainFinding.words > 35 ? "ADVICE" : "PASS", f.mainFinding.present ? `main finding: ${f.mainFinding.words} words (aim for 35 or fewer)` : "no main finding in the masthead (.lead)");
   const cLow = f.contrast.lowCount, cvd = f.contrast.cvdLowCount;
@@ -400,6 +403,7 @@ const report = {
   board: { name: boardName, mm: board.mm.map((v) => +v.toFixed(2)), bleedMm: bleedMm || 0, sheetIn: bleedMm ? sheetIn : null },
   round,
   reordered: reorder,
+  grid: gridBefore && gridAfter ? { before: gridBefore, after: gridAfter } : null,
   layout: layoutResult ? { mode: args.get("preset") ? `preset:${args.get("preset")}` : layoutMode, chosen: layoutResult.preset ?? null, tried: layoutResult.tried ?? undefined, fits: layoutResult.fits, scale: layoutResult.scale, rows: layoutResult.rows, cols: layoutResult.cols, wastePct: { before: layoutResult.before?.wastePct, after: layoutResult.after?.wastePct } } : { mode: layoutMode },
   wroteLayout: wrote,
   dryRun,
@@ -429,6 +433,7 @@ if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
   if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${facts?.wastePct ?? layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
+  if (gridBefore && gridAfter && gridBefore !== gridAfter) console.log(`note: the grid changed from ${gridBefore} to ${gridAfter} panels a band${reorder ? "" : "; the panels kept their order"}.`);
   if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or add --keep-order.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);

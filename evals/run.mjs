@@ -725,7 +725,7 @@ test("tables: a table comes out row by row, with a dash where a cell is empty", 
     await page.setContent(`<body style="font:10pt/1.4 serif;margin:1in"><p>${para}</p>
       <p>Table 1: Value F1 by input text on the locked test pages.</p>
       <table style="border-collapse:collapse;width:100%"><tr><td></td><td>Precision</td><td>Recall</td><td>F1</td></tr>
-      <tr><td>Library OCR</td><td>0.61</td><td>0.58</td><td>0.60</td></tr><tr><td>Modern OCR</td><td>0.96</td><td></td><td>0.95</td></tr></table>
+      <tr><td>Library OCR</td><td>0.61</td><td>0.58</td><td>0.60</td></tr><tr><td>Hand typed</td><td>8&nbsp;&nbsp;/&nbsp;&nbsp;4</td><td>0.90 ± 0.02</td><td>0.89</td></tr><tr><td>Modern OCR</td><td>0.96</td><td></td><td>0.95</td></tr></table>
       <p>${para}</p></body>`);
     await page.pdf({ path: join(d, "paper.pdf"), format: "A4" });
   } finally { await b.close(); }
@@ -733,8 +733,9 @@ test("tables: a table comes out row by row, with a dash where a cell is empty", 
   eq(r.code, 0, "exit code"); eq(r.json.tables.length, 1, "tables found"); if (verbose) console.log(JSON.stringify(r.json.tables[0].rows));
   const rows = r.json.tables[0].rows;
   eq(JSON.stringify(rows[1]), JSON.stringify(["Library OCR", "0.61", "0.58", "0.60"]), "a full row");
-  eq(JSON.stringify(rows[2]), JSON.stringify(["Modern OCR", "0.96", "–", "0.95"]), "a row with an empty cell");
-  eq(rows[0][0], "–", "the header's empty corner"); eq(rows.length, 3, "no running text taken as a row");
+  eq(JSON.stringify(rows[3]), JSON.stringify(["Modern OCR", "0.96", "–", "0.95"]), "a row with an empty cell");
+  eq(rows[0][0], "–", "the header's empty corner"); eq(rows.length, 4, "no running text taken as a row");
+  eq(JSON.stringify(rows[2]), JSON.stringify(["Hand typed", "8 / 4", "0.90 ± 0.02", "0.89"]), "values written in parts stay one cell");
   ok(readFileSync(join(d, "tables.txt"), "utf8").includes("Modern OCR | 0.96 | – | 0.95"), "the text file");
 }, ["browser", "poppler"]);
 test("tables: between two tables a caption keeps its own rows; a table beside running text is left out", async () => {

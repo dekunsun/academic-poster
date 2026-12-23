@@ -58,6 +58,11 @@ function cellsOf(row, x0, x1) {
     if (last && w.x0 - last.x1 <= Math.max(3.2, row.h * 0.5)) { last.text += " " + w.text; last.x1 = w.x1; }
     else cells.push({ text: w.text, x0: w.x0, x1: w.x1 });
   }
+  // "2 / 0", "81.5 ± 1.0", "0.91 (0.03)": one value written in parts with wide spaces is one cell.
+  for (let i = 1; i < cells.length; i++) {
+    const a = cells[i - 1], b = cells[i], near = b.x0 - a.x1 <= row.h * 1.4;
+    if (near && (/^[\/±]/.test(b.text) || /[\/±]$/.test(a.text) || (/^\(.*\)$/.test(b.text) && /\d$/.test(a.text)))) { a.text += " " + b.text; a.x1 = b.x1; cells.splice(i, 1); i--; }
+  }
   return cells;
 }
 const NUM = /(?<![\w.])[-−+]?\d[\d,]*(?:\.\d+)?%?(?![\w])/g;
