@@ -115,9 +115,31 @@ No additional API keys, accounts or developer-operated services.
 | `docs/` | How the plugin packages for [Claude Code and Codex](docs/platforms.md), the [submission sheet](docs/submission.md) and the [product requirements](docs/prd.md) |
 | `scripts/package-openai.py` | Builds and checks the ZIP for the OpenAI plugin directory |
 
-**Status:** version 1.2.1, the plugin of the Antigravity edition's 1.0.2 with the changes in [docs/platforms.md](docs/platforms.md), packaged for Claude Code and
-Codex. The test suite runs on Ubuntu with Node.js 22, Chromium and Poppler. End-to-end agent runs in Claude Code
-and Codex at this version, and macOS and Windows test results, are not yet documented.
+**Status:** version 1.3.0. It started from the Antigravity edition's 1.0.2 and differs from it as
+[docs/platforms.md](docs/platforms.md) lists. The test suite runs on Ubuntu with Node.js 22, Chromium and
+Poppler. Installs and agent runs in Claude Code and Codex at this version, and macOS and Windows test results,
+are not yet documented.
+
+## Known limits
+
+Found by running the skill on 30 conference papers and 6 code repositories at three board sizes. Every run
+ended with a usable poster; these needed a person's or the agent's hand.
+
+- **Figures from a PDF.** Automatic crops are right for most figures and wrong for some: a figure that text
+  wraps around can be missed, and a crop can keep the rule of a table above it. Open each crop before using it.
+- **Automatic layout.** Laying the same poster out twice can give different grids, and a wide figure can be
+  given a narrow column. When a figure comes out small, set the rows and columns and render with
+  `--layout keep`.
+- **Presets move panels.** `story`, `results-first`, `hero` and `side-by-side` change the panel order. The
+  render says so; check that the story still reads in order.
+- **Empty space.** The whitespace check counts empty panels and empty width, but can still pass a poster with a
+  blank band beside or under a table.
+- **Changing orientation.** Re-laying a portrait poster out on a landscape board, or the reverse, often leaves
+  more than 12% of the page empty; regrid by hand.
+- **Numbers.** Checks compare what is written. They do not catch a paper that disagrees with itself, a number
+  spelled as a word, or a value read from the wrong row when `pdftotext` has run table rows into the text.
+- **`PRINT_READY`** means the checks passed on the exported PDF. It is not a judgement that the poster reads
+  well: look at the preview.
 
 ## Security, privacy and terms
 

@@ -34,6 +34,6 @@ Instructions are in `skills/academic-poster/SKILL.md` and the scripts are in
 - **Privacy:** no developer-operated service and no telemetry. Rendering blocks web requests. Whatever you
   share in a session is still processed by your agent (Claude Code or Codex) and its model provider.
 
-Source, documentation and examples: https://github.com/dekunsun/academic-poster
+Source, documentation, examples and known limits: https://github.com/dekunsun/academic-poster
 
 An independent, open-source project by Dekun Sun. MIT licence.

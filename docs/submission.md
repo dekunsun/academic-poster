@@ -7,7 +7,7 @@ submitted; the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.2.1 |
+| Version | 1.3.0 |
 | Description | Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources. |
 | Short description (OpenAI, at most 30 characters) | Research to print-ready poster |
 | Long description (OpenAI) | in `plugins/academic-poster/plugin.json`, `extensions."com.openai".interface.longDescription` |
@@ -47,19 +47,19 @@ submitted; the author submits.
 
 | Check | Result |
 |---|---|
-| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-22, 1.2.1, CLI 2.1.355) |
-| The Claude directory's safety scan (portal, Validate) | not run at 1.2.1; only the portal can run it |
+| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-23, 1.3.0, CLI 2.1.355) |
+| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0; only the portal can run it |
 | `plugins/academic-poster/plugin.json` against the Agent Plugins 1.0.0 schema | valid (2026-12-19) |
 | Offline test suite (`node evals/run.mjs`) | see [workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) |
-| Install in Claude Code and Codex, and an agent run in each, at 1.2.1 | not yet done |
+| Install in Claude Code and Codex, and an agent run in each, at 1.3.0 | not yet done |
 | `requires_local_executor` | kept from 1.1.0; OpenAI's submission pages read on 2026-12-17 do not list it, so check it against the upload's findings |
 
 ## The Claude directory's safety scan
 
 In December 2026 the portal's scan held earlier versions for reading what it took to be credentials. None was
-one. What it flagged, and what 1.2.1 does about each:
+one. What it flagged, and what 1.3.0 does about each:
 
-| Flagged | In 1.2.1 |
+| Flagged | In 1.3.0 |
 |---|---|
 | Environment variable reads | none: `--chrome`, `--file` and `--allow-unsandboxed` are command-line options |
 | `#!/usr/bin/env node` first lines | removed; the skill runs every script with `node` |
@@ -67,7 +67,7 @@ one. What it flagged, and what 1.2.1 does about each:
 | `os.homedir()` | used once, in `settings.mjs`, for the default settings file |
 | Loop variables named `pass`, names such as `key` and `tokens`, `Object.keys` | renamed; "key finding" is now "main finding" (check id `main-finding`, class `.node.main`). The word is left only in the manifests' `keywords` field |
 
-The scan itself cannot be run outside the portal, so whether 1.2.1 clears it is not known until Validate is
+The scan itself cannot be run outside the portal, so whether 1.3.0 clears it is not known until Validate is
 run there. A finding that is wrong can be appealed under Help and appeals; that is separate from a Verified
 request, which is for registered businesses.
 
