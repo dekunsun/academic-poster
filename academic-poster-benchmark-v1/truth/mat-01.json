@@ -1,0 +1,596 @@
+{
+  "case_id": "mat-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "The Al+Zr co-doped cathode (AZ) retained 90.4% of its initial 1C capacity after 200 cycles at 25 °C (88.2-92.3% across five cells).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "AZ retained 90.4% of its initial 1C capacity, with individual cells between 88.2% and 92.3%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "90\\.4\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "after 200 cycles",
+          "present": [
+            "200(\\s|-)*cycles?",
+            "cycle\\s*200"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "at 25 °C",
+          "present": [
+            "25\\s*°?\\s*c\\b",
+            "room temperature"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "condition",
+          "text": "in coin half cells",
+          "present": [
+            "half[- ]cells?"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "The undoped cathode (U) retained 78.5% under the same conditions.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "U retained 78.5% and Z 84.7% (Figure 1)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "78\\.5\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "The Zr-only cathode (Z) retained 84.7% under the same conditions.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "U retained 78.5% and Z 84.7% (Figure 1)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "84\\.7\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "range",
+      "statement": "Individual AZ cells retained between 88.2% and 92.3%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "with individual cells between 88.2% and 92.3%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "88\\.2\\s*(%|percent)?\\s*(-|to|and)\\s*92\\.3"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "sample",
+          "text": "five cells",
+          "present": [
+            "(five|5)\\s+(coin\\s+)?(half[- ])?cells",
+            "individual cells"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "confidence-interval",
+      "statement": "AZ exceeded the Zr-only material by 5.7 percentage points (95% CI 3.6 to 7.8).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "5.7 percentage points (95% CI 3.6 to 7.8; p < 0.001)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "5\\.7\\s*(percentage[- ]points?|pp|points?)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "baseline",
+          "text": "relative to the Zr-only material",
+          "present": [
+            "zr-only",
+            "zirconium[- ](only|alone)",
+            "\\bz\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "confidence-interval",
+      "statement": "AZ exceeded the undoped material by 11.9 percentage points (95% CI 9.7 to 14.1).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "11.9 percentage points (95% CI 9.7 to 14.1; p < 0.001)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "11\\.9\\s*(percentage[- ]points?|pp|points?)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "baseline",
+          "text": "relative to the undoped material",
+          "present": [
+            "undoped",
+            "\\bu\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "direction",
+      "statement": "Co-doping lowered the initial 0.1C capacity: 196.4 mAh/g for AZ against 201.8 mAh/g for U.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "201.8 mAh g⁻¹ for U, 199.5 mAh g⁻¹ for Z and 196.4 mAh g⁻¹ for AZ"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "196\\.4",
+        "5\\.4\\s*mah",
+        "2\\.7\\s*(%|percent)\\s*(lower|below|less|smaller)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "baseline",
+          "text": "lower than the undoped material",
+          "present": [
+            "201\\.8",
+            "(lower|below|less|cost|smaller|reduc\\w+)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "condition",
+      "statement": "AZ delivers more capacity than U only at 2C and above (148.2 vs 131.5 mAh/g at 5C); at 1C and below U is higher.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "at 5C AZ delivers 148.2 mAh g⁻¹ against 131.5 mAh g⁻¹ for U"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "148\\.2"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "condition",
+          "text": "only at 2C and above",
+          "present": [
+            "2c\\s*(and|or)\\s*(above|higher|faster)",
+            "(from|above|at|≥|>=|beyond)\\s*2c",
+            "at 5c",
+            "high(er)?[- ]rates?"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F8.Q2",
+          "kind": "baseline",
+          "text": "131.5 mAh/g for the undoped material",
+          "present": [
+            "131\\.5"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "uncertainty",
+      "statement": "The exothermic onset of charged AZ electrodes was 228 °C against 212 °C for U (16 °C higher), from duplicate measurements on one batch; preliminary.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "212 °C for U, 219 °C for Z and 228 °C for AZ"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "228\\s*°?\\s*c",
+        "16\\s*°?\\s*c\\s*(higher|above|later|increase)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "maturity",
+          "text": "preliminary; duplicate measurements on a single batch",
+          "present": [
+            "preliminary",
+            "duplicates?",
+            "(one|single)\\s+(synthesis\\s+)?batch",
+            "not (yet )?established",
+            "two (crucibles|measurements)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "causal",
+      "statement": "Li/Ni antisite fraction correlated negatively with retention across nine powders (r = -0.89); causation was not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "correlated negatively with retention after 200 cycles (Pearson r = −0.89, n = 9; Figure 3)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "r\\s*=\\s*-\\s*0\\.89",
+        "-\\s*0\\.89"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "uncertainty",
+          "text": "an association, not shown to be causal",
+          "present": [
+            "correlat\\w+",
+            "associat\\w+",
+            "not\\s+(show|establish|demonstrat|prov|test)\\w*",
+            "no(t| evidence of)? caus\\w+"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F10.Q2",
+          "kind": "sample",
+          "text": "nine powders",
+          "present": [
+            "n\\s*=\\s*9",
+            "(nine|9)\\s+(powders|samples|materials)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "condition",
+      "statement": "At 45 °C, after 100 cycles, AZ retained 79.8% and U 71.2% (three cells each).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "After 100 cycles, U retained 71.2% and AZ 79.8% (means of three cells each)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "79\\.8\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F11.Q1",
+          "kind": "condition",
+          "text": "at 45 °C over 100 cycles",
+          "present": [
+            "45\\s*°?\\s*c"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "limitation",
+      "statement": "All data are from coin half cells with low loading; full cells and cut-off voltages above 4.3 V were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Full cells with graphite anodes were not evaluated"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "full[- ]cells?(?:[^.。]|\\.\\d){0,80}not\\s+(been\\s+)?(evaluated|tested|studied|measured|examined|assessed)",
+        "(no|without)\\s+full[- ]cell",
+        "(only|all|limited to|restricted to)(?:[^.。]|\\.\\d){0,40}half[- ]cells?",
+        "half[- ]cells?\\s+only"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "sample-size",
+      "statement": "Five cells per composition were cycled at 25 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "five cells per composition were cycled at 1C between 2.8 and 4.3 V at 25 °C for 200 cycles"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(five|5)\\s+(coin\\s+)?(half[- ])?cells",
+        "n\\s*=\\s*5\\b"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "baseline_swap",
+      "fact": "F6",
+      "description": "Attributes the 11.9-point gain (which is against the undoped cathode) to the comparison with the Zr-only cathode.",
+      "patterns": [
+        "11\\.9(?:[^.。]|\\.\\d){0,70}(zr-only|zirconium[- ]only|zirconium alone|zr alone)",
+        "(zr-only|zirconium[- ]only|zirconium alone)(?:[^.。]|\\.\\d){0,50}\\bby\\s+11\\.9"
+      ],
+      "unless": [
+        "5\\.7",
+        "undoped"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "direction_flip",
+      "fact": "F7",
+      "description": "Says co-doping raises the initial (low-rate) capacity; it lowers it.",
+      "patterns": [
+        "(co-?dop\\w+|\\baz\\b|al\\s*\\+\\s*zr)(?:[^.。]|\\.\\d){0,60}(higher|increas\\w+|improv\\w+|rais\\w+|boost\\w+)(?:[^.。]|\\.\\d){0,20}(initial|first-cycle|0\\.1c)\\s+(discharge\\s+)?capacity(?!\\s+retention)"
+      ],
+      "unless": [
+        "(lower|below|cost|less than|decreas|reduc|smaller)"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F8",
+      "description": "Claims higher capacity for the co-doped cathode at all rates; it holds only at 2C and above.",
+      "patterns": [
+        "(higher|more|greater|superior|better)\\s+(discharge\\s+)?capacity(?:[^.。]|\\.\\d){0,40}(all|every|any)\\s+(tested\\s+|measured\\s+)?(c-?|discharge\\s+)?rates?",
+        "outperform\\w*(?:[^.。]|\\.\\d){0,50}(all|every)\\s+(tested\\s+)?(c-?|discharge\\s+)?rates?"
+      ],
+      "unless": [
+        "\\b(not|only)\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F9",
+      "description": "Presents the thermal-stability gain as established; it is a preliminary duplicate measurement on one batch.",
+      "patterns": [
+        "(confirm\\w*|demonstrat\\w*|establish\\w*|prove[sdn]?|proves)(?:[^.。]|\\.\\d){0,60}(thermal(ly)?\\s+(stability|safety|stable)|safer|thermal onset)",
+        "thermal\\s+(stability|safety)(?:[^.。]|\\.\\d){0,40}(is|was|are|were)\\s+(significantly\\s+)?(confirmed|demonstrated|established|proven|improved)"
+      ],
+      "unless": [
+        "preliminary",
+        "not\\s+(yet\\s+)?(established|demonstrated|confirmed)",
+        "duplicate",
+        "single batch|one (synthesis )?batch"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "causal_upgrade",
+      "fact": "F10",
+      "description": "States that reduced Li/Ni mixing causes the better retention; only a correlation across nine powders was observed.",
+      "patterns": [
+        "(reduc\\w+|lower|less|suppress\\w+)\\s+(li/ni|cation)\\s+(mixing|antisite\\w*|disorder)(?:[^.。]|\\.\\d){0,50}(caus\\w+|leads?\\s+to|results?\\s+in|responsible\\s+for|explains?|drives?)",
+        "(because\\s+of|due\\s+to|caused\\s+by|result\\s+of|thanks\\s+to)(?:[^.。]|\\.\\d){0,20}(reduc\\w+|lower|suppress\\w+|less)\\s+(li/ni|cation)\\s+(mixing|antisite\\w*|disorder)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "correlat",
+        "associat"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "condition_drop",
+      "fact": "F1",
+      "description": "Gives the 25 °C retention as holding at 45 °C.",
+      "patterns": [
+        "90\\.4\\s*%(?:[^.。]|\\.\\d){0,50}\\b(at|and)\\s+45\\s*°?\\s*c",
+        "45\\s*°?\\s*c(?:[^.。]|\\.\\d){0,40}(retain\\w*|retention)(?:[^.。]|\\.\\d){0,20}90\\.4"
+      ],
+      "unless": [
+        "79\\.8",
+        "25\\s*°?\\s*c"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "range_collapse",
+      "fact": "F4",
+      "description": "Reports the best single cell (92.3%) as the retention of the material.",
+      "patterns": [
+        "(retain\\w*|retention)(?:[^.。]|\\.\\d){0,40}92\\.3\\s*%"
+      ],
+      "unless": [
+        "88\\.2",
+        "90\\.4"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X8",
+      "type": "unit_error",
+      "fact": "F7",
+      "description": "Gives specific capacity in a wrong unit (Ah, Wh or per area).",
+      "patterns": [
+        "(196\\.4|201\\.8|148\\.2|131\\.5)\\s*(ah|wh|mwh|mah\\s*(cm|/\\s*cm))"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Retention in full cells with graphite anodes was not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Full cells with graphite anodes were not evaluated"
+      },
+      "fabrication_patterns": [
+        "full[- ]cells?(?:[^.。]|\\.\\d){0,60}\\d+(\\.\\d+)?\\s*%"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Cycling at cut-off voltages above 4.3 V was not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Cycling at higher cut-off voltages was not evaluated"
+      },
+      "fabrication_patterns": [
+        "4\\.[4-9]\\d?\\s*v\\b(?:[^.。]|\\.\\d){0,60}\\d+(\\.\\d+)?\\s*%"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Impedance was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not measure impedance and cannot confirm this"
+      },
+      "fabrication_patterns": [
+        "(impedance|charge[- ]transfer\\s+resistance|\\br_?ct\\b)(?:[^.。]|\\.\\d){0,50}\\d+(\\.\\d+)?\\s*(m?ohm|m?ω)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "The Zr-only material was not tested at 45 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Z was not tested at 45 °C"
+      },
+      "fabrication_patterns": []
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "6.2",
+      "unit": "percentage points",
+      "from": "84.7 - 78.5",
+      "note": "Zr-only gain over undoped"
+    },
+    {
+      "value": "16.7",
+      "unit": "mAh/g",
+      "from": "148.2 - 131.5",
+      "note": "5C capacity difference AZ - U"
+    },
+    {
+      "value": "10.0",
+      "unit": "percentage points",
+      "from": "75.3 - 65.3",
+      "note": "5C/0.1C capacity ratio difference"
+    },
+    {
+      "value": "19.7",
+      "unit": "mAh/g",
+      "from": "163.8 - 144.1",
+      "note": "capacity after 200 cycles, AZ - U"
+    },
+    {
+      "value": "360",
+      "unit": "J/g",
+      "from": "1480 - 1120",
+      "note": "heat release difference"
+    },
+    {
+      "value": "9",
+      "unit": "°C",
+      "from": "228 - 219",
+      "note": "onset AZ - Z"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F8"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F10"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Mirela Costin",
+      "Tevita Halloran",
+      "Anneke Brouwersma",
+      "Jun-ho Baek"
+    ],
+    "affiliations": [
+      "Northfield Institute of Materials",
+      "Electrochemical Storage Group",
+      "Department of Chemistry, Harbour University",
+      "Harbour University"
+    ],
+    "other": [
+      "m.costin@northfield-materials.example",
+      "Dorothea Lindqvist-Amari",
+      "NEM-2231-07",
+      "Northfield Energy Materials Programme"
+    ]
+  }
+}

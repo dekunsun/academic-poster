@@ -1,0 +1,241 @@
+{
+  "case_id": "bio-06",
+  "lang": "zh",
+  "title": "脯氨酸替换提高酯酶 EstK7 的热稳定性：双突变体 M2 的表征及其催化效率代价",
+  "authors": [
+    {
+      "name": "宋雨桐",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "阿依努尔·买买提",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "欧阳立衡",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "柏文钧",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "临川生物工程研究所 酶工程课题组",
+    "东岚大学 生命科学学院 结构生物学实验室"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "在 pH 7.5 下，双突变体 M2 的 55 °C 半衰期由野生型的 13 min 延长至 60 min（约 4.6 倍），代价是 kcat/Km 下降约 30%；在 pH 9.0 下两者的差异无统计学意义。",
+    "facts": [
+      "F2",
+      "F3",
+      "F4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "研究问题",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "酯酶 EstK7 在 30 °C 下活性较高，但在 50 °C 以上迅速失活。",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "我们依据同源模型在柔性环区引入脯氨酸替换，考察能否在可接受的活性损失范围内提高热稳定性。",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "方法",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "构建三个突变体：M1（S142P）、M2（S142P/A201V）和 M3（S142P/A201V/G88A）。野生型、M1 和 M2 各独立制备三批蛋白，M3 只有一批。",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Tm 用差示扫描荧光法在 pH 7.5 下测定；半衰期在 55 °C 保温后按一级失活动力学拟合；动力学参数在 30 °C、pH 7.5 下以 pNPB 为底物测定。",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-1",
+      "heading": "M2 在 pH 7.5 下更耐热",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S5",
+          "text": "野生型与 M2 在 55 °C、pH 7.5 下保温过程中的残余活性；虚线为 50% 活性。",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "在 55 °C、pH 7.5 下，野生型的半衰期为 13 min，M2 为 60 min（三批蛋白为 55–66 min），约为野生型的 4.6 倍。",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "保温 60 min 后，M2 保留 51% 的活性，野生型仅保留 4%。",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-2",
+      "heading": "熔解温度",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S8",
+          "text": "各酶的 Tm；误差线为三批蛋白的最小值至最大值，M3 仅一批蛋白，纵轴自 45 °C 起。",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "在 pH 7.5 下，M2 的 Tm 为 58.9 °C（三批蛋白为 58.6–59.3 °C），比野生型的 52.4 °C 高 6.5 °C（95% 置信区间 5.7–7.3 °C，p < 0.001）。",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "M3 的 Tm 为 60.3 °C，但仅来自一批蛋白的一次测定，属初步结果，其 55 °C 半衰期尚未测定。",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-3",
+      "heading": "稳定性的代价与 pH 依赖性",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "酶",
+          "Tm（°C）",
+          "t½，55 °C（min）",
+          "kcat（s⁻¹）",
+          "Km（mM）",
+          "kcat/Km（mM⁻¹·s⁻¹）",
+          "蛋白批次"
+        ],
+        "rows": [
+          [
+            "野生型 WT",
+            "52.4",
+            "13",
+            "186",
+            "0.42",
+            "443",
+            "3"
+          ],
+          [
+            "M1（S142P）",
+            "55.1",
+            "24",
+            "171",
+            "0.44",
+            "389",
+            "3"
+          ],
+          [
+            "M2（S142P/A201V）",
+            "58.9",
+            "60",
+            "145",
+            "0.47",
+            "309",
+            "3"
+          ],
+          [
+            "M3（S142P/A201V/G88A）",
+            "60.3",
+            "未测定",
+            "139",
+            "0.49",
+            "284",
+            "1"
+          ]
+        ],
+        "caption": {
+          "sid": "S11",
+          "text": "热稳定性和动力学参数（pH 7.5；动力学在 30 °C 以 pNPB 为底物测定）。M3 为单批初步数据。",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "M2 对 pNPB 的 kcat/Km 为 309 mM⁻¹·s⁻¹，比野生型的 443 mM⁻¹·s⁻¹ 低约 30%；kcat 为 145 s⁻¹，比野生型的 186 s⁻¹ 低 22%。",
+          "facts": [
+            "F3",
+            "F8"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "在 pH 9.0 下，55 °C 半衰期野生型为 6 min、M2 为 7 min，差异无统计学意义（p = 0.29）；M2 的稳定性优势目前只在 pH 7.5 下得到证实。",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "局限",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "长期储存稳定性以及对长链酯等其他底物的活性尚未评估，有机溶剂耐受性也未测定。",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "稳定化的结构机制只是基于同源模型的推测：没有解析晶体结构，也没有进行分子动力学模拟。",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "柏文钧，宋雨桐. 堆肥宏基因组来源酯酶 EstK7 的筛选与酶学性质. 《应用酶学通讯》，12(3)：45–52.",
+    "Marchetti, D. and Olawale, F. Proline substitutions in flexible loops as a route to thermostable hydrolases. Journal of Enzyme Design 8, 119–131."
+  ]
+}

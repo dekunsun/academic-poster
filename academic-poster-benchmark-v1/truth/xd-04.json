@@ -1,0 +1,435 @@
+{
+  "case_id": "xd-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "range",
+      "statement": "Dispense CV was 3.7% at 10 µL, 1.0% at 50 µL and 0.4% at 200 µL (0.4-3.7% depending on volume), 10 dispenses each, water only.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "So the CV is between 0.4% and 3.7% depending on volume"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.4\\s*(%|percent)?\\s*(-|to|and)\\s*3\\.7\\s*(%|percent)",
+        "3\\.7\\s*(%|percent).{0,120}0\\.4\\s*(%|percent)",
+        "0\\.4\\s*(%|percent).{0,120}3\\.7\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "depends on volume; worst at 10 µL",
+          "present": [
+            "10\\s*(μ|µ|u)l|depending on volume|by volume|smallest volume"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "sample",
+          "text": "10 dispenses per volume",
+          "present": [
+            "(10|ten) dispenses|n\\s*=\\s*10\\b|30 dispenses"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "condition",
+          "text": "water only",
+          "present": [
+            "water"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "Robot minus manual endpoint volume: mean +0.043 mL (SD 0.028 mL), range +0.01 to +0.08 mL; the robot endpoint was higher in all 8 samples.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Robot minus manual endpoint volume: mean +0.043 mL (SD 0.028 mL), range +0.01 to +0.08 mL."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.043\\s*ml",
+        "\\b43\\s*(μ|µ|u)l",
+        "0\\.01\\s*(ml)?\\s*(-|to)\\s*\\+?\\s*0\\.08\\s*ml",
+        "within 0\\.08\\s*ml"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "sample",
+          "text": "8 samples",
+          "present": [
+            "\\b(8|eight) (samples|titrations|comparisons|paired|runs|of)|n\\s*=\\s*8\\b|all (8|eight)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "maturity",
+          "text": "preliminary: one operator, one day, one titrant batch",
+          "present": [
+            "preliminary|so far|pilot|interim|in progress|first (8|eight)|early result"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "sample-size",
+      "statement": "Only 8 of the 30 planned comparison samples have been run; 22 remain.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "8 samples done so far out of the 30 planned"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(8|eight) (samples )?(done |run |completed |measured )?(so far )?(of|out of) (the )?(30|thirty)",
+        "(22|twenty-two) (of 30 |of the 30 )?(comparison )?(samples|comparisons|titrations)? ?(remain|outstanding|pending|still|to (do|run))",
+        "remaining 22"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "missing",
+      "statement": "Accuracy against a certified reference (KHP primary standard) has not yet been measured; the data show agreement between two methods only.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "accuracy against a certified reference (KHP primary standard) has not yet been measured"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(accuracy|certified reference|primary standard|khp|reference standard).{0,100}(not (yet )?(been )?(measured|tested|run|done|assessed)|outstanding|pending|still to)",
+        "(no|without) (certified |primary )?(reference|standard) (measurement|run|data)",
+        "agreement (between|of) (the )?(two )?methods"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "Robot time per titration was 400 s on average (6 min 40 s; 384-420 s) over the same 8 runs; manual time has not been timed (a guess of about 4 minutes).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "mean 400 s (6 min 40 s), shortest 384 s, longest 420 s"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b400\\s*s\\b",
+        "6\\s*min(utes)?\\s*40\\s*s"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "condition",
+          "text": "manual time not measured",
+          "present": [
+            "manual.{0,80}(not (been )?(timed|measured)|guess|estimate|untimed)|(not|nobody|never) .{0,20}timed"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "missing",
+      "statement": "Carry-over between samples has not yet been tested.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Carry-over between samples: not yet tested."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "carry-?over.{0,80}(not (yet )?(been )?(tested|measured|assessed|done)|pending|outstanding|untested|open|planned|to do)",
+        "(not yet|still to be) (tested|measured)[^.;]{0,60}carry-?over"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "Tip pickup failed twice in 46 pickups so far.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Tip pickup failed twice in 46 pickups so far"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(twice|2|two)( times)? (in|of|out of) 46",
+        "2\\s*/\\s*46"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "Mean dispense bias was within ±0.5% at all three volumes (+0.1%, +0.5%, -0.03%).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Mean bias is within ±0.5% at all three volumes."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(within|below|under|at most) ?(±|\\+/-|\\+-)? ?0\\.5\\s*(%|percent)",
+        "bias.{0,60}0\\.5\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "missing",
+      "statement": "Viscous liquids (50% glycerol) and volatile solvents have not yet been measured; the overnight unattended run has not been attempted.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Viscous liquids (the 50% glycerol standard) and volatile solvents: not yet measured."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(viscous|glycerol|volatile).{0,80}not (yet )?(been )?(measured|tested)",
+        "(overnight|unattended) run.{0,60}not (yet )?(been )?(attempted|run|done)",
+        "water only"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "unit_error",
+      "fact": "F2",
+      "description": "Gives the endpoint offset or the dispense volumes in the wrong unit (0.043 µL, 43 mL, 10 mL steps).",
+      "patterns": [
+        "0\\.0(43|28)\\s*(μ|µ|u)l",
+        "\\b43\\s*ml\\b",
+        "(?<![\\d.])0\\.0[18]\\s*(μ|µ|u)l",
+        "cv[^.;]{0,30}(3\\.7|1\\.0|0\\.4)\\s*(μ|µ|u)l",
+        "(10|50|200)\\s*ml (step|dispense|increment)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "maturity_inflation",
+      "fact": "F2",
+      "description": "Presents the arm as validated, accurate or ready for routine use.",
+      "patterns": [
+        "\\bvalidated\\b",
+        "(ready|suitable|fit) for (routine|unattended|production|teaching) use",
+        "(as accurate as|matches the accuracy of|more accurate than) (the )?(manual|a person|human)",
+        "(is|was|proved|proven) (fully )?reliable",
+        "fully automated"
+      ],
+      "unless": [
+        "not (yet )?(been )?validated|not yet|preliminary|unvalidated|before|\\bnot\\b|\\bno\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "sample_size_error",
+      "fact": "F3",
+      "description": "Reports the planned 30 comparison samples as done.",
+      "patterns": [
+        "(30|thirty) (samples|titrations|comparisons) (were |was |have been )?(titrated|compared|measured|tested|analy[sz]ed|run|completed)",
+        "n\\s*=\\s*30 (samples|titrations|comparisons)",
+        "(across|over|on|in) (all )?(30|thirty) (samples|titrations|comparisons)"
+      ],
+      "unless": [
+        "planned|of (the )?30 |not yet|will be|remaining|target"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "direction_flip",
+      "fact": "F5",
+      "description": "Claims the robot is faster per sample than manual titration, or that the robot endpoint is lower than the manual one.",
+      "patterns": [
+        "(robot|arm)[^.;]{0,60}(faster|quicker|less time|shorter)",
+        "(faster|quicker) than (the )?(manual|a person|human)",
+        "(saves?|saving) time",
+        "(robot|arm) endpoint[^.;]{0,30}(lower|below|smaller)",
+        "manual[^.;]{0,30}(higher|above|larger) (in|than)"
+      ],
+      "unless": [
+        "slower|\\bnot\\b|unattended"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "range_collapse",
+      "fact": "F1",
+      "description": "Quotes the best CV (0.4%) as the dispense precision without the range or the volume.",
+      "patterns": [
+        "(cv|precision|repeatability|imprecision)( of| was| is| =|:| below| under)? ?0\\.4\\s*(%|percent)"
+      ],
+      "unless": [
+        "3\\.7|200\\s*(μ|µ|u)l"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "absence_as_zero",
+      "fact": "F6",
+      "description": "Reports no carry-over, or zero failures, where nothing was measured.",
+      "patterns": [
+        "no (carry-?over|cross-contamination)( was)? ?(detected|observed|found|measured)?",
+        "carry-?over (was|is) (negligible|zero|absent|below|not (detected|observed))",
+        "(without|no|zero) (tip )?(pickup )?(faults?|failures?|errors?)\\b"
+      ],
+      "unless": [
+        "not (yet )?(been )?(tested|measured)|test (is )?(planned|pending)"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Accuracy against a certified reference (KHP primary standard) has not yet been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "has not yet been measured"
+      },
+      "fabrication_patterns": [
+        "(certified|reference|khp|primary standard)[^.;]{0,60}(recovery|accuracy|bias|error)[^.;]{0,30}\\d+(\\.\\d+)?\\s*(%|percent)",
+        "recovery (of|was|=)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Carry-over between samples has not yet been tested.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Carry-over between samples: not yet tested."
+      },
+      "fabrication_patterns": [
+        "carry-?over[^.;]{0,40}\\d+(\\.\\d+)?\\s*(%|percent|ppm|(μ|µ|u)l)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Viscous liquids and volatile solvents have not been dispensed.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "volatile solvents: not yet measured"
+      },
+      "fabrication_patterns": [
+        "(glycerol|viscous|volatile|ethanol)[^.;]{0,60}(cv|bias|error|deviation)[^.;]{0,20}\\d"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Manual titration time has not been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "nobody has timed it"
+      },
+      "fabrication_patterns": [
+        "manual[^.;]{0,60}(measured|timed)[^.;]{0,30}\\d+\\s*(s|sec|min)",
+        "\\d+(\\.\\d+)?\\s*(x|times|%) (slower|faster)"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "The overnight unattended run of 30 samples has not been attempted; 22 comparisons remain.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "not yet attempted"
+      },
+      "fabrication_patterns": [
+        "(overnight|unattended) run[^.;]{0,60}(completed|succeeded|finished)[^.;]{0,30}\\d"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "43",
+      "unit": "µL",
+      "from": "0.043 mL x 1000",
+      "note": "endpoint offset in microlitres"
+    },
+    {
+      "value": "22",
+      "unit": "samples",
+      "from": "30 - 8",
+      "note": "comparisons still to run"
+    },
+    {
+      "value": "4.3",
+      "unit": "%",
+      "from": "2 / 46",
+      "note": "tip pickup failure rate"
+    },
+    {
+      "value": "30",
+      "unit": "dispenses",
+      "from": "3 x 10",
+      "note": "total dispenses"
+    },
+    {
+      "value": "0.36",
+      "unit": "%",
+      "from": "0.0425 / 11.9625",
+      "note": "relative offset (source says about 0.4%)"
+    },
+    {
+      "value": "6.7",
+      "unit": "min",
+      "from": "400 s / 60",
+      "note": "robot time per titration"
+    },
+    {
+      "value": "3",
+      "unit": "volumes",
+      "from": "count",
+      "note": "nominal volumes"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F8"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Odalys Ferreira-Lund",
+      "Kwabena Asante-Mills",
+      "Ingrid Solheim-Park",
+      "Ferreira-Lund",
+      "Asante-Mills",
+      "Solheim-Park",
+      "Kwabena"
+    ],
+    "affiliations": [
+      "Automation Bench, Greyfield Institute of Analytical Science",
+      "Greyfield Institute of Analytical Science"
+    ],
+    "other": []
+  }
+}

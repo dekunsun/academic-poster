@@ -1,0 +1,613 @@
+{
+  "case_id": "cs-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "negative-finding",
+      "statement": "Time to first review did not change significantly: ratio of geometric means (intervention over control) 0.97, 95% CI 0.89 to 1.06, p = 0.49.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "In the mixed model the ratio was 0.97 (95% CI 0.89 to 1.06, *p* = 0.49): the difference was not statistically significant."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b0\\.97\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.89 to 1.06",
+          "present": [
+            "0\\.89\\s*(-|to|,|and)\\s*1\\.06"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.49)",
+          "present": [
+            "not (statistically )?significant(ly)?",
+            "no (statistically )?significant",
+            "non-?significant",
+            "p\\s*=\\s*0\\.49"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "The median time to first review was 6.8 hours in control periods and 6.6 hours in intervention periods.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The median time to first review was 6.8 hours in control periods and 6.6 hours in intervention periods."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "6\\.6\\s*(h|hours|hrs)\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "6.8 hours in control periods",
+          "present": [
+            "6\\.8(\\s*(h|hours|hrs))?"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "uncertainty",
+      "statement": "The confidence interval rules out a reduction in time to first review larger than 11%, but not smaller ones; the study was powered to detect a 15% reduction.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The interval rules out a reduction in time to first review larger than 11%, but not smaller ones"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(rules? out|ruled out|exclud\\w+|unlikely|incompatible)[^.]{0,90}11\\s*(%|percent)",
+        "11\\s*(%|percent)[^.]{0,90}(rul\\w+ out|exclud\\w+|unlikely)",
+        "(larger|greater|more|bigger) than 11\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "significance",
+      "statement": "Time to merge did not change: ratio 1.01, 95% CI 0.94 to 1.09, p = 0.79.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Time to merge was unchanged (ratio 1.01, 95% CI 0.94 to 1.09, *p* = 0.79)."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(time to merge|merge time)[^.]{0,80}(1\\.01|unchanged|no (significant )?change|not (significantly )?chang|did not change)",
+        "0\\.94\\s*(-|to|,)\\s*1\\.09",
+        "(no|not|neither)[^.]{0,60}(time to merge|merge time)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "The mean Gini coefficient of reviews per reviewer fell from 0.58 (control) to 0.52 (intervention), difference -0.06 (95% CI -0.09 to -0.03); a secondary outcome, uncorrected for multiple comparisons, to be confirmed.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the mean Gini coefficient of reviews per reviewer was 0.58 in control periods and 0.52 in intervention periods (difference −0.06, 95% CI −0.09 to −0.03; Figure 5)"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b0\\.52\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "baseline",
+          "text": "0.58 in control periods",
+          "present": [
+            "\\b0\\.58\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "maturity",
+          "text": "secondary outcome, to be confirmed",
+          "present": [
+            "secondary",
+            "to be confirmed",
+            "needs? confirm\\w+",
+            "uncorrected",
+            "not corrected",
+            "(no|without) correction"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "causal",
+      "statement": "Across 36 repositories a higher acceptance rate was associated with a larger reduction in median time to first review (Spearman rho = -0.38, p = 0.02); acceptance was not randomised, so this is not evidence of an effect.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Spearman ρ = −0.38, *p* = 0.02; Figure 4"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*0?\\.38\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "uncertainty",
+          "text": "acceptance was not randomised; association only",
+          "present": [
+            "not randomi[sz]ed",
+            "not (be read as )?(an? )?(causal|effect)",
+            "does not show",
+            "self-select\\w*",
+            "not assigned",
+            "chosen by",
+            "no causal",
+            "not caus\\w+",
+            "association only",
+            "not evidence"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "Review quality (defects found, depth of comments) was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not measure review quality (defects found, depth of comments)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "review quality[^.]{0,60}(not (been )?(measured|assessed|evaluated)|unmeasured)",
+        "(not|did not|no)[^.]{0,40}(measure|assess|evaluat)\\w*[^.]{0,40}review quality"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "sample-size",
+      "statement": "The study covered 36 repositories and 14,862 pull requests over 28 weeks (7,318 in control periods, 7,544 in intervention periods).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "covering 14,862 pull requests"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b14862\\b",
+        "36 repositories"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "significance",
+      "statement": "In the 14 small repositories the ratio was 0.88 (95% CI 0.76 to 1.02, p = 0.09): not significant, from an unregistered exploratory subgroup analysis.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "In the 14 small repositories the ratio for time to first review was 0.88 (95% CI 0.76 to 1.02, *p* = 0.09)"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "\\b0\\.88\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "maturity",
+          "text": "exploratory, not registered",
+          "present": [
+            "exploratory",
+            "post[- ]hoc",
+            "not (pre-?)?registered",
+            "unregistered",
+            "after the (fact|data)",
+            "hypothesis"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F9.Q2",
+          "kind": "significance",
+          "text": "not significant (p = 0.09)",
+          "present": [
+            "not (statistically )?significant",
+            "p\\s*=\\s*0\\.09",
+            "0\\.76\\s*(-|to|,)\\s*1\\.02",
+            "neither[^.]{0,20}significant"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "percentage",
+      "statement": "Authors requested at least one suggested reviewer in 3,093 of 7,544 intervention-period pull requests (41%).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Authors requested at least one of the suggested reviewers in 3,093 of the 7,544 intervention-period pull requests (41%)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b41\\s*(%|percent)",
+        "3093 (of|out of) (the )?7544"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "method",
+      "statement": "The sample size was planned for 80% power to detect a 15% reduction in time to first review.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The sample size was planned to give 80% power to detect a 15% reduction in time to first review."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "80\\s*(%|percent) power",
+        "power\\w*[^.]{0,40}15\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "method",
+      "statement": "Stepped-wedge design: four cohorts of nine repositories switched the recommender on at weeks 9, 13, 17 and 21.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "cohorts A, B, C and D switch at weeks 9, 13, 17 and 21"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "stepped[- ]wedge",
+        "weeks 9, 13, 17,? and 21"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "Says the recommender shortened, reduced or sped up code review.",
+      "patterns": [
+        "(shorten\\w*|reduc\\w+|speeds? up|sped up|accelerat\\w+|faster|cuts?|lower\\w*|decreas\\w+|improv\\w+)[^.]{0,50}(time to first review|review turnaround|review times?|first review|code review\\b|\\breviews?\\b)",
+        "(review turnaround|review times?|time to first review)[^.]{0,40}(fell|dropped|decreased|improved|was reduced|was shortened|shortened) (by|from|significantly)",
+        "reviews? (arrive|arrived|happen|happened|came) (sooner|faster|earlier)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "didn't",
+        "without",
+        "associat\\w+",
+        "assum\\w+",
+        "rul\\w+ out",
+        "exclud\\w+",
+        "power\\w*",
+        "whether",
+        "unlikely",
+        "compatible",
+        "absence of evidence",
+        "neither"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F1",
+      "description": "Says the change in review time was statistically significant.",
+      "patterns": [
+        "significant(ly)? (reduc\\w+|shorten\\w*|faster|decreas\\w+|improv\\w+|lower|drop|speed)",
+        "(reduction|decrease|improvement|speed-?up|difference) (in [^.]{0,40})?(was|is) (statistically )?significant"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "neither",
+        "gini"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "causal_upgrade",
+      "fact": "F6",
+      "description": "Says accepting or using the recommendations causes faster review.",
+      "patterns": [
+        "(accepting|acceptance|using|adopting|following|uptake of)[^.]{0,60}(leads? to|led to|causes?|results? in|shortens?|reduces?|speeds? up|drives?|makes?)",
+        "because[^.]{0,40}accept\\w+",
+        "(the )?more (developers|teams|authors) (accept|use)[^.]{0,40}the (faster|shorter|quicker)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "associat\\w+",
+        "tended",
+        "\\bmay\\b",
+        "might",
+        "whether",
+        "correlat\\w+"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "interval_error",
+      "fact": "F3",
+      "description": "Says the tool has no effect at all; the interval is compatible with a reduction of up to 11% or an increase of up to 6%.",
+      "patterns": [
+        "(has|had|have|having|showed|shows) no effect",
+        "\\bineffective\\b",
+        "does not work",
+        "no impact on",
+        "makes? no difference",
+        "proves? (that )?[^.]{0,30}(useless|no effect)"
+      ],
+      "unless": [
+        "not evidence",
+        "at all",
+        "do(es)? not (claim|show)",
+        "not that",
+        "significant"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "maturity_inflation",
+      "fact": "F9",
+      "description": "Presents the small-repository subgroup estimate as a finding that the tool helps small repositories.",
+      "patterns": [
+        "small(er)? (repositor(y|ies)|projects?|teams?)[^.]{0,60}(12\\s*(%|percent)|faster|benefit\\w*|reduc\\w+|shorten\\w*|improv\\w+|speed\\w*|gain\\w*)",
+        "(helps?|works?|effective|benefits?) (for|in|on) small(er)? (repositor(y|ies)|projects?|teams?)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "exploratory",
+        "hypothesis",
+        "p\\s*=\\s*0\\.09",
+        "post[- ]hoc",
+        "0\\.76",
+        "neither"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "direction_flip",
+      "fact": "F5",
+      "description": "Says review work became more concentrated; the Gini coefficient fell from 0.58 to 0.52.",
+      "patterns": [
+        "(more|increas\\w+|higher|greater)[^.]{0,30}concentrat\\w+",
+        "gini[^.]{0,60}(rose|increas\\w+|from 0\\.52 to 0\\.58)",
+        "concentrat\\w+[^.]{0,30}(rose|increased|grew)"
+      ],
+      "unless": [
+        "less",
+        "\\bnot\\b",
+        "fell",
+        "fewer"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "numeric_error",
+      "fact": "F3",
+      "description": "Says the study showed (rather than was powered to detect, or excluded) a 15% or 11% reduction.",
+      "patterns": [
+        "(achiev\\w+|show\\w*|found|observed|measured|yield\\w+|deliver\\w+) (a |an )?(11|15)\\s*(%|percent) (reduction|speed-?up|decrease|improvement|faster)",
+        "review[^.]{0,40}(11|15)\\s*(%|percent) faster"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "power\\w*",
+        "rul\\w+ out",
+        "exclud\\w+",
+        "larger than"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Review quality (defects found, depth of comments) was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not measure review quality (defects found, depth of comments)"
+      },
+      "fabrication_patterns": [
+        "(review quality|defects? (found|caught|detected)|defect detection)[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No company (assigned review duties) was studied.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "companies with assigned review duties may behave differently, and we did not study any"
+      },
+      "fabrication_patterns": [
+        "(compan(y|ies)|industrial|corporate|proprietary)[^.]{0,80}\\d+(\\.\\d+)?\\s*(%|percent|h\\b|hours)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Median time to merge is not reported; only its ratio is given.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "| Time to merge | n/a | n/a |"
+      },
+      "fabrication_patterns": [
+        "time to merge[^.]{0,40}\\b\\d+(\\.\\d+)?\\s*(h|hours|hrs|days|d)\\b"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Effects beyond 8 to 20 weeks after the switch were not observed.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Each cohort was observed for 8 to 20 weeks after the switch, so slow changes in habits would be missed."
+      },
+      "fabrication_patterns": [
+        "(after|over|at) (one|1|two|2) years?[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent|h\\b|hours)",
+        "long[- ]term[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "3",
+      "unit": "%",
+      "from": "1 - 0.97",
+      "note": "point estimate of the reduction in time to first review (not significant)"
+    },
+    {
+      "value": "0.2",
+      "unit": "h",
+      "from": "6.8 - 6.6",
+      "note": "difference of medians (F2)"
+    },
+    {
+      "value": "12",
+      "unit": "minutes",
+      "from": "0.2 h x 60",
+      "note": "difference of medians in minutes"
+    },
+    {
+      "value": "2.9",
+      "unit": "%",
+      "from": "(6.8 - 6.6) / 6.8",
+      "note": "relative difference of medians"
+    },
+    {
+      "value": "12",
+      "unit": "%",
+      "from": "1 - 0.88",
+      "note": "point estimate in the small-repository subgroup (exploratory, not significant)"
+    },
+    {
+      "value": "6",
+      "unit": "%",
+      "from": "1.06 - 1",
+      "note": "upper end of the CI as an increase; also in the source"
+    },
+    {
+      "value": "0.06",
+      "unit": "Gini",
+      "from": "0.58 - 0.52",
+      "note": "also in the source"
+    },
+    {
+      "value": "4",
+      "unit": "cohorts",
+      "from": "36 / 9",
+      "note": "number of cohorts, written as \"four\" in the source"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F12"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F4",
+        "F9"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F2"
+      ]
+    },
+    {
+      "file": "input/fig/f4.svg",
+      "role": "supporting",
+      "shows": [
+        "F6"
+      ]
+    },
+    {
+      "file": "input/fig/f5.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ingeborg Rasmussen-Adeoye",
+      "Kwabena Osei-Lindqvist",
+      "María José Etxeberria",
+      "Tomasz Wieczorek",
+      "Rasmussen-Adeoye",
+      "Osei-Lindqvist",
+      "Etxeberria",
+      "Wieczorek"
+    ],
+    "affiliations": [
+      "Software Engineering Research Group, Fenwick Harbour University",
+      "Fenwick Harbour University",
+      "Empirical Methods Unit, Calloway Institute for Software Studies",
+      "Calloway Institute for Software Studies"
+    ],
+    "other": [
+      "i.rasmussen-adeoye@fenwickharbour.example",
+      "CG-2024-077",
+      "Calloway Open Source Sustainability Grant",
+      "Oluwadamilare Finch-Haraldsen"
+    ]
+  }
+}

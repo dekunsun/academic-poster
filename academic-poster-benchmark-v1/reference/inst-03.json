@@ -1,0 +1,148 @@
+{
+  "case_id": "inst-03",
+  "lang": "en",
+  "title": "Calibrating ruthenium-oxide chip thermometers from 20 mK to 1 K with a pulsed femtowatt readout",
+  "authors": [
+    {
+      "name": "Saoirse Lindholm",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Kwabena Tetteh",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Mirela Popescu",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Low Temperature Laboratory, Ashgrove Institute of Physics",
+    "Cryogenic Sensors Group, Tarn Valley University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Individually calibrated ruthenium-oxide sensors agree with the reference scale within 0.4% above 50 mK, but at 20 mK the median deviation is 0.9% and 3 of the 12 sensors exceed 2%.",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background and method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Ruthenium-oxide chip resistors are the most common thermometers below 1 K, but each needs its own calibration and its reading is easily corrupted by self-heating.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We calibrated 12 chip sensors from a single production batch against a superconducting fixed-point device and a noise thermometer between 20 mK and 1 K in a dilution refrigerator.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "The sensors were read with a pulsed AC bridge that dissipates 10 fW in the sensor at the lowest temperatures.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Results",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "Above 50 mK, all 12 sensors agreed with the reference scale within 0.4% of temperature after individual calibration.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Below 50 mK the agreement degraded: the median deviation at 20 mK was 0.9%, and 3 of the 12 sensors deviated by more than 2% (largest 2.9%).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "After five thermal cycles to room temperature, the median calibration shift at 100 mK was 0.11 mK (range 0.04–0.31 mK).",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "A single generic curve fitted to the whole batch reproduced the individual calibrations only to within 1.8% above 50 mK, so it is adequate only where percent-level accuracy is enough.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfheating",
+      "heading": "Self-heating",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "Raising the excitation from 10 fW to 1 pW at 20 mK produced an apparent temperature rise of 1.3 mK (6.5%).",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Picowatt-level excitation is therefore not adequate at 20 mK.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "The sensors were not characterised in magnetic fields, where ruthenium oxide is known to show magnetoresistance.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "Long-term stability has been followed for only two sensors, whose calibration at 100 mK moved by less than 0.2 mK over six months; this result is preliminary.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "All sensors came from one batch, so batch-to-batch variation is unknown.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": []
+}

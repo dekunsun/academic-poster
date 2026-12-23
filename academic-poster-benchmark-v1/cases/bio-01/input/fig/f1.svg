@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<!-- Scale: bars at x=0.75,1.25 (AOA) and 2.75,3.25 (AOB); x: data 0..4 maps to px 80..790; y: data 0..12 maps to px 430..50. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="500" viewBox="0 0 820 500" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>amoA gene abundance by treatment</title>
+<desc>Bar chart of archaeal and bacterial amoA gene copies in control and biochar mesocosms with 95% confidence intervals.</desc>
+<rect x="0" y="0" width="820" height="500" fill="#ffffff"/>
+<text x="410" y="26" font-size="16" text-anchor="middle" font-weight="bold" fill="#111">amoA gene abundance after 8 weeks (mean, 95% CI, n = 12 per treatment)</text>
+<line x1="80" y1="430" x2="790" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<text x="20" y="240" font-size="14" text-anchor="middle" fill="#111" transform="rotate(-90 20 240)">amoA copies per g dry soil (unit under each group)</text>
+<line x1="75" y1="430" x2="80" y2="430" stroke="#222" stroke-width="1"/>
+<text x="71" y="434" font-size="12" text-anchor="end" fill="#111">0</text>
+<line x1="75" y1="366.7" x2="80" y2="366.7" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="366.7" x2="790" y2="366.7" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="370.7" font-size="12" text-anchor="end" fill="#111">2</text>
+<line x1="75" y1="303.3" x2="80" y2="303.3" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="303.3" x2="790" y2="303.3" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="307.3" font-size="12" text-anchor="end" fill="#111">4</text>
+<line x1="75" y1="240" x2="80" y2="240" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="240" x2="790" y2="240" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="244" font-size="12" text-anchor="end" fill="#111">6</text>
+<line x1="75" y1="176.7" x2="80" y2="176.7" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="176.7" x2="790" y2="176.7" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="180.7" font-size="12" text-anchor="end" fill="#111">8</text>
+<line x1="75" y1="113.3" x2="80" y2="113.3" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="113.3" x2="790" y2="113.3" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="117.3" font-size="12" text-anchor="end" fill="#111">10</text>
+<line x1="75" y1="50" x2="80" y2="50" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="50" x2="790" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="54" font-size="12" text-anchor="end" fill="#111">12</text>
+<rect x="178.1" y="319.5" width="70" height="110.5" fill="#c9c9c9" stroke="#222" stroke-width="1"/>
+<line x1="213.1" y1="333.4" x2="213.1" y2="305.6" stroke="#111" stroke-width="1.5"/>
+<line x1="207.1" y1="333.4" x2="219.1" y2="333.4" stroke="#111" stroke-width="1.5"/>
+<line x1="207.1" y1="305.6" x2="219.1" y2="305.6" stroke="#111" stroke-width="1.5"/>
+<rect x="266.9" y="260.3" width="70" height="169.7" fill="#3a3a3a" stroke="#222" stroke-width="1"/>
+<line x1="301.9" y1="287.7" x2="301.9" y2="233.1" stroke="#111" stroke-width="1.5"/>
+<line x1="295.9" y1="287.7" x2="307.9" y2="287.7" stroke="#111" stroke-width="1.5"/>
+<line x1="295.9" y1="233.1" x2="307.9" y2="233.1" stroke="#111" stroke-width="1.5"/>
+<rect x="533.1" y="157" width="70" height="273" fill="#c9c9c9" stroke="#222" stroke-width="1"/>
+<line x1="568.1" y1="183.3" x2="568.1" y2="131" stroke="#111" stroke-width="1.5"/>
+<line x1="562.1" y1="183.3" x2="574.1" y2="183.3" stroke="#111" stroke-width="1.5"/>
+<line x1="562.1" y1="131" x2="574.1" y2="131" stroke="#111" stroke-width="1.5"/>
+<rect x="621.9" y="149.1" width="70" height="280.9" fill="#3a3a3a" stroke="#222" stroke-width="1"/>
+<line x1="656.9" y1="180.8" x2="656.9" y2="117.6" stroke="#111" stroke-width="1.5"/>
+<line x1="650.9" y1="180.8" x2="662.9" y2="180.8" stroke="#111" stroke-width="1.5"/>
+<line x1="650.9" y1="117.6" x2="662.9" y2="117.6" stroke="#111" stroke-width="1.5"/>
+<text x="257.5" y="450" font-size="12" text-anchor="middle" fill="#111">AOA amoA (×10⁶ copies g⁻¹)</text>
+<text x="612.5" y="450" font-size="12" text-anchor="middle" fill="#111">AOB amoA (×10⁵ copies g⁻¹)</text>
+<text x="257.5" y="81.7" font-size="13" text-anchor="middle" fill="#111">p &lt; 0.001</text>
+<text x="612.5" y="69" font-size="13" text-anchor="middle" fill="#111">n.s. (p = 0.68)</text>
+<rect x="333" y="55" width="16" height="13" fill="#c9c9c9" stroke="#222" stroke-width="1"/>
+<text x="360" y="66" font-size="12" text-anchor="start" fill="#111">Control (no biochar)</text>
+<rect x="333" y="75" width="16" height="13" fill="#3a3a3a" stroke="#222" stroke-width="1"/>
+<text x="360" y="86" font-size="12" text-anchor="start" fill="#111">Biochar, 2% w/w</text>
+</svg>

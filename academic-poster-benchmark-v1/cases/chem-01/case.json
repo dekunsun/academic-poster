@@ -1,0 +1,36 @@
+{
+  "case_id": "chem-01",
+  "title": "Support effects in chromium-free copper catalysts for the liquid-phase hydrogenation of furfural to furfuryl alcohol",
+  "domain": "chemistry",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "range",
+    "conditional-result",
+    "correlation",
+    "baseline",
+    "sample-size",
+    "limitation",
+    "not-evaluated"
+  ],
+  "family": "chem-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1-support-screening.svg",
+    "input/fig/f2-temperature.svg",
+    "input/fig/f3-recycling.svg"
+  ]
+}

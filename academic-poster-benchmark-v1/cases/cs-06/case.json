@@ -1,0 +1,38 @@
+{
+  "case_id": "cs-06",
+  "title": "边缘滑动标记与长按菜单：平板电脑文本选择技术的被试内比较研究 / Edge-Slide Marking versus Long-Press Menus: A Within-Subject Comparison of Text Selection Techniques on Tablets",
+  "domain": "computer science",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "features": [
+    "figures",
+    "tables",
+    "cjk",
+    "bilingual",
+    "non-significant",
+    "conditional-result",
+    "scoped-statistic",
+    "sample-size",
+    "baseline",
+    "limitation",
+    "not-evaluated",
+    "unit-trap"
+  ],
+  "family": "cs-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

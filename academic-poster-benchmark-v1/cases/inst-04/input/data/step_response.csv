@@ -1,0 +1,12 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+objective,step_um,trial,settling_ms
+20x/0.75 air,2,1,170
+20x/0.75 air,2,2,185
+20x/0.75 air,2,3,180
+20x/0.75 air,2,4,190
+20x/0.75 air,2,5,175
+40x/0.95 air,2,1,230
+40x/0.95 air,2,2,250
+40x/0.95 air,2,3,235
+40x/0.95 air,2,4,245
+40x/0.95 air,2,5,240

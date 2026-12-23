@@ -1,0 +1,41 @@
+{
+  "case_id": "inst-05",
+  "title": "Active temperature stabilisation does not measurably improve the coincidence time resolution of bias-compensated SiPM scintillator modules",
+  "domain": "scientific instrumentation",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "figures",
+    "figure-heavy",
+    "wide-figure",
+    "negative-results",
+    "non-significant",
+    "confidence-interval",
+    "correlation",
+    "baseline",
+    "conditional-result",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated",
+    "multiple-experiments"
+  ],
+  "family": "inst-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg",
+    "input/fig/f4.svg",
+    "input/fig/f5.svg"
+  ]
+}

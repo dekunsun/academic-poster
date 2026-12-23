@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 440" width="1500" height="440" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic data, case chem-05. Group means at 50-cycle checkpoints, from Table 2. Scale: x 0..500 maps to 80..1470 px; y 70..100 maps to 370..50 px. -->
+<rect width="1500" height="440" fill="#ffffff"/>
+<text x="750" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Capacity retention of Zn||MnO₂ coin cells with and without 50 mM glycine (n = 12 cells per group)</text>
+<line x1="80" y1="370" x2="1470" y2="370" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="375" text-anchor="end" fill="#222">70</text>
+<line x1="80" y1="316.7" x2="1470" y2="316.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="321.7" text-anchor="end" fill="#222">75</text>
+<line x1="80" y1="263.3" x2="1470" y2="263.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="268.3" text-anchor="end" fill="#222">80</text>
+<line x1="80" y1="210" x2="1470" y2="210" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="215" text-anchor="end" fill="#222">85</text>
+<line x1="80" y1="156.7" x2="1470" y2="156.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="161.7" text-anchor="end" fill="#222">90</text>
+<line x1="80" y1="103.3" x2="1470" y2="103.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="108.3" text-anchor="end" fill="#222">95</text>
+<line x1="80" y1="50" x2="1470" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">100</text>
+<line x1="80" y1="50" x2="80" y2="370" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="370" x2="1470" y2="370" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(22 210) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Mean capacity retention (%)</text>
+<text x="775" y="426" text-anchor="middle" font-size="15" fill="#111">Cycle number (1C charge / 1C discharge, 25 °C)</text>
+<line x1="80" y1="370" x2="80" y2="376" stroke="#222"/>
+<text x="80" y="392" text-anchor="middle" fill="#222">0</text>
+<line x1="219" y1="370" x2="219" y2="376" stroke="#222"/>
+<text x="219" y="392" text-anchor="middle" fill="#222">50</text>
+<line x1="358" y1="370" x2="358" y2="376" stroke="#222"/>
+<text x="358" y="392" text-anchor="middle" fill="#222">100</text>
+<line x1="497" y1="370" x2="497" y2="376" stroke="#222"/>
+<text x="497" y="392" text-anchor="middle" fill="#222">150</text>
+<line x1="636" y1="370" x2="636" y2="376" stroke="#222"/>
+<text x="636" y="392" text-anchor="middle" fill="#222">200</text>
+<line x1="775" y1="370" x2="775" y2="376" stroke="#222"/>
+<text x="775" y="392" text-anchor="middle" fill="#222">250</text>
+<line x1="914" y1="370" x2="914" y2="376" stroke="#222"/>
+<text x="914" y="392" text-anchor="middle" fill="#222">300</text>
+<line x1="1053" y1="370" x2="1053" y2="376" stroke="#222"/>
+<text x="1053" y="392" text-anchor="middle" fill="#222">350</text>
+<line x1="1192" y1="370" x2="1192" y2="376" stroke="#222"/>
+<text x="1192" y="392" text-anchor="middle" fill="#222">400</text>
+<line x1="1331" y1="370" x2="1331" y2="376" stroke="#222"/>
+<text x="1331" y="392" text-anchor="middle" fill="#222">450</text>
+<line x1="1470" y1="370" x2="1470" y2="376" stroke="#222"/>
+<text x="1470" y="392" text-anchor="middle" fill="#222">500</text>
+<polyline fill="none" stroke="#333333" stroke-width="2.5" points="80,50 219,73.5 358,93.7 497,116.1 636,139.6 775,164.1 914,189.7 1053,218.5 1192,253.7 1331,294.3 1470,340.1"/>
+<circle cx="80" cy="50" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="219" cy="73.5" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="358" cy="93.7" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="497" cy="116.1" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="636" cy="139.6" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="775" cy="164.1" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="914" cy="189.7" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="1053" cy="218.5" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="1192" cy="253.7" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="1331" cy="294.3" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<circle cx="1470" cy="340.1" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<line x1="120" y1="330" x2="154" y2="330" stroke="#333333" stroke-width="2.5"/>
+<circle cx="137" cy="330" r="5" fill="#333333" stroke="#333333" stroke-width="2"/>
+<text x="162" y="335" fill="#111">Control electrolyte</text>
+<polyline fill="none" stroke="#c05a00" stroke-width="2.5" stroke-dasharray="8 5" points="80,50 219,71.3 358,90.5 497,111.9 636,134.3 775,157.7 914,182.3 1053,208.9 1192,242 1331,279.3 1470,320.9"/>
+<rect x="75" y="45" width="10" height="10" fill="#c05a00"/>
+<rect x="214" y="66.3" width="10" height="10" fill="#c05a00"/>
+<rect x="353" y="85.5" width="10" height="10" fill="#c05a00"/>
+<rect x="492" y="106.9" width="10" height="10" fill="#c05a00"/>
+<rect x="631" y="129.3" width="10" height="10" fill="#c05a00"/>
+<rect x="770" y="152.7" width="10" height="10" fill="#c05a00"/>
+<rect x="909" y="177.3" width="10" height="10" fill="#c05a00"/>
+<rect x="1048" y="203.9" width="10" height="10" fill="#c05a00"/>
+<rect x="1187" y="237" width="10" height="10" fill="#c05a00"/>
+<rect x="1326" y="274.3" width="10" height="10" fill="#c05a00"/>
+<rect x="1465" y="315.9" width="10" height="10" fill="#c05a00"/>
+<line x1="120" y1="354" x2="154" y2="354" stroke="#c05a00" stroke-width="2.5" stroke-dasharray="8 5"/>
+<rect x="132" y="349" width="10" height="10" fill="#c05a00"/>
+<text x="162" y="359" fill="#111">Control + 50 mM glycine</text>
+<line x1="80" y1="263.3" x2="1470" y2="263.3" stroke="#000" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1464" y="256.3" text-anchor="end" font-size="13" fill="#111">80% end-of-life criterion</text>
+</svg>

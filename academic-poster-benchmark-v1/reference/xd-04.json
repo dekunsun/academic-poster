@@ -1,0 +1,203 @@
+{
+  "case_id": "xd-04",
+  "lang": "en",
+  "title": "TITRA-ARM: a benchtop robot arm for acid-base titration (research in progress)",
+  "authors": [
+    {
+      "name": "Odalys Ferreira-Lund",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Kwabena Asante-Mills",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Ingrid Solheim-Park",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Automation Bench, Greyfield Institute of Analytical Science"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary: on the first 8 of 30 planned samples the robot endpoint agreed with manual titration to within 0.08 mL (mean offset +0.043 mL); accuracy against a certified reference has not yet been measured.",
+    "facts": [
+      "F2",
+      "F3",
+      "F4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "aim",
+      "heading": "Aim",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "A six-axis benchtop arm dispenses 0.1 M NaOH with a pipette tool and reads the phenolphthalein endpoint with a camera, to replace manual burette titration of acetic acid teaching samples.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Research in progress: is the arm precise enough, and does its endpoint agree with a careful manual titration?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "dispense",
+      "heading": "Dispense precision (water)",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S3",
+          "text": "Each dispense as percent deviation from nominal volume; 10 dispenses at each of 10, 50 and 200 µL, water at 21 °C.",
+          "facts": [
+            "F1"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "Gravimetric test with water, 10 dispenses per volume: CV 3.7% at 10 µL, 1.0% at 50 µL and 0.4% at 200 µL, so 0.4% to 3.7% depending on volume.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Mean bias was within ±0.5% at all three volumes. The CV is worst at 10 µL, the step size used near the endpoint.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "One day and one tip box only. Viscous liquids (50% glycerol) and volatile solvents have not yet been measured.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endpoint",
+      "heading": "Endpoint: robot versus manual",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Quantity",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Samples compared so far",
+            "8 of 30 planned"
+          ],
+          [
+            "Mean robot minus manual",
+            "+0.043 mL (SD 0.028 mL)"
+          ],
+          [
+            "Range",
+            "+0.01 to +0.08 mL"
+          ],
+          [
+            "Robot higher than manual",
+            "8 of 8 samples"
+          ]
+        ],
+        "caption": {
+          "sid": "S7",
+          "text": "Preliminary endpoint comparison: n = 8, one operator, one day, one batch of titrant.",
+          "facts": [
+            "F2"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "Robot minus manual endpoint volume: mean +0.043 mL (SD 0.028 mL), range +0.01 to +0.08 mL, on 8 samples so far out of the 30 planned; this is preliminary.",
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "The robot endpoint was higher in all 8 samples, about 0.4% of the mean manual volume of 11.96 mL, which suggests a systematic offset.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "We cannot say which method is closer to the truth: accuracy against a certified reference (KHP primary standard) has not yet been measured, so the data show agreement between two methods only.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "heading": "Timing and reliability",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "Robot time per titration averaged 400 s (6 min 40 s; 384 to 420 s) over the same 8 runs. Manual time has not been timed; the arm is probably slower per sample but runs unattended.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Tip pickup failed twice in 46 pickups so far.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "heading": "Not yet measured",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "Carry-over between samples has not yet been tested; the stir bar and camera shroud are shared between samples.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "The overnight unattended run of 30 samples has not yet been attempted, and the remaining 22 comparisons await a new titrant batch.",
+          "facts": [
+            "F9",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Next: run the primary standard on both methods, test a 15 s hold, and time the manual method.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

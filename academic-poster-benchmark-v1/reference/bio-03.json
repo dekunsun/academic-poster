@@ -1,0 +1,182 @@
+{
+  "case_id": "bio-03",
+  "lang": "en",
+  "title": "Larger flocks, quicker approach: flock size and novel-object latency in free-living jackdaws",
+  "authors": [
+    {
+      "name": "Maelys Oyarzabal",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Thandiwe Brockenhurst",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Yusuf Karadeniz",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Behavioural Ecology Group, Wrenfield Field Station",
+    "Department of Zoology, Corran Bay University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Jackdaws arriving in flocks of five or more approached a novel object with a median latency of 38 s, against 71 s when alone or with one companion; the study was observational and does not show that company causes faster approach.",
+    "facts": [
+      "F1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question and method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Animals often hesitate before approaching unfamiliar objects, and companions may reduce that hesitation.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We recorded how quickly colour-ringed jackdaws approached a feeder with a novel object beside it: 412 trials on 64 individually marked birds at six feeding stations in one breeding colony over two winters.",
+          "facts": [
+            "F4",
+            "F7"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "Each trial lasted up to 10 minutes; flock size was the number of jackdaws within 5 m of the feeder when the focal bird arrived.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Results",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "The median latency to approach was 38 s in flocks of five or more and 71 s for birds arriving alone or with one companion; these medians describe only the trials in which the bird approached, and in 47 of the 412 trials (11%) it did not approach within 10 minutes.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Across all trials latency was negatively correlated with flock size (Spearman rs = −0.41, 95% CI −0.49 to −0.33); flock size was not manipulated, so this observational correlation is not evidence of causation.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "9 of the 64 birds never approached in any trial.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "Latency did not differ significantly between males and females (medians 49 s and 53 s; p = 0.47).",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "Individual birds were moderately consistent across trials (repeatability R = 0.36, 95% CI 0.21 to 0.50).",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-table",
+      "heading": "Summary of measurements",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Measure",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Trials / birds",
+            "412 / 64"
+          ],
+          [
+            "Median latency, flock of five or more",
+            "38 s"
+          ],
+          [
+            "Median latency, alone or with one companion",
+            "71 s"
+          ],
+          [
+            "Trials without an approach within 10 minutes",
+            "47 of 412 (11%)"
+          ],
+          [
+            "Latency against flock size, Spearman rs (95% CI)",
+            "−0.41 (−0.49 to −0.33)"
+          ],
+          [
+            "Males against females, median latency",
+            "49 s against 53 s; p = 0.47"
+          ],
+          [
+            "Repeatability R (95% CI)",
+            "0.36 (0.21 to 0.50)"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "All values are from the abstract; medians cover trials in which the focal bird approached.",
+          "facts": []
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations and next step",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "Birds chose their own flocks, and bolder birds may prefer larger flocks.",
+          "facts": []
+        },
+        {
+          "sid": "S11",
+          "text": "Only one colony was studied and all objects were presented at feeders the birds already used, so we cannot say whether the pattern holds at unfamiliar sites.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Age was known for too few birds to analyse.",
+          "facts": []
+        },
+        {
+          "sid": "S13",
+          "text": "A flock-size manipulation with temporary feeder partitions is planned; it has not been run.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

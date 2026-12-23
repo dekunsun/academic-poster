@@ -1,0 +1,218 @@
+{
+  "case_id": "chem-05",
+  "lang": "en",
+  "title": "A glycine electrolyte additive does not measurably extend the cycle life of aqueous Zn||MnO₂ coin cells: a pre-specified null result",
+  "authors": [
+    {
+      "name": "Ingrid Halvorsen-Mbatha",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Dae-jung Noh",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Catalina Ferreyra",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Wilhelm Ostrander",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Electrochemical Energy Storage Laboratory, Greyfriars Institute of Technology",
+    "Department of Materials Chemistry, Port Selwyn University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "In Zn||MnO₂ coin cells cycled at 1C and 25 °C, 50 mM glycine changed cycle life by 19.2 cycles (95% CI −17.8 to 56.2; p = 0.29; n = 12 cells per group), which is not a statistically significant improvement.",
+    "facts": [
+      "F1",
+      "F2",
+      "F8"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background and question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Amino-acid additives have been reported to suppress zinc dendrites in symmetric Zn||Zn cells, and it is often assumed that the benefit carries over to full cells.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Question, fixed before cycling: under one common set of full-cell conditions, does the additive give a cycle-life improvement of at least 15%?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "CR2032 coin cells: zinc foil anode (100 μm), α-MnO₂ cathode (2.0 mg cm⁻²), 120 μL of 2 M ZnSO₄ + 0.1 M MnSO₄ electrolyte, with or without 50 mM glycine.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Twenty-four cells assigned at random, 12 cells per group. Primary endpoint: cycles to 80% capacity retention at 1C and 25 °C, compared with a two-sided Welch's t-test.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "The impedance comparison was not in the plan and is exploratory, without correction for multiple comparisons.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "heading": "Capacity retention",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1-retention-wide.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Mean capacity retention against cycle number for control cells and cells with glycine; the dotted line is the 80% end-of-life criterion.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "At cycle 500, mean retention was 74.6% with glycine against 72.8% for the control.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary",
+      "heading": "Primary endpoint: cycle life",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2-cycle-life.svg",
+        "caption": {
+          "sid": "S8",
+          "text": "Cycles to 80% retention for each cell; horizontal bars are group means (medians: 408.5 for the control, 429 with glycine).",
+          "facts": [
+            "F12"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "Glycine cells reached end of life after 428.7 ± 49.1 cycles (mean ± SD) and control cells after 409.5 ± 37.2 cycles, n = 12 cells per group.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "The 95% confidence interval of the difference runs from −17.8 to 56.2 cycles; its upper limit corresponds to an improvement of 13.7%, below the 15% the study was designed to detect.",
+          "facts": [
+            "F2",
+            "F4"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "An improvement of 15% or more is unlikely, but this is not evidence that glycine has no effect: a smaller benefit, or a small harm, cannot be excluded.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secondary",
+      "heading": "Secondary and exploratory results",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f4-rct.svg",
+        "caption": {
+          "sid": "S12",
+          "text": "Charge-transfer resistance after 50 cycles (error bars are SD); exploratory comparison.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "Exploratory, not pre-specified, uncorrected: charge-transfer resistance after 50 cycles was 38.6 ± 2.5 Ω with glycine against 52.4 ± 3.2 Ω for the control (p < 0.001), but this did not translate into longer cycle life.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "Mean coulombic efficiency over cycles 10–300 did not differ: 99.60 ± 0.05% for the control and 99.62 ± 0.05% with glycine (p = 0.40).",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Rate-test subset (4 cells per group, not powered, no test applied): 151 mAh g⁻¹ with glycine against 142 mAh g⁻¹ for the control at 5C.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Coin cells with excess zinc and excess electrolyte; cells with a thin zinc anode or lean electrolyte, where the anode limits life, were not tested and may behave differently.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "One additive concentration (50 mM), one temperature (25 °C), one cycling rate (1C) and one cathode batch.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "No post-mortem analysis; the mechanism behind the lower charge-transfer resistance is unknown.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "Y. Tanabe, R. Whitcombe and L. Adeyemi, \"Amino-acid additives for dendrite-free zinc deposition,\" Journal of Interfacial Electrochemistry 18, 3345–3356 (2021).",
+    "M. Drozdov and E. Castellanos, \"What limits full-cell life in zinc–manganese dioxide batteries? The role of the zinc excess,\" Electrochemical Engineering Notes 11, 88–97 (2023)."
+  ]
+}

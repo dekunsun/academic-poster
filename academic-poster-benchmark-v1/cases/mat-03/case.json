@@ -1,0 +1,30 @@
+{
+  "case_id": "mat-03",
+  "title": "Cryogenic Tensile Behaviour of a Cobalt-Free Al₀.₃CrFeMnNi High-Entropy Alloy",
+  "domain": "materials science",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "sample-size",
+    "preliminary",
+    "unit-trap",
+    "range",
+    "not-evaluated",
+    "correlation",
+    "scoped-statistic",
+    "limitation",
+    "baseline"
+  ],
+  "family": "mat-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

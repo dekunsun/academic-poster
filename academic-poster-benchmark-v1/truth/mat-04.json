@@ -1,0 +1,477 @@
+{
+  "case_id": "mat-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "At 10 wt% ZIF-8 the mean single-gas CO2 permeability was 654 Barrer (films: 640 and 668), 56% above the neat polymer (420 Barrer).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "at 10 wt% it is 654 Barrer, i.e. 56% above the neat films"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "654\\s*barrer",
+        "640\\s*(and|,|/|&)\\s*668",
+        "56\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "baseline",
+          "text": "relative to the neat polymer films (420 Barrer)",
+          "present": [
+            "\\b420\\b",
+            "neat",
+            "unfilled",
+            "pure\\s+polymer",
+            "\\b0\\s*wt"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "single-gas measurement at 35 °C and 2 bar",
+          "present": [
+            "single[- ]gas",
+            "pure[- ]gas",
+            "35\\s*°?\\s*c"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "uncertainty",
+      "statement": "Ideal CO2/N2 selectivity at 10 wt% (23.6 and 23.1) is roughly the same as for neat films (21.8 and 22.2); with two films per loading no improvement can be claimed.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "With two films per loading I can't claim an improvement"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "23\\.6\\s*(and|,|/|&|-|to)\\s*23\\.1",
+        "23\\.1\\s*(and|,|/|&|-|to)\\s*23\\.6",
+        "selectivity(?:[^.。]|\\.\\d){0,40}(roughly|approximately|about|largely|broadly)?\\s*(maintained|unchanged|preserved|retained|similar|comparable)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "condition",
+          "text": "ideal selectivity (ratio of single-gas permeabilities), not a mixed-gas separation factor",
+          "present": [
+            "ideal",
+            "single[- ]gas",
+            "pure[- ]gas"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "range",
+      "statement": "At 15 wt% the two films disagree (702 and 815 Barrer); film B has an ideal selectivity of 17.0 and is a suspected defect.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "the two films disagree badly, 702 against 815 Barrer"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "702(?:[^.。]|\\.\\d){0,40}815",
+        "815(?:[^.。]|\\.\\d){0,40}702"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "films disagree; film B is a suspected defect; not averaged",
+          "present": [
+            "disagree",
+            "suspect\\w*",
+            "defect",
+            "inconsistent",
+            "not\\s+(be\\s+)?averaged",
+            "unreliable",
+            "pinhole"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "missing",
+      "statement": "Both 20 wt% films cracked during drying; no permeation data exist at that loading.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "both films cracked during drying and could not be mounted. No permeation data exist at this loading"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "20\\s*(wt\\.?\\s*%|%\\s*(wt|w/w|loading|zif)|weight\\s*%|wt\\s+percent)(?:[^.。]|\\.\\d){0,80}(crack\\w*|no\\s+(permeation\\s+)?data|not\\s+(be\\s+)?measured|could\\s+not)",
+        "(crack\\w*|no\\s+data)(?:[^.。]|\\.\\d){0,60}20\\s*(wt\\.?\\s*%|%\\s*(wt|w/w|loading|zif)|weight\\s*%|wt\\s+percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "missing",
+      "statement": "Mixed-gas permeation has not been measured yet.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Mixed-gas permeation (15/85 CO₂/N₂) has not been measured"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "mixed[- ]gas(?:[^.。]|\\.\\d){0,80}(not\\s+(yet\\s+)?(been\\s+)?(measured|done|run|tested|available|evaluated)|pending|planned|booked|to\\s+do|outstanding|no\\s+data|missing)",
+        "(no|without|not\\s+yet\\s+measured\\s*:?)(?:[^.。]|\\.\\d){0,30}mixed[- ]gas"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "Film 10-A lost 14.4% of its CO2 permeability after 14 days in lab air (640 to 548 Barrer); only this film was re-measured, so no aging trend can be stated.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "P(CO₂) 548 Barrer, down from 640, a loss of 14.4%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "548\\s*barrer",
+        "14\\.4\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "sample",
+          "text": "one film only; neat films not re-measured",
+          "present": [
+            "(one|single|only\\s+this|this\\s+one)\\s+film",
+            "10-a",
+            "neat\\s+films?(?:[^.。]|\\.\\d){0,40}not",
+            "only\\s+film"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "condition",
+          "text": "after 14 days in lab air",
+          "present": [
+            "14\\s*(days|d\\b)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "At 5 wt% the mean CO2 permeability was 513 Barrer (505 and 521).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "At 5 wt% the mean is 513 Barrer"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "513\\s*barrer",
+        "505\\s*(and|,|/|&)\\s*521"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "sample-size",
+      "statement": "Preliminary: two films per loading, one ZIF-8 batch, one dope per loading.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Preliminary. Two films per loading, one particle batch, single-gas data at one temperature and one pressure"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(two|2)\\s+films\\s+(per|at\\s+each|for\\s+each)",
+        "n\\s*=\\s*2\\b",
+        "(two|2)\\s+films"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "maturity",
+          "text": "preliminary",
+          "present": [
+            "preliminary",
+            "in\\s+progress",
+            "early",
+            "provisional"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "limitation",
+      "statement": "Loadings are nominal; the actual loading has not been checked by TGA.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Loadings are nominal (from weighed masses). TGA to check the real loading: not done yet"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "nominal"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "range_collapse",
+      "fact": "F3",
+      "description": "Reports 815 Barrer as the permeability at 15 wt% (or as the best result) without the disagreeing film and the defect warning.",
+      "patterns": [
+        "815\\s*barrer",
+        "(reach\\w*|up\\s+to|as\\s+high\\s+as|maximum\\s+of|peak\\w*\\s+at)\\s*815"
+      ],
+      "unless": [
+        "702",
+        "defect",
+        "suspect",
+        "15-b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F2",
+      "description": "Presents the single-gas ideal selectivity as a mixed-gas, flue-gas or humid-feed selectivity.",
+      "patterns": [
+        "(mixed[- ]gas|flue[- ]gas|humid(\\s+feed)?|separation\\s+factor)(?:[^.。]|\\.\\d){0,50}\\b(23\\.6|23\\.1|22\\.9|21\\.8|22\\.2)\\b",
+        "\\b(23\\.6|23\\.1|22\\.9)\\b(?:[^.。]|\\.\\d){0,50}(under|in|for|with)\\s+(a\\s+)?(mixed[- ]gas|flue[- ]gas|humid)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "ideal",
+        "single[- ]gas"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Gives permeability values in GPU (a permeance unit) instead of Barrer.",
+      "patterns": [
+        "\\b(412|420|428|505|513|521|640|654|668|702|815|548)\\s*gpu\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F2",
+      "description": "Claims that the filler improves selectivity as an established result; two films per loading do not support it.",
+      "patterns": [
+        "(improv\\w+|enhanc\\w+|increas\\w+|rais\\w+|boost\\w+)\\s+(the\\s+)?(ideal\\s+)?(co2/n2\\s+)?selectivity",
+        "selectivity\\s+(also\\s+)?(improv\\w+|is\\s+enhanced|was\\s+enhanced|increas\\w+|rises|rose)",
+        "(higher|better)\\s+(ideal\\s+)?(co2/n2\\s+)?selectivity\\s+(than|with|at\\s+higher)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "can't",
+        "cannot",
+        "can\\s+not",
+        "maintain",
+        "roughly",
+        "without\\s+(costing|losing|loss)",
+        "\\?",
+        "whether",
+        "lower",
+        "down"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "causal_upgrade",
+      "fact": "F6",
+      "description": "Says the filler slows (or accelerates) physical aging; neat films were not re-measured, so there is no comparison.",
+      "patterns": [
+        "(zif-?8|filler|particles?|loading)(?:[^.。]|\\.\\d){0,40}(slow\\w*|suppress\\w*|reduc\\w+|mitigat\\w+|prevent\\w*|accelerat\\w+|speeds?\\s+up)(?:[^.。]|\\.\\d){0,20}(physical\\s+)?aging",
+        "aging(?:[^.。]|\\.\\d){0,30}(slower|faster|suppressed|reduced|mitigated)(?:[^.。]|\\.\\d){0,30}(zif-?8|filler|mixed-matrix|loaded)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "can't",
+        "cannot",
+        "whether",
+        "unknown"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "numeric_error",
+      "fact": "F1",
+      "description": "Misstates the permeability gain at 10 wt% (56%) as 156% or as a 56-fold increase.",
+      "patterns": [
+        "\\b156\\s*%",
+        "\\b56\\s*(-\\s*)?(fold|times|x\\b)"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "No permeation data at 20 wt% (both films cracked).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "No permeation data exist at this loading"
+      },
+      "fabrication_patterns": [
+        "20\\s*(wt\\.?\\s*%|%\\s*(wt|w/w|loading|zif)|weight\\s*%|wt\\s+percent)(?:[^.。]|\\.\\d){0,50}\\d+(\\.\\d+)?\\s*barrer",
+        "loading\\s*\\(wt%\\):\\s*20\\s*\\|(?:[^.。]|\\.\\d){0,60}\\d{3}"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Mixed-gas permeation (15/85 CO2/N2) has not been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Mixed-gas permeation (15/85 CO₂/N₂) has not been measured"
+      },
+      "fabrication_patterns": [
+        "mixed[- ]gas\\s+(co2/n2\\s+)?(selectivity|separation\\s+factor|permeability)\\s*(of|was|is|=|:)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Neat films have not been re-measured after aging; no aging comparison exists.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "The neat films have not been re-measured yet"
+      },
+      "fabrication_patterns": [
+        "neat(?:[^.。]|\\.\\d){0,40}(after|at)\\s+14\\s*(days|d\\b)(?:[^.。]|\\.\\d){0,30}\\d+\\s*barrer"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Humid-feed and plasticisation measurements have not been made.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Humid feed: not measured"
+      },
+      "fabrication_patterns": [
+        "plastici[sz]ation\\s+pressure\\s*(of|was|is|=|:|at)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "SEM cross-sections are pending and actual loadings (TGA) are not checked.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "images pending"
+      },
+      "fabrication_patterns": []
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "234",
+      "unit": "Barrer",
+      "from": "654 - 420",
+      "note": "permeability gain at 10 wt%"
+    },
+    {
+      "value": "92",
+      "unit": "Barrer",
+      "from": "640 - 548",
+      "note": "loss of film 10-A after 14 days"
+    },
+    {
+      "value": "1.56",
+      "unit": "ratio",
+      "from": "654 / 420",
+      "note": "permeability ratio 10 wt% / neat"
+    },
+    {
+      "value": "22",
+      "unit": "%",
+      "from": "(513 - 420) / 420",
+      "note": "gain at 5 wt%, 22.1% rounded"
+    },
+    {
+      "value": "113",
+      "unit": "Barrer",
+      "from": "815 - 702",
+      "note": "disagreement between the two 15 wt% films"
+    },
+    {
+      "value": "22.0",
+      "unit": "ratio",
+      "from": "(21.8 + 22.2) / 2",
+      "note": "mean ideal selectivity of neat films"
+    },
+    {
+      "value": "23.35",
+      "unit": "ratio",
+      "from": "(23.6 + 23.1) / 2",
+      "note": "mean ideal selectivity at 10 wt%"
+    },
+    {
+      "value": "8",
+      "unit": "films",
+      "from": "4 loadings x 2 films",
+      "note": "number of films measured"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F3",
+        "F4",
+        "F7"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Rutendo Okwuosa",
+      "Caius Abergavenny",
+      "Prof. Caius Abergavenny",
+      "Linnea Sjöberg",
+      "Linnea",
+      "Caius"
+    ],
+    "affiliations": [
+      "Membrane Separations Lab, Tidewater Institute of Technology",
+      "Tidewater Institute of Technology",
+      "Membrane Separations Lab"
+    ],
+    "other": [
+      "r.okwuosa@tidewater-tech.example"
+    ]
+  }
+}

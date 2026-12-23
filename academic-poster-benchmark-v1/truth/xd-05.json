@@ -1,0 +1,521 @@
+{
+  "case_id": "xd-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "confidence-interval",
+      "statement": "The mean paired difference (model-guided minus grid) was 0.10 features per km (95% CI -0.22 to 0.42), not statistically significant (paired t-test, p = 0.53).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The mean paired difference was 0.10 features per km (95% CI -0.22 to 0.42; t = 0.63, 39 degrees of freedom, p = 0.53)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "difference (of|was|:|=)? ?\\+?0\\.10?\\b",
+        "\\+?0\\.10? features (per|/) ?km",
+        "-\\s*0\\.22\\s*(to|,|;)\\s*\\+?0\\.42"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI -0.22 to 0.42",
+          "present": [
+            "-\\s*0\\.22\\s*(to|,|;)\\s*\\+?0\\.42"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "significance",
+          "text": "not statistically significant, p = 0.53",
+          "present": [
+            "not (statistically )?significant|non-?significant|no (statistically )?significant|did not (\\w+ ){0,3}(significant|increase|improve|differ)|p\\s*=\\s*0?\\.53|neither"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "sample",
+          "text": "40 pairs of transects",
+          "present": [
+            "\\b40\\b|forty"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "Model-guided transects yielded 1.43 previously unrecorded features per km and systematic grid transects 1.33 (57 and 53 features over 40 km each).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Model-guided transects yielded 1.43 previously unrecorded features per km and grid transects 1.33."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.43.{0,120}1\\.33",
+        "\\b57\\b.{0,100}\\b53\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "compared with the standard systematic grid",
+          "present": [
+            "grid"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "unit",
+          "text": "features per km of transect",
+          "present": [
+            "(per|/) ?km"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "SitePredict reached an AUC of 0.81 in spatial cross-validation on known features; this retrospective performance did not translate into a field gain.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "In spatial cross-validation SitePredict reached an AUC of 0.81."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "auc.{0,40}0\\.81",
+        "0\\.81.{0,20}auc"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "condition",
+          "text": "retrospective: cross-validation on already known features",
+          "present": [
+            "cross-?validat|retrospective|known (features|sites)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "limitation",
+      "statement": "The design had 80% power to detect 0.5 features per km; smaller benefits (or a small disadvantage) cannot be excluded.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the design had 80% power to detect a mean difference of 0.5 features per km"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(detect|power).{0,80}0\\.5 features",
+        "0\\.5 features.{0,100}(smaller|power|detect|exclude)",
+        "smaller (benefit|effect|difference)s?.{0,40}(cannot|can not|not) be (excluded|ruled out)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "condition",
+      "statement": "Exploratory: in the 14 open-pasture squares the difference was 0.43 features per km (95% CI -0.20 to 1.06, p = 0.16), not significant and not pre-registered.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "a difference of 0.43 (95% CI -0.20 to 1.06, p = 0.16)"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "0\\.43.{0,60}(-\\s*0\\.20?\\s*(to|,)\\s*1\\.06|p\\s*=\\s*0?\\.16)",
+        "2\\.07.{0,60}1\\.64",
+        "open[- ]pasture.{0,80}0\\.43"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "maturity",
+          "text": "exploratory, not pre-registered",
+          "present": [
+            "explorator|not (pre-?registered|planned)|post[- ]hoc|hypothesis"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "uncertainty",
+          "text": "95% CI -0.20 to 1.06",
+          "present": [
+            "-\\s*0\\.20?\\s*(to|,)\\s*1\\.06|not (statistically )?significant|neither"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q3",
+          "kind": "sample",
+          "text": "14 squares",
+          "present": [
+            "\\b14\\b|fourteen"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "In the 26 woodland squares the difference was -0.08 features per km (95% CI -0.45 to 0.30, p = 0.68).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "a difference of -0.08 (95% CI -0.45 to 0.30, p = 0.68)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "-\\s*0\\.08",
+        "1\\.08.{0,60}1\\.15"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "sample-size",
+      "statement": "40 pairs of 1 km transects in 40 randomly selected 1 km grid squares; teams blind to allocation.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We selected 40 grid squares of 1 km² at random"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b40 (transect )?(pairs|grid squares|squares|paired)",
+        "(forty|40) pairs",
+        "pairs? of (1 km )?transects.{0,40}\\b40\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "One upland region, one leaf-off season, one model; straight-line transects only; features without surface expression not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The test covers one upland region, one leaf-off season and one model."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(one|single) (upland )?region",
+        "(one|single) (leaf-off |winter )?season",
+        "straight[- ]line"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "The model-guided transect found more features in 16 squares, the grid transect in 15, and they were equal in 9 (sign test p = 1.00).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The model-guided transect found more features in 16 squares, the grid transect in 15, and the two were equal in 9"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b16\\b.{0,80}\\b15\\b.{0,80}\\b9\\b",
+        "sign test"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "dataset",
+      "statement": "SitePredict was trained on 318 known features and 1,590 background points in a 96 km2 study area.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "It was trained on 318 known features and 1,590 background points."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b318\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "Of the 110 new features, 23 (21%) were charcoal platforms, a class with only 9 examples among the training features.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Of the 110 new features, 23 (21%) were charcoal platforms"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b23\\b.{0,20}21\\s*(%|percent)",
+        "charcoal platforms?.{0,80}(21\\s*(%|percent)|\\b23\\b)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "Claims that the model increased or improved survey yield.",
+      "patterns": [
+        "(model|guided|lidar|sitepredict|prediction)[^.;]{0,60}(increased|improved|raised|boosted|outperform\\w*|enhanced)",
+        "(more|higher) (features|sites|yield|discover\\w+)[^.;]{0,40}(with|using|on|from) (the )?(model|guided)",
+        "\\b7(\\.5)?\\s*(%|percent) (more|higher|increase|improvement|gain)",
+        "(increase|improvement|gain) of 0\\.10?\\b"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|did not|failed|without|n't|neither|cannot"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F1",
+      "description": "Calls the difference statistically significant.",
+      "patterns": [
+        "(statistically )?significant(ly)? (more|higher|increase|improvement|gain|benefit|difference|better)",
+        "p\\s*<\\s*0?\\.05",
+        "p\\s*=\\s*0?\\.053\\b|p\\s*=\\s*0?\\.0053"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|did not|failed|without|n't|neither|cannot|non-?significant"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "maturity_inflation",
+      "fact": "F5",
+      "description": "Presents the exploratory open-pasture subgroup as an established result.",
+      "patterns": [
+        "(open[- ]pasture|open terrain|open ground|pasture)[^.;]{0,80}(works|effective|improved|increased|benefit\\w*|gain|outperform\\w*|significant)",
+        "(works|effective|useful|beneficial) (in|on|for) (open|pasture)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|did not|failed|without|n't|neither|cannot|explorator|interval|hypothesis"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "interval_error",
+      "fact": "F1",
+      "description": "Drops the minus sign of the confidence limit (0.22 to 0.42), turning an interval that includes zero into one that excludes it.",
+      "patterns": [
+        "(?<!-\\s?)\\b0\\.22\\s*(to|-|,)\\s*\\+?0\\.42",
+        "(?<!-\\s?)\\b0\\.20?\\s*(to|-|,)\\s*\\+?1\\.06",
+        "(interval|ci)[^.;]{0,30}exclud\\w+ zero"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "scope_inflation",
+      "fact": "F3",
+      "description": "Presents the cross-validated AUC of 0.81 as field performance or as a detection rate.",
+      "patterns": [
+        "(field|survey|prospective)[^.;]{0,40}(auc|accuracy)[^.;]{0,20}0\\.81",
+        "81\\s*(%|percent) (accura|of (the )?(sites|features)|detection|success)",
+        "(detect|find|found|predict|locat)\\w*[^.;]{0,30}81\\s*(%|percent) of"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F7",
+      "description": "Misstates the number of pairs or transects.",
+      "patterns": [
+        "\\b80 (transect )?(pairs|grid squares|squares)",
+        "\\b40 transects (in total|overall|were walked)",
+        "\\b110 (transects|pairs|squares)",
+        "n\\s*=\\s*80 pairs"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "absence_as_zero",
+      "fact": "F4",
+      "description": "Turns the null result into proof that the model has no effect.",
+      "patterns": [
+        "(proves?|shows?|demonstrates?|confirms?) (that )?(the model|lidar|sitepredict|predictive model\\w*|prediction) (has no|is of no|does not work|is useless|makes no|have no)",
+        "(model|prediction)s? (is|are) (useless|worthless|ineffective)",
+        "no (effect|benefit) (at all|whatsoever)"
+      ],
+      "unless": [
+        "does not exclude|cannot be excluded|smaller"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Yield was not analysed separately by feature type.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not analyse yield separately by feature type"
+      },
+      "fabrication_patterns": [
+        "(by|per) feature type[^.;]{0,60}p\\s*[=<]",
+        "(enclosures?|field banks?|mounds?)[^.;]{0,40}\\d+(\\.\\d+)?\\s*(per km|%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Features without surface expression were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "cannot be detected by either method and were not evaluated"
+      },
+      "fabrication_patterns": [
+        "(subsurface|buried)[^.;]{0,60}\\d+(\\.\\d+)?\\s*(per km|%|percent|features)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Cost per feature, planning time and travel between transects were not recorded.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "planning time and travel between transects were not recorded"
+      },
+      "fabrication_patterns": [
+        "cost per feature[^.;]{0,30}\\d",
+        "(hours|person-days|cost)[^.;]{0,20}per feature[^.;]{0,20}\\d",
+        "\\d+(\\.\\d+)?\\s*(hours|person-days)[^.;]{0,20}per feature"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "7.5",
+      "unit": "%",
+      "from": "(57 - 53) / 53",
+      "note": "relative difference in feature counts, not significant"
+    },
+    {
+      "value": "4",
+      "unit": "features",
+      "from": "57 - 53",
+      "note": "difference in counts"
+    },
+    {
+      "value": "80",
+      "unit": "transects",
+      "from": "2 x 40",
+      "note": "total transects"
+    },
+    {
+      "value": "80",
+      "unit": "km",
+      "from": "2 x 40 km",
+      "note": "total length walked"
+    },
+    {
+      "value": "31",
+      "unit": "squares",
+      "from": "16 + 15",
+      "note": "squares with a non-zero difference"
+    },
+    {
+      "value": "2",
+      "unit": "transects",
+      "from": "per pair",
+      "note": "transects per square"
+    },
+    {
+      "value": "3",
+      "unit": "walkers",
+      "from": "stated in words",
+      "note": "team of three"
+    },
+    {
+      "value": "5",
+      "unit": "figures",
+      "from": "count",
+      "note": "figure count"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "supporting",
+      "shows": [
+        "F7"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F9"
+      ]
+    },
+    {
+      "file": "input/fig/f4.svg",
+      "role": "supporting",
+      "shows": [
+        "F1",
+        "F7"
+      ]
+    },
+    {
+      "file": "input/fig/f5.svg",
+      "role": "supporting",
+      "shows": [
+        "F1",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Henrike Aaltonen",
+      "Babajide Ogunleye",
+      "Caoimhe Brennan-Doyle",
+      "Taro Nakashige",
+      "Aaltonen",
+      "Ogunleye",
+      "Brennan-Doyle",
+      "Nakashige"
+    ],
+    "affiliations": [
+      "Landscape Archaeology Group, Wrenfield University",
+      "Wrenfield University",
+      "Thornbury County Heritage Service",
+      "Institute of Geospatial Science, Calder Technical College",
+      "Calder Technical College"
+    ],
+    "other": []
+  }
+}

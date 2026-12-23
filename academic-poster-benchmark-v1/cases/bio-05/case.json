@@ -1,0 +1,38 @@
+{
+  "case_id": "bio-05",
+  "title": "Silicon seed priming did not measurably improve drought tolerance of spring barley seedlings in a pre-registered greenhouse experiment",
+  "domain": "biology",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "figures",
+    "figure-heavy",
+    "wide-figure",
+    "negative-results",
+    "non-significant",
+    "confidence-interval",
+    "sample-size",
+    "conditional-result",
+    "limitation",
+    "not-evaluated",
+    "multiple-experiments"
+  ],
+  "family": "bio-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg",
+    "input/fig/f4.svg",
+    "input/fig/f5.svg"
+  ]
+}

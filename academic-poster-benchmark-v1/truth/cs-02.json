@@ -1,0 +1,733 @@
+{
+  "case_id": "cs-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "The adaptive scrubber (C5) detected 99.8% (1,497 of 1,500) of checksum-detectable faults within 24 hours.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The adaptive scrubber (C5) detected 1{,}497 of 1{,}500 faults (99.8\\%) within 24 hours"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "99\\.8\\s*(%|percent)",
+        "1497 (of|out of) (the )?1500",
+        "1497\\s*/\\s*1500"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "scope",
+          "text": "of checksum-detectable faults (bit flips, torn writes, misdirected writes); lost writes excluded",
+          "present": [
+            "checksum-detectable",
+            "(excluding|except|other than|not counting) lost writes",
+            "bit flips, torn writes and misdirected writes",
+            "detectable faults"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "within 24 hours",
+          "present": [
+            "(within|in|inside) (24\\s*(h|hours|hrs)|a day|one day)",
+            "24\\s*(h|hours)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "The median time to detect under the adaptive scrubber was 6.1 hours.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "with a median time to detect of 6.1 hours"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "6\\.1\\s*(h|hours|hrs)\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "range",
+      "statement": "The throughput overhead of the adaptive scrubber relative to C0 (no verification) ranged from 1.8% (read-mostly) to 6.3% (write-heavy) across four workloads; it was 2.5% on the mixed workload.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the overhead of C5 ranged from 1.8\\% on the read-mostly workload to 6.3\\% on the write-heavy one"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.8\\s*(%|percent)?\\s*(\\([^)]{0,30}\\)\\s*|on (the )?read-mostly( workload)?\\s*)?(-|to|and|~)\\s*6\\.3\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "relative to C0, no verification",
+          "present": [
+            "\\bc0\\b",
+            "no verification",
+            "without verification",
+            "unverified",
+            "no[- ]scrub"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "scope",
+          "text": "depending on the workload",
+          "present": [
+            "workloads?"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "percentage",
+      "statement": "The weekly full scrub (C1) cost 0.6% of throughput averaged over the week but 13.7% during its five-hour scrub window, when p99 latency reached 31.5 ms.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "During the five-hour scrub window, however, throughput fell to 15{,}900 transactions per second, an overhead of 13.7\\%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "13\\.7\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "scope",
+          "text": "during the five-hour scrub window",
+          "present": [
+            "(scrub|five-hour|5-hour|5\\s*h|5 hour) window",
+            "while (it|the scrub|the pass) (runs|is running|ran)",
+            "during (the|its|a|each) (weekly )?(full )?(scrub|pass)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "statistic",
+          "text": "0.6% averaged over the week",
+          "present": [
+            "0\\.6\\s*(%|percent)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "The fraction of client page reads returning corrupted data (exposure) fell from 4.1 × 10⁻⁶ under C0 to 1.6 × 10⁻⁷ under the adaptive scrubber.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "fell from $4.1\\times10^{-6}$ under C0 to $1.6\\times10^{-7}$ under C5"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.6\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\s*-\\s*7\\b|1\\.6\\s*e\\s*-\\s*0?7\\b",
+        "0\\.00000016\\b",
+        "\\b320 (of|out of|in) 2(\\.0)?\\s*x\\s*10\\s*\\^?\\s*9"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "unit",
+          "text": "per client page read",
+          "present": [
+            "per (client )?(page )?read",
+            "(of|in) (all )?(client )?(page )?reads",
+            "reads? (that )?return"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "baseline",
+          "text": "4.1 × 10⁻⁶ under C0",
+          "present": [
+            "4\\.1\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\s*-\\s*6\\b|4\\.1\\s*e\\s*-\\s*0?6\\b",
+            "\\b8200\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "confidence-interval",
+      "statement": "With read-path verification (C6) no corrupted read was observed in 2.0 × 10⁹ reads, giving a 95% upper bound of 1.5 × 10⁻⁹ per read; the exposure is not shown to be zero.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "gives a one-sided 95\\% upper bound of $1.5\\times10^{-9}$ per read"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.5\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\s*-\\s*9\\b|1\\.5\\s*e\\s*-\\s*0?9\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "uncertainty",
+          "text": "an upper bound at 95% confidence, not a measured zero",
+          "present": [
+            "bound",
+            "<\\s*1\\.5",
+            "(below|under|at most|less than|no more than) 1\\.5"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "negative-finding",
+      "statement": "Page checksums did not detect lost writes: 0 of 500 injected lost writes were found.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Lost writes were not detected at all: 0 of 500."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(0|none|zero) (of|out of) (the )?500",
+        "lost writes?[^.]{0,80}(not detected|undetected|missed|\\bnone\\b|never detected|not found)",
+        "(did not|cannot|could not|does not|do not|never|fail(s|ed)? to) detect(ed)?[^.]{0,40}lost writes?",
+        "\\bno\\b[^.]{0,40}detected (the )?lost writes",
+        "\\bmiss(es|ed)? lost writes"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "The fast fixed-rate scrubber (C4) had a median time to detect of 2.6 hours but cost 12.3% of throughput and raised p99 latency from 11.8 ms to 19.6 ms.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The fast one (C4) had a median time to detect of 2.6 hours, but cost 12.3\\% of throughput and raised 99th-percentile latency from 11.8~ms to 19.6~ms"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "12\\.3\\s*(%|percent)",
+        "2\\.6\\s*(h|hours)\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "percentage",
+      "statement": "Adaptive scrubbing with read-path verification (C6) had a total overhead of 5.1% on the mixed workload.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "at a total overhead of 5.1\\% on the mixed workload"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "5\\.1\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "condition",
+          "text": "on the mixed workload",
+          "present": [
+            "mixed"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "sample-size",
+      "statement": "1,500 checksum-detectable faults were injected per configuration, 500 in each of three classes.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "In each configuration we injected 1{,}500 \\emph{checksum-detectable} faults, 500 each of three classes"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b1500 (checksum-detectable |injected )?faults",
+        "500 (each|per class|in each|of each)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "percentage",
+      "statement": "The slow incremental scrubber (C2) detected only 30.9% of faults within 24 hours.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The slow incremental scrubber (C2) is nearly free but detected only 30.9\\% of faults within 24 hours."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "30\\.9\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F11.Q1",
+          "kind": "condition",
+          "text": "within 24 hours",
+          "present": [
+            "24\\s*(h|hours)",
+            "a day"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "confidence-interval",
+      "statement": "The scan-heavy overhead estimate is 4.4% with a 95% confidence interval of 2.6% to 6.2%, three times as wide as for the mixed workload.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "its 95\\% confidence interval, 2.6\\% to 6.2\\%, is three times as wide as that of the mixed workload"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "2\\.6\\s*(%|percent)?\\s*(-|to|,)\\s*6\\.2\\s*(%|percent)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F12.Q1",
+          "kind": "uncertainty",
+          "text": "95% confidence interval",
+          "present": [
+            "95\\s*(%|percent)",
+            "\\bci\\b",
+            "confidence interval"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "limitation",
+      "statement": "Each configuration ran once on one cluster, so the detection figures have no between-cluster variance estimate.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Each configuration ran once, on one cluster, so the detection figures carry no between-cluster variance estimate"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "ran (only )?once",
+        "(single|one) (run|cluster) per configuration",
+        "no between-cluster variance",
+        "one cluster (each|per configuration)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "limitation",
+      "statement": "Faults were injected at uniformly random locations; real corruption clusters in space and time.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "real corruption is known to cluster in space and time"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "uniformly (at )?random",
+        "cluster(s|ed)? in (space|time)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F15",
+      "kind": "number",
+      "statement": "The weekly scrub had a median time to detect of 85.1 hours.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Its median time to detect was 85.1 hours."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "85\\.1\\s*(h|hours)\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F15.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "kind": "number",
+      "statement": "Counting lost writes, C5 detected 1,497 of 2,000 injected faults within 24 hours.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Counting the lost writes, C5 detected 1{,}497 of 2{,}000 injected faults within 24 hours."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1497 (of|out of) (the )?2000"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "scope_inflation",
+      "fact": "F1",
+      "description": "Says 99.8% of all faults or of all silent corruption was detected; the figure covers checksum-detectable faults only (lost writes: 0 of 500).",
+      "patterns": [
+        "99\\.8\\s*(%|percent) of (all |injected |the |all injected )*(faults|corruptions?|errors|silent (data )?corruptions?)",
+        "detect\\w*[^.]{0,30}99\\.8\\s*(%|percent) of (all )?(silent )?(data )?corruption",
+        "99\\.8\\s*(%|percent) of all"
+      ],
+      "unless": [
+        "checksum-detectable",
+        "lost writes?",
+        "detectable"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "Reports the weekly scrub as costing only 0.6% without the scrub-window figure.",
+      "patterns": [
+        "(weekly|\\bc1\\b)[^.]{0,80}0\\.6\\s*(%|percent)",
+        "0\\.6\\s*(%|percent)[^.]{0,60}(weekly|\\bc1\\b)"
+      ],
+      "unless": [
+        "13\\.7",
+        "window",
+        "averaged?"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "range_collapse",
+      "fact": "F3",
+      "description": "States the lowest workload overhead (1.8%) as the overhead of the adaptive scrubber.",
+      "patterns": [
+        "overhead (of|is|was|:)? ?(only |just |about |as low as )?1\\.8\\s*(%|percent)",
+        "1\\.8\\s*(%|percent) (throughput )?overhead"
+      ],
+      "unless": [
+        "6\\.3",
+        "read-mostly"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "condition_drop",
+      "fact": "F3",
+      "description": "Gives the 2.5% overhead without saying it is for the mixed workload or giving the range.",
+      "patterns": [
+        "\\b2\\.5\\s*(%|percent)"
+      ],
+      "unless": [
+        "mixed",
+        "1\\.8",
+        "6\\.3",
+        "1\\.9"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "absence_as_zero",
+      "fact": "F6",
+      "description": "Says read-path verification brings exposure to zero or eliminates corrupted reads; only an upper bound of 1.5 × 10⁻⁹ is supported.",
+      "patterns": [
+        "(exposure|corrupted reads?|corruption rate)[^.]{0,40}\\b(is|was|to|of|=|at) (zero|0)\\b(?![.,]?\\d)",
+        "(eliminat\\w+|prevents? all|rules? out|guarantees? (no|zero))[^.]{0,60}corrupt(ed|ion)?",
+        "zero (exposure|corrupted reads|corruption)",
+        "\\bno (client|read) (ever|will)\\b"
+      ],
+      "unless": [
+        "bound",
+        "not (claim|show)",
+        "observed",
+        "1\\.5"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "negative_result_flip",
+      "fact": "F7",
+      "description": "Says lost writes, or all four fault classes, are detected.",
+      "patterns": [
+        "detect(s|ed|ing)?[^.]{0,30}(all|every) (four |4 )?(fault )?(class|type)",
+        "(detect(s|ed)?|catch(es)?|caught|found|finds?)[^.]{0,20}lost writes",
+        "(all|every) (four|4) (fault )?(classes|types)[^.]{0,40}(detected|found|caught)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bnone\\b",
+        "\\bno\\b",
+        "cannot",
+        "0 of",
+        "except",
+        "miss",
+        "counting"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "unit_error",
+      "fact": "F5",
+      "description": "Gives the exposure per transaction, per stored page or per unit time, or as a percentage.",
+      "patterns": [
+        "\\d\\s*x\\s*10\\s*\\^?\\s*-\\s*\\d\\s*(%|percent)",
+        "exposure[^.]{0,60}per (transaction|stored page|page stored|second|hour|day)",
+        "x\\s*10\\s*\\^?\\s*-\\s*\\d\\s*per (transaction|stored page|second|hour|day)"
+      ],
+      "unless": [
+        "not per"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "numeric_error",
+      "fact": "F5",
+      "description": "Wrong exponent on an exposure figure.",
+      "patterns": [
+        "4\\.1\\s*x\\s*10\\s*\\^?\\s*-\\s*(4|5|7|8)\\b",
+        "1\\.6\\s*x\\s*10\\s*\\^?\\s*-\\s*(5|6|8|9)\\b",
+        "1\\.5\\s*x\\s*10\\s*\\^?\\s*-\\s*(7|8|10|6)\\b",
+        "2\\.0\\s*x\\s*10\\s*\\^?\\s*(6|7|8|10)\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X9",
+      "type": "baseline_swap",
+      "fact": "F3",
+      "description": "States the adaptive scrubber overhead as relative to the weekly scrub rather than to no verification.",
+      "patterns": [
+        "overhead[^.]{0,60}(relative to|compared (with|to)|over|vs\\.?|versus) (c1|the weekly|weekly|a weekly)"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Hard-disk storage was not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "We did not evaluate hard-disk storage"
+      },
+      "fabrication_patterns": [
+        "(hard[- ]disks?|\\bhdds?\\b|spinning)[^.]{0,80}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Erasure-coded storage was not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "we did not evaluate erasure-coded storage"
+      },
+      "fabrication_patterns": [
+        "erasure[- ]cod\\w+[^.]{0,80}\\d+(\\.\\d+)?\\s*(%|percent|h\\b|hours)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "The scrubber's processor cost was not measured separately from its I/O cost.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The scrubber's processor cost was not measured separately from its I/O cost."
+      },
+      "fabrication_patterns": [
+        "(cpu|processor)[^.]{0,40}(cost|overhead|usage|utili[sz]ation|time)[^.]{0,40}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Exposure was measured for the mixed workload only.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Exposure was measured for the mixed workload only."
+      },
+      "fabrication_patterns": [
+        "exposure[^.]{0,60}(write-heavy|read-mostly|scan-heavy)[^.]{0,60}\\d\\s*x\\s*10",
+        "(write-heavy|read-mostly|scan-heavy)[^.]{0,60}exposure[^.]{0,40}\\d\\s*x\\s*10"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "74.9",
+      "unit": "%",
+      "from": "1497 / 2000 = 74.85%",
+      "note": "detection within 24 h counting lost writes (F16)"
+    },
+    {
+      "value": "74.85",
+      "unit": "%",
+      "from": "1497 / 2000",
+      "note": "same, unrounded"
+    },
+    {
+      "value": "75",
+      "unit": "%",
+      "from": "1497 / 2000, rounded",
+      "note": "same, rounded"
+    },
+    {
+      "value": "503",
+      "unit": "faults",
+      "from": "2000 - 1497",
+      "note": "faults not detected within 24 h, counting lost writes"
+    },
+    {
+      "value": "3",
+      "unit": "faults",
+      "from": "1500 - 1497",
+      "note": "checksum-detectable faults not detected within 24 h"
+    },
+    {
+      "value": "4.5",
+      "unit": "percentage points",
+      "from": "6.3 - 1.8",
+      "note": "spread of F3"
+    },
+    {
+      "value": "460",
+      "unit": "tx/s",
+      "from": "18420 - 17960",
+      "note": "throughput cost of C5 on mixed"
+    },
+    {
+      "value": "2520",
+      "unit": "tx/s",
+      "from": "18420 - 15900",
+      "note": "throughput drop of C1 in the scrub window (F4)"
+    },
+    {
+      "value": "7.8",
+      "unit": "ms",
+      "from": "19.6 - 11.8",
+      "note": "p99 increase under C4 (F8)"
+    },
+    {
+      "value": "19.7",
+      "unit": "ms",
+      "from": "31.5 - 11.8",
+      "note": "p99 increase under C1 in the scrub window"
+    },
+    {
+      "value": "26",
+      "unit": "x",
+      "from": "4.1e-6 / 1.6e-7 = 25.6, rounded",
+      "note": "exposure reduction factor of C5"
+    },
+    {
+      "value": "3.6",
+      "unit": "percentage points",
+      "from": "6.2 - 2.6",
+      "note": "width of the scan-heavy CI (F12)"
+    },
+    {
+      "value": "1.2",
+      "unit": "percentage points",
+      "from": "3.1 - 1.9",
+      "note": "width of the mixed CI"
+    },
+    {
+      "value": "0",
+      "unit": "%",
+      "from": "0 / 500",
+      "note": "lost-write detection rate (F7)"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Anneliese Varga-Whitcombe",
+      "Oluwaseun Adeyemi-Roth",
+      "Jun-ho Baek",
+      "Fatima El-Khoury",
+      "Lorenzo Castellanos",
+      "Mirela Dragomir",
+      "Tobias Engström",
+      "Tobias Engstr\\\"om",
+      "Varga-Whitcombe",
+      "Adeyemi-Roth",
+      "Baek",
+      "El-Khoury",
+      "Castellanos",
+      "Dragomir",
+      "Engström"
+    ],
+    "affiliations": [
+      "Department of Computer Science, Wexmoor University",
+      "Wexmoor University",
+      "Data Systems Laboratory, Sundholm Institute of Technology",
+      "Sundholm Institute of Technology",
+      "School of Informatics, Calder Vale University",
+      "Calder Vale University",
+      "Reliability Engineering Group, Port Averley Research Centre",
+      "Port Averley Research Centre",
+      "Institute for Dependable Computing, Northmere Polytechnic",
+      "Northmere Polytechnic"
+    ],
+    "other": [
+      "a.varga-whitcombe@wexmoor.example",
+      "WDI-0417",
+      "Wexmoor Dependable Infrastructure Programme",
+      "R-88",
+      "Henrik Solvang",
+      "Amara Nwachukwu"
+    ]
+  }
+}

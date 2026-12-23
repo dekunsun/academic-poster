@@ -1,0 +1,29 @@
+{
+  "case_id": "xd-03",
+  "title": "Team disciplinary diversity and later citation: an observational analysis of 48,620 research articles",
+  "domain": "interdisciplinary",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "correlation",
+    "confidence-interval",
+    "conditional-result",
+    "sample-size",
+    "scoped-statistic",
+    "limitation",
+    "not-evaluated",
+    "baseline"
+  ],
+  "family": "xd-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

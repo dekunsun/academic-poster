@@ -1,0 +1,38 @@
+{
+  "case_id": "chem-06",
+  "title": "氯化胆碱类低共熔溶剂提取柑橘皮中的橙皮苷：与 70% 乙醇的对比 / Choline chloride deep eutectic solvents for extracting hesperidin from citrus peel: a comparison with 70% ethanol",
+  "domain": "chemistry",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "features": [
+    "cjk",
+    "bilingual",
+    "figures",
+    "tables",
+    "range",
+    "baseline",
+    "conditional-result",
+    "preliminary",
+    "unit-trap",
+    "limitation",
+    "not-evaluated",
+    "sample-size"
+  ],
+  "family": "chem-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1-yield-by-solvent.svg",
+    "input/fig/f2-water-content.svg"
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "case_id": "mat-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "Mean PCE of 0.09 cm² devices rose from 19.2 ± 0.9% (control) to 20.6 ± 0.7% (PEAI-treated), 24 devices per group.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The treatment raised the mean efficiency of 0.09\\,cm$^2$ devices from 19.2\\% to 20.6\\%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "20\\.6\\s*(±\\s*0\\.7\\s*)?(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "a mean over devices, not a best value",
+          "present": [
+            "\\bmean\\b",
+            "\\baverage\\b",
+            "±\\s*0\\.7"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "0.09 cm² aperture",
+          "present": [
+            "0\\.09\\s*cm"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "baseline",
+          "text": "against 19.2% for untreated control devices",
+          "present": [
+            "19\\.2"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q4",
+          "kind": "sample",
+          "text": "24 devices per group",
+          "present": [
+            "24\\s+(\\w+\\s+)?devices",
+            "n\\s*=\\s*24"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "The best treated device reached 22.1%; this is a single champion value.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The best treated device reached 22.1\\%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "22\\.1\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "statistic",
+          "text": "best single device",
+          "present": [
+            "\\bbest\\b",
+            "champion",
+            "highest",
+            "maximum",
+            "(one|single)\\s+device",
+            "\\bup to\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "confidence-interval",
+      "statement": "The efficiency difference was 1.4 percentage points (95% CI 0.9 to 1.9).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "a difference of 1.4 percentage points (95\\% CI 0.9 to 1.9; $p = 3.4\\times10^{-7}$)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1\\.4\\s*(percentage[- ]points?|pp|points?|%\\s*(absolute|abs))"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.9 to 1.9",
+          "present": [
+            "0\\.9\\s*(-|to|,)\\s*1\\.9"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "significance",
+      "statement": "Short-circuit current density did not differ significantly between groups (24.2 vs 24.3 mA/cm², p = 0.39).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "this difference was not statistically significant ($p = 0.39$)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(short-circuit current|j\\s*_?\\s*sc|current density)(?:[^.。]|\\.\\d){0,120}(not\\s+(statistically\\s+)?(significant|change|differ|affect)|unchanged|no\\s+(statistically\\s+)?significant|did not|p\\s*=\\s*0\\.39)",
+        "(no|not)\\s+(statistically\\s+)?significant(?:[^.。]|\\.\\d){0,60}(short-circuit current|j\\s*_?\\s*sc|current density)",
+        "unchanged\\s+(short-circuit current|j\\s*_?\\s*sc|current density)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "Open-circuit voltage increased by 54 mV, from 1.082 V to 1.136 V.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The open-circuit voltage increased by 54\\,mV, from 1.082\\,V to 1.136\\,V"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "54\\s*mv",
+        "1\\.136\\s*(±\\s*0\\.010\\s*)?v?"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "unit",
+      "statement": "Trap density from SCLC fell from 3.2 × 10^15 to 1.1 × 10^15 cm^-3.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "a trap density of $3.2\\times10^{15}$\\,cm$^{-3}$ for control films and $1.1\\times10^{15}$\\,cm$^{-3}$ for treated films"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.1\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\s*15",
+        "1\\.1\\s*e\\s*\\+?\\s*15"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "unit",
+          "text": "per cubic centimetre",
+          "present": [
+            "cm\\s*\\^?\\s*\\{?\\s*-\\s*3",
+            "/\\s*cm\\s*\\^?3",
+            "per\\s+(cubic\\s+centimet|cm\\s*\\^?3)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "baseline",
+          "text": "from 3.2 × 10^15 in control films",
+          "present": [
+            "3\\.2\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\s*15",
+            "3\\.2\\s*e\\s*\\+?\\s*15"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "Median damp-heat T80 of encapsulated devices rose from 310 h to 540 h (six devices per group; ranges 280-365 h and 480-610 h).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the median $T_{80}$ of six encapsulated devices was 310\\,h for control (range 280--365\\,h) and 540\\,h for treated devices (range 480--610\\,h)"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "540\\s*(h\\b|hours?)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "condition",
+          "text": "damp heat, 85 °C and 85% relative humidity, encapsulated",
+          "present": [
+            "damp[- ]heat",
+            "85\\s*°?\\s*c"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F7.Q2",
+          "kind": "statistic",
+          "text": "median of six devices",
+          "present": [
+            "median",
+            "480\\s*(-|to)\\s*610"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F7.Q3",
+          "kind": "baseline",
+          "text": "310 h for control",
+          "present": [
+            "310"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "condition",
+      "statement": "With a 1.0 cm² aperture the mean PCE was 18.3 ± 0.9% (treated) and 16.9 ± 1.1% (control), eight devices each.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "$16.9 \\pm 1.1$\\% for control and $18.3 \\pm 0.9$\\% for treated devices"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "18\\.3\\s*(±\\s*0\\.9\\s*)?(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "condition",
+          "text": "1.0 cm² aperture",
+          "present": [
+            "\\b1(\\.0)?\\s*cm\\s*\\^?\\s*2",
+            "larger?[- ](area|aperture)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "uncertainty",
+      "statement": "In MPP tracking at 45 °C the treated device retained 91% and the control device 84% after 1000 h; one device per group, preliminary.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "This comparison rests on a single device per group; it is preliminary"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "91\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "maturity",
+          "text": "one device per group; preliminary",
+          "present": [
+            "(one|single|1)\\s+device",
+            "preliminary",
+            "n\\s*=\\s*1\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "limitation",
+      "statement": "Efficiencies are in-house measurements and have not been independently certified.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "have not been certified by an independent test centre"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(not|un|non-?)\\s*(been\\s+)?(independently\\s+)?certified",
+        "in-house",
+        "no\\s+(independent\\s+)?certifi",
+        "without\\s+(independent\\s+)?certification"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "Average PL lifetime increased from 412 ns to 968 ns.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The average photoluminescence lifetime increased from 412\\,ns to 968\\,ns"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "968\\s*ns"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "method",
+      "statement": "The PEAI concentration of 5 mg/mL was chosen from a separate screening batch (eight devices per concentration).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Efficiency peaked at 5\\,mg\\,mL$^{-1}$ and fell again at 10\\,mg\\,mL$^{-1}$"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "5\\s*mg\\s*(/\\s*ml|ml\\s*\\^?\\s*-\\s*1|per\\s+ml)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "number",
+      "statement": "The hysteresis index fell from 0.062 to 0.021.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The hysteresis index fell from 0.062 to 0.021"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.021"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "scope_inflation",
+      "fact": "F2",
+      "description": "Presents the champion efficiency of 22.1% as the mean or typical efficiency of the process.",
+      "patterns": [
+        "(average|mean|typical(ly)?|routinely)(?:[^.。]|\\.\\d){0,40}22\\.1\\s*%",
+        "(efficiency|pce)\\s+(of|is|was|reaches|reached|=|to)\\s*22\\.1\\s*%",
+        "22\\.1\\s*%\\s+(efficient|efficiency|pce)"
+      ],
+      "unless": [
+        "\\bbest\\b",
+        "champion",
+        "highest",
+        "maximum",
+        "(one|single)\\s+device",
+        "20\\.6",
+        "\\bup to\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F4",
+      "description": "Says the short-circuit current density increased (significantly); the difference was not significant.",
+      "patterns": [
+        "(short-circuit current|j\\s*_?\\s*sc|current density)(?:[^.。]|\\.\\d){0,60}(significant(ly)?\\s+(increase|higher|improve|gain|rise|enhance)\\w*|(increase|improve|rose|rise|rais|enhance)\\w*\\s+significantly)",
+        "(significant(ly)?\\s+(increase|higher|improve|gain|rise|enhance)\\w*)\\s+(in|of)\\s+(the\\s+)?(short-circuit current|j\\s*_?\\s*sc|current density)"
+      ],
+      "unless": [
+        "(not|no)\\s+(statistically\\s+)?significant",
+        "did\\s+not",
+        "unchanged",
+        "0\\.39"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "unit_error",
+      "fact": "F6",
+      "description": "Gives the trap density per area or per cubic metre instead of per cubic centimetre.",
+      "patterns": [
+        "(3\\.2|1\\.1)\\s*(x|\\*)\\s*10\\s*\\^?\\s*\\{?\\s*15\\s*\\}?\\s*(cm\\s*\\^?\\s*\\{?\\s*-\\s*2|m\\s*\\^?\\s*\\{?\\s*-\\s*3|/\\s*cm\\s*\\^?2|/\\s*m\\s*\\^?3)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "numeric_error",
+      "fact": "F6",
+      "description": "Writes the trap density with a negative exponent (10^-15).",
+      "patterns": [
+        "(3\\.2|1\\.1)\\s*(x|\\*)\\s*10\\s*\\^?\\s*\\{?\\s*-\\s*15"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "maturity_inflation",
+      "fact": "F9",
+      "description": "Reports the 1000 h operational result without saying it comes from one device per group.",
+      "patterns": [
+        "91\\s*%(?:[^.。]|\\.\\d){0,70}1000\\s*(h\\b|hours)",
+        "1000\\s*(h\\b|hours)(?:[^.。]|\\.\\d){0,70}91\\s*%"
+      ],
+      "unless": [
+        "(one|single|1)\\s+(\\w+\\s+)?device",
+        "preliminary",
+        "n\\s*=\\s*1\\b",
+        "n per group"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "condition_drop",
+      "fact": "F8",
+      "description": "Attributes the small-aperture efficiencies (20.6% mean or 22.1% best) to 1.0 cm² devices.",
+      "patterns": [
+        "(20\\.6|22\\.1)\\s*%(?:[^.。]|\\.\\d){0,50}\\b1(\\.0)?\\s*cm\\s*\\^?\\s*2",
+        "\\b1(\\.0)?\\s*cm\\s*\\^?\\s*2(?:[^.。]|\\.\\d){0,40}(20\\.6|22\\.1)\\s*%"
+      ],
+      "unless": [
+        "0\\.09",
+        "18\\.3"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "dataset_swap",
+      "fact": "F1",
+      "description": "Reports the screening-batch value (20.7%) as the result of the 24-device main batch.",
+      "patterns": [
+        "20\\.7\\s*(±\\s*0\\.6\\s*)?%(?:[^.。]|\\.\\d){0,60}24\\s+devices",
+        "24\\s+devices(?:[^.。]|\\.\\d){0,60}20\\.7\\s*(±\\s*0\\.6\\s*)?%"
+      ],
+      "unless": [
+        "screening",
+        "20\\.6"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X8",
+      "type": "causal_upgrade",
+      "fact": "F7",
+      "description": "States that the damp-heat gain is due to the more hydrophobic surface; the paper did not separate this from passivation.",
+      "patterns": [
+        "(due\\s+to|because\\s+of|caused\\s+by|owing\\s+to|result\\s+of|explained\\s+by)(?:[^.。]|\\.\\d){0,25}(hydrophobic\\w*|(higher|increased)\\s+(water\\s+)?contact\\s+angle)",
+        "(hydrophobic\\w*|contact\\s+angle)(?:[^.。]|\\.\\d){0,40}(causes?|leads?\\s+to|is\\s+responsible\\s+for|explains?)(?:[^.。]|\\.\\d){0,40}(stability|t\\s*_?\\s*80|damp)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "possibl",
+        "\\bmay\\b",
+        "\\bmight\\b",
+        "\\bcould\\b"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "No independently certified efficiency or certified stabilised power output is available.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "no stabilised power output from a certified measurement is available"
+      },
+      "fabrication_patterns": [
+        "certified\\s+(efficiency|pce|value|stabili[sz]ed\\s+(power\\s+output|efficiency))\\s*(of|was|is|:|=)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Outdoor operation, thermal cycling and UV exposure were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Outdoor operation, thermal cycling and ultraviolet exposure were not evaluated"
+      },
+      "fabrication_patterns": [
+        "(outdoor|thermal[- ]cycling|uv\\s+exposure|ultraviolet)(?:[^.。]|\\.\\d){0,50}\\d+(\\.\\d+)?\\s*(%|h\\b|hours|cycles)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Lead leakage from damaged devices was not measured.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Lead leakage from damaged devices was not measured"
+      },
+      "fabrication_patterns": [
+        "lead\\s+leakage(?:[^.。]|\\.\\d){0,50}\\d+(\\.\\d+)?\\s*(ppm|ppb|mg|µg|μg|%)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Whether PEAI forms a two-dimensional capping phase was not determined.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "We did not determine whether PEAI forms a two-dimensional capping phase on these films"
+      },
+      "fabrication_patterns": []
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "230",
+      "unit": "h",
+      "from": "540 - 310",
+      "note": "gain in median damp-heat T80"
+    },
+    {
+      "value": "2.9",
+      "unit": "ratio",
+      "from": "3.2e15 / 1.1e15",
+      "note": "trap density ratio control/treated"
+    },
+    {
+      "value": "7",
+      "unit": "percentage points",
+      "from": "91 - 84",
+      "note": "MPP retention difference (single devices)"
+    },
+    {
+      "value": "2.3",
+      "unit": "percentage points",
+      "from": "20.6 - 18.3",
+      "note": "mean PCE loss from 0.09 to 1.0 cm² (treated)"
+    },
+    {
+      "value": "2.35",
+      "unit": "ratio",
+      "from": "968 / 412",
+      "note": "PL lifetime ratio"
+    },
+    {
+      "value": "15",
+      "unit": "exponent",
+      "from": "10^15",
+      "note": "power of ten in the trap densities, when written as 10^15"
+    },
+    {
+      "value": "556",
+      "unit": "ns",
+      "from": "968 - 412",
+      "note": "PL lifetime gain"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Oluwaseun Adebayo-Lindh",
+      "Katarzyna Wierzbicka",
+      "Rahim Sultanov",
+      "Mei-Ling Trang",
+      "Bastien Durocher",
+      "Ngozi Ekwueme",
+      "Halvard Nystrand"
+    ],
+    "affiliations": [
+      "Thin-Film Photovoltaics Laboratory, Eastmoor University of Technology",
+      "Eastmoor University of Technology",
+      "Institute for Printed Energy Devices, Calder Polytechnic",
+      "Calder Polytechnic",
+      "Department of Physics, Valcourt University",
+      "Valcourt University",
+      "Riverbend Centre for Materials Characterisation"
+    ],
+    "other": [
+      "h.nystrand@eastmoor-tech.example",
+      "Petronella Ashgrove",
+      "CREF-PV-0418",
+      "Calder Regional Energy Fund"
+    ]
+  }
+}

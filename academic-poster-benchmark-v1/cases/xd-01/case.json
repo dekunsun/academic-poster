@@ -1,0 +1,37 @@
+{
+  "case_id": "xd-01",
+  "title": "Graph-surrogate ranking of sulfide lithium-ion conductors: retrospective accuracy and a 24-compound synthesis test",
+  "domain": "interdisciplinary",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "confidence-interval",
+    "non-significant",
+    "baseline",
+    "conditional-result",
+    "sample-size",
+    "limitation",
+    "range",
+    "unit-trap",
+    "not-evaluated"
+  ],
+  "family": "xd-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

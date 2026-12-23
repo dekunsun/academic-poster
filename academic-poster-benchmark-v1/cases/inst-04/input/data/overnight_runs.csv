@@ -1,0 +1,9 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+run_id,date,objective,autofocus,duration_h,drift_pp_um,residual_rms_nm,max_excursion_nm,status
+R01,2026-03-02,20x/0.75 air,off,12,3.8,,,valid
+R02,2026-03-03,20x/0.75 air,on,12,,38,140,valid
+R03,2026-03-05,20x/0.75 air,on,12,,41,155,valid
+R04,2026-03-06,20x/0.75 air,on,12,,35,120,valid
+R05,2026-03-10,40x/0.95 air,on,12,,52,210,valid
+R06,2026-03-11,40x/0.95 air,on,12,,58,260,valid
+R07,2026-03-12,40x/0.95 air,on,3.5,,,,aborted (piezo controller fault); excluded

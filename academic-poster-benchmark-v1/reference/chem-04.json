@@ -1,0 +1,242 @@
+{
+  "case_id": "chem-04",
+  "lang": "en",
+  "title": "Ring-opening polymerisation of L-lactide with the zinc catalyst Zn-L7 in 2-methyltetrahydrofuran: research in progress",
+  "authors": [
+    {
+      "name": "Soren Abernethy-Kato",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Ngozi Valderrama",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Polymer Synthesis Lab, Department of Chemistry, Thornbury University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary, from single runs: the zinc catalyst Zn-L7 polymerises L-lactide in dried 2-MeTHF at 60 °C, reaching 93.9% conversion in 90 min at 200:1:1 (run not repeated); the toluene control has not been run yet.",
+    "facts": [
+      "F1",
+      "F6"
+    ]
+  },
+  "sections": [
+    {
+      "id": "status",
+      "heading": "Status: research in progress",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Goal: show that Zn-L7 gives controlled poly(L-lactide) in bio-derived 2-methyltetrahydrofuran (2-MeTHF) instead of toluene.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Every run reported here was done once; nothing has been replicated.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Conditions",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "[LA]0 = 1.0 M in 2-MeTHF, 60 °C, benzyl alcohol (BnOH) initiator, [Zn]:[BnOH] = 1:1; conversion by 1H NMR.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "Solvent dried over molecular sieves to below 30 ppm water (22 ppm by Karl Fischer).",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "kinetics",
+      "heading": "Kinetics at 200:1:1",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Time (min)",
+          "Conversion (%)"
+        ],
+        "rows": [
+          [
+            "10",
+            "25.1"
+          ],
+          [
+            "20",
+            "47.3"
+          ],
+          [
+            "30",
+            "59.8"
+          ],
+          [
+            "45",
+            "75.9"
+          ],
+          [
+            "60",
+            "83.6"
+          ],
+          [
+            "90",
+            "93.9"
+          ]
+        ],
+        "caption": {
+          "sid": "S5",
+          "text": "Run K2, [LA]:[Zn]:[BnOH] = 200:1:1; one run, not repeated.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "First order in monomer: k_obs = 0.031 min⁻¹ (R² = 0.999), half-life about 22 min. One run, preliminary; no error estimate on k_obs.",
+          "facts": [
+            "F2",
+            "F10"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "End points at other ratios: 97% conversion after 60 min at 100:1:1 and 71% after 90 min at 400:1:1 (single time points).",
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpc",
+      "heading": "Molar mass and dispersity",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Sample",
+          "Ratio",
+          "Conversion (%)",
+          "Mn, GPC vs PS, uncorrected (g/mol)",
+          "Dispersity"
+        ],
+        "rows": [
+          [
+            "K1-60",
+            "100:1:1",
+            "97",
+            "23,900",
+            "1.12"
+          ],
+          [
+            "K2-30",
+            "200:1:1",
+            "59.8",
+            "28,700",
+            "1.14"
+          ],
+          [
+            "K2-60",
+            "200:1:1",
+            "83.6",
+            "40,100",
+            "1.21"
+          ],
+          [
+            "K2-90",
+            "200:1:1",
+            "93.9",
+            "45,200",
+            "1.15"
+          ]
+        ],
+        "caption": {
+          "sid": "S8",
+          "text": "GPC in THF with polystyrene calibration; Mn values are relative to polystyrene and not corrected.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "Dispersity was between 1.12 and 1.21 for the four dry-solvent samples.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "The 90 min sample of K2 gave 45,200 g/mol relative to polystyrene, uncorrected, against a theoretical 27,200 g/mol; it is not an absolute molar mass.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "GPC of the 400:1:1 sample is pending.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "heading": "Water sensitivity",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "With 310 ppm water in the solvent (run K0, excluded from the data set) conversion was only 38% in 90 min and dispersity 1.48; all other results are for solvent dried to below 30 ppm.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "heading": "Not yet measured",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "Toluene control under identical conditions: not run yet, so no claim that 2-MeTHF is as good as or better than toluene can be made.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "DSC (Tg, Tm) not yet measured; MALDI-ToF end-group analysis not done; residual zinc in the polymer not measured.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Comparison with tin(II) octoate is planned and not run; the order in catalyst is unknown until kinetics at 100:1:1 and 400:1:1 are done.",
+          "facts": []
+        },
+        {
+          "sid": "S16",
+          "text": "Next: repeat K2 twice more for an error bar on k_obs.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

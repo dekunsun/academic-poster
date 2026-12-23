@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" font-family="Helvetica, Arial, sans-serif" fill="#111111">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Figure 1: schematic of the coincidence set-up; not to scale, no data plotted. -->
+<title>Figure 1: schematic of the coincidence set-up.</title>
+<rect x="0" y="0" width="900" height="460" fill="#ffffff"/>
+<text x="450.0" y="28" text-anchor="middle" font-size="17" font-weight="bold">Coincidence set-up</text>
+<circle cx="450" cy="150" r="16" fill="#1f4e79" stroke="#222222" stroke-width="1.5"/>
+<text x="450" y="190" text-anchor="middle" font-size="13">²²Na source</text>
+<text x="450" y="207" text-anchor="middle" font-size="13">(511 keV pairs)</text>
+<rect x="520" y="125" width="90" height="50" fill="#d9e6f2" stroke="#222222" stroke-width="1.5"/>
+<text x="565.0" y="150.0" text-anchor="middle" font-size="14">Crystal</text>
+<text x="565.0" y="169.0" text-anchor="middle" font-size="12">3 × 3 × 5 mm³</text>
+<rect x="610" y="125" width="50" height="50" fill="#b8b8b8" stroke="#222222" stroke-width="1.5"/>
+<text x="635.0" y="155.0" text-anchor="middle" font-size="14">SiPM</text>
+<rect x="505" y="180" width="170" height="26" fill="#f2e2c4" stroke="#222222" stroke-width="1.5"/>
+<text x="590.0" y="198.0" text-anchor="middle" font-size="14">Copper plate + Peltier</text>
+<text x="590" y="112" text-anchor="middle" font-size="13">Module under test (1 of 16)</text>
+<rect x="290" y="125" width="90" height="50" fill="#d9e6f2" stroke="#222222" stroke-width="1.5"/>
+<text x="335.0" y="155.0" text-anchor="middle" font-size="14">Crystal</text>
+<rect x="240" y="125" width="50" height="50" fill="#b8b8b8" stroke="#222222" stroke-width="1.5"/>
+<text x="265.0" y="155.0" text-anchor="middle" font-size="14">SiPM</text>
+<text x="310" y="112" text-anchor="middle" font-size="13">Reference detector</text>
+<line x1="466" y1="150" x2="520" y2="150" stroke="#555555" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="434" y1="150" x2="380" y2="150" stroke="#555555" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="690" y="250" width="180" height="54" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="277.0" text-anchor="middle" font-size="14">Bias supply</text>
+<text x="780.0" y="296.0" text-anchor="middle" font-size="12">compensation, 5.0 V overvoltage</text>
+<rect x="690" y="330" width="180" height="54" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="357.0" text-anchor="middle" font-size="14">Peltier controller</text>
+<text x="780.0" y="376.0" text-anchor="middle" font-size="12">20.0 ± 0.1 °C (stabilised arm)</text>
+<rect x="360" y="290" width="180" height="54" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<text x="450.0" y="317.0" text-anchor="middle" font-size="14">Leading-edge discriminators</text>
+<text x="450.0" y="336.0" text-anchor="middle" font-size="12">fixed threshold</text>
+<rect x="360" y="380" width="180" height="50" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<text x="450.0" y="405.0" text-anchor="middle" font-size="14">Time-difference histogram</text>
+<text x="450.0" y="424.0" text-anchor="middle" font-size="12">CTR = FWHM</text>
+<rect x="40" y="290" width="190" height="54" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<text x="135.0" y="317.0" text-anchor="middle" font-size="14">Room air handling</text>
+<text x="135.0" y="336.0" text-anchor="middle" font-size="12">22–28 °C, 8 h cycle</text>
+<line x1="635" y1="206" x2="635" y2="235" stroke="#222222" stroke-width="1.5"/>
+<polygon points="635,235 631.5,226.7 638.5,226.7" fill="#222222"/>
+<line x1="635" y1="235" x2="780" y2="235" stroke="#222222" stroke-width="1.5"/>
+<line x1="780" y1="235" x2="780" y2="250" stroke="#222222" stroke-width="1.5"/>
+<polygon points="780,250 776.5,241.7 783.5,241.7" fill="#222222"/>
+<line x1="690" y1="357" x2="600" y2="357" stroke="#222222" stroke-width="1.5"/>
+<polygon points="600,357 608.3,353.5 608.3,360.5" fill="#222222"/>
+<line x1="600" y1="357" x2="600" y2="206" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="265" y1="175" x2="400" y2="290" stroke="#222222" stroke-width="1.5"/>
+<polygon points="400,290 391.4,287.3 396.0,282.0" fill="#222222"/>
+<line x1="635" y1="175" x2="500" y2="290" stroke="#222222" stroke-width="1.5"/>
+<polygon points="500,290 504.0,282.0 508.6,287.3" fill="#222222"/>
+<line x1="450" y1="344" x2="450" y2="380" stroke="#222222" stroke-width="1.5"/>
+<polygon points="450,380 446.5,371.7 453.5,371.7" fill="#222222"/>
+<text x="700" y="225" font-size="12">temperature sensor</text>
+</svg>

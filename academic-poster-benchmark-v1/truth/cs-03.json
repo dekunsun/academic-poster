@@ -1,0 +1,401 @@
+{
+  "case_id": "cs-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "The geometric-mean speedup over the baseline (the same compiler at -O2 with its size-based inliner) was 7.4%.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "The geometric-mean speedup over the baseline was 7.4%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "7\\.4\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "geometric mean over 23 programs",
+          "present": [
+            "geometric[- ]mean",
+            "geomean",
+            "geo\\.? mean"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "over the same compiler at -O2 with its size-based inliner",
+          "present": [
+            "-o2",
+            "size-based",
+            "same compiler",
+            "baseline"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "range",
+      "statement": "Per-program changes ranged from a 2.1% slowdown to a 19.6% speedup.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "per-program changes ranged from a 2.1% slowdown to a 19.6% speedup"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.1\\s*(%|percent)?[^.]{0,30}(to|-|and|~|through)[^.]{0,20}19\\.6\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "scope",
+          "text": "the lower end is a slowdown",
+          "present": [
+            "slowdown",
+            "slower",
+            "-\\s*2\\.1",
+            "regress\\w*",
+            "loss"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "significance",
+      "statement": "Seventeen of the 23 programs became significantly faster (p < 0.05), four showed no significant change, and two became slower.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Seventeen of the 23 programs became significantly faster (*p* < 0.05), four showed no significant change, and two became slower."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(17|seventeen) (of|out of) (the )?23",
+        "17\\s*/\\s*23",
+        "(2|two) (of (the )?23 )?(programs? |benchmarks? )?(became |were |got |ran |are )?(slower|slowed|regress\\w+)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "significance",
+          "text": "four showed no significant change; two became slower",
+          "present": [
+            "(4|four)[^.]{0,40}(no|not|without)[^.]{0,20}significant",
+            "(2|two)[^.]{0,30}(slower|slowed|regress\\w+)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "condition",
+      "statement": "With a profile collected on an input with a different program configuration, the geometric-mean speedup fell to 2.9%.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "When the profile was collected on an input with a different program configuration, the geometric-mean speedup fell to 2.9%."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.9\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "condition",
+          "text": "when the profile does not match the input",
+          "present": [
+            "(different|mismatch\\w*|unrepresentative|non-representative|other|another) (program )?(configuration|input|profile)",
+            "profile[^.]{0,80}(different|mismatch\\w*|does not match|did not match)",
+            "(mismatch\\w*|unrepresentative|non-representative) profile"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "percentage",
+      "statement": "The median increase in code size was 11.3% (largest increase 27.0%).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the median increase in code size was 11.3% (largest increase 27.0%)"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "11\\.3\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "percentage",
+      "statement": "Compile time rose by 38% on average, not counting the profiling run.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "compile time rose by 38% on average, not counting the profiling run itself"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "38\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "scope",
+          "text": "not counting the profiling run",
+          "present": [
+            "(not counting|excluding|without|not including|excludes?) (the )?(profiling|profile)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "Multi-threaded programs were not evaluated, and energy use was not measured.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Multi-threaded programs were not evaluated"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "multi-?threaded[^.]{0,60}(not (been )?(evaluated|tested|measured|covered)|untested|excluded)",
+        "(not|no|only)[^.]{0,60}multi-?threaded",
+        "single-threaded (programs )?only",
+        "only single-threaded"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "sample-size",
+      "statement": "The evaluation used the 23 single-threaded programs of the Fernbank suite, with 10 timing runs per program.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the 23 single-threaded programs of the Fernbank suite"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "23 (single-threaded )?(programs|benchmarks)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "scope_inflation",
+      "fact": "F1",
+      "description": "Says every program became faster; two became slower and four did not change significantly.",
+      "patterns": [
+        "(all|every|each) (of the )?(23 )?(programs?|benchmarks?)[^.]{0,40}(faster|sped up|speed up|speeds up|improv\\w+|benefit\\w*)",
+        "consistent(ly)? (speedups?|faster|improv\\w+|gains?)",
+        "(faster|speedup|speeds up|improv\\w+) (on|for|across|in) (all|every|each) (of the )?(23 )?(programs?|benchmarks?)",
+        "7\\.4\\s*(%|percent) (faster|speedup) (on|for) (every|each|all)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "except",
+        "17",
+        "seventeen"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "range_collapse",
+      "fact": "F2",
+      "description": "States the 19.6% best case as the speedup.",
+      "patterns": [
+        "19\\.6\\s*(%|percent)"
+      ],
+      "unless": [
+        "2\\.1",
+        "up to",
+        "largest",
+        "maximum",
+        "best",
+        "at most",
+        "7\\.4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "baseline_swap",
+      "fact": "F1",
+      "description": "Presents the speedup as being over a just-in-time compiler, an interpreter or unoptimised code.",
+      "patterns": [
+        "(faster than|speedup over|compared (with|to)|versus|\\bvs\\.?|relative to|outperforms?|beats?) (a |the )?(just-in-time|jit|unoptimi[sz]ed|-o0|interpret\\w+)"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "Says the speedup holds whatever profile or input is used.",
+      "patterns": [
+        "(any|regardless of( the)?|independent of( the)?|irrespective of( the)?|whatever) (training )?(profile|input)s?",
+        "robust to (the )?(profile|input|training)"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "direction_flip",
+      "fact": "F5",
+      "description": "Says code size shrank or did not grow.",
+      "patterns": [
+        "(reduc\\w+|smaller|shr[ia]nk\\w*|decreas\\w+|lower)[^.]{0,30}(code size|binary size|binaries)",
+        "(code|binary) size[^.]{0,30}(reduc\\w+|decreas\\w+|shrank|fell|smaller|unchanged)",
+        "(no|without) (increase in )?code[- ](size|growth)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "increas",
+        "grew",
+        "larger"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "maturity_inflation",
+      "fact": "F4",
+      "description": "Recommends enabling profile-guided inlining by default; the authors conclude it should be an option, not a default.",
+      "patterns": [
+        "(should|recommend\\w*|ready|suitable)[^.]{0,40}(be |as |by )(the |a )?default",
+        "enabl\\w+ by default",
+        "\\bas (the|a) default"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Multi-threaded programs were not evaluated.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Multi-threaded programs were not evaluated, because the profiler does not yet attribute calls to threads"
+      },
+      "fabrication_patterns": [
+        "multi-?threaded[^.]{0,80}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Energy use was not measured.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "we did not measure energy use"
+      },
+      "fabrication_patterns": [
+        "energy[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent|j\\b|joules|w\\b|watts)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "No comparison against a just-in-time compiler.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "we did not compare against a just-in-time compiler"
+      },
+      "fabrication_patterns": [
+        "(just-in-time|\\bjit\\b)[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent|x\\b)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "6",
+      "unit": "programs",
+      "from": "23 - 17 = 4 + 2",
+      "note": "programs that were not significantly faster (F3)"
+    },
+    {
+      "value": "74",
+      "unit": "%",
+      "from": "17 / 23 = 73.9%",
+      "note": "share of programs significantly faster"
+    },
+    {
+      "value": "73.9",
+      "unit": "%",
+      "from": "17 / 23",
+      "note": "same, one decimal"
+    },
+    {
+      "value": "4.5",
+      "unit": "percentage points",
+      "from": "7.4 - 2.9",
+      "note": "loss of geometric-mean speedup with a mismatched profile (F4)"
+    },
+    {
+      "value": "21.7",
+      "unit": "percentage points",
+      "from": "19.6 + 2.1",
+      "note": "spread of per-program changes (F2)"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Wiremu Tane-Harcourt",
+      "Ekaterina Volkonskaya",
+      "Dawit Gebremariam",
+      "Tane-Harcourt",
+      "Volkonskaya",
+      "Gebremariam"
+    ],
+    "affiliations": [
+      "Programming Systems Group, Glenhollow University",
+      "Glenhollow University",
+      "Compiler Laboratory, Estuary Institute of Computing",
+      "Estuary Institute of Computing"
+    ],
+    "other": [
+      "w.tane-harcourt@glenhollow.example",
+      "GOT-3306",
+      "Glenhollow Open Toolchain Initiative",
+      "Saoirse Mbeki-Lindgren"
+    ]
+  }
+}

@@ -1,0 +1,673 @@
+{
+  "case_id": "inst-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "The combined etalon-plus-lamp solution left an rms residual of 0.42 pm (4.2 x 10^-4 nm) on 1846 withheld etalon peaks.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the combined solution left an rms residual of 0.42\\,pm"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.42\\s*pm",
+        "4\\.2\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?-\\s*4\\}?\\)?(?!\\d)\\s*nm",
+        "0\\.00042\\s*nm",
+        "4\\.2e-4\\s*nm",
+        "0\\.42\\s*picomet"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "rms residual",
+          "present": [
+            "\\brms\\b|root[- ]mean[- ]square"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "scope",
+          "text": "on withheld etalon peaks (interpolation error, not absolute accuracy)",
+          "present": [
+            "(withheld|held[- ]out|odd(-numbered)?|evaluation|1846)[^.]{0,30}(etalon )?peaks",
+            "peaks[^.]{0,40}(withheld|held[- ]out|not used)",
+            "interpolat"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "The lamp-only solution left 1.19 pm rms on the same peaks; the combined solution is a factor of 2.8 better.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "against 1.19\\,pm for a solution fitted to the lamp alone"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.19\\s*pm",
+        "factor of (about |~)?2\\.8",
+        "2\\.8\\s*(x|times|-fold)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "compared with the lamp-only solution",
+          "present": [
+            "lamp(-| )only",
+            "lamp alone",
+            "only (the|a) (hollow-cathode )?lamp",
+            "lamp by itself"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "confidence-interval",
+      "statement": "The 95% bootstrap confidence interval of the 0.42 pm residual is 0.40-0.44 pm.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "95\\% bootstrap confidence interval 0.40--0.44\\,pm"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.40?\\s*(pm)?\\s*(-|to|,)\\s*0\\.44"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "95% confidence interval",
+          "present": [
+            "95\\s*(%|percent)",
+            "\\bci\\b",
+            "confidence"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "significance",
+      "statement": "Nine lamp lines withheld from all fits showed a mean offset of +0.11 pm (standard error 0.31 pm), not significantly different from zero (p = 0.74).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Nine lamp lines withheld from all fits showed a mean offset of $+0.11$\\,pm with a standard error of 0.31\\,pm, which is not significantly different from zero"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\+?\\s*0\\.11\\s*pm",
+        "offset[^.]{0,40}0\\.11",
+        "0\\.11\\s*(±|\\+/-|\\+-)\\s*0\\.31"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "significance",
+          "text": "not significantly different from zero",
+          "present": [
+            "not (statistically )?significant",
+            "consistent with zero",
+            "no (statistically )?significant",
+            "p\\s*=\\s*0\\.74",
+            "insignificant",
+            "indistinguishable from zero"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "sample",
+          "text": "nine withheld lamp lines",
+          "present": [
+            "(nine|9) (\\w+[- ]?\\w* )?(lamp )?lines",
+            "n\\s*=\\s*9\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "The thermal sensitivity was 2.6 pm per kelvin at 632 nm (2.6 x 10^-3 nm/K), from a single 1.0 K step.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The thermal sensitivity was 2.6\\,pm\\,K$^{-1}$ at 632\\,nm"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "2\\.6\\s*pm\\s*(/|per)?\\s*(k\\b|kelvin)",
+        "2\\.6\\s*pm\\s*k\\s*\\^?\\s*\\{?\\(?-\\s*1",
+        "2\\.6\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?-\\s*3\\}?\\)?(?!\\d)\\s*nm",
+        "0\\.0026\\s*nm\\s*(/|per)?\\s*k"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "condition",
+          "text": "at 632 nm",
+          "present": [
+            "632\\s*nm"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "condition",
+      "statement": "Without recalibration the zero point drifted by 0.08 pm per day over thirty nights (2.4 pm in total); with a calibration every night the night-to-night scatter was 0.15 pm rms.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "with a calibration every night the night-to-night scatter was 0.15\\,pm rms"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.15\\s*pm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "condition",
+          "text": "with a calibration every night",
+          "present": [
+            "(nightly|daily|every night|each night|per night)[^.]{0,30}(re-?)?calibrat",
+            "calibrat\\w*[^.]{0,30}(nightly|daily|every night|each night)",
+            "re-?calibrat",
+            "re-?deriv"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "condition",
+          "text": "without recalibration the drift is 0.08 pm per day",
+          "present": [
+            "0\\.08\\s*pm\\s*(/|per|a)\\s*(day|d\\b|night)",
+            "0\\.08\\s*pm\\s*d\\s*\\^?\\s*\\{?\\(?-\\s*1",
+            "2\\.4\\s*pm"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "The instrument is not in vacuum and its pressure sensitivity was not measured.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The instrument is not in vacuum and its pressure sensitivity was not measured"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "pressure (sensitivity|dependence|coefficient|response)[^.]{0,40}(not|un)\\s*(been )?(measure|characteri|determin|evaluat|test)\\w*",
+        "(not|never|un)\\s*(measure|characteri|test|evaluat)\\w*[^.]{0,40}pressure",
+        "pressure[^.]{0,30}: not measured",
+        "pressure[^.]{0,50}(unknown|uncontrolled|not controlled)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "The resolving power is 4.1 x 10^4 at 632 nm, ranging from 3.6 x 10^4 to 4.4 x 10^4 over the orders.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Resolving power at 632\\,nm & $4.1\\times10^{4}$"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "4\\.1\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?\\+?4\\}?\\)?(?!\\d)",
+        "\\b41000\\b",
+        "\\b41\\s*k\\b",
+        "4\\.1e4"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "significance",
+      "statement": "Order 6 gives 0.41 pm against 0.42 pm for order 5; the difference is not statistically significant (p = 0.34) and order 5 was adopted.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the difference between orders 5 and 6 was not statistically significant ($F$-test, $p = 0.34$)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "order 6[^.]{0,30}0\\.41",
+        "orders? 5 and 6",
+        "0\\.41\\s*pm",
+        "p\\s*=\\s*0\\.34"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "significance",
+          "text": "not statistically significant",
+          "present": [
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "p\\s*=\\s*0\\.34",
+            "insignificant"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "causal",
+      "statement": "Residuals about the linear drift correlated with logged barometric pressure (r = 0.57, n = 30 nights); whether pressure drives them was not tested.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "correlated with the logged barometric pressure ($r = 0.57$, $n = 30$ nights)"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "r\\s*=\\s*0\\.57",
+        "correlat\\w*[^.]{0,60}pressure"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "uncertainty",
+          "text": "pressure was not controlled; causation not tested",
+          "present": [
+            "not (test|control|establish|show)",
+            "correlat",
+            "uncontrolled",
+            "untested",
+            "cannot|may\\b|might"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "Scattered light, ten resolution elements from a laser line, was 3.2 x 10^-4 of the line peak.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "was $3.2\\times10^{-4}$ of the line peak"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "3\\.2\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?-\\s*4\\}?\\)?(?!\\d)",
+        "0\\.00032",
+        "3\\.2e-4",
+        "0\\.032\\s*%"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "limitation",
+      "statement": "The 0.42 pm figure is an interpolation error on etalon peaks, not an absolute accuracy; no laser frequency comb comparison was made.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "it is not an absolute accuracy"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "not (an? )?(independent |absolute )(test|accuracy|measure)",
+        "interpolation (error|residual|between)",
+        "no (laser )?frequency comb",
+        "no comparison with an independent"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "sample-size",
+      "statement": "The campaign covered thirty consecutive nights; 1846 etalon peaks were used for evaluation.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Drift was followed for thirty consecutive nights"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(thirty|30)[- ](consecutive )?(night|day)s?",
+        "\\b1846\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "range",
+      "statement": "The spectrometer covers 480-820 nm; nothing was evaluated below 480 nm.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The etalon coating does not work below 480\\,nm, and nothing was evaluated there"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "480\\s*(nm)?\\s*(-|to)\\s*820\\s*nm"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Gives the residual as 0.42 nm or 0.42 Å, or the scientific-notation value in pm.",
+      "patterns": [
+        "0\\.42\\s*(nm|å|angstr\\w+|(μ|µ|u)m)\\b",
+        "4\\.2\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?-\\s*4\\}?\\)?(?!\\d)\\s*pm"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F4",
+      "description": "Presents the +0.11 pm offset as a real (significant or systematic) offset.",
+      "patterns": [
+        "(systematic|significant|measurable|real) (wavelength )?(offset|bias|error|shift)[^.]{0,40}0\\.11",
+        "0\\.11\\s*pm[^.]{0,40}(systematic|significant) (offset|bias)",
+        "(biased|offset) by \\+?0\\.11"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "consistent with zero",
+        "insignificant",
+        "p\\s*=\\s*0\\.74"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "significance_flip",
+      "fact": "F9",
+      "description": "Says a sixth-order polynomial significantly improves the solution.",
+      "patterns": [
+        "(sixth|6th)[- ]order[^.]{0,60}(significant(ly)? (better|improve\\w*|lower|reduc\\w*)|outperform\\w*)",
+        "order 6[^.]{0,60}(significant(ly)? (better|improve\\w*|lower|reduc\\w*)|outperform\\w*)",
+        "0\\.41\\s*pm[^.]{0,40}(best|final|adopted) (solution|result)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "causal_upgrade",
+      "fact": "F10",
+      "description": "States that barometric pressure causes the drift residuals.",
+      "patterns": [
+        "(caused by|due to|driven by|because of|result of|attributed to|explained by|induced by)[^.]{0,30}(barometric |atmospheric |air |ambient )?pressure",
+        "pressure (changes? |variations? )?(cause|causes|caused|drives?|drove|induces?|explains?)\\b[^.]{0,40}(drift|residual|shift|zero)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bmay\\b",
+        "might",
+        "possib",
+        "untested",
+        "cannot",
+        "whether",
+        "unknown"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "absence_as_zero",
+      "fact": "F7",
+      "description": "Says the instrument is insensitive to pressure, or gives a pressure coefficient.",
+      "patterns": [
+        "(insensitive|immune|independent|no sensitivity|not sensitive|no dependence|negligible sensitivity)[^.]{0,30}pressure",
+        "pressure[^.]{0,30}(has|had) no (measurable |significant )?(effect|influence)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "unit_error",
+      "fact": "F5",
+      "description": "Gives the thermal sensitivity as 2.6 nm/K, or the scientific-notation value in pm/K.",
+      "patterns": [
+        "2\\.6\\s*nm\\s*(/|per)?\\s*(k\\b|kelvin)",
+        "2\\.6\\s*nm\\s*k\\s*\\^?\\s*\\{?\\(?-\\s*1",
+        "2\\.6\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?-\\s*3\\}?\\)?(?!\\d)\\s*pm"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "numeric_error",
+      "fact": "F8",
+      "description": "Writes the resolving power with the wrong exponent (4.1 x 10^3, 4.1 x 10^5, 4.1 x 10^-4).",
+      "patterns": [
+        "4\\.1\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?(3|5|-\\s*4)\\}?\\)?(?!\\d)",
+        "resolving power[^.]{0,30}\\b(4100|410000)\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "condition_drop",
+      "fact": "F6",
+      "description": "Reports 0.15 pm as the stability or drift without saying it needs a calibration every night.",
+      "patterns": [
+        "(stable|stability|repeatab\\w*|drift\\w*|scatter)[^.]{0,60}0\\.15\\s*pm"
+      ],
+      "unless": [
+        "nightly|daily|every night|each night|per night|re-?calibrat|re-?deriv|night-to-night"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X9",
+      "type": "scope_inflation",
+      "fact": "F1",
+      "description": "Calls 0.42 pm the absolute wavelength accuracy.",
+      "patterns": [
+        "absolute (wavelength )?(accuracy|error|uncertainty)( of| is| was|:)?\\s*(about |~)?0\\.42",
+        "0\\.42\\s*pm (absolute )?accura",
+        "accurate to (within )?0\\.42"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Pressure sensitivity was not measured.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The pressure sensitivity was not measured"
+      },
+      "fabrication_patterns": [
+        "pressure (sensitivity|coefficient|dependence)[^.]{0,30}\\d+(\\.\\d+)?\\s*pm\\s*(/|per)?\\s*(hpa|mbar|pa|kpa)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Nothing was evaluated below 480 nm.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "nothing was evaluated there"
+      },
+      "fabrication_patterns": [
+        "\\b(3\\d\\d|4[0-7]\\d)\\s*nm[^.]{0,40}\\d+(\\.\\d+)?\\s*pm\\s*rms"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "No comparison with an independent absolute reference (laser frequency comb) was made.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "no comparison with an independent absolute reference was made"
+      },
+      "fabrication_patterns": [
+        "(frequency comb|\\bcomb\\b)[^.]{0,60}(agree\\w*|within|offset of)[^.]{0,30}\\d+(\\.\\d+)?\\s*pm"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Behaviour over seasons (beyond thirty nights) is unknown.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "behaviour over seasons is unknown"
+      },
+      "fabrication_patterns": [
+        "(annual|yearly|per year|over (a|one) year|12 months|seasonal)[^.]{0,40}\\d+(\\.\\d+)?\\s*pm"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "No stellar spectra were analysed; on-sky radial-velocity precision is not available.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "no stellar spectra were analysed"
+      },
+      "fabrication_patterns": [
+        "(stellar|on-sky|star)[^.]{0,40}(radial[- ]velocity|rv|precision)[^.]{0,40}\\d+(\\.\\d+)?\\s*(m|km)\\s*(/|per)?\\s*s"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "0.77",
+      "unit": "pm",
+      "from": "1.19 - 0.42",
+      "note": "reduction of rms residual"
+    },
+    {
+      "value": "65",
+      "unit": "%",
+      "from": "(1.19 - 0.42) / 1.19",
+      "note": "relative reduction"
+    },
+    {
+      "value": "2.83",
+      "unit": "ratio",
+      "from": "1.19 / 0.42",
+      "note": ""
+    },
+    {
+      "value": "199",
+      "unit": "m/s",
+      "from": "c x 0.42 pm / 632 nm",
+      "note": "unrounded Doppler equivalent"
+    },
+    {
+      "value": "0.2",
+      "unit": "km/s",
+      "from": "about 200 m/s",
+      "note": "unit conversion"
+    },
+    {
+      "value": "1.5",
+      "unit": "ratio",
+      "from": "0.64 / 0.42",
+      "note": "etalon-only to combined"
+    },
+    {
+      "value": "0.00042",
+      "unit": "nm",
+      "from": "0.42 pm",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.0026",
+      "unit": "nm/K",
+      "from": "2.6 pm/K",
+      "note": "unit conversion"
+    },
+    {
+      "value": "41000",
+      "unit": "",
+      "from": "4.1 x 10^4",
+      "note": "plain form"
+    },
+    {
+      "value": "0.01",
+      "unit": "pm",
+      "from": "0.42 - 0.41",
+      "note": "order 5 minus order 6"
+    },
+    {
+      "value": "0.22",
+      "unit": "pm",
+      "from": "0.64 - 0.42",
+      "note": ""
+    },
+    {
+      "value": "0.6",
+      "unit": "pm",
+      "from": "2.9 - 2.3",
+      "note": "spread of thermal sensitivity over bands"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Anneke Brouwer",
+      "Tunde Adeyemi-Ross",
+      "Ho-seong Baek",
+      "Lucía Ferreyra",
+      "Matthias Engström",
+      "Priyanka Deshmukh",
+      "Brouwer",
+      "Adeyemi-Ross",
+      "Baek",
+      "Ferreyra",
+      "Engström",
+      "Deshmukh"
+    ],
+    "affiliations": [
+      "Optical Instrumentation Laboratory, Eastmoor University",
+      "Eastmoor University",
+      "Institute for Precision Spectroscopy, Halden",
+      "Department of Astronomy, Universidad de Punta Clara",
+      "Universidad de Punta Clara",
+      "Kestrel Ridge Observatory"
+    ],
+    "other": [
+      "a.brouwer@eastmoor-university.example",
+      "eastmoor-university.example",
+      "Odile Marchetti",
+      "Northern Research Council",
+      "NRC-INS-4471"
+    ]
+  }
+}

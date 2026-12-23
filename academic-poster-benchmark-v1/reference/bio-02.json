@@ -1,0 +1,315 @@
+{
+  "case_id": "bio-02",
+  "lang": "en",
+  "title": "A Systematic Evaluation of Four Long-Read Structural Variant Calling Pipelines on Simulated Diploid Plant Genomes Across Sequencing Depth, Read Accuracy and Variant Size Classes",
+  "authors": [
+    {
+      "name": "Anneke Thorvaldsen",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Kwabena Oduya-Marsh",
+      "affiliations": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Lucía Peñaranda",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Hiroto Sakamaki",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Farida Yusupova",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Benedikt Graumann",
+      "affiliations": [
+        4
+      ]
+    },
+    {
+      "name": "Chidera Nwosu-Hale",
+      "affiliations": [
+        1,
+        4
+      ]
+    }
+  ],
+  "affiliations": [
+    "Computational Genomics Unit, Saltmarsh Institute of Plant Science",
+    "Department of Bioinformatics, Calder Valley University",
+    "Centre for Crop Genome Research, Kitahara Agricultural College",
+    "Sequencing Core Facility, Westhaven Biosciences Campus"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "On 10 simulated genomes with high-accuracy reads at 30× coverage, Brackenfold reached an F1 of 0.956 (95% CI 0.954 to 0.958), 0.018 above the tuned best baseline Tessera-SV; at 10× it was 0.007 below Tessera-SV.",
+    "facts": [
+      "F1",
+      "F2",
+      "F4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Long-read structural variant (SV) callers are usually compared with older tools at default settings, on one or two genomes, at one sequencing depth.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We compared four pipelines under controlled conditions: our own Brackenfold, and Tessera-SV, LongSplice and SVLoom.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Simulation and scoring",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "From the 420 Mb synthetic reference SYN-B1 we derived 10 diploid genomes, each with 12,000 simulated SVs between 50 bp and 100 kb.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Simulated heterozygosity was 1.0 × 10^-3 per bp and SV density 2.9 × 10^-5 SVs per bp.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "High-accuracy reads (1% error) were simulated at 30× for all 10 genomes and downsampled to 20× and 10×; standard-accuracy reads (6% error) were run at 30× on three genomes only.",
+          "facts": []
+        },
+        {
+          "sid": "S6",
+          "text": "Brackenfold, Tessera-SV and LongSplice were tuned on a separate genome; SVLoom was run with default settings.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-1",
+      "heading": "Accuracy at 30× with high-accuracy reads",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Pipeline",
+          "Precision",
+          "Recall",
+          "F1 [95% CI]",
+          "FP/Mb"
+        ],
+        "rows": [
+          [
+            "Brackenfold (ours)",
+            "0.966",
+            "0.946",
+            "0.956 [0.954, 0.958]",
+            "0.95"
+          ],
+          [
+            "Tessera-SV (tuned)",
+            "0.950",
+            "0.926",
+            "0.938 [0.935, 0.940]",
+            "1.40"
+          ],
+          [
+            "LongSplice (tuned)",
+            "0.934",
+            "0.904",
+            "0.919 [0.916, 0.921]",
+            "1.84"
+          ],
+          [
+            "SVLoom (default)",
+            "0.918",
+            "0.877",
+            "0.897 [0.894, 0.899]",
+            "2.24"
+          ]
+        ],
+        "caption": {
+          "sid": "S7",
+          "text": "High-accuracy reads at 30× coverage; means over 10 simulated genomes. FP/Mb: false positives per megabase.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "With high-accuracy reads at 30× coverage Brackenfold had the highest F1, 0.956 (95% CI 0.954 to 0.958 over 10 simulated genomes).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "The gain over the best baseline, a tuned Tessera-SV (0.938), was 0.018 (95% CI 0.016 to 0.021).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "Against SVLoom at default settings the gain was 0.059 (95% CI 0.056 to 0.062); that comparison alone would overstate the improvement.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "Brackenfold produced 0.95 false positives per Mb (9.5 × 10^-4 per kb), against 1.40 per Mb for Tessera-SV.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-2",
+      "heading": "The ranking depends on depth and read accuracy",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Pipeline",
+          "10× (high-accuracy)",
+          "20× (high-accuracy)",
+          "30× (high-accuracy)",
+          "30× (standard-accuracy, three genomes)"
+        ],
+        "rows": [
+          [
+            "Brackenfold (ours)",
+            "0.894",
+            "0.946",
+            "0.956",
+            "0.917"
+          ],
+          [
+            "Tessera-SV (tuned)",
+            "0.902",
+            "0.928",
+            "0.938",
+            "0.921"
+          ],
+          [
+            "LongSplice (tuned)",
+            "0.863",
+            "0.908",
+            "0.919",
+            "0.884"
+          ],
+          [
+            "SVLoom (default)",
+            "0.843",
+            "0.887",
+            "0.897",
+            "0.861"
+          ]
+        ],
+        "caption": {
+          "sid": "S12",
+          "text": "F1 by sequencing depth and read type. Standard-accuracy reads were not run at 10× or 20×.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "The advantage held at 20× and 30× only: at 10× Brackenfold reached 0.894 and Tessera-SV 0.902, a paired difference of −0.007 (95% CI −0.009 to −0.006).",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "With standard-accuracy reads (6% error) at 30×, F1 was 0.917 for Brackenfold and 0.921 for Tessera-SV on three genomes; we treat the two as about equal.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-3",
+      "heading": "Large variants and computing cost",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "Recall fell with SV length for every pipeline: for SVs longer than 10 kb it was 0.640 to 0.752, so even the best pipeline missed about a quarter of them.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "Brackenfold was the most expensive: 41.2 CPU-hours per genome at 30×, 2.3 times the 17.8 CPU-hours of Tessera-SV, with a peak memory of 58 GB.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "All results come from simulated reads and simulated variants; real sequencing data were not evaluated, and absolute accuracy on real data is expected to be lower.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "Polyploid genomes were not evaluated, SVs longer than 100 kb and translocations were not simulated, and genotype accuracy was not scored.",
+          "facts": [
+            "F8",
+            "F13"
+          ]
+        },
+        {
+          "sid": "S19",
+          "text": "One of the four pipelines is our own.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "Ostrander, M., Lakhani, D. and Brucker, S. Tessera-SV: tiling local alignments for structural variant calling. Journal of Genome Algorithms 7, 88-104, 2022.",
+    "Park, M. and Hollis, G. SVLoom: fast structural variant calling from noisy long reads. Journal of Genome Algorithms 4, 301-315, 2019.",
+    "Mirza, T. and Colquhoun, E. Pitfalls in benchmarking variant callers. Methods in Genome Analysis 3, 11-29, 2023."
+  ]
+}

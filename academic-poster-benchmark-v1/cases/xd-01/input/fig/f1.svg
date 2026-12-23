@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Scale: y = 400 - MAE*280 px (MAE 0 at y=400, 1.2 at y=64). Bars: sulfides LatticeRank 0.41 [0.37,0.45], CompGB 0.58 [0.53,0.63]; oxides LatticeRank 0.93 [0.80,1.06], CompGB 0.88 [0.76,1.00]. -->
+<title>Mean absolute error by test set and model</title>
+<rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
+<line x1="84.0" y1="400.0" x2="90.0" y2="400.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="400.0" x2="730.0" y2="400.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="405.0" font-size="13" text-anchor="end" fill="#111">0.0</text>
+<line x1="84.0" y1="344.0" x2="90.0" y2="344.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="344.0" x2="730.0" y2="344.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="349.0" font-size="13" text-anchor="end" fill="#111">0.2</text>
+<line x1="84.0" y1="288.0" x2="90.0" y2="288.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="288.0" x2="730.0" y2="288.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="293.0" font-size="13" text-anchor="end" fill="#111">0.4</text>
+<line x1="84.0" y1="232.0" x2="90.0" y2="232.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="232.0" x2="730.0" y2="232.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="237.0" font-size="13" text-anchor="end" fill="#111">0.6</text>
+<line x1="84.0" y1="176.0" x2="90.0" y2="176.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="176.0" x2="730.0" y2="176.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="181.0" font-size="13" text-anchor="end" fill="#111">0.8</text>
+<line x1="84.0" y1="120.0" x2="90.0" y2="120.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="120.0" x2="730.0" y2="120.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="125.0" font-size="13" text-anchor="end" fill="#111">1.0</text>
+<line x1="84.0" y1="64.0" x2="90.0" y2="64.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="64.0" x2="730.0" y2="64.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="69.0" font-size="13" text-anchor="end" fill="#111">1.2</text>
+<line x1="90.0" y1="50.0" x2="90.0" y2="400.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="400.0" x2="730.0" y2="400.0" stroke="#222" stroke-width="1.5"/>
+<rect x="155.0" y="285.2" width="90.0" height="114.8" fill="#1f4e79" stroke="#222" stroke-width="1"/>
+<line x1="200.0" y1="296.4" x2="200.0" y2="274.0" stroke="#111" stroke-width="1.8"/>
+<line x1="194.0" y1="296.4" x2="206.0" y2="296.4" stroke="#111" stroke-width="1.8"/>
+<line x1="194.0" y1="274.0" x2="206.0" y2="274.0" stroke="#111" stroke-width="1.8"/>
+<text x="200.0" y="266.0" font-size="13" text-anchor="middle" fill="#111">0.41</text>
+<rect x="255.0" y="237.6" width="90.0" height="162.4" fill="#c9c9c9" stroke="#222" stroke-width="1"/>
+<line x1="300.0" y1="251.6" x2="300.0" y2="223.6" stroke="#111" stroke-width="1.8"/>
+<line x1="294.0" y1="251.6" x2="306.0" y2="251.6" stroke="#111" stroke-width="1.8"/>
+<line x1="294.0" y1="223.6" x2="306.0" y2="223.6" stroke="#111" stroke-width="1.8"/>
+<text x="300.0" y="215.6" font-size="13" text-anchor="middle" fill="#111">0.58</text>
+<text x="250.0" y="424.0" font-size="14" text-anchor="middle" fill="#111">Sulfides (n = 412)</text>
+<rect x="475.0" y="139.6" width="90.0" height="260.4" fill="#1f4e79" stroke="#222" stroke-width="1"/>
+<line x1="520.0" y1="176.0" x2="520.0" y2="103.2" stroke="#111" stroke-width="1.8"/>
+<line x1="514.0" y1="176.0" x2="526.0" y2="176.0" stroke="#111" stroke-width="1.8"/>
+<line x1="514.0" y1="103.2" x2="526.0" y2="103.2" stroke="#111" stroke-width="1.8"/>
+<text x="520.0" y="95.2" font-size="13" text-anchor="middle" fill="#111">0.93</text>
+<rect x="575.0" y="153.6" width="90.0" height="246.4" fill="#c9c9c9" stroke="#222" stroke-width="1"/>
+<line x1="620.0" y1="187.2" x2="620.0" y2="120.0" stroke="#111" stroke-width="1.8"/>
+<line x1="614.0" y1="187.2" x2="626.0" y2="187.2" stroke="#111" stroke-width="1.8"/>
+<line x1="614.0" y1="120.0" x2="626.0" y2="120.0" stroke="#111" stroke-width="1.8"/>
+<text x="620.0" y="112.0" font-size="13" text-anchor="middle" fill="#111">0.88</text>
+<text x="570.0" y="424.0" font-size="14" text-anchor="middle" fill="#111">Oxides (n = 96)</text>
+<text x="26.0" y="225.0" font-size="14" text-anchor="middle" transform="rotate(-90 26.0 225.0)" fill="#111">Mean absolute error (log10 units of conductivity)</text>
+<text x="410.0" y="456.0" font-size="14" text-anchor="middle" fill="#111">Test set</text>
+<rect x="110.0" y="60.0" width="16.0" height="16.0" fill="#1f4e79" stroke="#222" stroke-width="1"/>
+<text x="132.0" y="73.0" font-size="13" text-anchor="start" fill="#111">LatticeRank (crystal graph)</text>
+<rect x="110.0" y="84.0" width="16.0" height="16.0" fill="#c9c9c9" stroke="#222" stroke-width="1"/>
+<text x="132.0" y="97.0" font-size="13" text-anchor="start" fill="#111">CompGB baseline (composition only)</text>
+</svg>

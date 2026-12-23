@@ -1,0 +1,37 @@
+{
+  "case_id": "bio-02",
+  "title": "A Systematic Evaluation of Four Long-Read Structural Variant Calling Pipelines on Simulated Diploid Plant Genomes Across Sequencing Depth, Read Accuracy and Variant Size Classes",
+  "domain": "biology",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "tables",
+    "table-heavy",
+    "long-title",
+    "many-affiliations",
+    "scientific-notation",
+    "confidence-interval",
+    "conditional-result",
+    "baseline",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated",
+    "range"
+  ],
+  "family": "bio-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib"
+  ]
+}

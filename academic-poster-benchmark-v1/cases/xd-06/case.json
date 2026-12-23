@@ -1,0 +1,37 @@
+{
+  "case_id": "xd-06",
+  "title": "面向民国铅印地方志的微调文字识别：212 页留出测试上的字符错误率评估 / Fine-tuned OCR for Republican-era letterpress local gazetteers: character error rate on 212 held-out pages",
+  "domain": "interdisciplinary",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "features": [
+    "bilingual",
+    "cjk",
+    "figures",
+    "tables",
+    "scoped-statistic",
+    "range",
+    "baseline",
+    "conditional-result",
+    "not-evaluated",
+    "limitation",
+    "sample-size"
+  ],
+  "family": "xd-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

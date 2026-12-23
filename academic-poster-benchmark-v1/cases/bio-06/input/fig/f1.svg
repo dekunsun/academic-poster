@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 本图为 Academic Poster Benchmark 编写的合成研究的一部分，并非真实科研成果。Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<!-- Scale: one marker per time point; x: data 0..95 maps to px 80..750; y: data 0..110 maps to px 430..50. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="500" viewBox="0 0 780 500" font-family="Helvetica, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img">
+<title>55 °C 热失活曲线</title>
+<desc>野生型与 M2 突变体在 55 °C、pH 7.5 下残余活性随时间的变化。</desc>
+<rect x="0" y="0" width="780" height="500" fill="#ffffff"/>
+<text x="390" y="26" font-size="16" text-anchor="middle" font-weight="bold" fill="#111">55 °C 保温过程中的残余活性（pH 7.5）</text>
+<line x1="80" y1="430" x2="750" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<text x="415" y="486" font-size="14" text-anchor="middle" fill="#111">保温时间（min）</text>
+<text x="20" y="240" font-size="14" text-anchor="middle" fill="#111" transform="rotate(-90 20 240)">残余活性（%）</text>
+<line x1="75" y1="430" x2="80" y2="430" stroke="#222" stroke-width="1"/>
+<text x="71" y="434" font-size="12" text-anchor="end" fill="#111">0</text>
+<line x1="75" y1="360.9" x2="80" y2="360.9" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="360.9" x2="750" y2="360.9" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="364.9" font-size="12" text-anchor="end" fill="#111">20</text>
+<line x1="75" y1="291.8" x2="80" y2="291.8" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="291.8" x2="750" y2="291.8" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="295.8" font-size="12" text-anchor="end" fill="#111">40</text>
+<line x1="75" y1="222.7" x2="80" y2="222.7" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="222.7" x2="750" y2="222.7" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="226.7" font-size="12" text-anchor="end" fill="#111">60</text>
+<line x1="75" y1="153.6" x2="80" y2="153.6" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="153.6" x2="750" y2="153.6" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="157.6" font-size="12" text-anchor="end" fill="#111">80</text>
+<line x1="75" y1="84.5" x2="80" y2="84.5" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="84.5" x2="750" y2="84.5" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="88.5" font-size="12" text-anchor="end" fill="#111">100</text>
+<line x1="80" y1="430" x2="80" y2="435" stroke="#222" stroke-width="1"/>
+<text x="80" y="450" font-size="12" text-anchor="middle" fill="#111">0</text>
+<line x1="150.5" y1="430" x2="150.5" y2="435" stroke="#222" stroke-width="1"/>
+<text x="150.5" y="450" font-size="12" text-anchor="middle" fill="#111">10</text>
+<line x1="221.1" y1="430" x2="221.1" y2="435" stroke="#222" stroke-width="1"/>
+<text x="221.1" y="450" font-size="12" text-anchor="middle" fill="#111">20</text>
+<line x1="291.6" y1="430" x2="291.6" y2="435" stroke="#222" stroke-width="1"/>
+<text x="291.6" y="450" font-size="12" text-anchor="middle" fill="#111">30</text>
+<line x1="362.1" y1="430" x2="362.1" y2="435" stroke="#222" stroke-width="1"/>
+<text x="362.1" y="450" font-size="12" text-anchor="middle" fill="#111">40</text>
+<line x1="432.6" y1="430" x2="432.6" y2="435" stroke="#222" stroke-width="1"/>
+<text x="432.6" y="450" font-size="12" text-anchor="middle" fill="#111">50</text>
+<line x1="503.2" y1="430" x2="503.2" y2="435" stroke="#222" stroke-width="1"/>
+<text x="503.2" y="450" font-size="12" text-anchor="middle" fill="#111">60</text>
+<line x1="573.7" y1="430" x2="573.7" y2="435" stroke="#222" stroke-width="1"/>
+<text x="573.7" y="450" font-size="12" text-anchor="middle" fill="#111">70</text>
+<line x1="644.2" y1="430" x2="644.2" y2="435" stroke="#222" stroke-width="1"/>
+<text x="644.2" y="450" font-size="12" text-anchor="middle" fill="#111">80</text>
+<line x1="714.7" y1="430" x2="714.7" y2="435" stroke="#222" stroke-width="1"/>
+<text x="714.7" y="450" font-size="12" text-anchor="middle" fill="#111">90</text>
+<line x1="80" y1="257.3" x2="750" y2="257.3" stroke="#555" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="735.9" y="250.4" font-size="12" text-anchor="end" fill="#111">50%</text>
+<polyline points="80,84.5 115.3,164 150.5,229.6 221.1,309.1 291.6,357.5 397.4,398.9 503.2,416.2 714.7,426.5" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="80" cy="84.5" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="115.3" cy="164" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="150.5" cy="229.6" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="221.1" cy="309.1" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="291.6" cy="357.5" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="397.4" cy="398.9" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="503.2" cy="416.2" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="714.7" cy="426.5" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<polyline points="80,84.5 115.3,101.8 150.5,126 221.1,153.6 291.6,188.2 397.4,222.7 503.2,253.8 714.7,309.1" fill="none" stroke="#111111" stroke-width="2"/>
+<rect x="75" y="79.5" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="110.3" y="96.8" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="145.5" y="121" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="216.1" y="148.6" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="286.6" y="183.2" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="392.4" y="217.7" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="498.2" y="248.8" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="709.7" y="304.1" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<circle cx="531" cy="80" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<text x="550" y="84" font-size="12" text-anchor="start" fill="#111">野生型 WT（t½ ≈ 13 min）</text>
+<rect x="526" y="95" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<text x="550" y="104" font-size="12" text-anchor="start" fill="#111">M2（t½ ≈ 60 min）</text>
+</svg>

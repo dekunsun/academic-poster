@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img">
+<title>Li/Ni mixing versus capacity retention</title>
+<desc>Scatter of Li/Ni antisite fraction against 200-cycle capacity retention for nine powders; Pearson r = -0.89.</desc>
+<!-- Scale: plot area x 80..770 px, y 50..450 px. x: 2..5 maps linearly to 80..770 px (230 px per unit). y: 75..95 maps linearly to 450..50 px (20 px per unit). -->
+<rect x="0" y="0" width="800" height="520" fill="#ffffff"/>
+<text x="80" y="28" font-size="16" font-weight="bold" fill="#111">Li/Ni mixing and retention across nine powders (r = −0.89)</text>
+<line x1="80" y1="450" x2="770" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">75</text>
+<line x1="80" y1="350" x2="770" y2="350" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="355" text-anchor="end" fill="#222">80</text>
+<line x1="80" y1="250" x2="770" y2="250" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="255" text-anchor="end" fill="#222">85</text>
+<line x1="80" y1="150" x2="770" y2="150" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="155" text-anchor="end" fill="#222">90</text>
+<line x1="80" y1="50" x2="770" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">95</text>
+<line x1="80" y1="450" x2="80" y2="456" stroke="#222"/>
+<text x="80" y="472" text-anchor="middle" fill="#222">2.0</text>
+<line x1="195" y1="450" x2="195" y2="456" stroke="#222"/>
+<text x="195" y="472" text-anchor="middle" fill="#222">2.5</text>
+<line x1="310" y1="450" x2="310" y2="456" stroke="#222"/>
+<text x="310" y="472" text-anchor="middle" fill="#222">3.0</text>
+<line x1="425" y1="450" x2="425" y2="456" stroke="#222"/>
+<text x="425" y="472" text-anchor="middle" fill="#222">3.5</text>
+<line x1="540" y1="450" x2="540" y2="456" stroke="#222"/>
+<text x="540" y="472" text-anchor="middle" fill="#222">4.0</text>
+<line x1="655" y1="450" x2="655" y2="456" stroke="#222"/>
+<text x="655" y="472" text-anchor="middle" fill="#222">4.5</text>
+<line x1="770" y1="450" x2="770" y2="456" stroke="#222"/>
+<text x="770" y="472" text-anchor="middle" fill="#222">5.0</text>
+<line x1="80" y1="450" x2="770" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="498" text-anchor="middle" font-size="15" fill="#111">Li/Ni antisite fraction from Rietveld refinement (%)</text>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Retention after 200 cycles (%)</text>
+<g id="series-0">
+<rect x="673" y="375" width="10" height="10" fill="#c1440e" stroke="#c1440e" stroke-width="1.5"/>
+<rect x="397" y="251" width="10" height="10" fill="#c1440e" stroke="#c1440e" stroke-width="1.5"/>
+<rect x="121" y="137" width="10" height="10" fill="#c1440e" stroke="#c1440e" stroke-width="1.5"/>
+</g>
+<g id="series-1">
+<circle cx="563" cy="410" r="5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="517" cy="304" r="5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="448" cy="348" r="5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="310" cy="272" r="5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="287" cy="178" r="5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="172" cy="230" r="5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<rect x="404.5" y="71.5" width="9" height="9" fill="#c1440e" stroke="#c1440e" stroke-width="1.5"/>
+<text x="430" y="80" font-size="13" fill="#111">Main compositions (U, Z, AZ)</text>
+<circle cx="409" cy="98" r="4.5" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="430" y="102" font-size="13" fill="#111">Six additional dopant levels (one cell each)</text>
+<text x="104" y="120" font-size="13" fill="#333">AZ</text>
+<text x="420" y="250" font-size="13" fill="#333">Z</text>
+<text x="696" y="372" font-size="13" fill="#333">U</text>
+</svg>

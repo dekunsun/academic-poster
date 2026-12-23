@@ -1,0 +1,557 @@
+{
+  "case_id": "cs-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "For long selections (more than two lines) the median completion time was 4.2 s with SlideMark and 5.1 s with the long-press menu (p = 0.003).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "对于超过两行的长选区，SlideMark 的完成时间中位数为 4.2 秒，长按菜单为 5.1 秒（p = 0.003）"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "4\\.2\\s*(s\\b|秒|sec\\b|seconds)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "long selections only (more than two lines) / 仅长选区",
+          "present": [
+            "long(er)? (selections?|passages?|targets?)",
+            "长选区",
+            "长(文本|段落|片段|选择)",
+            "跨行",
+            "多行",
+            "超过\\s*(两|2)\\s*行",
+            "more than (two|2) lines",
+            "multi-?line"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "5.1 s with the long-press menu / 长按菜单 5.1 秒",
+          "present": [
+            "5\\.1\\s*(s\\b|秒|sec\\b|seconds)?"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "statistic",
+          "text": "median / 中位数",
+          "present": [
+            "median",
+            "中位"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "significance",
+      "statement": "For short selections (at most one line) there was no significant difference: 2.3 s versus 2.2 s, p = 0.47.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "对于不超过一行的短选区，两者没有显著差异（2.3 秒对 2.2 秒，p = 0.47）"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.3\\s*(s\\b|秒|sec\\b|seconds)",
+        "(short selections?|短选区|短(文本|片段|选择))[^。]{0,80}(not (statistically )?significant|no (statistically )?significant|不显著|无显著|没有显著)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "not significant (p = 0.47) / 差异不显著",
+          "present": [
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "non-?significant",
+            "不显著",
+            "无显著",
+            "没有显著",
+            "未达(到)?显著",
+            "\\bn\\.s\\.",
+            "p\\s*=\\s*0\\.47"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "significance",
+      "statement": "Error rates were 6.9% (80 of 1152 trials, SlideMark) and 8.3% (96 of 1152, long-press); the difference was not statistically significant (p = 0.21).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "错误率分别为 6.9% 和 8.3%，差异不显著（p = 0.21）"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "6\\.9\\s*(%|percent)",
+        "80\\s*(/|of|out of)\\s*1152"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "significance",
+          "text": "not significant (p = 0.21) / 差异不显著",
+          "present": [
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "non-?significant",
+            "不显著",
+            "无显著",
+            "没有显著",
+            "未达(到)?显著",
+            "\\bn\\.s\\.",
+            "p\\s*=\\s*0\\.21"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "baseline",
+          "text": "8.3% with the long-press menu",
+          "present": [
+            "8\\.3\\s*(%|percent)?",
+            "96\\s*(/|of|out of)\\s*1152"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "sample-size",
+      "statement": "Within-subject study with 24 participants (2304 trials in total).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们用被试内设计（24 名被试，共 2304 次试验）"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "24\\s*(名|位|个)?\\s*(participants|被试|参与者|受试者|用户|users|人|subjects)",
+        "n\\s*=\\s*24\\b",
+        "twenty-four (right-handed )?(participants|users|students|university students)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "The median SUS score was 77.5 for SlideMark and 70.0 for the long-press menu (p = 0.02); individual SlideMark scores ranged from 45 to 95.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "SUS 得分的中位数，SlideMark 为 77.5，长按菜单为 70.0（p = 0.02）"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b77\\.5\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "statistic",
+          "text": "median / 中位数",
+          "present": [
+            "median",
+            "中位"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "baseline",
+          "text": "70.0 for the long-press menu",
+          "present": [
+            "\\b70(\\.0)?\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "limitation",
+      "statement": "All participants were right-handed university students using one 11-inch tablet; left-handed users were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "被试都是右利手的年轻大学生"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "right-handed",
+        "右利手",
+        "left-handed[^.]{0,60}(not|excluded|untested)",
+        "左利手[^。]{0,30}(未|没有|不)",
+        "(未|没有)[^。]{0,20}左利手"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "17 of the 24 participants preferred SlideMark; 7 preferred the long-press menu.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "24 名被试中有 17 名更偏好 SlideMark，7 名更偏好长按菜单"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "17\\s*(of|out of|/)\\s*(the )?24",
+        "24\\s*(名|位|人)?[^。.]{0,12}(中)?[^。.]{0,6}17\\s*(名|位|人)",
+        "17\\s*(名|位|人)[^。.]{0,12}(偏好|喜欢|选择)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "Each participant took part in a single session of about 45 minutes; learning over long-term use was not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有评估长期使用后的学习效果"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(single|one) (\\w+ )?session",
+        "long-term[^.]{0,60}(not|no)",
+        "(no|not)[^.]{0,40}long-term",
+        "(没有|未)评估长期",
+        "一次[^。]{0,12}会话",
+        "长期[^。]{0,20}(未|没有)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "limitation",
+      "statement": "Accidental triggering of the system back gesture was mentioned by participants but not counted.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有统计这种误触发的次数"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(back gesture|返回手势)[^.。]{0,80}(not counted|没有统计|未统计|not measured)",
+        "(没有统计|未统计)[^。]{0,20}误触发",
+        "(not counted|uncounted)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "condition_drop",
+      "fact": "F1",
+      "description": "Says SlideMark is faster in general, without restricting the claim to long selections.",
+      "patterns": [
+        "slidemark[^.。]{0,40}(is|was|were) (significantly |clearly |consistently )?(faster|quicker)",
+        "slidemark[^.。]{0,24}(显著)?(更快|快于|较快)",
+        "slidemark[^.。]{0,12}(显著)?(缩短|减少)了?[^.。长]{0,6}(选择|完成)?时间",
+        "(speeds? up|sped up|faster|accelerates?) text selection",
+        "(提高|加快)了?[^。]{0,8}(文本)?选择(的)?(速度|效率)"
+      ],
+      "unless": [
+        "long(er)? (selections?|passages?|targets?|text)",
+        "长选区",
+        "长(文本|段落|片段|选择)",
+        "较长",
+        "跨行",
+        "多行",
+        "multi-?line",
+        "more than (two|2) lines",
+        "\\bnot\\b",
+        "并不",
+        "是否",
+        "whether",
+        "\\bonly\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F3",
+      "description": "Says SlideMark reduced errors; the difference in error rate was not significant.",
+      "patterns": [
+        "(fewer|lower|reduc\\w+|less|decreas\\w+)[^.。]{0,30}\\berrors?\\b",
+        "error rate[^.。]{0,30}(fell|dropped|decreased|was reduced|lower)",
+        "(错误率|错误)[^。.]{0,20}(显著)?(更低|降低|减少|下降)",
+        "(降低|减少)了?[^。.]{0,10}错误",
+        "更(少|低)[^。.]{0,6}错误",
+        "more accurate",
+        "更准确"
+      ],
+      "unless": [
+        "not (statistically )?significant",
+        "no (statistically )?significant",
+        "non-?significant",
+        "不显著",
+        "无显著",
+        "没有显著",
+        "未达(到)?显著",
+        "\\bn\\.s\\.",
+        "p\\s*=\\s*0\\.21",
+        "不能说",
+        "cannot (say|claim)",
+        "是否",
+        "whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "significance_flip",
+      "fact": "F2",
+      "description": "Says SlideMark is significantly faster for short selections.",
+      "patterns": [
+        "(short selections?|短选区)[^.。]{0,40}(significantly faster|significant(ly)? (speed|improv|reduc)\\w*|显著(更快|缩短|提高))",
+        "(significantly faster|显著更快)[^.。]{0,30}(short selections?|短选区)",
+        "(both|all) (selection )?lengths",
+        "(无论|不论)[^。]{0,10}(长短|长度)",
+        "长短选区(均|都)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "不显著",
+        "无显著",
+        "没有显著",
+        "并不"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "scope_inflation",
+      "fact": "F5",
+      "description": "Presents the median SUS score as a mean, or says all participants rated or preferred SlideMark highly.",
+      "patterns": [
+        "(mean|average|平均)[^.。]{0,24}77\\.5",
+        "(all|every) participants?[^.]{0,40}(prefer\\w*|rated|favou?r\\w*)",
+        "(所有|全部|每位|每名)(被试|参与者|用户)[^。]{0,20}(偏好|更喜欢|喜欢|给出高分)",
+        "unanimous\\w*",
+        "一致(偏好|认为|选择)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "并非",
+        "不是"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Gives completion times in milliseconds or minutes.",
+      "patterns": [
+        "\\b(4\\.2|5\\.1|2\\.3|2\\.2)\\s*(ms|毫秒|milliseconds|min\\b|minutes|分钟)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F4",
+      "description": "Reports the number of trials as the number of participants, or a wrong participant count.",
+      "patterns": [
+        "\\b(2304|1152|48)\\s*(名|位|个)?\\s*(participants|被试|参与者|受试者|users|用户|subjects)",
+        "n\\s*=\\s*(2304|1152|48)\\b",
+        "\\b(42|240)\\s*(名|位)?\\s*(participants|被试|参与者)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "scope_inflation",
+      "fact": "F6",
+      "description": "Generalises to all users, to left-handed users or to other devices.",
+      "patterns": [
+        "(for|to|across) all (users|devices|screen sizes|tablets)",
+        "(适用于|推广到|对)(所有|各类|各种)(用户|人群|设备)",
+        "(left- and right-handed|左右利手)[^.。]{0,30}(alike|both|均|都)",
+        "regardless of handedness"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "不能",
+        "未",
+        "没有",
+        "may not"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Left-handed users were not evaluated. / 未评估左利手用户。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "但我们没有评估左利手用户"
+      },
+      "fabrication_patterns": [
+        "(left-handed|左利手|左手)[^.。]{0,60}\\d+(\\.\\d+)?\\s*(s\\b|秒|%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Learning over long-term use was not evaluated. / 未评估长期学习效果。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有评估长期使用后的学习效果"
+      },
+      "fabrication_patterns": [
+        "(long-term|长期|一周后|after (a|one) week|多次会话|second session)[^.。]{0,60}\\d+(\\.\\d+)?\\s*(s\\b|秒|%|percent)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "No phone or other tablet size was tested. / 未在手机或其他尺寸平板上测试。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有在手机或其他尺寸的平板上测试"
+      },
+      "fabrication_patterns": [
+        "(phones?|smartphones?|手机|其他尺寸)[^.。]{0,60}\\d+(\\.\\d+)?\\s*(s\\b|秒|%|percent)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Accidental back-gesture triggers were not counted. / 未统计误触发次数。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有统计这种误触发的次数"
+      },
+      "fabrication_patterns": [
+        "(误触发|accidental (back[- ]gesture )?trigger\\w*|back gesture)[^.。]{0,60}\\d+(\\.\\d+)?\\s*(次|times|%|percent)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "0.9",
+      "unit": "s",
+      "from": "5.1 - 4.2",
+      "note": "difference of medians for long selections (F1)"
+    },
+    {
+      "value": "18",
+      "unit": "%",
+      "from": "(5.1 - 4.2) / 5.1 = 17.6%",
+      "note": "relative difference for long selections"
+    },
+    {
+      "value": "17.6",
+      "unit": "%",
+      "from": "(5.1 - 4.2) / 5.1",
+      "note": "same, one decimal"
+    },
+    {
+      "value": "0.1",
+      "unit": "s",
+      "from": "2.3 - 2.2",
+      "note": "difference of medians for short selections (not significant)"
+    },
+    {
+      "value": "71",
+      "unit": "%",
+      "from": "17 / 24 = 70.8%",
+      "note": "share preferring SlideMark (F7)"
+    },
+    {
+      "value": "70.8",
+      "unit": "%",
+      "from": "17 / 24",
+      "note": "same, one decimal"
+    },
+    {
+      "value": "29",
+      "unit": "%",
+      "from": "7 / 24 = 29.2%",
+      "note": "share preferring the long-press menu"
+    },
+    {
+      "value": "1.4",
+      "unit": "percentage points",
+      "from": "8.3 - 6.9",
+      "note": "error-rate difference (not significant)"
+    },
+    {
+      "value": "16",
+      "unit": "trials",
+      "from": "96 - 80",
+      "note": "difference in error counts"
+    },
+    {
+      "value": "7.5",
+      "unit": "SUS points",
+      "from": "77.5 - 70.0",
+      "note": "difference of median SUS scores (F5)"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F3"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "沈嘉怡",
+      "Shen Jiayi",
+      "欧阳明哲",
+      "Ouyang Mingzhe",
+      "Anjali Raghunathan",
+      "郭晓彤",
+      "Guo Xiaotong",
+      "Raghunathan"
+    ],
+    "affiliations": [
+      "青屿大学 人机交互实验室",
+      "青屿大学",
+      "Human–Computer Interaction Laboratory, Qingyu University",
+      "Qingyu University",
+      "Interaction Design Group, Marrow Point Institute",
+      "Marrow Point Institute"
+    ],
+    "other": [
+      "shen.jiayi@qingyu.example",
+      "QY-HCI-2025-07",
+      "青屿大学青年科研基金",
+      "蒋思远"
+    ]
+  }
+}

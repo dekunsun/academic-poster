@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<!-- Figure 2: write amplification vs value size, update-heavy workload, mean of 5 runs. Synthetic data, Academic Poster Benchmark. -->
+<!-- Scale: plot area x 80..870, y 50..410; y axis 0..16 linear, 22.5 px per unit. x axis categorical, five value sizes equally spaced. -->
+<rect x="0" y="0" width="900" height="480" fill="#ffffff"/>
+<line x1="80" y1="410" x2="870" y2="410" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="414" text-anchor="end" font-size="12" fill="#222222">0</text>
+<line x1="80" y1="320" x2="870" y2="320" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="324" text-anchor="end" font-size="12" fill="#222222">4</text>
+<line x1="80" y1="230" x2="870" y2="230" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="234" text-anchor="end" font-size="12" fill="#222222">8</text>
+<line x1="80" y1="140" x2="870" y2="140" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="144" text-anchor="end" font-size="12" fill="#222222">12</text>
+<line x1="80" y1="50" x2="870" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="54" text-anchor="end" font-size="12" fill="#222222">16</text>
+<line x1="80" y1="50" x2="80" y2="410" stroke="#222222" stroke-width="1.5"/>
+<line x1="80" y1="410" x2="870" y2="410" stroke="#222222" stroke-width="1.5"/>
+<text transform="translate(22 230) rotate(-90)" text-anchor="middle" font-size="13" fill="#111111">Write amplification (device bytes / user bytes)</text>
+<text x="475" y="466" text-anchor="middle" font-size="13" fill="#111111">Value size (update-heavy workload)</text>
+<text x="159" y="428" text-anchor="middle" font-size="12" fill="#111111">128 B</text>
+<text x="317" y="428" text-anchor="middle" font-size="12" fill="#111111">512 B</text>
+<text x="475" y="428" text-anchor="middle" font-size="12" fill="#111111">1 KB</text>
+<text x="633" y="428" text-anchor="middle" font-size="12" fill="#111111">4 KB</text>
+<text x="791" y="428" text-anchor="middle" font-size="12" fill="#111111">16 KB</text>
+<polyline fill="none" stroke="#1f3b5c" stroke-width="2.5" points="159,198.1 317,160.7 475,126.3 633,81.1 791,65.8"/>
+<circle cx="159" cy="198.1" r="4" fill="#1f3b5c" stroke="#1f3b5c" stroke-width="1.5"/>
+<text x="159" y="189.1" text-anchor="middle" font-size="11" fill="#111111">9.42</text>
+<circle cx="317" cy="160.7" r="4" fill="#1f3b5c" stroke="#1f3b5c" stroke-width="1.5"/>
+<text x="317" y="151.7" text-anchor="middle" font-size="11" fill="#111111">11.08</text>
+<circle cx="475" cy="126.3" r="4" fill="#1f3b5c" stroke="#1f3b5c" stroke-width="1.5"/>
+<text x="475" y="117.3" text-anchor="middle" font-size="11" fill="#111111">12.61</text>
+<circle cx="633" cy="81.1" r="4" fill="#1f3b5c" stroke="#1f3b5c" stroke-width="1.5"/>
+<text x="633" y="72.1" text-anchor="middle" font-size="11" fill="#111111">14.62</text>
+<circle cx="791" cy="65.8" r="4" fill="#1f3b5c" stroke="#1f3b5c" stroke-width="1.5"/>
+<text x="791" y="56.8" text-anchor="middle" font-size="11" fill="#111111">15.30</text>
+<polyline fill="none" stroke="#d98c2b" stroke-width="2.5" stroke-dasharray="7 4" points="159,195.6 317,165.7 475,168.8 633,183 791,165.7"/>
+<rect x="155" y="191.6" width="8" height="8" fill="#d98c2b" stroke="#d98c2b" stroke-width="1.5"/>
+<text x="159" y="215.6" text-anchor="middle" font-size="11" fill="#111111">9.53</text>
+<rect x="313" y="161.7" width="8" height="8" fill="#d98c2b" stroke="#d98c2b" stroke-width="1.5"/>
+<text x="317" y="185.7" text-anchor="middle" font-size="11" fill="#111111">10.86</text>
+<rect x="471" y="164.8" width="8" height="8" fill="#d98c2b" stroke="#d98c2b" stroke-width="1.5"/>
+<text x="475" y="188.8" text-anchor="middle" font-size="11" fill="#111111">10.72</text>
+<rect x="629" y="179" width="8" height="8" fill="#d98c2b" stroke="#d98c2b" stroke-width="1.5"/>
+<text x="633" y="203" text-anchor="middle" font-size="11" fill="#111111">10.09</text>
+<rect x="787" y="161.7" width="8" height="8" fill="#d98c2b" stroke="#d98c2b" stroke-width="1.5"/>
+<text x="791" y="185.7" text-anchor="middle" font-size="11" fill="#111111">10.86</text>
+<line x1="90" y1="38" x2="116" y2="38" stroke="#1f3b5c" stroke-width="2.5"/>
+<text x="122" y="42" font-size="12" fill="#111111">Leveled compaction (LC, baseline)</text>
+<line x1="365" y1="38" x2="391" y2="38" stroke="#d98c2b" stroke-width="2.5" stroke-dasharray="7 4"/>
+<text x="397" y="42" font-size="12" fill="#111111">Tidewater</text>
+</svg>

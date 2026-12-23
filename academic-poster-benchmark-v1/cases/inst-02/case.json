@@ -1,0 +1,38 @@
+{
+  "case_id": "inst-02",
+  "title": "Sub-picometre wavelength calibration of a compact fibre-fed cross-dispersed spectrometer with a passively stabilised etalon and a hollow-cathode lamp: accuracy, repeatability and thermal sensitivity over a thirty-day campaign",
+  "domain": "scientific instrumentation",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "tables",
+    "table-heavy",
+    "long-title",
+    "many-affiliations",
+    "scientific-notation",
+    "confidence-interval",
+    "non-significant",
+    "correlation",
+    "baseline",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated",
+    "conditional-result"
+  ],
+  "family": "inst-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib"
+  ]
+}

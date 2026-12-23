@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Helvetica, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14">
+<!-- Synthetic data, case chem-06. Bar heights from Table 1 (表1). Scale: x 0..6 maps to 80..870 px; y 0..45 maps to 450..50 px. -->
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">不同溶剂的橙皮苷得率 / Hesperidin yield by solvent</text>
+<line x1="80" y1="450" x2="870" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">0</text>
+<line x1="80" y1="361.1" x2="870" y2="361.1" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="366.1" text-anchor="end" fill="#222">10</text>
+<line x1="80" y1="272.2" x2="870" y2="272.2" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="277.2" text-anchor="end" fill="#222">20</text>
+<line x1="80" y1="183.3" x2="870" y2="183.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="188.3" text-anchor="end" fill="#222">30</text>
+<line x1="80" y1="94.4" x2="870" y2="94.4" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="99.4" text-anchor="end" fill="#222">40</text>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="450" x2="870" y2="450" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">橙皮苷得率 Hesperidin yield (mg/g 干重 dry weight)</text>
+<text x="475" y="506" text-anchor="middle" font-size="15" fill="#111">溶剂 Solvent（DES 含水 30% w/w；n = 3，误差线 = SD）</text>
+<rect x="106.3" y="106.9" width="79" height="343.1" fill="#1f5f99" stroke="#222" stroke-width="1"/>
+<line x1="145.8" y1="119.3" x2="145.8" y2="94.4" stroke="#000" stroke-width="1.5"/>
+<line x1="139.8" y1="94.4" x2="151.8" y2="94.4" stroke="#000" stroke-width="1.5"/>
+<line x1="139.8" y1="119.3" x2="151.8" y2="119.3" stroke="#000" stroke-width="1.5"/>
+<text x="145.8" y="86.4" text-anchor="middle" font-size="13" fill="#111">38.6</text>
+<text x="145.8" y="472" text-anchor="middle" fill="#222">ChCl–乳酸 LA</text>
+<rect x="238" y="154" width="79" height="296" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="277.5" y1="164.7" x2="277.5" y2="143.3" stroke="#000" stroke-width="1.5"/>
+<line x1="271.5" y1="143.3" x2="283.5" y2="143.3" stroke="#000" stroke-width="1.5"/>
+<line x1="271.5" y1="164.7" x2="283.5" y2="164.7" stroke="#000" stroke-width="1.5"/>
+<text x="277.5" y="135.3" text-anchor="middle" font-size="13" fill="#111">33.3</text>
+<text x="277.5" y="472" text-anchor="middle" fill="#222">ChCl–甘油 Gly</text>
+<rect x="369.7" y="186.9" width="79" height="263.1" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="409.2" y1="196.7" x2="409.2" y2="177.1" stroke="#000" stroke-width="1.5"/>
+<line x1="403.2" y1="177.1" x2="415.2" y2="177.1" stroke="#000" stroke-width="1.5"/>
+<line x1="403.2" y1="196.7" x2="415.2" y2="196.7" stroke="#000" stroke-width="1.5"/>
+<text x="409.2" y="169.1" text-anchor="middle" font-size="13" fill="#111">29.6</text>
+<text x="409.2" y="472" text-anchor="middle" fill="#222">ChCl–乙二醇 EG</text>
+<rect x="501.3" y="228.7" width="79" height="221.3" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="540.8" y1="236.7" x2="540.8" y2="220.7" stroke="#000" stroke-width="1.5"/>
+<line x1="534.8" y1="220.7" x2="546.8" y2="220.7" stroke="#000" stroke-width="1.5"/>
+<line x1="534.8" y1="236.7" x2="546.8" y2="236.7" stroke="#000" stroke-width="1.5"/>
+<text x="540.8" y="212.7" text-anchor="middle" font-size="13" fill="#111">24.9</text>
+<text x="540.8" y="472" text-anchor="middle" fill="#222">ChCl–尿素 U</text>
+<rect x="633" y="172.7" width="79" height="277.3" fill="#888888" stroke="#222" stroke-width="1"/>
+<line x1="672.5" y1="182.4" x2="672.5" y2="162.9" stroke="#000" stroke-width="1.5"/>
+<line x1="666.5" y1="162.9" x2="678.5" y2="162.9" stroke="#000" stroke-width="1.5"/>
+<line x1="666.5" y1="182.4" x2="678.5" y2="182.4" stroke="#000" stroke-width="1.5"/>
+<text x="672.5" y="154.9" text-anchor="middle" font-size="13" fill="#111">31.2</text>
+<text x="672.5" y="472" text-anchor="middle" fill="#222">70% 乙醇 EtOH</text>
+<rect x="764.7" y="358.4" width="79" height="91.6" fill="#eeeeee" stroke="#222" stroke-width="1"/>
+<line x1="804.2" y1="363.8" x2="804.2" y2="353.1" stroke="#000" stroke-width="1.5"/>
+<line x1="798.2" y1="353.1" x2="810.2" y2="353.1" stroke="#000" stroke-width="1.5"/>
+<line x1="798.2" y1="363.8" x2="810.2" y2="363.8" stroke="#000" stroke-width="1.5"/>
+<text x="804.2" y="345.1" text-anchor="middle" font-size="13" fill="#111">10.3</text>
+<text x="804.2" y="472" text-anchor="middle" fill="#222">水 Water</text>
+</svg>

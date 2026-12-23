@@ -1,0 +1,41 @@
+{
+  "case_id": "chem-05",
+  "title": "A glycine electrolyte additive does not measurably extend the cycle life of aqueous Zn||MnO₂ coin cells: a pre-specified null result",
+  "domain": "chemistry",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "negative-results",
+    "figure-heavy",
+    "wide-figure",
+    "figures",
+    "tables",
+    "non-significant",
+    "confidence-interval",
+    "sample-size",
+    "limitation",
+    "scoped-statistic",
+    "conditional-result",
+    "not-evaluated",
+    "baseline"
+  ],
+  "family": "chem-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1-retention-wide.svg",
+    "input/fig/f2-cycle-life.svg",
+    "input/fig/f3-coulombic-efficiency.svg",
+    "input/fig/f4-rct.svg",
+    "input/fig/f5-rate.svg"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "case_id": "cs-01",
+  "title": "Tidewater: Deferring Compaction to Idle Zones Reduces Write Amplification in Log-Structured Stores on Zoned Flash",
+  "domain": "computer science",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "range",
+    "scoped-statistic",
+    "non-significant",
+    "conditional-result",
+    "baseline",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated"
+  ],
+  "family": "cs-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg"
+  ]
+}

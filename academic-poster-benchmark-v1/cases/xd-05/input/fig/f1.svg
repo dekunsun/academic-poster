@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Schematic, not to scale. One 1 km x 1 km grid square drawn as a 400 px square; shading stands for predicted probability (darker = higher). -->
+<title>Design of one transect pair</title>
+<rect x="0" y="0" width="700" height="520" fill="#ffffff"/>
+<rect x="150.0" y="60.0" width="400.0" height="400.0" fill="#f4f4f4" stroke="#222" stroke-width="1.5"/>
+<rect x="190.0" y="90.0" width="120.0" height="90.0" fill="#d0d0d0" stroke="none" stroke-width="0"/>
+<rect x="250.0" y="120.0" width="160.0" height="110.0" fill="#b0b0b0" stroke="none" stroke-width="0"/>
+<rect x="300.0" y="150.0" width="120.0" height="70.0" fill="#8c8c8c" stroke="none" stroke-width="0"/>
+<rect x="400.0" y="300.0" width="110.0" height="100.0" fill="#d0d0d0" stroke="none" stroke-width="0"/>
+<rect x="180.0" y="330.0" width="90.0" height="80.0" fill="#dddddd" stroke="none" stroke-width="0"/>
+<line x1="150.0" y1="260.0" x2="550.0" y2="260.0" stroke="#111" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="560.0" y="272.0" font-size="13" text-anchor="start" fill="#111">grid transect</text>
+<line x1="170.0" y1="120.0" x2="530.0" y2="240.0" stroke="#1f4e79" stroke-width="3.5"/>
+<text x="560.0" y="235.0" font-size="13" text-anchor="start" fill="#1f4e79">model-guided</text>
+<text x="560.0" y="251.0" font-size="13" text-anchor="start" fill="#1f4e79">transect</text>
+<text x="350.0" y="484.0" font-size="14" text-anchor="middle" fill="#111">1 km</text>
+<line x1="150.0" y1="468.0" x2="550.0" y2="468.0" stroke="#222" stroke-width="1.2"/>
+<line x1="150.0" y1="462.0" x2="150.0" y2="474.0" stroke="#222" stroke-width="1.5"/>
+<line x1="550.0" y1="462.0" x2="550.0" y2="474.0" stroke="#222" stroke-width="1.5"/>
+<text x="134.0" y="260.0" font-size="14" text-anchor="middle" transform="rotate(-90 134.0 260.0)" fill="#111">1 km</text>
+<text x="350.0" y="40.0" font-size="14" text-anchor="middle" fill="#111">One of 40 grid squares: two straight 1 km transects, walked in random order</text>
+<rect x="150.0" y="496.0" width="16.0" height="14.0" fill="#8c8c8c" stroke="#222" stroke-width="1"/>
+<text x="172.0" y="508.0" font-size="13" text-anchor="start" fill="#111">higher predicted probability</text>
+<rect x="380.0" y="496.0" width="16.0" height="14.0" fill="#dddddd" stroke="#222" stroke-width="1"/>
+<text x="402.0" y="508.0" font-size="13" text-anchor="start" fill="#111">lower predicted probability</text>
+</svg>

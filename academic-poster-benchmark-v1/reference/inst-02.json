@@ -1,0 +1,322 @@
+{
+  "case_id": "inst-02",
+  "lang": "en",
+  "title": "Sub-picometre wavelength calibration of a compact fibre-fed cross-dispersed spectrometer with a passively stabilised etalon and a hollow-cathode lamp: accuracy, repeatability and thermal sensitivity over a thirty-day campaign",
+  "authors": [
+    {
+      "name": "Anneke Brouwer",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Tunde Adeyemi-Ross",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Ho-seong Baek",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Lucía Ferreyra",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Matthias Engström",
+      "affiliations": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Priyanka Deshmukh",
+      "affiliations": [
+        4
+      ]
+    }
+  ],
+  "affiliations": [
+    "Optical Instrumentation Laboratory, Eastmoor University",
+    "Institute for Precision Spectroscopy, Halden",
+    "Department of Astronomy, Universidad de Punta Clara",
+    "Kestrel Ridge Observatory"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Adding an etalon to the lamp lowered the rms residual on 1846 withheld etalon peaks from 1.19 pm (lamp only) to 0.42 pm, and nine withheld lamp lines showed no significant offset (+0.11 pm, p = 0.74).",
+    "facts": [
+      "F1",
+      "F2",
+      "F4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Hollow-cathode lamp lines have well-known wavelengths but are sparse and uneven; a white-light etalon gives a dense comb of peaks whose spacing, not absolute position, is well known.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We combined both on a fibre-fed cross-dispersed spectrometer covering 480–820 nm in 24 echelle orders.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrument",
+      "heading": "Instrument",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Parameter",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Wavelength range",
+            "480–820 nm"
+          ],
+          [
+            "Resolving power at 632 nm",
+            "4.1 × 10⁴"
+          ],
+          [
+            "Resolving power, range over orders",
+            "3.6 × 10⁴ to 4.4 × 10⁴"
+          ],
+          [
+            "Dispersion at 632 nm",
+            "5.0 pm per pixel"
+          ],
+          [
+            "Scattered light",
+            "3.2 × 10⁻⁴"
+          ],
+          [
+            "Enclosure temperature stability",
+            "±0.05 K"
+          ]
+        ],
+        "caption": {
+          "sid": "S3",
+          "text": "Main instrument parameters; the enclosure is temperature-stabilised but not evacuated.",
+          "facts": [
+            "F8",
+            "F11"
+          ]
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "method",
+      "heading": "Method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "Of 3692 usable etalon peaks, the 1846 even-numbered ones entered the fits and the 1846 odd-numbered ones were withheld for evaluation; nine lamp lines were withheld from every fit.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Residuals on withheld etalon peaks measure interpolation between reference lines; they are not an independent test of absolute accuracy, and no laser frequency comb comparison was made.",
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "residuals",
+      "heading": "Residuals of the three solutions",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Solution",
+          "480–590 nm",
+          "590–700 nm",
+          "700–820 nm",
+          "All bands"
+        ],
+        "rows": [
+          [
+            "Lamp only",
+            "1.38",
+            "0.97",
+            "1.04",
+            "1.19"
+          ],
+          [
+            "Etalon only",
+            "0.71",
+            "0.52",
+            "0.66",
+            "0.64"
+          ],
+          [
+            "Combined",
+            "0.47",
+            "0.36",
+            "0.39",
+            "0.42"
+          ]
+        ],
+        "caption": {
+          "sid": "S6",
+          "text": "Rms residual in pm on the 1846 withheld etalon peaks, by wavelength band.",
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "The combined solution left an rms residual of 0.42 pm (4.2 × 10⁻⁴ nm; 95% bootstrap confidence interval 0.40–0.44 pm) on the withheld etalon peaks, a factor of 2.8 below the lamp-only solution (1.19 pm).",
+          "facts": [
+            "F1",
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "Raising the polynomial from order 5 to order 6 changed the residual from 0.42 pm to 0.41 pm, which was not statistically significant (p = 0.34); order 5 was adopted.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offset",
+      "heading": "Independent check on nine lamp lines",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "The nine withheld lamp lines showed a mean offset of +0.11 pm with a standard error of 0.31 pm, not significantly different from zero (p = 0.74; 95% confidence interval −0.61 to +0.83 pm).",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "With nine lines an offset larger than about 0.8 pm can be excluded, but not one of a few tenths of a picometre.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stability",
+      "heading": "Thermal sensitivity and drift",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Quantity",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Thermal sensitivity at 632 nm",
+            "2.6 pm/K"
+          ],
+          [
+            "Drift without recalibration",
+            "0.08 pm per day"
+          ],
+          [
+            "Total drift over 30 nights",
+            "2.4 pm"
+          ],
+          [
+            "Night-to-night scatter, nightly calibration",
+            "0.15 pm rms"
+          ],
+          [
+            "Pressure sensitivity",
+            "not measured"
+          ]
+        ],
+        "caption": {
+          "sid": "S11",
+          "text": "Stability of the wavelength zero point over thirty consecutive nights.",
+          "facts": [
+            "F5",
+            "F6",
+            "F13"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "The thermal sensitivity was 2.6 pm/K at 632 nm (2.6 × 10⁻³ nm/K), measured once with a single 1.0 K step.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "Without recalibration the zero point drifted by 0.08 pm per day (2.4 pm over thirty nights); with a calibration every night the night-to-night scatter was 0.15 pm rms.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "Residuals about the linear drift correlated with logged barometric pressure (r = 0.57, n = 30 nights), but pressure was not controlled and whether it drives the residuals was not tested.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "The instrument is not in vacuum and its pressure sensitivity was not measured.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "Nothing was evaluated below 480 nm, the campaign lasted thirty nights, and no stellar spectra were analysed.",
+          "facts": [
+            "F14",
+            "F13"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "B. Halloran and E. Tsvetkov, A line list for hollow-cathode lamp calibration of bench spectrometers, Annals of Laboratory Spectroscopy 41, 210–233 (2012).",
+    "R. Nakagawa and P. Dufresne, White-light etalons as dense wavelength references, Journal of Optical Metrology Methods 8(3), 77–90 (2016)."
+  ]
+}

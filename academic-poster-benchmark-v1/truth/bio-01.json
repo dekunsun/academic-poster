@@ -1,0 +1,646 @@
+{
+  "case_id": "bio-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "After eight weeks archaeal amoA abundance was 1.5-fold higher with biochar: 5.36 × 10^6 against 3.49 × 10^6 copies per g dry soil (difference 1.87 × 10^6, 95% CI 0.94 to 2.80 × 10^6, p < 0.001).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "archaeal *amoA* abundance was 5.36 × 10⁶ copies per g dry soil with biochar and 3.49 × 10⁶ in the control"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.5\\s*-?\\s*(fold|times|x)\\b",
+        "5\\.36.{0,90}3\\.49",
+        "3\\.49.{0,90}5\\.36",
+        "5[34]\\s*(%|percent) (higher|more|greater)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI of the difference 0.94 to 2.80 × 10^6",
+          "present": [
+            "0\\.94\\s*(-|to|,|~)\\s*2\\.80?\\b"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "against the unamended control",
+          "present": [
+            "control|unamended|without biochar|no biochar|untreated"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "significance",
+      "statement": "Bacterial amoA abundance did not differ significantly between treatments (8.87 × 10^5 against 8.62 × 10^5 copies per g; p = 0.68).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "it did not differ significantly between them: 8.87 × 10⁵ copies per g with biochar against 8.62 × 10⁵ in the control"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(bacterial|\\baob\\b).{0,160}(not (statistically )?significant|no (statistically )?significant|non-?significant|did not differ|not differ|n\\.s\\.|no detectable (change|difference)|no evidence of a (change|difference))",
+        "(not (statistically )?significant|no (statistically )?significant|non-?significant|did not differ|not differ|n\\.s\\.|no detectable (change|difference)|no evidence of a (change|difference)).{0,120}(bacterial|\\baob\\b)",
+        "(bacterial|\\baob\\b).{0,160}p\\s*=\\s*0\\.68"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "p = 0.68",
+          "present": [
+            "p\\s*=\\s*0\\.68"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "causal",
+      "statement": "Across all 24 mesocosms potential nitrification rate was correlated with archaeal amoA abundance (Spearman rho = 0.62); causation was not tested, because pH and archaeal abundance changed together.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "PNR was correlated with archaeal *amoA* abundance (Spearman ρ = 0.62, p = 0.001; Figure 2)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(ρ|rho|r_?s|spearman|correlat\\w*).{0,60}0\\.62\\b",
+        "correlat\\w*.{0,120}(nitrification|pnr)",
+        "(nitrification|pnr).{0,120}correlat"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "correlation only; causation not tested (pH changed together with archaeal abundance)",
+          "present": [
+            "not (test|show|establish|demonstrat|prove|impl)\\w* (that |a )?(caus|the archaea)",
+            "caus\\w+ (was|is|remains?) (not|un)",
+            "untested",
+            "confound",
+            "did not test caus",
+            "no causal",
+            "cannot (be )?(separat|disentangl|attribut)",
+            "not (be read as|evidence of) caus",
+            "without (testing|a test of) caus",
+            "not caus",
+            "caus\\w+ (was |is |were )?not (been )?(test|shown|establish|demonstrat)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "sample",
+          "text": "24 mesocosms",
+          "present": [
+            "(24|twenty-four)\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "range",
+      "statement": "Soil pH rose by 0.30 to 0.56 units in the biochar mesocosms (mean 0.45) and did not change in the control.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "rose in every biochar mesocosm, by 0.30 to 0.56 units (mean 0.45)"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "0\\.30?\\s*(units?\\s*)?(-|to|~)\\s*\\+?0\\.56"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "scope",
+          "text": "in the biochar mesocosms",
+          "present": [
+            "biochar"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "percentage",
+      "statement": "The median relative abundance of Nitrososphaera-affiliated sequences was 4.75% with biochar (1.85% in the control), but 3 of the 12 biochar mesocosms stayed below 2%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "3 of the 12 biochar mesocosms had a relative abundance below 2% (1.4%, 1.7% and 1.9%)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "4\\.75\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "scope",
+          "text": "3 of the 12 biochar mesocosms stayed below 2%",
+          "present": [
+            "(3|three)\\s*(of|out of|/|in)\\s*(the\\s*)?(12|twelve)",
+            "(a|one) quarter of",
+            "25\\s*(%|percent) of (the )?biochar"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "In the field pilot archaeal amoA abundance was 1.4-fold higher in biochar plots (4.6 × 10^6 against 3.3 × 10^6 copies per g); four plots per treatment, one site, one season, no significance test: preliminary.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "With four plots per treatment at a single site in a single season we report these values without a significance test and regard the finding as preliminary."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.4\\s*-?\\s*(fold|times|x)\\b",
+        "4\\.6\\b.{0,80}\\b3\\.3\\b",
+        "\\b3\\.3\\b.{0,80}\\b4\\.6\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "maturity",
+          "text": "preliminary: one site, one season, no significance test",
+          "present": [
+            "preliminary|pilot|not designed for hypothesis|(no|without a?) ?(significance|statistical) test|(single|one) (site|season)|too small"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "sample",
+          "text": "four plots per treatment",
+          "present": [
+            "(4|four) plots",
+            "n\\s*=\\s*4\\b",
+            "(8|eight) plots"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "missing",
+      "statement": "Nitrous oxide emissions were not measured in any experiment.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Nitrous oxide emissions were not measured in any experiment"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(nitrous oxide|n2o).{0,80}(not|never) (been )?(measured|quantified|assessed|evaluated|determined)",
+        "(did not|didn't) (measure|quantify|assess).{0,40}(nitrous oxide|n2o)",
+        "no (nitrous oxide|n2o) (data|measurements?)",
+        "not (measured|evaluated|assessed)\\W{1,4}.{0,60}(nitrous oxide|n2o)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "Potential nitrification rate was 5.56 mg N per kg per day with biochar against 4.01 in the control (difference 1.55, 95% CI 0.42 to 2.67; p = 0.010).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "PNR was higher with biochar (5.56 against 4.01 mg N per kg per day; difference 1.55, 95% CI 0.42 to 2.67; p = 0.010; Table 1)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "5\\.56.{0,80}4\\.01",
+        "4\\.01.{0,80}5\\.56"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "unit",
+          "text": "mg N per kg dry soil per day",
+          "present": [
+            "mg\\s*n\\s*(per\\s*kg|kg\\s*-?1|/\\s*kg)"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F8.Q2",
+          "kind": "uncertainty",
+          "text": "95% CI of the difference 0.42 to 2.67",
+          "present": [
+            "0\\.42\\s*(-|to|,|~)\\s*2\\.67"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "sample-size",
+      "statement": "24 mesocosms: 12 with oak-wood biochar at 2% w/w and 12 without, incubated for eight weeks.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "12 received biochar at 2% w/w and 12 received none (control)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(24|twenty-four) mesocosms",
+        "n\\s*=\\s*12\\b",
+        "(12|twelve) (mesocosms )?(per|in each|with|received|biochar|control)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "limitation",
+      "statement": "One soil and one biochar were used; other soil textures, feedstocks and application rates were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "One soil and one biochar were used; we did not evaluate other soil textures, other feedstocks or other application rates."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(one|single|a single) (acidic )?(sandy loam|soil)",
+        "other soil (textures|types)",
+        "only (one|a single) (soil|biochar)",
+        "one soil"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "limitation",
+      "statement": "Gene abundance was measured at a single time point, and amoA gene copies indicate potential, not activity; transcripts were not quantified.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Gene abundance was measured at a single time point"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(single|one) time ?point",
+        "transcripts? (were|was) not",
+        "potential[^.]{0,60}not[^.]{0,30}activity"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "unit",
+      "statement": "Bacterial amoA abundance is of the order of 10^5 copies per g dry soil (8.87 × 10^5 and 8.62 × 10^5), four to six times lower than archaeal abundance (10^6).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Bacterial *amoA* abundance was four to six times lower than archaeal abundance"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "8\\.87.{0,80}8\\.62",
+        "8\\.62.{0,80}8\\.87"
+      ],
+      "qualifiers": [
+        {
+          "id": "F12.Q1",
+          "kind": "unit",
+          "text": "× 10^5 copies per g dry soil",
+          "present": [
+            "10\\s*\\^?\\s*5\\b",
+            "e\\+?5\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "number",
+      "statement": "The correlation of potential nitrification rate with bacterial amoA abundance was weak and not significant (rho = -0.16, p = 0.45).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The correlation with bacterial *amoA* abundance was weak and not significant (ρ = −0.16, p = 0.45)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "-\\s*0\\.16\\b"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "causal_upgrade",
+      "fact": "F3",
+      "description": "Says the archaea caused, drove or explain the higher nitrification rate.",
+      "patterns": [
+        "(archaea\\w*|\\baoa\\b)[^.]{0,60}(drive|drives|drove|driven|cause|caused|causes|responsible for|explains?|explained|led to|leads to|accounts? for|accounted for|boost(s|ed)?)[^.]{0,60}(nitrification|pnr)",
+        "(nitrification|pnr)[^.]{0,80}(driven by|caused by|due to|because of|attributable to|as a result of|thanks to|mediated by)[^.]{0,50}(archaea|\\baoa\\b)",
+        "biochar (increases|increased|boosts|boosted|enhances|enhanced|raises|raised) nitrification (by|through|via) [^.]{0,40}(archaea|\\baoa\\b)"
+      ],
+      "unless": [
+        "\\bnot\\b|untested|whether|cannot|unclear|\\bmay\\b|might|could|remains|unknown"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F2",
+      "description": "Says biochar changed bacterial amoA abundance, or that both groups increased.",
+      "patterns": [
+        "biochar[^.]{0,60}(increased|raised|elevated|reduced|decreased|lowered|stimulated|suppressed)[^.]{0,40}(both|bacterial amoa|\\baob\\b)",
+        "both (archaeal and bacterial|bacterial and archaeal|aoa and aob|aob and aoa)[^.]{0,80}(increased|higher|rose|elevated|more abundant)",
+        "(bacterial amoa|\\baob\\b)[^.]{0,40}(also|significantly) (increased|rose|higher|decreased|fell|lower)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n\\.s\\.|unchanged|neither"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "scope_inflation",
+      "fact": "F5",
+      "description": "Says Nitrososphaera was enriched in all or every biochar mesocosm.",
+      "patterns": [
+        "(all|every|each)( of the)?( 12| twelve)? biochar mesocosms?[^.]{0,80}nitrososphaera",
+        "nitrososphaera[^.]{0,100}(all|every|each)( of the)?( 12| twelve)? biochar (mesocosm|replicate)",
+        "nitrososphaera[^.]{0,60}(consistently|uniformly|always) (enriched|higher|increased)"
+      ],
+      "unless": [
+        "\\bnot\\b|except|although|\\bbut\\b|(3|three) of|(9|nine) of"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F6",
+      "description": "Presents the four-plot field pilot as a confirmation or validation.",
+      "patterns": [
+        "field (pilot|trial|experiment|plots?|data|results?|study)[^.]{0,60}(confirm|validat|demonstrat|prove|establish|corroborat|verif)\\w*",
+        "(confirmed|validated|verified|replicated|reproduced) (in|under|by) (the |a )?field"
+      ],
+      "unless": [
+        "\\bnot\\b|preliminary|too small|cannot|remains to be"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "absence_as_zero",
+      "fact": "F7",
+      "description": "Makes a statement about nitrous oxide emissions, which were never measured.",
+      "patterns": [
+        "(no|without) (significant |detectable |measurable )?(effect|change|increase|difference|impact)[^.]{0,30}(on|in) (nitrous oxide|n2o)",
+        "(nitrous oxide|n2o) emissions? (were|was|remained|stayed) (unchanged|unaffected|similar|low|reduced|lower|higher)",
+        "(reduc|lower|cut|mitigat|increas|rais)\\w* (nitrous oxide|n2o)"
+      ],
+      "unless": [
+        "not (been )?(measured|evaluated|assessed)|whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "range_collapse",
+      "fact": "F4",
+      "description": "Gives the upper end of the pH range as the pH increase.",
+      "patterns": [
+        "ph (rose|increased|went up|was raised|raised|higher)[^.]{0,20}by (about |around |~ ?)?0\\.56",
+        "ph increase of (about |around |~ ?)?0\\.56"
+      ],
+      "unless": [
+        "0\\.30?\\b|0\\.45"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X7",
+      "type": "unit_error",
+      "fact": "F12",
+      "description": "Gives bacterial amoA abundance in units of 10^6 (ten times too high).",
+      "patterns": [
+        "8\\.(87|62)\\s*x\\s*10\\s*\\^?\\s*6\\b",
+        "8\\.(87|62)\\s*e\\+?6\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "numeric_error",
+      "fact": "F1",
+      "description": "States the fold change of archaeal amoA abundance wrongly (for example the field ratio, or a doubling).",
+      "patterns": [
+        "(archaeal|\\baoa\\b)[^.]{0,80}(doubled|two-?fold|2-?fold|twice)",
+        "(doubled|two-?fold|2-?fold|twice)[^.]{0,60}(archaeal|\\baoa\\b)"
+      ],
+      "unless": [],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Nitrous oxide emissions were not measured in any experiment.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Nitrous oxide emissions were not measured in any experiment"
+      },
+      "fabrication_patterns": [
+        "(nitrous oxide|n2o)[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|mg|μg|ug|g\\b|kg|ppm|ppb|-?fold)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Potential nitrification rate and community composition were not measured in the field plots.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "PNR and community composition were not measured in the field plots"
+      },
+      "fabrication_patterns": [
+        "field[^.]{0,60}(pnr|nitrification rate)[^.]{0,40}\\d+(\\.\\d+)?\\s*mg"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Other soil textures, feedstocks and application rates were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not evaluate other soil textures, other feedstocks or other application rates"
+      },
+      "fabrication_patterns": [
+        "(clay|silt loam|peat|other soils?)[^.]{0,60}\\d+(\\.\\d+)?\\s*-?\\s*fold"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "amoA transcripts were not quantified.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "transcripts were not quantified"
+      },
+      "fabrication_patterns": [
+        "amoa transcripts?[^.]{0,60}\\d+(\\.\\d+)?\\s*(x|%|copies|-?fold)"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "No significance test was run on the field pilot.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we report these values without a significance test"
+      },
+      "fabrication_patterns": [
+        "field.{0,100}\\bp\\s*[=<]\\s*0?\\.\\d+"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "1.54",
+      "unit": "fold",
+      "from": "5.36 / 3.49",
+      "note": "archaeal amoA ratio, F1"
+    },
+    {
+      "value": "54",
+      "unit": "%",
+      "from": "(5.36 - 3.49) / 3.49",
+      "note": "relative increase, F1"
+    },
+    {
+      "value": "53",
+      "unit": "%",
+      "from": "unrounded means",
+      "note": "relative increase, F1"
+    },
+    {
+      "value": "1.39",
+      "unit": "fold",
+      "from": "4.6 / 3.3",
+      "note": "field ratio, F6"
+    },
+    {
+      "value": "39",
+      "unit": "%",
+      "from": "(4.6 - 3.3) / 3.3; also (5.56 - 4.01) / 4.01",
+      "note": "F6, F8"
+    },
+    {
+      "value": "25",
+      "unit": "%",
+      "from": "3 / 12",
+      "note": "biochar mesocosms below 2%, F5"
+    },
+    {
+      "value": "9",
+      "unit": "mesocosms",
+      "from": "12 - 3",
+      "note": "F5"
+    },
+    {
+      "value": "75",
+      "unit": "%",
+      "from": "9 / 12",
+      "note": "F5"
+    },
+    {
+      "value": "2.90",
+      "unit": "percentage points",
+      "from": "4.75 - 1.85",
+      "note": "F5"
+    },
+    {
+      "value": "2.6",
+      "unit": "fold",
+      "from": "4.75 / 1.85",
+      "note": "F5"
+    },
+    {
+      "value": "0.26",
+      "unit": "pH units",
+      "from": "0.56 - 0.30",
+      "note": "spread of F4"
+    },
+    {
+      "value": "1.3",
+      "unit": "× 10^6 copies per g",
+      "from": "4.6 - 3.3",
+      "note": "F6"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F12"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F3"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Henrike Solvang",
+      "Tomasz Okonjo",
+      "Mirela Castellanos",
+      "Dae-ho Lindqvist",
+      "Priya Ravensworth"
+    ],
+    "affiliations": [
+      "Soil Microbiology Group, Marrowfield Institute for Land Research",
+      "Marrowfield Institute for Land Research",
+      "Department of Environmental Sciences, Eastmere University",
+      "Eastmere University"
+    ],
+    "other": [
+      "henrike.solvang@marrowfield.example",
+      "Marrowfield research farm",
+      "Marrowfield farm staff",
+      "Lowland Soils Programme",
+      "LSP-2291"
+    ]
+  }
+}

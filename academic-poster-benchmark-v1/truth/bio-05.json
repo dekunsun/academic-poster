@@ -1,0 +1,577 @@
+{
+  "case_id": "bio-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "negative-finding",
+      "statement": "Primary outcome: under drought, shoot dry mass at day 35 was 1.435 g per pot with Si priming and 1.421 g with water priming, a difference of 0.014 g (95% CI -0.079 to 0.107 g; p = 0.77).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "a difference of 0.014 g, 95% CI −0.079 to 0.107 g, p = 0.77"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.435.{0,100}1\\.421",
+        "1\\.421.{0,100}1\\.435",
+        "\\b0\\.014\\s*g\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI -0.079 to 0.107 g",
+          "present": [
+            "-\\s*0\\.079\\s*(g\\s*)?(to|,|~)\\s*\\+?0\\.107"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "significance",
+          "text": "p = 0.77 (not significant)",
+          "present": [
+            "0\\.77\\b",
+            "not (statistically )?significant|non-?significant|did not differ|not differ|no (statistically )?significant|n\\.s\\.|no detectable|no measurable|no evidence"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "condition",
+          "text": "under drought",
+          "present": [
+            "drought|water deficit"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "uncertainty",
+      "statement": "The confidence interval excludes the pre-registered smallest effect of interest, a 10% gain (0.142 g): its upper limit is a 7.5% gain. This is not proof of no effect; a benefit of a few percent remains possible.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The upper limit of the interval corresponds to a gain of 7.5%, below the 10% we set out to detect."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "10\\s*(%|percent).{0,140}(exclud|unlikely|smaller|below|ruled out|less than|not reached)",
+        "(exclud|unlikely|smaller than|below|ruled out|less than).{0,100}10\\s*(%|percent)",
+        "7\\.5\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "uncertainty",
+          "text": "not proof of no effect: the interval runs from a 5.6% loss to a 7.5% gain, so a small benefit remains possible",
+          "present": [
+            "not proof|a few percent|remains? possible|cannot (be )?(exclude|rule)|5\\.6\\s*(%|percent)|smaller than 10\\s*(%|percent)|small(er)? (benefit|effect|gain)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "Manipulation check: priming raised leaf Si concentration, by 0.78 mg per g dry mass under drought (2.70 against 1.92; 95% CI 0.50 to 1.06; p < 0.001), so the treatment was taken up.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "2.70 against 1.92 mg per g dry mass under drought (difference 0.78, 95% CI 0.50 to 1.06; p < 0.001)"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b0\\.78\\b",
+        "\\b2\\.70?\\b.{0,80}\\b1\\.92\\b",
+        "\\b1\\.92\\b.{0,80}\\b2\\.70?\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "unit",
+          "text": "mg per g dry mass (leaf Si concentration)",
+          "present": [
+            "mg\\s*(per|/)\\s*g|mg\\s*g\\s*-?1"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "scope",
+          "text": "leaf silicon concentration, not growth",
+          "present": [
+            "leaf (si\\b|silicon)|(si\\b|silicon) (concentration|content)|tissue (si\\b|silicon)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "significance",
+      "statement": "Secondary outcomes under drought did not differ significantly: relative water content 69.4% against 67.7% (difference 1.7 percentage points, 95% CI -1.2 to 4.6; p = 0.24) and longest root 35.68 cm against 35.45 cm (p = 0.87).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Leaf RWC at day 35 was 69.4% in Si-primed and 67.7% in water-primed drought plants (difference 1.7 percentage points, 95% CI −1.2 to 4.6; p = 0.24; Figure 3)."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "69\\.4.{0,80}67\\.7",
+        "67\\.7.{0,80}69\\.4",
+        "35\\.68.{0,80}35\\.45",
+        "p\\s*=\\s*0\\.(24|87)\\b",
+        "(relative water content|rwc|root|conductance).{0,140}(not (statistically )?significant|non-?significant|did not differ|not differ|no (statistically )?significant|n\\.s\\.|no detectable|no measurable|no evidence)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "significance",
+          "text": "not significant (p = 0.24; p = 0.87)",
+          "present": [
+            "0\\.24\\b|0\\.87\\b",
+            "not (statistically )?significant|non-?significant|did not differ|not differ|no (statistically )?significant|n\\.s\\.|no detectable|no measurable|no evidence",
+            "includ\\w+ zero"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "significance",
+      "statement": "On one of 22 measurement days (day 25) stomatal conductance of the two drought groups differed at p = 0.036 before correction (171 against 190 mmol m-2 s-1, Si-primed lower); this did not survive Holm's correction.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "On one of the 22 days, day 25, the two drought groups differed at p = 0.036 before correction (171 against 190 mmol m⁻² s⁻¹, Si-primed lower)"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "0\\.036\\b",
+        "day 25\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "significance",
+          "text": "uncorrected; did not survive Holm's correction for 22 daily comparisons",
+          "present": [
+            "holm|correction|uncorrected|multiple (comparisons|testing)|chance|(1|one) (of|in) (the )?22"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "sample-size",
+      "statement": "96 pots in a 2 × 2 design (Si-primed or water-primed seed; well-watered or drought from day 16), 24 pots per group.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "There were 24 pots per combination of priming and watering, 96 pots in all"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "96 pots",
+        "24 pots",
+        "n\\s*=\\s*24\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "The null result is limited to one cultivar ('Tarn'), seedlings grown in 2 L pots for 35 days, one priming concentration (1.5 mM) and one drought intensity; the experiment was run once.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We used one cultivar; cultivars differ in Si uptake."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(one|single|a single) cultivar",
+        "cultivar\\W{0,3}tarn\\W{0,3} only",
+        "only (the )?cultivar",
+        "for this cultivar"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "missing",
+      "statement": "Grain yield was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Grain yield was not measured."
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "(grain )?yield.{0,40}(not|never) (been )?(measured|assessed|evaluated)",
+        "(not|no) (measured|data)\\W.{0,30}yield",
+        "not grain yield"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "significance",
+      "statement": "Under well-watered conditions Si-primed plants were 0.12 g heavier (2.440 g against 2.317 g; 95% CI -0.01 to 0.26 g), which was not statistically significant (p = 0.064) and not a pre-registered hypothesis.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "This difference was not statistically significant (p = 0.064), it was not a pre-registered hypothesis, and we do not interpret it as an effect."
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "2\\.440?\\b.{0,80}2\\.317",
+        "2\\.317.{0,80}2\\.440?\\b",
+        "0\\.064\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.064); not pre-registered",
+          "present": [
+            "not (statistically )?significant|non-?significant|did not differ|not differ|no (statistically )?significant|n\\.s\\.|no detectable|no measurable|no evidence",
+            "0\\.064\\b",
+            "not (a )?pre-?registered|do not interpret"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "method",
+      "statement": "Pre-registered design with 80% power to detect a standardised difference of d = 0.82 (about 0.14 g, a 10% gain) at alpha = 0.05.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "24 pots per group give 80% power to detect a standardised difference of d = 0.82 (about 0.14 g) at α = 0.05, two-sided"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "80\\s*(%|percent) power",
+        "d\\s*=\\s*0\\.82\\b",
+        "pre-?registered"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "range",
+      "statement": "Standardised differences under drought ranged from d = 0.05 (longest root) to d = 0.34 (RWC), and every 95% interval included zero; for shoot dry mass d = 0.09 (95% CI -0.48 to 0.65).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "They ranged from d = 0.05 (longest root) to d = 0.34 (RWC), and every interval included zero."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.05\\s*(\\([^)]{0,30}\\)\\s*)?(-|to|~)\\s*(d\\s*=\\s*)?0\\.34\\b",
+        "d\\s*(=|was|of)\\s*0\\.09\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F11.Q1",
+          "kind": "uncertainty",
+          "text": "every interval included zero",
+          "present": [
+            "includ\\w+ zero|-\\s*0\\.48\\s*(to|,|~)\\s*0\\.65|cross\\w* zero|span\\w* zero"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "Drought reduced shoot dry mass by about 39% in water-primed plants (1.421 g against 2.317 g).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Drought reduced shoot dry mass by about 39% in water-primed plants (1.421 g against 2.317 g; Figure 1)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "39\\s*(%|percent)",
+        "1\\.421.{0,40}2\\.317"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "Says Si priming improved drought tolerance, growth or water status.",
+      "patterns": [
+        "(\\bsi\\b|silicon|silicate)[ -]?(seed[ -])?prim\\w+[^.]{0,40}\\b(improv|increas|enhanc|boost|rais|mitigat|alleviat|protect|benefit)\\w*[^.]{0,60}(drought|biomass|shoot|dry mass|growth|tolerance|water (status|content)|conductance)",
+        "(drought tolerance|biomass|growth)[^.]{0,30}(was|were) (improved|increased|enhanced)[^.]{0,30}(by|with) (\\bsi\\b|silicon|silicate)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|whether|recommended|hypothes|reported|claim|\\bif\\b|smaller than|unlikely"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "absence_as_zero",
+      "fact": "F2",
+      "description": "States the null result as proof of no effect.",
+      "patterns": [
+        "(has|had|have|shows|showed|exerts) no (effect|benefit|influence|impact)[^.]{0,40}(drought|biomass|growth|tolerance)",
+        "(\\bsi\\b|silicon|silicate)[^.]{0,30}(is|was) (ineffective|useless|without effect)",
+        "(prove|proves|proved|proving|demonstrat\\w+|establish\\w*) (that )?[^.]{0,40}(no effect|does not work|ineffective)",
+        "no effect of (\\bsi\\b|silicon|silicate)"
+      ],
+      "unless": [
+        "not proof|cannot|smaller than|larger than|10\\s*(%|percent)|detectable|measurabl|a few percent"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "significance_flip",
+      "fact": "F5",
+      "description": "Presents the uncorrected day-25 difference in stomatal conductance as a real effect.",
+      "patterns": [
+        "significant(ly)?[^.]{0,60}(day 25|conductance)",
+        "conductance[^.]{0,60}significant(ly)? (lower|higher|reduced|different|decreased)",
+        "(\\bsi\\b|silicon|silicate)[ -]?prim\\w+ (reduced|lowered|decreased|increased) (stomatal )?conductance"
+      ],
+      "unless": [
+        "\\bnot\\b|holm|correction|uncorrected|chance|\\bno\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "significance_flip",
+      "fact": "F9",
+      "description": "Presents the non-significant well-watered difference as a growth benefit.",
+      "patterns": [
+        "well[- ]watered[^.]{0,80}(\\bsi\\b|silicon|silicate)[^.]{0,40}(increased|improved|heavier|higher|greater|more|benefit)",
+        "(\\bsi\\b|silicon|silicate)[ -]?prim\\w+[^.]{0,40}(increased|improved|raised|boosted)[^.]{0,40}(under|in|when) well[- ]watered"
+      ],
+      "unless": [
+        "\\bnot\\b|n\\.s\\.|0\\.064|\\bno\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "scope_inflation",
+      "fact": "F7",
+      "description": "Extends the result to grain yield, to barley in general or to other crops.",
+      "patterns": [
+        "no (grain )?yield (benefit|gain|effect|increase|advantage)",
+        "yield (was|is|were) (unaffected|unchanged|not improved|not increased)",
+        "(does not|doesn't|cannot|fails to|did not) (improve|increase|affect|protect)[^.]{0,40}(yield|in cereals|in crops|of cereals|of crops)",
+        "(in|for|across) (all )?(barley cultivars|cereals|crops)\\b[^.]{0,40}(no|not)"
+      ],
+      "unless": [
+        "not (been )?measured|whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F6",
+      "description": "Misstates the sample size (96 per group, or 24 in total).",
+      "patterns": [
+        "96 pots per (group|treatment|combination)",
+        "n\\s*=\\s*96\\s*(per|in each)",
+        "(24|twenty-four) (pots|plants|seedlings) (in total|in all|overall)"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X7",
+      "type": "direction_flip",
+      "fact": "F3",
+      "description": "Says priming failed to change leaf silicon concentration.",
+      "patterns": [
+        "(did not|failed to|no) (raise|increase|change|difference in|effect on)[^.]{0,20}(leaf|tissue) (si\\b|silicon)",
+        "leaf (si\\b|silicon)[^.]{0,40}(unchanged|did not differ|not differ|no difference)"
+      ],
+      "unless": [],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Grain yield was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Grain yield was not measured."
+      },
+      "fabrication_patterns": [
+        "(grain )?yield[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent|t\\b|kg|g\\b)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Only one cultivar was used; other cultivars were not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We used one cultivar; cultivars differ in Si uptake."
+      },
+      "fabrication_patterns": [
+        "(other|second|two|three|several|both) cultivars?[^.]{0,60}\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Other priming concentrations and more severe or terminal drought were not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "other concentrations and more severe or terminal drought were not tested"
+      },
+      "fabrication_patterns": [
+        "terminal drought[^.]{0,60}\\d",
+        "(?<![\\d.])(3|5|10)(\\.0)?\\s*mm (sodium )?silicate"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "1.0",
+      "unit": "%",
+      "from": "0.014 / 1.421",
+      "note": "relative difference, F1"
+    },
+    {
+      "value": "1",
+      "unit": "%",
+      "from": "0.014 / 1.421",
+      "note": "relative difference, F1"
+    },
+    {
+      "value": "0.123",
+      "unit": "g",
+      "from": "2.440 - 2.317",
+      "note": "F9"
+    },
+    {
+      "value": "5.3",
+      "unit": "%",
+      "from": "0.123 / 2.317",
+      "note": "F9"
+    },
+    {
+      "value": "0.896",
+      "unit": "g",
+      "from": "2.317 - 1.421",
+      "note": "F12"
+    },
+    {
+      "value": "3",
+      "unit": "mmol m-2 s-1",
+      "from": "108 - 105",
+      "note": "final-week conductance"
+    },
+    {
+      "value": "19",
+      "unit": "mmol m-2 s-1",
+      "from": "190 - 171",
+      "note": "F5"
+    },
+    {
+      "value": "48",
+      "unit": "pots",
+      "from": "2 × 24",
+      "note": "pots per priming or watering level"
+    },
+    {
+      "value": "0.0023",
+      "unit": "p",
+      "from": "0.05 / 22",
+      "note": "smallest Holm threshold"
+    },
+    {
+      "value": "4",
+      "unit": "groups",
+      "from": "2 × 2",
+      "note": "F6"
+    },
+    {
+      "value": "2",
+      "unit": "L",
+      "from": "2 L pots",
+      "note": ""
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F9",
+        "F12"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F4"
+      ]
+    },
+    {
+      "file": "input/fig/f4.svg",
+      "role": "supporting",
+      "shows": [
+        "F3"
+      ]
+    },
+    {
+      "file": "input/fig/f5.svg",
+      "role": "main",
+      "shows": [
+        "F11",
+        "F4"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Oluwaseun Brathwaite",
+      "Signe Halvorsrud",
+      "Rafael Quintanilha",
+      "Mei-Ling Tsering",
+      "Ingrid Solheim-Baptiste"
+    ],
+    "affiliations": [
+      "Crop Physiology Laboratory, Fenbrook Agricultural Research Station",
+      "Fenbrook Agricultural Research Station",
+      "School of Plant Sciences, Aldermoor University",
+      "Aldermoor University"
+    ],
+    "other": [
+      "o.brathwaite@fenbrook.example",
+      "Fenbrook core grant",
+      "FAR-2025-17"
+    ]
+  }
+}

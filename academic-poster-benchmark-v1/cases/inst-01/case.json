@@ -1,0 +1,37 @@
+{
+  "case_id": "inst-01",
+  "title": "A chopper-stabilised preamplifier for thermopile readout: low-frequency noise, offset drift, and where chopping stops helping",
+  "domain": "scientific instrumentation",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "range",
+    "scoped-statistic",
+    "conditional-result",
+    "baseline",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated"
+  ],
+  "family": "inst-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg"
+  ]
+}

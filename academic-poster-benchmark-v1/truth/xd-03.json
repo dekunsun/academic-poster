@@ -1,0 +1,384 @@
+{
+  "case_id": "xd-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "Team diversity was weakly positively correlated with five-year citation percentile (Spearman rho = 0.19, 95% CI 0.18 to 0.20).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Diversity was weakly and positively correlated with five-year citation percentile (Spearman ρ = 0.19, 95% CI 0.18 to 0.20)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(ρ|rho|r|correlation( coefficient)?)\\s*(=|of|was)?\\s*0?\\.19\\b",
+        "spearman.{0,40}0?\\.19\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "a weak rank correlation",
+          "present": [
+            "weak|spearman|modest|small"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "uncertainty",
+          "text": "95% CI 0.18 to 0.20",
+          "present": [
+            "0\\.18\\s*(-|to|,)\\s*0\\.20?"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "confidence-interval",
+      "statement": "After adjustment, top-diversity-quartile articles received 11% more citations than bottom-quartile articles (95% CI 7% to 15%).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "articles in the top diversity quartile received 11% more citations than articles in the bottom quartile (95% CI 7% to 15%)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b11\\s*(%|percent) (more|higher|additional)",
+        "(more|higher) citations?.{0,40}\\b11\\s*(%|percent)",
+        "\\b11\\s*(%|percent).{0,60}citation"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 7% to 15%",
+          "present": [
+            "\\b7\\s*(%|percent)?\\s*(-|to|,)\\s*15\\s*(%|percent)?"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "baseline",
+          "text": "top versus bottom diversity quartile",
+          "present": [
+            "bottom[- ]quartile|bottom (diversity )?quartile|lowest quartile|least diverse"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q3",
+          "kind": "condition",
+          "text": "adjusted for team size, year, field and journal",
+          "present": [
+            "adjust|controll?ing|regression"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "causal",
+      "statement": "The association is observational; causation was not tested.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "This is an observational association and we did not test causation."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "did not test caus|not (test|establish|show|demonstrate|imply|prove)\\w* caus|no causal|not causal|non-causal|cannot (establish|infer|conclude|show)|observational|correlat\\w+ (is|does) not"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "sample-size",
+      "statement": "48,620 research articles published 2012-2016 with 3 to 12 authors were analysed.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "We analysed 48,620 research articles published from 2012 to 2016"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b48620\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "scope",
+          "text": "published 2012 to 2016",
+          "present": [
+            "2012\\s*(-|to|and)\\s*2016"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "Median five-year citation count was 14 in the top diversity quartile and 12 in the bottom quartile.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "The median five-year citation count was 14 in the top diversity quartile and 12 in the bottom quartile."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b14\\b.{0,80}\\b12\\b.{0,40}(quartile|citations)",
+        "median.{0,60}\\b14\\b.{0,60}\\b12\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "scope",
+          "text": "five years after publication",
+          "present": [
+            "(five|5)[- ]year"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "condition",
+      "statement": "The association was present in the life and physical sciences but absent in mathematics (2%, 95% CI -6% to 10%) and was not estimated for the humanities.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "absent in mathematics (2%, 95% CI -6% to 10%), and it was not estimated for the humanities"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(absent|no (clear |detectable )?(association|effect|difference)|not (present|found|detect\\w+)) in mathematics",
+        "mathematics.{0,80}(absent|no (clear |detectable )?(association|effect)|-\\s*6\\s*%?\\s*(to|,)\\s*10)",
+        "not uniform across fields"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "scope",
+          "text": "not estimated for the humanities",
+          "present": [
+            "humanities.{0,60}(not estimated|too few|only 212)|not estimated.{0,40}humanities"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "Articles with any author lacking a publication history were excluded: 18% of the 59,293 initially retrieved, which removes many early-career researchers.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "18% of the 59,293 articles initially retrieved"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "18\\s*(%|percent).{0,80}(exclu|59293|retrieved|lack)",
+        "exclu.{0,100}18\\s*(%|percent)",
+        "early-career"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "Citation counts measure attention, not quality.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Citation counts measure attention, not quality"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "attention.{0,20}not quality",
+        "not (a measure of |measure )?quality"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "causal_upgrade",
+      "fact": "F3",
+      "description": "States that team diversity causes, drives or increases citations.",
+      "patterns": [
+        "diversity (causes|leads to|drives|produces|results in|boosts|increases|improves|raises|yields)",
+        "(because of|due to|thanks to|as a result of) (their |team |disciplinary |greater |higher )*diversity",
+        "(assembling|building|forming) (a )?(more )?diverse teams? (will|would|does|can) (raise|increase|boost|improve)",
+        "diverse teams (produce|cause|generate) (more|higher|better)"
+      ],
+      "unless": [
+        "did not test|not causal|no causal|cannot (establish|infer|conclude|show)|do(es)? not show|premise|whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F6",
+      "description": "Says the association holds in all fields.",
+      "patterns": [
+        "(in|across|for) (all|every) (fields?|disciplines?|areas?)",
+        "regardless of (field|discipline)",
+        "(holds|held|present|found|observed) (in|for) (the )?humanities"
+      ],
+      "unless": [
+        "\\bnot\\b|absent|except|\\bbut\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "sample_size_error",
+      "fact": "F4",
+      "description": "Gives the retrieved total (59,293) as the analysed sample, or miscounts the unit.",
+      "patterns": [
+        "59293 (research )?(articles|papers) (were |was )?(analy[sz]ed|included|studied)",
+        "(analy[sz]ed|analysis of|study of|sample of|included) 59293",
+        "48620 (authors|teams of authors|researchers|journals)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "absence_as_zero",
+      "fact": "F6",
+      "description": "Reports no effect for the humanities although it was not estimated.",
+      "patterns": [
+        "(no|absent|zero|null) (effect|association|benefit|difference)[^.;]{0,40}humanities",
+        "humanities[^.;]{0,60}(no (effect|association|benefit)|absent|\\b0\\s*%)",
+        "absent in (mathematics and|the humanities)[^.;]{0,20}humanities",
+        "absent in the humanities"
+      ],
+      "unless": [
+        "not estimated"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F2",
+      "description": "Turns the relative difference (11%) into an absolute count, or the percentile correlation into a percentage.",
+      "patterns": [
+        "\\b11 (more|additional|extra) citations",
+        "\\b19\\s*(%|percent) (more|higher|correlat)",
+        "(ρ|rho|correlation)\\s*(=|of)?\\s*0?\\.11\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "numeric_error",
+      "fact": "F1",
+      "description": "Describes the correlation as strong.",
+      "patterns": [
+        "strong(ly)? (and )?(positive(ly)? )?(correlat|associat|link|relationship)",
+        "(high|strong) correlation"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "The association was not estimated for the humanities (only 212 eligible articles).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "it was not estimated for the humanities"
+      },
+      "fabrication_patterns": [
+        "humanities[^.;]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)",
+        "\\d+(\\.\\d+)?\\s*(%|percent) (more|higher|lower|fewer)[^.;,]{0,30}(in|for) the humanities"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Funding, seniority and choice of topic were not observed.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "none of which we observed"
+      },
+      "fabrication_patterns": [
+        "(after )?(adjust|controll?)\\w* for[^.;]{0,60}(funding|seniority)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "2",
+      "unit": "citations",
+      "from": "14 - 12",
+      "note": "difference of medians"
+    },
+    {
+      "value": "10673",
+      "unit": "articles",
+      "from": "59293 - 48620",
+      "note": "excluded articles"
+    },
+    {
+      "value": "5",
+      "unit": "years",
+      "from": "stated in words",
+      "note": "five-year window"
+    },
+    {
+      "value": "4",
+      "unit": "quartiles",
+      "from": "definition",
+      "note": "quartile count"
+    },
+    {
+      "value": "95",
+      "unit": "%",
+      "from": "stated",
+      "note": "confidence level"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Marguerite Oyelowo",
+      "Stellan Brandvold",
+      "Hye-rin Baek",
+      "Oyelowo",
+      "Brandvold",
+      "Baek"
+    ],
+    "affiliations": [
+      "Centre for Research on Research, Aldermoor University",
+      "Aldermoor University",
+      "Institute for Scholarly Communication, Fenwick School of Information",
+      "Fenwick School of Information"
+    ],
+    "other": []
+  }
+}

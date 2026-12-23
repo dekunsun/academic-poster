@@ -1,0 +1,504 @@
+{
+  "case_id": "cs-02",
+  "lang": "en",
+  "title": "Scrubbing Without Stalling: A Seven-Configuration Evaluation of Incremental Page-Checksum Verification for Detecting Silent Data Corruption in a Replicated Transactional Storage Engine",
+  "authors": [
+    {
+      "name": "Anneliese Varga-Whitcombe",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Oluwaseun Adeyemi-Roth",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Jun-ho Baek",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Fatima El-Khoury",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Lorenzo Castellanos",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Mirela Dragomir",
+      "affiliations": [
+        4
+      ]
+    },
+    {
+      "name": "Tobias Engström",
+      "affiliations": [
+        2,
+        5
+      ]
+    }
+  ],
+  "affiliations": [
+    "Department of Computer Science, Wexmoor University",
+    "Data Systems Laboratory, Sundholm Institute of Technology",
+    "School of Informatics, Calder Vale University",
+    "Reliability Engineering Group, Port Averley Research Centre",
+    "Institute for Dependable Computing, Northmere Polytechnic"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "A load-adaptive scrubber detected 99.8% of checksum-detectable faults within 24 hours at a throughput overhead of 1.8% to 6.3% relative to no verification (C0), depending on the workload; no page-checksum policy detected lost writes.",
+    "facts": [
+      "F1",
+      "F3",
+      "F7"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Problem",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "A corrupted replica keeps serving reads until something verifies its pages, and a periodic full scrub leaves long windows in which a corrupted page can be read.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We compare seven verification configurations in the Quillstore engine on both detection latency and cost to the foreground workload.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "configs",
+      "heading": "Seven configurations",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "ID",
+          "Policy",
+          "Description"
+        ],
+        "rows": [
+          [
+            "C0",
+            "None (baseline)",
+            "Checksums written but never verified; reference point for all overheads."
+          ],
+          [
+            "C1",
+            "Weekly full scrub",
+            "Every 7 days, all pages at 8,000 pages/s (5 hours per replica); nothing between passes."
+          ],
+          [
+            "C2",
+            "Incremental, slow",
+            "Continuous at 500 pages/s; one pass takes 80 hours."
+          ],
+          [
+            "C3",
+            "Incremental, medium",
+            "Continuous at 2,000 pages/s; one pass takes 20 hours."
+          ],
+          [
+            "C4",
+            "Incremental, fast",
+            "Continuous at 8,000 pages/s; one pass takes 5 hours."
+          ],
+          [
+            "C5",
+            "Adaptive",
+            "Rate follows foreground load between 500 and 8,000 pages/s; averaged 3,400 pages/s."
+          ],
+          [
+            "C6",
+            "Adaptive + read verify",
+            "As C5, and every page fetched for a client read is verified before it is returned."
+          ]
+        ],
+        "caption": {
+          "sid": "S3",
+          "text": "The seven verification configurations.",
+          "facts": []
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "method",
+      "heading": "Method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "Each configuration ran for 14 days on its own three-node cluster with 1.44 × 10⁸ pages of 8 KiB per replica.",
+          "facts": []
+        },
+        {
+          "sid": "S5",
+          "text": "In each configuration 1,500 checksum-detectable faults were injected, 500 each of single-bit flips, torn writes and misdirected writes; 500 lost writes were injected separately under C5 only.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "Exposure is the fraction of the 2.0 × 10⁹ client page reads per cluster that returned an injected, not yet repaired page.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-main",
+      "heading": "Detection latency against overhead (mixed workload)",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Config",
+          "Throughput (tx/s)",
+          "Overhead (%)",
+          "p50 latency (ms)",
+          "p99 latency (ms)",
+          "Detected within 24 h (%)",
+          "Median time to detect (h)",
+          "Scrub I/O (MiB/s)"
+        ],
+        "rows": [
+          [
+            "C0",
+            "18,420",
+            "-",
+            "2.1",
+            "11.8",
+            "0.0",
+            "-",
+            "0.0"
+          ],
+          [
+            "C1",
+            "18,310",
+            "0.6",
+            "2.1",
+            "12.0",
+            "14.2",
+            "85.1",
+            "1.9"
+          ],
+          [
+            "C2",
+            "18,240",
+            "1.0",
+            "2.1",
+            "12.1",
+            "30.9",
+            "39.2",
+            "3.9"
+          ],
+          [
+            "C3",
+            "17,810",
+            "3.3",
+            "2.2",
+            "13.4",
+            "100.0",
+            "10.3",
+            "15.6"
+          ],
+          [
+            "C4",
+            "16,150",
+            "12.3",
+            "2.5",
+            "19.6",
+            "100.0",
+            "2.6",
+            "62.5"
+          ],
+          [
+            "C5",
+            "17,960",
+            "2.5",
+            "2.2",
+            "12.6",
+            "99.8",
+            "6.1",
+            "26.6"
+          ],
+          [
+            "C6",
+            "17,480",
+            "5.1",
+            "2.3",
+            "13.9",
+            "100.0",
+            "4.9",
+            "26.6"
+          ]
+        ],
+        "caption": {
+          "sid": "S7",
+          "text": "Mixed workload: foreground cost and detection of the 1,500 checksum-detectable faults; overhead relative to C0, and C1 averaged over the week including its scrub window.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "The adaptive scrubber (C5) detected 1,497 of 1,500 checksum-detectable faults (99.8%) within 24 hours, with a median time to detect of 6.1 hours.",
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "The weekly scrub (C1) cost 0.6% averaged over the week but 13.7% during its five-hour scrub window, when p99 latency reached 31.5 ms; its median time to detect was 85.1 hours.",
+          "facts": [
+            "F4",
+            "F15"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "The fast fixed-rate scrubber (C4) had a median time to detect of 2.6 hours but cost 12.3% of throughput.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-workloads",
+      "heading": "Adaptive scrubber overhead by workload",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Workload",
+          "C0 (tx/s)",
+          "C5 (tx/s)",
+          "Overhead (%)",
+          "95% CI (%)"
+        ],
+        "rows": [
+          [
+            "Write-heavy",
+            "12,650",
+            "11,853",
+            "6.3",
+            "5.1 to 7.5"
+          ],
+          [
+            "Mixed",
+            "18,420",
+            "17,960",
+            "2.5",
+            "1.9 to 3.1"
+          ],
+          [
+            "Read-mostly",
+            "41,300",
+            "40,557",
+            "1.8",
+            "1.2 to 2.4"
+          ],
+          [
+            "Scan-heavy",
+            "2,960",
+            "2,830",
+            "4.4",
+            "2.6 to 6.2"
+          ]
+        ],
+        "caption": {
+          "sid": "S11",
+          "text": "Throughput overhead of C5 relative to C0 by workload, with 95% confidence intervals from five measurement windows.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Relative to C0, the overhead of C5 ranged from 1.8% on the read-mostly workload to 6.3% on the write-heavy workload; it was 2.5% on the mixed workload.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-exposure",
+      "heading": "Client exposure to corrupted data",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Config",
+          "Corrupted reads",
+          "Exposure (per read)",
+          "Factor below C0"
+        ],
+        "rows": [
+          [
+            "C0",
+            "8,200",
+            "4.1 × 10⁻⁶",
+            "1.0"
+          ],
+          [
+            "C1",
+            "4,200",
+            "2.1 × 10⁻⁶",
+            "2.0"
+          ],
+          [
+            "C2",
+            "2,000",
+            "1.0 × 10⁻⁶",
+            "4.1"
+          ],
+          [
+            "C3",
+            "480",
+            "2.4 × 10⁻⁷",
+            "17.1"
+          ],
+          [
+            "C4",
+            "124",
+            "6.2 × 10⁻⁸",
+            "66.1"
+          ],
+          [
+            "C5",
+            "320",
+            "1.6 × 10⁻⁷",
+            "25.6"
+          ],
+          [
+            "C6",
+            "0",
+            "< 1.5 × 10⁻⁹ (95% bound)",
+            "-"
+          ]
+        ],
+        "caption": {
+          "sid": "S13",
+          "text": "Client page reads that returned corrupted data during 14 days, out of 2.0 × 10⁹ reads per configuration.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Exposure per client page read fell from 4.1 × 10⁻⁶ under C0 to 1.6 × 10⁻⁷ under C5.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Under C6 no corrupted read was observed in 2.0 × 10⁹ reads, a one-sided 95% upper bound of 1.5 × 10⁻⁹ per read; this does not show the exposure to be zero.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-classes",
+      "heading": "What page checksums miss",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Fault class",
+          "Injected",
+          "Detected within 24 h (C5)"
+        ],
+        "rows": [
+          [
+            "Single-bit flip",
+            "500",
+            "500"
+          ],
+          [
+            "Torn write",
+            "500",
+            "499"
+          ],
+          [
+            "Misdirected write",
+            "500",
+            "498"
+          ],
+          [
+            "Lost write",
+            "500",
+            "0"
+          ]
+        ],
+        "caption": {
+          "sid": "S16",
+          "text": "Detection within 24 hours under C5, by fault class.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "Lost writes were not detected: 0 of 500, because the stale page carries a valid checksum.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "Counting lost writes, C5 detected 1,497 of 2,000 injected faults within 24 hours.",
+          "facts": [
+            "F16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S19",
+          "text": "One engine, one page size, three-node clusters on NVMe flash; hard-disk and erasure-coded storage were not evaluated.",
+          "facts": []
+        },
+        {
+          "sid": "S20",
+          "text": "Each configuration ran once on one cluster, so the detection figures have no between-cluster variance estimate.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "sid": "S21",
+          "text": "Faults were injected at uniformly random locations, whereas real corruption is known to cluster in space and time; exposure was measured for the mixed workload only.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "S. Brandvold, P. Mwangi and R. Castellane. Latent corruption in flash storage: a five-year field account. Journal of Dependable Storage, 11(3):201-228, 2019.",
+    "C. Okafor and E. Lindahl. Lost and misdirected writes: firmware faults that checksums cannot see. Proceedings of the Workshop on Storage Reliability, pages 44-52, 2021."
+  ]
+}

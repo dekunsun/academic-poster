@@ -1,0 +1,158 @@
+{
+  "case_id": "chem-03",
+  "lang": "en",
+  "title": "How far can low-cost electronic-structure methods be trusted for pericyclic barrier heights? A benchmark of nine methods on the PERI-96 set",
+  "authors": [
+    {
+      "name": "Annika Voss-Tremaine",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Babajide Olanrewaju",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Chiara Montefiore",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Theoretical Chemistry Group, Ravenscar University",
+    "Institute for Molecular Simulation, Lindqvist Technical College"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "On 96 gas-phase pericyclic barrier heights, the best low-cost method (double hybrid DH-1, triple-zeta basis) has a mean absolute error of 1.1 kcal/mol against coupled-cluster reference values: close to but not within the 1 kcal/mol threshold usually called chemical accuracy.",
+    "facts": [
+      "F1",
+      "F5",
+      "F8"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question and benchmark set",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Reaction-discovery workflows screen thousands of transition states with inexpensive electronic-structure methods, yet their errors for pericyclic reactions are rarely quantified on a common set.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "PERI-96: 96 gas-phase barrier heights for Diels–Alder, 1,3-dipolar, electrocyclic and sigmatropic reactions of closed-shell organic molecules.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "Reference values come from explicitly correlated coupled-cluster calculations extrapolated to the complete-basis-set limit.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "Nine low-cost methods were tested, labelled by class: DH (double hybrid), H (hybrid), SE (semi-empirical).",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Errors against the reference",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Method",
+          "MAE (kcal/mol)"
+        ],
+        "rows": [
+          [
+            "DH-1, triple-zeta basis",
+            "1.1"
+          ],
+          [
+            "DH-1, double-zeta basis",
+            "2.6"
+          ],
+          [
+            "H-2 (most accurate hybrid)",
+            "2.3"
+          ],
+          [
+            "SE-1 (semi-empirical)",
+            "5.8"
+          ]
+        ],
+        "caption": {
+          "sid": "S5",
+          "text": "Mean absolute error (MAE) of electronic barrier heights at fixed reference geometries, against the coupled-cluster reference.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "The largest DH-1 error was 4.9 kcal/mol, and 7 of the 96 barriers were off by more than 3 kcal/mol, all of them 1,3-dipolar cycloadditions.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The result depends on the basis set: with a double-zeta basis the MAE of DH-1 rose to 2.6 kcal/mol.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "The semi-empirical method SE-1 reached an MAE of 5.8 kcal/mol and systematically underestimated barriers (mean signed error −4.7 kcal/mol); the most accurate hybrid, H-2, reached 2.3 kcal/mol.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Relative to the reference calculations, DH-1 was faster by a median factor of 140 on the same hardware; SE-1 took under one second per structure.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "What was not evaluated",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "Solvent effects, open-shell species and reactions involving transition metals were not evaluated.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "All errors are for electronic barrier heights at fixed reference geometries; how the methods perform when they are also used to optimise the geometries was not assessed.",
+          "facts": []
+        },
+        {
+          "sid": "S12",
+          "text": "The ranking should therefore not be extended to those settings without further tests.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

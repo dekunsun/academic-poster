@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img">
+<title>Residual stress against substrate bias</title>
+<desc>Compressive residual stress grows from -1.8 GPa at 0 V to -5.2 GPa at -160 V.</desc>
+<!-- Scale: plot area x 80..770 px, y 50..430 px. x: -10..170 maps linearly to 80..770 px (3.8333000000000004 px per unit). y: -6..0 maps linearly to 430..50 px (63.333 px per unit). -->
+<rect x="0" y="0" width="800" height="500" fill="#ffffff"/>
+<text x="80" y="28" font-size="16" font-weight="bold" fill="#111">Residual stress (negative = compressive)</text>
+<line x1="80" y1="430" x2="770" y2="430" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="435" text-anchor="end" fill="#222">−6</text>
+<line x1="80" y1="366.7" x2="770" y2="366.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="371.7" text-anchor="end" fill="#222">−5</text>
+<line x1="80" y1="303.3" x2="770" y2="303.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="308.3" text-anchor="end" fill="#222">−4</text>
+<line x1="80" y1="240" x2="770" y2="240" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="245" text-anchor="end" fill="#222">−3</text>
+<line x1="80" y1="176.7" x2="770" y2="176.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="181.7" text-anchor="end" fill="#222">−2</text>
+<line x1="80" y1="113.3" x2="770" y2="113.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="118.3" text-anchor="end" fill="#222">−1</text>
+<line x1="80" y1="50" x2="770" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">0</text>
+<line x1="118.3" y1="430" x2="118.3" y2="436" stroke="#222"/>
+<text x="118.3" y="452" text-anchor="middle" fill="#222">0</text>
+<line x1="271.7" y1="430" x2="271.7" y2="436" stroke="#222"/>
+<text x="271.7" y="452" text-anchor="middle" fill="#222">−40</text>
+<line x1="425" y1="430" x2="425" y2="436" stroke="#222"/>
+<text x="425" y="452" text-anchor="middle" fill="#222">−80</text>
+<line x1="578.3" y1="430" x2="578.3" y2="436" stroke="#222"/>
+<text x="578.3" y="452" text-anchor="middle" fill="#222">−120</text>
+<line x1="731.7" y1="430" x2="731.7" y2="436" stroke="#222"/>
+<text x="731.7" y="452" text-anchor="middle" fill="#222">−160</text>
+<line x1="80" y1="430" x2="770" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="478" text-anchor="middle" font-size="15" fill="#111">Substrate bias (V)</text>
+<text transform="translate(22 240) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Residual stress (GPa)</text>
+<g id="series-0">
+<circle cx="118.3" cy="151.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="118.3" cy="170.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="118.3" cy="157.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="118.3" cy="183" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="118.3" cy="164" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="118.3" cy="157.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="271.7" cy="202" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="271.7" cy="227.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="271.7" cy="208.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="271.7" cy="221" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="271.7" cy="233.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="271.7" cy="195.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="425" cy="259" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="425" cy="284.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="425" cy="265.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="425" cy="278" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="425" cy="252.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="425" cy="290.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="578.3" cy="316" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="578.3" cy="341.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="578.3" cy="335" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="578.3" cy="309.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="578.3" cy="347.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="578.3" cy="322.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="731.7" cy="366.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="731.7" cy="392" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="731.7" cy="373" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="731.7" cy="404.7" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="731.7" cy="360.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<circle cx="731.7" cy="379.3" r="5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+</g>
+<g id="series-1">
+<polyline fill="none" stroke="#1b1b1b" stroke-width="2" points="118.3,164 271.7,214.7 425,271.7 578.3,328.7 731.7,379.3"/>
+<rect x="112.3" y="158" width="12" height="12" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<rect x="265.7" y="208.7" width="12" height="12" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<rect x="419" y="265.7" width="12" height="12" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<rect x="572.3" y="322.7" width="12" height="12" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<rect x="725.7" y="373.3" width="12" height="12" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<circle cx="509" cy="76" r="4.5" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5"/>
+<text x="530" y="80" font-size="13" fill="#111">Individual depositions</text>
+<line x1="496" y1="98" x2="522" y2="98" stroke="#1b1b1b" stroke-width="2"/>
+<rect x="504.5" y="93.5" width="9" height="9" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="530" y="102" font-size="13" fill="#111">Level mean</text>
+</svg>

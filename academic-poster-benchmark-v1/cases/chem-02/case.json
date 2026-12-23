@@ -1,0 +1,38 @@
+{
+  "case_id": "chem-02",
+  "title": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions",
+  "domain": "chemistry",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "table-heavy",
+    "tables",
+    "figures",
+    "scientific-notation",
+    "long-title",
+    "many-affiliations",
+    "range",
+    "scoped-statistic",
+    "confidence-interval",
+    "unit-trap",
+    "not-evaluated",
+    "sample-size",
+    "limitation"
+  ],
+  "family": "chem-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib",
+    "input/fig/f1-recovery.svg"
+  ]
+}

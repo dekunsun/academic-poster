@@ -1,0 +1,222 @@
+{
+  "case_id": "xd-05",
+  "lang": "en",
+  "title": "A LiDAR-trained site-prediction model did not increase pedestrian survey yield: a paired-transect field test",
+  "authors": [
+    {
+      "name": "Henrike Aaltonen",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Babajide Ogunleye",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Caoimhe Brennan-Doyle",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Taro Nakashige",
+      "affiliations": [
+        3
+      ]
+    }
+  ],
+  "affiliations": [
+    "Landscape Archaeology Group, Wrenfield University",
+    "Thornbury County Heritage Service",
+    "Institute of Geospatial Science, Calder Technical College"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Transects placed by a LiDAR-trained model did not find significantly more unrecorded features than a systematic grid: mean paired difference 0.10 features per km (95% CI -0.22 to 0.42, p = 0.53) over 40 transect pairs.",
+    "facts": [
+      "F1",
+      "F7"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Predictive models trained on LiDAR are proposed as a way to direct field survey, but cross-validation tests them only on features that someone has already found.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We tested prospectively whether model-guided transects find more previously unrecorded features than the systematic grid they would replace.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "heading": "Paired-transect design",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S3",
+          "text": "One of 40 grid squares: a model-guided and a grid transect, each a straight 1 km line (schematic).",
+          "facts": [
+            "F7"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "SitePredict, a random forest on 14 terrain derivatives, was trained on 318 known features and reached an AUC of 0.81 in spatial cross-validation.",
+          "facts": [
+            "F3",
+            "F10"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "In 40 grid squares selected at random we walked one model-guided and one systematic grid transect of 1 km each, in random order, with teams not told which was which.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "The pre-registered primary analysis was a paired t-test; the design had 80% power to detect a difference of 0.5 features per km.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary",
+      "heading": "Primary outcome: no significant difference",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S7",
+          "text": "Mean previously unrecorded features per km by transect type with 95% confidence intervals (n = 40 transects per type).",
+          "facts": [
+            "F2"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "Model-guided transects yielded 1.43 features per km and systematic grid transects 1.33 (57 and 53 features over 40 km each).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "The mean paired difference was 0.10 features per km (95% CI -0.22 to 0.42), not statistically significant (paired t-test, p = 0.53).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "The model-guided transect found more features in 16 squares, the grid transect in 15, and the two were equal in 9 (sign test p = 1.00).",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "heading": "Every pair",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f4.svg",
+        "caption": {
+          "sid": "S11",
+          "text": "Paired difference in features per km for each of the 40 grid squares; squares 1-14 are open pasture, 15-40 woodland.",
+          "facts": [
+            "F1"
+          ]
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "terrain",
+      "heading": "Exploratory: terrain",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f5.svg",
+        "caption": {
+          "sid": "S12",
+          "text": "Mean paired difference with 95% confidence interval for all squares and by terrain class (exploratory).",
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "In the 14 open-pasture squares the difference was 0.43 features per km (95% CI -0.20 to 1.06, p = 0.16); in the 26 woodland squares it was -0.08 (95% CI -0.45 to 0.30, p = 0.68).",
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "Neither difference is statistically significant and the comparison was not pre-registered; it is exploratory and only a hypothesis for a future study.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Interpretation and limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "A cross-validated AUC of 0.81 on known features did not translate into a measurable gain in the field; smaller benefits than 0.5 features per km cannot be excluded.",
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "Of the 110 new features, 23 (21%) were charcoal platforms, a class with only 9 examples in the training data; yield was not analysed by feature type.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "One upland region, one leaf-off season, one model, straight-line transects only; features without surface expression were not evaluated and cost per feature was not recorded.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "M. Tervonen and L. Abara, \"Learning earthwork signatures from airborne laser scanning,\" Journal of Landscape Archaeology Methods, 8, 77-95, 2021.",
+    "S. Okpara and D. Lindgren, \"Recovery bias in regional site inventories,\" Survey Archaeology Review, 22, 140-158, 2018."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "mat-06",
+  "title": "激光粉末床熔融 AlSi10Mg 的体能量密度窗口：致密度、显微硬度与拉伸各向异性",
+  "domain": "materials science",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh"
+  ],
+  "features": [
+    "cjk",
+    "figures",
+    "tables",
+    "range",
+    "conditional-result",
+    "correlation",
+    "unit-trap",
+    "sample-size",
+    "scoped-statistic",
+    "not-evaluated",
+    "limitation",
+    "baseline"
+  ],
+  "family": "mat-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

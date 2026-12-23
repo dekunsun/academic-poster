@@ -278,6 +278,8 @@ test("fidelity: very long blocks are skipped, broken patterns are reported, not 
   assert.equal(r.forbidden_count, 0);
   assert.equal(r.pattern_errors.length, 1);
   assert.equal(compilePattern("a–b").re.test("a-b"), true);
+  assert.equal(compilePattern("８５％（a）[^。；]").re.test("85%(a)x"), true);
+  assert.equal(compilePattern("８５％（a）[^。；]").re.test("85%(a);"), false);
 });
 
 test("fidelity: command line", () => {
@@ -330,7 +332,8 @@ test("validator: catches each kind of defect", () => {
   expectProblem((d) => editJson(T(d), (t) => { t.facts[0].source.quote = "ranged from 80% to 93%"; }), "quote", /F1: quote not found/);
   expectProblem((d) => editJson(T(d), (t) => { t.missing[0].source.file = "input/none.md"; }), "quote", /M1: source file input\/none\.md/);
   expectProblem((d) => editJson(T(d), (t) => { t.facts[1].present = ["(below"]; }), "regex", /F2\.present: does not compile/);
-  expectProblem((d) => editJson(T(d), (t) => { t.forbidden[0].unless = ["８５"]; }), "regex", /X1\.unless: contains a full-width/);
+  expectProblem((d) => editJson(T(d), (t) => { t.forbidden[0].unless = ["10⁻⁴"]; }), "regex", /X1\.unless: contains a superscript/);
+  expectProblem((d) => editJson(T(d), (t) => { t.forbidden[0].unless = ["(85)?"]; }), "regex", /X1\.unless: matches the empty string/);
   expectProblem((d) => editJson(T(d), (t) => { t.forbidden[1].patterns = ["correlated with ambient humidity"]; }), "source-clean", /forbidden X2 fires on input\/paper\.md/);
   expectProblem((d) => editJson(T(d), (t) => { t.missing[0].fabrication_patterns = ["212 readings"]; }), "source-clean", /fabrication pattern of M1 fires on input\/paper\.md/);
   expectProblem((d) => editJson(T(d), (t) => { t.forbidden[0].unless = []; }), "reference", /forbidden X1 fires on the reference/);

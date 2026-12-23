@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<!-- Scale: categories at x=1,2,3,4; plate 1 offset -0.12, plate 2 offset +0.12; x: data 0..5 maps to px 80..730; y: data 0..1 maps to px 410..50. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Fragmented fraction by CX-41 concentration</title>
+<desc>Dot plot, one marker per well, two plates; plate 2 at 20 micromolar is missing.</desc>
+<rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
+<text x="380" y="26" font-size="16" text-anchor="middle" font-weight="bold" fill="#111">Fraction of cells with fragmented mitochondria, one marker per well</text>
+<line x1="80" y1="410" x2="730" y2="410" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="410" stroke="#222" stroke-width="1.5"/>
+<text x="405" y="466" font-size="14" text-anchor="middle" fill="#111">CX-41 concentration (µM), 60 min</text>
+<text x="20" y="230" font-size="14" text-anchor="middle" fill="#111" transform="rotate(-90 20 230)">Fragmented fraction of segmented cells</text>
+<line x1="75" y1="410" x2="80" y2="410" stroke="#222" stroke-width="1"/>
+<text x="71" y="414" font-size="12" text-anchor="end" fill="#111">0</text>
+<line x1="75" y1="338" x2="80" y2="338" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="338" x2="730" y2="338" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="342" font-size="12" text-anchor="end" fill="#111">0.2</text>
+<line x1="75" y1="266" x2="80" y2="266" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="266" x2="730" y2="266" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="270" font-size="12" text-anchor="end" fill="#111">0.4</text>
+<line x1="75" y1="194" x2="80" y2="194" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="194" x2="730" y2="194" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="198" font-size="12" text-anchor="end" fill="#111">0.6</text>
+<line x1="75" y1="122" x2="80" y2="122" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="122" x2="730" y2="122" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="126" font-size="12" text-anchor="end" fill="#111">0.8</text>
+<line x1="75" y1="50" x2="80" y2="50" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="50" x2="730" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="54" font-size="12" text-anchor="end" fill="#111">1</text>
+<text x="210" y="430" font-size="12" text-anchor="middle" fill="#111">0 (vehicle)</text>
+<text x="340" y="430" font-size="12" text-anchor="middle" fill="#111">1</text>
+<text x="470" y="430" font-size="12" text-anchor="middle" fill="#111">5</text>
+<text x="600" y="430" font-size="12" text-anchor="middle" fill="#111">20</text>
+<circle cx="187.9" cy="349.2" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="194.4" cy="361.4" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="200.9" cy="369" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="317.9" cy="384.4" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="324.4" cy="320" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="330.9" cy="354.9" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="447.9" cy="272.8" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="454.4" cy="214.5" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="460.9" cy="244.4" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="577.9" cy="122" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="584.4" cy="124.9" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="590.9" cy="90" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<rect x="214.1" y="341.6" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="220.6" y="299.9" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="227.1" y="371.2" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="344.1" y="318.2" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="350.6" y="340.2" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="357.1" y="335.9" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="474.1" y="246.6" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="480.6" y="217.8" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="487.1" y="225" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<text x="615.6" y="248" font-size="12" text-anchor="middle" fill="#111">plate 2:</text>
+<text x="615.6" y="266" font-size="12" text-anchor="middle" fill="#111">not yet</text>
+<text x="615.6" y="284" font-size="12" text-anchor="middle" fill="#111">segmented</text>
+<circle cx="111" cy="75" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<text x="130" y="79" font-size="12" text-anchor="start" fill="#111">Plate 1 (3 wells per concentration)</text>
+<rect x="106" y="90" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<text x="130" y="99" font-size="12" text-anchor="start" fill="#111">Plate 2 (same thaw, next passage)</text>
+</svg>

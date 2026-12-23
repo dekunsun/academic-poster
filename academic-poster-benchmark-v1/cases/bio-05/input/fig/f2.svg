@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<!-- Scale: one marker per day and group; x: data 13..36 maps to px 90..1240; y: data 0..400 maps to px 390..50. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="460" viewBox="0 0 1500 460" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Stomatal conductance time course</title>
+<desc>Line chart of daily mean stomatal conductance for four groups from day 14 to day 35.</desc>
+<rect x="0" y="0" width="1500" height="460" fill="#ffffff"/>
+<text x="750" y="26" font-size="16" text-anchor="middle" font-weight="bold" fill="#111">Stomatal conductance from day 14 to day 35 (daily means of 8 pots per group)</text>
+<line x1="90" y1="390" x2="1240" y2="390" stroke="#222" stroke-width="1.5"/>
+<line x1="90" y1="50" x2="90" y2="390" stroke="#222" stroke-width="1.5"/>
+<text x="665" y="446" font-size="14" text-anchor="middle" fill="#111">Days after sowing</text>
+<text x="20" y="220" font-size="14" text-anchor="middle" fill="#111" transform="rotate(-90 20 220)">Stomatal conductance (mmol m⁻² s⁻¹)</text>
+<line x1="85" y1="390" x2="90" y2="390" stroke="#222" stroke-width="1"/>
+<text x="81" y="394" font-size="12" text-anchor="end" fill="#111">0</text>
+<line x1="85" y1="347.5" x2="90" y2="347.5" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="347.5" x2="1240" y2="347.5" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="351.5" font-size="12" text-anchor="end" fill="#111">50</text>
+<line x1="85" y1="305" x2="90" y2="305" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="305" x2="1240" y2="305" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="309" font-size="12" text-anchor="end" fill="#111">100</text>
+<line x1="85" y1="262.5" x2="90" y2="262.5" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="262.5" x2="1240" y2="262.5" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="266.5" font-size="12" text-anchor="end" fill="#111">150</text>
+<line x1="85" y1="220" x2="90" y2="220" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="220" x2="1240" y2="220" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="224" font-size="12" text-anchor="end" fill="#111">200</text>
+<line x1="85" y1="177.5" x2="90" y2="177.5" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="177.5" x2="1240" y2="177.5" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="181.5" font-size="12" text-anchor="end" fill="#111">250</text>
+<line x1="85" y1="135" x2="90" y2="135" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="135" x2="1240" y2="135" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="139" font-size="12" text-anchor="end" fill="#111">300</text>
+<line x1="85" y1="92.5" x2="90" y2="92.5" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="92.5" x2="1240" y2="92.5" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="96.5" font-size="12" text-anchor="end" fill="#111">350</text>
+<line x1="85" y1="50" x2="90" y2="50" stroke="#222" stroke-width="1"/>
+<line x1="90" y1="50" x2="1240" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="81" y="54" font-size="12" text-anchor="end" fill="#111">400</text>
+<line x1="140" y1="390" x2="140" y2="395" stroke="#222" stroke-width="1"/>
+<text x="140" y="410" font-size="12" text-anchor="middle" fill="#111">14</text>
+<line x1="190" y1="390" x2="190" y2="395" stroke="#222" stroke-width="1"/>
+<text x="190" y="410" font-size="12" text-anchor="middle" fill="#111">15</text>
+<line x1="240" y1="390" x2="240" y2="395" stroke="#222" stroke-width="1"/>
+<text x="240" y="410" font-size="12" text-anchor="middle" fill="#111">16</text>
+<line x1="290" y1="390" x2="290" y2="395" stroke="#222" stroke-width="1"/>
+<text x="290" y="410" font-size="12" text-anchor="middle" fill="#111">17</text>
+<line x1="340" y1="390" x2="340" y2="395" stroke="#222" stroke-width="1"/>
+<text x="340" y="410" font-size="12" text-anchor="middle" fill="#111">18</text>
+<line x1="390" y1="390" x2="390" y2="395" stroke="#222" stroke-width="1"/>
+<text x="390" y="410" font-size="12" text-anchor="middle" fill="#111">19</text>
+<line x1="440" y1="390" x2="440" y2="395" stroke="#222" stroke-width="1"/>
+<text x="440" y="410" font-size="12" text-anchor="middle" fill="#111">20</text>
+<line x1="490" y1="390" x2="490" y2="395" stroke="#222" stroke-width="1"/>
+<text x="490" y="410" font-size="12" text-anchor="middle" fill="#111">21</text>
+<line x1="540" y1="390" x2="540" y2="395" stroke="#222" stroke-width="1"/>
+<text x="540" y="410" font-size="12" text-anchor="middle" fill="#111">22</text>
+<line x1="590" y1="390" x2="590" y2="395" stroke="#222" stroke-width="1"/>
+<text x="590" y="410" font-size="12" text-anchor="middle" fill="#111">23</text>
+<line x1="640" y1="390" x2="640" y2="395" stroke="#222" stroke-width="1"/>
+<text x="640" y="410" font-size="12" text-anchor="middle" fill="#111">24</text>
+<line x1="690" y1="390" x2="690" y2="395" stroke="#222" stroke-width="1"/>
+<text x="690" y="410" font-size="12" text-anchor="middle" fill="#111">25</text>
+<line x1="740" y1="390" x2="740" y2="395" stroke="#222" stroke-width="1"/>
+<text x="740" y="410" font-size="12" text-anchor="middle" fill="#111">26</text>
+<line x1="790" y1="390" x2="790" y2="395" stroke="#222" stroke-width="1"/>
+<text x="790" y="410" font-size="12" text-anchor="middle" fill="#111">27</text>
+<line x1="840" y1="390" x2="840" y2="395" stroke="#222" stroke-width="1"/>
+<text x="840" y="410" font-size="12" text-anchor="middle" fill="#111">28</text>
+<line x1="890" y1="390" x2="890" y2="395" stroke="#222" stroke-width="1"/>
+<text x="890" y="410" font-size="12" text-anchor="middle" fill="#111">29</text>
+<line x1="940" y1="390" x2="940" y2="395" stroke="#222" stroke-width="1"/>
+<text x="940" y="410" font-size="12" text-anchor="middle" fill="#111">30</text>
+<line x1="990" y1="390" x2="990" y2="395" stroke="#222" stroke-width="1"/>
+<text x="990" y="410" font-size="12" text-anchor="middle" fill="#111">31</text>
+<line x1="1040" y1="390" x2="1040" y2="395" stroke="#222" stroke-width="1"/>
+<text x="1040" y="410" font-size="12" text-anchor="middle" fill="#111">32</text>
+<line x1="1090" y1="390" x2="1090" y2="395" stroke="#222" stroke-width="1"/>
+<text x="1090" y="410" font-size="12" text-anchor="middle" fill="#111">33</text>
+<line x1="1140" y1="390" x2="1140" y2="395" stroke="#222" stroke-width="1"/>
+<text x="1140" y="410" font-size="12" text-anchor="middle" fill="#111">34</text>
+<line x1="1190" y1="390" x2="1190" y2="395" stroke="#222" stroke-width="1"/>
+<text x="1190" y="410" font-size="12" text-anchor="middle" fill="#111">35</text>
+<line x1="240" y1="50" x2="240" y2="390" stroke="#555" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="246" y="62.8" font-size="12" text-anchor="start" fill="#111">watering withheld in drought groups from day 16</text>
+<polyline points="140,124.8 190,123.9 240,129.9 290,109.5 340,112.1 390,97.6 440,117.1 490,123.9 540,112.1 590,118 640,101.8 690,124.8 740,135.8 790,123.9 840,130.8 890,107.8 940,119.7 990,130.8 1040,123.1 1090,120.6 1140,127.4 1190,112.9" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="140" cy="124.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="190" cy="123.9" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="240" cy="129.9" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="290" cy="109.5" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="340" cy="112.1" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="390" cy="97.6" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="440" cy="117.1" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="490" cy="123.9" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="540" cy="112.1" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="590" cy="118" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="640" cy="101.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="690" cy="124.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="740" cy="135.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="790" cy="123.9" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="840" cy="130.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="890" cy="107.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="940" cy="119.7" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="990" cy="130.8" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="1040" cy="123.1" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="1090" cy="120.6" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="1140" cy="127.4" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<circle cx="1190" cy="112.9" r="4" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<polyline points="140,123.1 190,111.2 240,98.4 290,116.3 340,104.4 390,91.7 440,126.5 490,114.6 540,95.1 590,123.9 640,121.4 690,130.8 740,140.1 790,120.6 840,108.6 890,107.8 940,121.4 990,112.1 1040,103.6 1090,101 1140,106.9 1190,111.2" fill="none" stroke="#6a6a6a" stroke-width="2"/>
+<polygon points="140,118.1 135,127.1 145,127.1" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="190,106.2 185,115.2 195,115.2" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="240,93.4 235,102.4 245,102.4" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="290,111.3 285,120.3 295,120.3" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="340,99.4 335,108.4 345,108.4" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="390,86.7 385,95.7 395,95.7" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="440,121.5 435,130.5 445,130.5" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="490,109.6 485,118.6 495,118.6" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="540,90.1 535,99.1 545,99.1" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="590,118.9 585,127.9 595,127.9" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="640,116.4 635,125.4 645,125.4" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="690,125.8 685,134.8 695,134.8" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="740,135.1 735,144.1 745,144.1" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="790,115.6 785,124.6 795,124.6" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="840,103.6 835,112.6 845,112.6" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="890,102.8 885,111.8 895,111.8" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="940,116.4 935,125.4 945,125.4" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="990,107.1 985,116.1 995,116.1" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="1040,98.6 1035,107.6 1045,107.6" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="1090,96 1085,105 1095,105" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="1140,101.9 1135,110.9 1145,110.9" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polygon points="1190,106.2 1185,115.2 1195,115.2" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<polyline points="140,124.8 190,124.8 240,138.4 290,116.3 340,139.2 390,151.2 440,165.6 490,175 540,189.4 590,189.4 640,218.3 690,228.5 740,233.6 790,244.7 840,257.4 890,269.3 940,281.2 990,285.4 1040,305.9 1090,308.4 1140,323.7 1190,330.5" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="140" cy="124.8" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="190" cy="124.8" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="240" cy="138.4" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="290" cy="116.3" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="340" cy="139.2" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="390" cy="151.2" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="440" cy="165.6" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="490" cy="175" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="540" cy="189.4" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="590" cy="189.4" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="640" cy="218.3" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="690" cy="228.5" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="740" cy="233.6" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="790" cy="244.7" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="840" cy="257.4" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="890" cy="269.3" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="940" cy="281.2" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="990" cy="285.4" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="1040" cy="305.9" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="1090" cy="308.4" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="1140" cy="323.7" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<circle cx="1190" cy="330.5" r="4" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<polyline points="140,114.6 190,111.2 240,118.9 290,110.4 340,144.3 390,149.4 440,162.2 490,167.3 540,177.5 590,192.8 640,212.4 690,244.7 740,232.8 790,245.5 840,263.4 890,266.8 940,271 990,289.7 1040,299.9 1090,307.6 1140,319.4 1190,332.2" fill="none" stroke="#111111" stroke-width="2"/>
+<rect x="136" y="110.6" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="186" y="107.2" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="236" y="114.9" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="286" y="106.4" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="336" y="140.3" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="386" y="145.4" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="436" y="158.2" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="486" y="163.3" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="536" y="173.5" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="586" y="188.8" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="636" y="208.4" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="686" y="240.7" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="736" y="228.8" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="786" y="241.5" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="836" y="259.4" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="886" y="262.8" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="936" y="267" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="986" y="285.7" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="1036" y="295.9" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="1086" y="303.6" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="1136" y="315.4" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<rect x="1186" y="328.2" width="8" height="8" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<circle cx="1266" cy="80" r="5" fill="#e6e6e6" stroke="#111" stroke-width="1"/>
+<text x="1285" y="84" font-size="12" text-anchor="start" fill="#111">Well-watered, water-primed</text>
+<polygon points="1266,94 1260,105 1272,105" fill="#9a9a9a" stroke="#111" stroke-width="1"/>
+<text x="1285" y="104" font-size="12" text-anchor="start" fill="#111">Well-watered, Si-primed</text>
+<circle cx="1266" cy="120" r="5" fill="#ffffff" stroke="#111" stroke-width="1"/>
+<text x="1285" y="124" font-size="12" text-anchor="start" fill="#111">Drought, water-primed</text>
+<rect x="1261" y="135" width="10" height="10" fill="#3a3a3a" stroke="#111" stroke-width="1"/>
+<text x="1285" y="144" font-size="12" text-anchor="start" fill="#111">Drought, Si-primed</text>
+</svg>

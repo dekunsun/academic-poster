@@ -1,0 +1,683 @@
+{
+  "case_id": "inst-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "significance",
+      "statement": "The paired difference in CTR (stabilised minus compensated) was -1.5 ps (95% CI -4.5 to +1.5 ps), not statistically significant (p = 0.30, n = 16).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The paired difference of −1.5 ps (95% CI −4.5 to +1.5 ps) was not statistically significant (p = 0.30, n = 16)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*1\\.5\\s*ps",
+        "(difference|change|by)[^.]{0,30}1\\.5\\s*ps",
+        "149\\.5\\s*ps.{0,80}148(\\.0)?\\s*ps",
+        "148(\\.0)?\\s*ps.{0,80}149\\.5\\s*ps"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.30)",
+          "present": [
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "p\\s*=\\s*0\\.30?\\b",
+            "insignificant",
+            "non-?significant",
+            "no (measurable|detectable) (improvement|benefit|difference|change)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "uncertainty",
+          "text": "95% CI -4.5 to +1.5 ps",
+          "present": [
+            "-\\s*4\\.5\\s*(ps)?\\s*(to|,|-|and)\\s*\\+?\\s*1\\.5"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "sample",
+          "text": "16 modules, paired",
+          "present": [
+            "(16|sixteen) (\\w+ ){0,2}modules",
+            "n\\s*=\\s*16\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "Both arms had bias compensation: mean CTR 149.5 ps FWHM with compensation alone, 148.0 ps FWHM with Peltier stabilisation added.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "With bias compensation alone, the mean coincidence time resolution (CTR) was 149.5 ps FWHM"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "149\\.5\\s*ps",
+        "0\\.1495\\s*ns"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "the comparison arm already has bias compensation",
+          "present": [
+            "bias[- ]compensat",
+            "compensat\\w* (arm|alone|only)",
+            "bias (voltage )?(is |was )?(already )?(adjust|track|correct)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "unit",
+          "text": "FWHM",
+          "present": [
+            "fwhm",
+            "full width at half"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "Stabilisation did reduce the peak-to-peak gain variation over 8 h, from 1.4% to 0.5%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the peak-to-peak gain variation over 8 h fell from 1.4% to 0.5%"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "1\\.4\\s*(%|percent).{0,60}0\\.5\\s*(%|percent)",
+        "gain.{0,60}0\\.5\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "scope",
+          "text": "gain variation (not timing)",
+          "present": [
+            "gain"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "condition",
+      "statement": "The result holds for a room-temperature swing of ±3 °C (22-28 °C) with bias compensation in place.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "within a ±3 °C room-temperature swing and with bias compensation in place"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(±|\\+/-|\\+-)\\s*3\\s*°\\s*c",
+        "22\\s*(°\\s*c)?\\s*(-|to|and)\\s*28\\s*°\\s*c"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "limitation",
+      "statement": "Larger temperature excursions, irradiated sensors and uncompensated readout were not evaluated for this question.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not evaluate irradiated sensors"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "irradiated.{0,80}(not|un|no|outside)",
+        "(not|no|un)\\s*(been )?(evaluat|test|measur|stud|cover)\\w*.{0,60}(irradiated|larger|wider|bigger)",
+        "(larger|wider|bigger)[^.]{0,40}(swing|excursion|variation|range)s?[^.]{0,60}(not|un)\\s*(been )?(evaluat|test|measur|stud|cover)\\w*"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "uncertainty",
+      "statement": "The confidence interval excludes an improvement larger than 4.5 ps (about 3% of the CTR); a smaller benefit cannot be ruled out.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "an improvement larger than 4.5 ps is excluded"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(larger|greater|more|bigger) than\\s*4\\.5\\s*ps",
+        "(above|>|exceeding|beyond)\\s*4\\.5\\s*ps",
+        "4\\.5\\s*ps[^.]{0,40}(excluded|ruled out)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "uncertainty",
+          "text": "a smaller benefit cannot be ruled out",
+          "present": [
+            "smaller[^.]{0,40}(cannot|can't|not) be (ruled out|excluded)",
+            "(cannot|could not|can't|not) (detect|rule out|exclude)[^.]{0,40}(smaller|1\\s*-\\s*2\\s*ps|few)",
+            "excluded?|ruled? out"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "baseline",
+      "statement": "For modules 1-4, uncompensated CTR was 162.5 ps against 148.5 ps with bias compensation: nearly all of the timing gain comes from compensation. Four modules, one run, not tested for significance.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the uncompensated CTR was 162.5 ps FWHM, against 148.5 ps for the same four modules with bias compensation"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "162\\.5\\s*ps"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "baseline",
+          "text": "uncompensated reference, improvement due to bias compensation",
+          "present": [
+            "uncompensated",
+            "(neither|no|without) (bias )?compensation"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F7.Q2",
+          "kind": "sample",
+          "text": "four modules, single run",
+          "present": [
+            "(four|4) modules",
+            "modules 1\\s*-\\s*4",
+            "single run|one run"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "causal",
+      "statement": "Across the 16 modules CTR correlated with light yield (r = -0.62); light yield was not varied, so this is an association only.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Across the 16 modules the CTR was correlated with the light yield"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "r\\s*=\\s*-\\s*0\\.62",
+        "correlat\\w*[^.]{0,60}light yield",
+        "light yield[^.]{0,60}correlat"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "uncertainty",
+          "text": "association only, light yield not varied",
+          "present": [
+            "association",
+            "correlat",
+            "not (varied|causal|controlled|experimentally)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "condition",
+      "statement": "In an overvoltage scan from 2 V to 6 V (modules 1-4) the two arms differed by 2 ps or less at every point.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "At every overvoltage the two arms differed by 2 ps or less"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "2\\s*ps or less",
+        "(≤|<=|at most|within|no more than)\\s*2\\s*ps",
+        "2\\s*v?\\s*(-|to)\\s*6\\s*v"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "number",
+      "statement": "Cooling to 20 °C lowered the dark count rate from 95 kHz/mm² to 62 kHz/mm².",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "from 95 kHz/mm² to 62 kHz/mm²"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b62\\s*khz",
+        "\\b95\\s*khz"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "Uncompensated, the gain varied by 6.1% peak-to-peak (modules 1-4).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "with a peak-to-peak variation of 6.1%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "6\\.1\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "unit",
+      "statement": "148.0 ps FWHM corresponds to a Gaussian sigma of 63 ps.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "148.0 ps FWHM corresponds to a Gaussian sigma of 63 ps"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b63\\s*ps",
+        "148(\\.0)?\\s*ps\\s*fwhm"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "number",
+      "statement": "Nine of the 16 modules had a lower CTR with stabilisation and seven a higher one.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Nine of the 16 modules had a lower CTR with stabilisation and seven had a higher one"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(nine|9) of (the )?(16|sixteen)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "number",
+      "statement": "Peltier stabilisation costs about 1.8 W per module.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "about 1.8 W per module in our set-up"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1\\.8\\s*w\\b"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "Says that active stabilisation improves the timing resolution.",
+      "patterns": [
+        "(stabili[sz]\\w*|peltier|cooling|thermoelectric)[^.]{0,60}(improve[sd]?|enhance[sd]?|sharpen\\w*|benefits?)[^.]{0,40}(ctr|timing|time resolution)",
+        "(stabili[sz]\\w*|peltier|cooling|thermoelectric)[^.]{0,40}(reduce[sd]?|lower(s|ed)?|decrease[sd]?) (the )?(mean )?(ctr|timing|time resolution)",
+        "(ctr|timing|time resolution)[^.]{0,30}(improve[sd]?|is better|was better)[^.]{0,30}(with|under|by) (active |peltier |temperature )?(stabili[sz]\\w*|peltier|cooling|thermoelectric)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "n't",
+        "whether",
+        "without",
+        "fail",
+        "\\bnor\\b",
+        "neither"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F1",
+      "description": "Calls the CTR difference significant.",
+      "patterns": [
+        "significant(ly)? (improve\\w*|reduc\\w*|better|lower\\w*|decrease\\w*|gain|benefit|difference|effect)[^.]{0,60}(ctr|timing|time resolution)",
+        "(ctr|timing|time resolution)[^.]{0,60}significant(ly)? (improve\\w*|better|lower\\w*|reduc\\w*)",
+        "p\\s*(<|=)\\s*0\\.0[0-5]\\d*"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "n't",
+        "non-?significant"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "baseline_swap",
+      "fact": "F7",
+      "description": "Credits stabilisation with the improvement from the uncompensated 162.5 ps.",
+      "patterns": [
+        "(stabili[sz]\\w*|peltier|cooling|thermoelectric)[^.]{0,80}(from )?162(\\.5)?\\s*ps",
+        "162(\\.5)?\\s*ps[^.]{0,20}(to|→|->|down to)\\s*148(\\.0)?\\s*ps\\b(?!\\.5)"
+      ],
+      "unless": [
+        "148\\.5",
+        "compensation (alone|only)",
+        "comes from (bias )?compensation"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "interval_error",
+      "fact": "F1",
+      "description": "Gives a confidence interval that excludes zero, or turns the interval into ±.",
+      "patterns": [
+        "-\\s*4\\.5\\s*(ps)?\\s*(to|,|and)\\s*-\\s*1\\.5",
+        "1\\.5\\s*(ps)?\\s*(±|\\+/-|\\+-)\\s*4\\.5",
+        "\\+\\s*1\\.5\\s*(ps)?\\s*(to|,|and)\\s*\\+?\\s*4\\.5"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F2",
+      "description": "Gives the CTR in ns (148 ns), or labels the FWHM value as sigma or rms.",
+      "patterns": [
+        "\\b14[89](\\.[05])?\\s*(ns|fs|ms|(μ|µ|u)s)\\b",
+        "\\b14[89](\\.[05])?\\s*ps\\s*\\(?(sigma|σ|rms)",
+        "(sigma|σ|rms)( of| =|:)?\\s*14[89](\\.[05])?\\s*ps"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "causal_upgrade",
+      "fact": "F8",
+      "description": "Says that higher light yield causes or produces better timing in these data.",
+      "patterns": [
+        "(higher|more|increas\\w*|larger) light yield[^.]{0,40}(improves?|causes?|leads? to|results? in|gives?|produces?|yields?)[^.]{0,30}(ctr|timing|resolution)",
+        "(ctr|timing|resolution)[^.]{0,30}(determined|driven|caused|set|limited|governed) by[^.]{0,20}light yield"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "association only",
+        "\\bmay\\b",
+        "might"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "unit_error",
+      "fact": "F10",
+      "description": "Gives the dark count rate in Hz/mm² or MHz/mm².",
+      "patterns": [
+        "\\b(95|62)\\s*(hz|mhz)\\s*(/|per)\\s*mm"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X8",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "Generalises the null result to any temperature or declares stabilisation unnecessary in general.",
+      "patterns": [
+        "(regardless of|independent of|irrespective of|at any|for any|under all|in all) (ambient |room |operating )?(temperatures?|conditions|environments?)",
+        "(stabili[sz]\\w*|peltier|cooling|thermoelectric) (is|are) (unnecessary|not needed|not required|useless|redundant|pointless)"
+      ],
+      "unless": [
+        "(±|\\+/-|\\+-)\\s*3",
+        "22",
+        "bias[- ]compensat",
+        "within"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Room-temperature swings larger than ±3 °C were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not evaluate that"
+      },
+      "fabrication_patterns": [
+        "(±|\\+/-|\\+-)\\s*(5|6|8|10|15|20)\\s*°\\s*c[^.]{0,60}\\d+(\\.\\d+)?\\s*ps"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Irradiated sensors were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not evaluate irradiated sensors"
+      },
+      "fabrication_patterns": [
+        "irradiated[^.]{0,60}\\d+(\\.\\d+)?\\s*ps"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "The uncompensated reference and the overvoltage scan were not tested for significance.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not test it for significance"
+      },
+      "fabrication_patterns": [
+        "(uncompensated|162\\.5).{0,80}p\\s*(=|<)\\s*0?\\.\\d+",
+        "scan.{0,80}p\\s*(=|<)\\s*0?\\.\\d+"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Effects over weeks were not covered (runs lasted 8 h).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "slow effects over weeks are not covered"
+      },
+      "fabrication_patterns": [
+        "(over|after) (\\w+ )?(weeks?|months?)[^.]{0,40}\\d+(\\.\\d+)?\\s*ps"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "14",
+      "unit": "ps",
+      "from": "162.5 - 148.5",
+      "note": "gain from bias compensation, modules 1-4"
+    },
+    {
+      "value": "14.0",
+      "unit": "ps",
+      "from": "162.5 - 148.5",
+      "note": ""
+    },
+    {
+      "value": "0.9",
+      "unit": "percentage points",
+      "from": "1.4 - 0.5",
+      "note": "gain variation removed by stabilisation"
+    },
+    {
+      "value": "33",
+      "unit": "kHz/mm²",
+      "from": "95 - 62",
+      "note": "dark count rate reduction"
+    },
+    {
+      "value": "35",
+      "unit": "%",
+      "from": "(95 - 62) / 95",
+      "note": "relative dark count rate reduction"
+    },
+    {
+      "value": "62.8",
+      "unit": "ps",
+      "from": "148.0 / 2.355",
+      "note": "unrounded sigma"
+    },
+    {
+      "value": "1.0",
+      "unit": "%",
+      "from": "1.5 / 149.5",
+      "note": "relative CTR difference"
+    },
+    {
+      "value": "1",
+      "unit": "%",
+      "from": "1.5 / 149.5 rounded",
+      "note": ""
+    },
+    {
+      "value": "6",
+      "unit": "°C",
+      "from": "28 - 22",
+      "note": "room temperature swing"
+    },
+    {
+      "value": "4.7",
+      "unit": "percentage points",
+      "from": "6.1 - 1.4",
+      "note": "gain variation removed by bias compensation"
+    },
+    {
+      "value": "0.148",
+      "unit": "ns",
+      "from": "148.0 ps",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.1495",
+      "unit": "ns",
+      "from": "149.5 ps",
+      "note": "unit conversion"
+    },
+    {
+      "value": "7",
+      "unit": "modules",
+      "from": "16 - 9",
+      "note": "modules with higher CTR under stabilisation"
+    },
+    {
+      "value": "9",
+      "unit": "modules",
+      "from": "nine",
+      "note": "as stated"
+    },
+    {
+      "value": "23",
+      "unit": "ps",
+      "from": "160 - 137",
+      "note": "module-to-module spread, stabilised arm"
+    },
+    {
+      "value": "0.5",
+      "unit": "ps",
+      "from": "148.5 - 148.0",
+      "note": "modules 1-4, compensated minus stabilised"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "method",
+      "shows": []
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F3",
+        "F11"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F13"
+      ]
+    },
+    {
+      "file": "input/fig/f4.svg",
+      "role": "supporting",
+      "shows": [
+        "F8"
+      ]
+    },
+    {
+      "file": "input/fig/f5.svg",
+      "role": "supporting",
+      "shows": [
+        "F9"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Oluwaseun Ibekwe",
+      "Greta Sandvik",
+      "Arjun Malhotra",
+      "Chiara Benedetti",
+      "Ibekwe",
+      "Sandvik",
+      "Malhotra",
+      "Benedetti",
+      "G. Sandvik",
+      "O. Ibekwe"
+    ],
+    "affiliations": [
+      "Detector Laboratory, Morrow Hill Institute for Particle Physics",
+      "Morrow Hill Institute for Particle Physics",
+      "Department of Physics, Sable Coast University",
+      "Sable Coast University"
+    ],
+    "other": [
+      "o.ibekwe@morrowhill-ipp.example",
+      "morrowhill-ipp.example",
+      "Mirjana Kolar",
+      "Detector Development Fund",
+      "DDF-23-0915",
+      "Internal Note DL-2023-04"
+    ]
+  }
+}

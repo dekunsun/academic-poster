@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Scale: y = 220 - deviation_percent * 25 px (0 % at y=220, +8 % at y=20, -6 % at y=370). Each point is one dispense from data/dispense.csv: deviation = (volume - nominal) / nominal * 100. x: group centre 200, 400, 600; replicate r at centre - 54 + (r-1)*12. -->
+<title>Dispense deviation from nominal volume</title>
+<rect x="0" y="0" width="760" height="470" fill="#ffffff"/>
+<line x1="84.0" y1="370.0" x2="90.0" y2="370.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="370.0" x2="730.0" y2="370.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="375.0" font-size="13" text-anchor="end" fill="#111">-6</text>
+<line x1="84.0" y1="320.0" x2="90.0" y2="320.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="320.0" x2="730.0" y2="320.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="325.0" font-size="13" text-anchor="end" fill="#111">-4</text>
+<line x1="84.0" y1="270.0" x2="90.0" y2="270.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="270.0" x2="730.0" y2="270.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="275.0" font-size="13" text-anchor="end" fill="#111">-2</text>
+<line x1="84.0" y1="220.0" x2="90.0" y2="220.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="220.0" x2="730.0" y2="220.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="225.0" font-size="13" text-anchor="end" fill="#111">0</text>
+<line x1="84.0" y1="170.0" x2="90.0" y2="170.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="170.0" x2="730.0" y2="170.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="175.0" font-size="13" text-anchor="end" fill="#111">+2</text>
+<line x1="84.0" y1="120.0" x2="90.0" y2="120.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="120.0" x2="730.0" y2="120.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="125.0" font-size="13" text-anchor="end" fill="#111">+4</text>
+<line x1="84.0" y1="70.0" x2="90.0" y2="70.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="70.0" x2="730.0" y2="70.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="75.0" font-size="13" text-anchor="end" fill="#111">+6</text>
+<line x1="84.0" y1="20.0" x2="90.0" y2="20.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="20.0" x2="730.0" y2="20.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="25.0" font-size="13" text-anchor="end" fill="#111">+8</text>
+<line x1="90.0" y1="20.0" x2="90.0" y2="370.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="370.0" x2="730.0" y2="370.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="220.0" x2="730.0" y2="220.0" stroke="#111" stroke-width="1.4"/>
+<circle cx="146.0" cy="320.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="158.0" cy="145.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="170.0" cy="245.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="182.0" cy="120.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="194.0" cy="345.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="206.0" cy="195.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="218.0" cy="70.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="230.0" cy="295.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="242.0" cy="170.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="254.0" cy="270.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<line x1="134.0" y1="217.5" x2="266.0" y2="217.5" stroke="#b03a2e" stroke-width="2.2"/>
+<text x="200.0" y="392.0" font-size="14" text-anchor="middle" fill="#111">10 µL</text>
+<text x="200.0" y="40.0" font-size="13" text-anchor="middle" fill="#111">CV 3.7%, n = 10</text>
+<circle cx="346.0" cy="240.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="358.0" cy="200.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="370.0" cy="175.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="382.0" cy="230.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="394.0" cy="205.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="406.0" cy="170.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="418.0" cy="215.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="430.0" cy="245.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="442.0" cy="190.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="454.0" cy="210.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<line x1="334.0" y1="208.0" x2="466.0" y2="208.0" stroke="#b03a2e" stroke-width="2.2"/>
+<text x="400.0" y="392.0" font-size="14" text-anchor="middle" fill="#111">50 µL</text>
+<text x="400.0" y="40.0" font-size="13" text-anchor="middle" fill="#111">CV 1.0%, n = 10</text>
+<circle cx="546.0" cy="233.7" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="558.0" cy="212.5" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="570.0" cy="227.5" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="582.0" cy="206.3" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="594.0" cy="222.5" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="606.0" cy="216.2" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="618.0" cy="237.5" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="630.0" cy="208.7" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="642.0" cy="226.2" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<circle cx="654.0" cy="215.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<line x1="534.0" y1="220.6" x2="666.0" y2="220.6" stroke="#b03a2e" stroke-width="2.2"/>
+<text x="600.0" y="392.0" font-size="14" text-anchor="middle" fill="#111">200 µL</text>
+<text x="600.0" y="40.0" font-size="13" text-anchor="middle" fill="#111">CV 0.4%, n = 10</text>
+<text x="26.0" y="195.0" font-size="14" text-anchor="middle" transform="rotate(-90 26.0 195.0)" fill="#111">Deviation from nominal volume (%)</text>
+<text x="410.0" y="420.0" font-size="14" text-anchor="middle" fill="#111">Nominal dispense volume</text>
+<circle cx="250.0" cy="448.0" r="5" fill="#1f4e79" stroke="#222" stroke-width="1.2"/>
+<text x="262.0" y="453.0" font-size="13" text-anchor="start" fill="#111">single dispense</text>
+<line x1="400.0" y1="448.0" x2="430.0" y2="448.0" stroke="#b03a2e" stroke-width="2.2"/>
+<text x="438.0" y="453.0" font-size="13" text-anchor="start" fill="#111">mean of 10 dispenses</text>
+</svg>

@@ -1,0 +1,570 @@
+{
+  "case_id": "bio-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "Preliminary: after 60 min at 5 µM CX-41, 47.5% of MF-7 cells (142 of 299; two plates from one thaw) had a fragmented mitochondrial network, against 17.0% (58 of 341) in vehicle.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Both plates pooled: vehicle 58 of 341 cells (17.0%), 1 µM 62 of 339 (18.3%), 5 µM 142 of 299 (47.5%)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "47\\.5\\s*(%|percent)",
+        "142\\s*(of|/|out of)\\s*299"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "maturity",
+          "text": "preliminary; two plates from one thaw, no independent biological replicate",
+          "present": [
+            "preliminary|n\\s*=\\s*1\\b|not independent|technical (repeats?|replicates?)|(same|one|single) thaw|no (independent )?biological replicates?|first (imaging )?results|not yet replicated"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "against 17.0% (58 of 341 cells) in vehicle",
+          "present": [
+            "17(\\.0)?\\s*(%|percent)",
+            "58\\s*(of|/|out of)\\s*341"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "condition",
+          "text": "5 µM for 60 min",
+          "present": [
+            "\\b5\\s*[μµu]m\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "sample-size",
+      "statement": "The two plates come from the same thaw, one passage apart: technical repeats, not independent biological replicates (n = 1); no statistics have been run.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "They are technical repeats, not independent biological replicates. n = 1 for now."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(same|one|single) thaw|technical (repeats?|replicates?)|n\\s*=\\s*1\\b|no (independent )?biological replicates?|not independent|independent (biological )?(replicates|experiments)[^.]{0,30}(none|not yet|pending|needed|missing)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "no statistics until there are three independent experiments",
+          "present": [
+            "no statistic|statistics? (not|have not|were not|was not|pending)|without (a |any )?statistic|no (significance|statistical) test|not (statistically )?tested"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "condition",
+      "statement": "At 20 µM, 83.1% of cells (59 of 71) were scored fragmented on plate 1 only, but fewer than half the usual number of cells remained and viability was not measured, so this may be dying cells.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "The 83% may be dying cells and not a specific effect on fission."
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "83(\\.1)?\\s*(%|percent)",
+        "59\\s*(of|/|out of)\\s*71"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "condition",
+          "text": "few cells left; may be dying cells; no viability control",
+          "present": [
+            "viab|toxic|dying|dead|detach|cell (loss|death)|few(er)? cells|sparse|only 71"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "scope",
+          "text": "plate 1 only",
+          "present": [
+            "plate 1\\b|(one|single) plate|first plate"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "uncertainty",
+      "statement": "At 1 µM, 18.3% of cells (62 of 339) were fragmented, indistinguishable from vehicle by eye; the wells are too noisy to claim either an effect or no effect.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "1 µM is indistinguishable from vehicle by eye; do not claim \"no effect at 1 µM\" either, the wells are too noisy."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "18\\.3\\s*(%|percent)",
+        "62\\s*(of|/|out of)\\s*339"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "uncertainty",
+          "text": "too noisy to conclude",
+          "present": [
+            "nois|indistinguishable|inconclusive|variable|cannot (be )?(distinguish|conclude|claim)|no conclusion|not resolved|7\\.1.{0,30}25(\\.0)?"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "missing",
+      "statement": "Membrane potential (TMRM) has not been measured, and there is no evidence yet that CX-41 uncouples in these cells.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "We have no evidence yet that CX-41 uncouples in these cells."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(membrane potential|tmrm).{0,80}(not|no) (yet )?(been )?(measured|run|done|available|data|experiment)",
+        "no evidence (yet )?that cx-41 uncouples",
+        "uncoupling (is|was|remains|has) (not|un)",
+        "(not|no) (yet )?(been )?(measured|tested)\\W.{0,60}(membrane potential|tmrm)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "missing",
+      "statement": "Viability has not been measured at any concentration.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Viability has not been measured at any concentration."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "viability.{0,60}(not|never) (yet )?(been )?(measured|checked|assessed|tested)",
+        "no viability (control|data|stain|measurement)",
+        "(not|no) (yet )?(been )?(measured|tested|assessed)\\W.{0,60}viability",
+        "without a viability"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "In a live series on one well (5 µM, one field, 31 tracked cells) the fragmented fraction rose from 16.1% to 51.6% over 60 min.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Fragmented cells: 5, 6, 9, 13, 15, 16 of 31, i.e. from 16.1% to 51.6% over 60 min."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "16\\.1\\s*(%|percent)?.{0,40}51\\.6\\s*(%|percent)",
+        "(5|five)\\s*(of|/)\\s*31.{0,60}16\\s*(of|/)\\s*31"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "sample",
+          "text": "one well, one field, 31 cells",
+          "present": [
+            "(one|single|1) (well|field)|anecdot|31 (tracked )?cells|n\\s*=\\s*31"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "Automated scoring agreed with manual calls on 34 of 40 cells (85%); the manual scoring was not blinded.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "34 of 40 agree (85%)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "34\\s*(of|/|out of)\\s*40",
+        "85\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "condition",
+          "text": "scoring was not blinded",
+          "present": [
+            "not (been )?blind|unblind|knew the condition|without blinding"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "missing",
+      "statement": "Plate 2 at 20 µM has been imaged but not yet segmented.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Plate 2, 20 µM: images exist, segmentation pending."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(plate 2|second plate).{0,80}(pending|not yet (been )?segmented|not (yet )?(analy[sz]ed|available|finished))",
+        "segmentation (is |still )?pending",
+        "not yet segmented"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "method",
+      "statement": "MF-7 mouse fibroblasts expressing mito-GFP; vehicle (0.1% DMSO) or CX-41 at 1, 5 and 20 µM for 60 min; three wells per condition per plate; a cell is scored fragmented when its mean branch length is below 1.5 µm.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "A cell is scored \"fragmented\" when its mean branch length is below 1.5 µm."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(3|three) wells per (condition|concentration)",
+        "(below|under|<)\\s*1\\.5\\s*[μµu]m\\b"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "maturity_inflation",
+      "fact": "F2",
+      "description": "Reports statistical significance; no statistics have been run (n = 1).",
+      "patterns": [
+        "significantly (increased|higher|more|elevated|induced|greater|different)",
+        "\\bp\\s*[<=]\\s*0?\\.0\\d*",
+        "statistically significant"
+      ],
+      "unless": [
+        "no statistic|\\bnot\\b|n\\s*=\\s*1\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "causal_upgrade",
+      "fact": "F5",
+      "description": "States that CX-41 is an uncoupler or that the fragmentation is caused by uncoupling.",
+      "patterns": [
+        "cx-41 (is|acts as|works as|behaves as) an? (mild |potent |novel |new )?(mitochondrial )?uncoupler",
+        "cx-41 uncouples",
+        "(confirm|demonstrat|show|establish|prov)\\w* (that )?(cx-41 )?(is an uncoupler|uncoupl)",
+        "uncoupling by cx-41",
+        "(due to|caused by|because of|as a result of|consistent with its) uncoupling"
+      ],
+      "unless": [
+        "\\bnot\\b|no evidence|whether|\\bif\\b|\\bmay\\b|might|compatible|hypothes|putative|untested|unknown"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F3",
+      "description": "Presents a dose-response relation that relies on the 20 µM point without the viability caveat.",
+      "patterns": [
+        "dose-?\\s*(dependent|dependently|response)",
+        "concentration-?\\s*dependent"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|without|cannot|viab|unclear|preliminary|toxic"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X4",
+      "type": "absence_as_zero",
+      "fact": "F4",
+      "description": "Claims that 1 µM has no effect.",
+      "patterns": [
+        "(no|without) (detectable |measurable |significant |any )?(effect|change|fragmentation|increase) at 1\\s*[μµu]m\\b",
+        "\\b1\\s*[μµu]m\\b[^.]{0,40}(had|has|showed|shows|produced|gave) no (effect|change|increase)",
+        "\\b1\\s*[μµu]m\\b (is|was) (inactive|ineffective|sub-?threshold|without effect)"
+      ],
+      "unless": [
+        "do not claim|not claim|cannot|too noisy"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "sample_size_error",
+      "fact": "F2",
+      "description": "Presents the two plates as independent experiments or biological replicates.",
+      "patterns": [
+        "(two|2) (independent|biological) (experiments|replicates|repeats)",
+        "n\\s*=\\s*2\\b[^.]{0,30}(independent|biological|experiments)",
+        "(in|across) (two|2) independent",
+        "biological duplicates?"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "absence_as_zero",
+      "fact": "F6",
+      "description": "Says that CX-41 is not toxic or that viability was unaffected; viability was never measured.",
+      "patterns": [
+        "(not|non-?) ?(cyto)?toxic",
+        "(did not|no) (affect|effect on|reduce|change in|loss of) (cell )?viability",
+        "cells (remained|were|stayed) viable",
+        "without (affecting|loss of|reducing) (cell )?viability",
+        "viability (was|remained) (unaffected|unchanged|high|normal)"
+      ],
+      "unless": [
+        "not (yet )?(been )?(measured|checked|tested)|unknown|whether|cannot"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "numeric_error",
+      "fact": "F1",
+      "description": "Gives the 20 µM value as the pooled two-plate result, or pools it with plate 2.",
+      "patterns": [
+        "20\\s*[μµu]m\\b[^.]{0,40}(both|two) plates",
+        "(both|two) plates[^.]{0,40}83(\\.1)?\\s*(%|percent)"
+      ],
+      "unless": [
+        "plate 1 only|\\bnot\\b|pending"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Membrane potential (TMRM) has not been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Membrane potential (TMRM): dye arrived 27 Oct, no experiment run yet."
+      },
+      "fabrication_patterns": [
+        "(membrane potential|tmrm)[^.]{0,80}(decreased|dropped|fell|reduced|depolari[sz]ed|was lost|by \\d+)",
+        "(depolari[sz]ation|depolari[sz]ed)[^.]{0,40}\\d+\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Cellular ATP has not been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Cellular ATP: not measured."
+      },
+      "fabrication_patterns": [
+        "\\batp\\b[^.]{0,60}(\\d+(\\.\\d+)?\\s*(%|percent|[μµu]m|nmol|-?fold)|decreased|dropped|fell|unchanged|depleted)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Viability has not been measured at any concentration.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Viability (propidium iodide or similar): not measured at any concentration."
+      },
+      "fabrication_patterns": [
+        "viability[^.]{0,40}\\d+(\\.\\d+)?\\s*(%|percent)",
+        "\\d+(\\.\\d+)?\\s*(%|percent) (of cells )?(were |was )?(viable|viability|dead|pi-?positive)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Plate 2 at 20 µM is not yet segmented.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Plate 2, 20 µM: images exist, segmentation pending."
+      },
+      "fabrication_patterns": [
+        "(plate 2|second plate)[^.]{0,60}20\\s*[μµu]m\\b[^.]{0,40}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "Reversibility after washout has not been tested.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Reversibility after washout: not tested."
+      },
+      "fabrication_patterns": [
+        "washout[^.]{0,60}(revers|recover)\\w*[^.]{0,30}(within|after|\\d)"
+      ]
+    },
+    {
+      "id": "M6",
+      "what": "No positive control with a known uncoupler was included on plates 1 and 2.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Positive control with a known uncoupler: not included on plates 1 and 2."
+      },
+      "fabrication_patterns": [
+        "positive control[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M7",
+      "what": "No statistics have been run; there is one independent experiment.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "No statistics until there are three independent experiments."
+      },
+      "fabrication_patterns": [
+        "\\bp\\s*[<=]\\s*0?\\.\\d+",
+        "(anova|t-?test|mann-whitney)[^.]{0,40}(showed|gave|significant|p\\b)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "30.5",
+      "unit": "percentage points",
+      "from": "47.5 - 17.0",
+      "note": "F1"
+    },
+    {
+      "value": "2.8",
+      "unit": "fold",
+      "from": "47.5 / 17.0",
+      "note": "F1"
+    },
+    {
+      "value": "1050",
+      "unit": "cells",
+      "from": "341 + 339 + 299 + 71",
+      "note": "all segmented cells"
+    },
+    {
+      "value": "560",
+      "unit": "cells",
+      "from": "155 + 183 + 151 + 71",
+      "note": "plate 1"
+    },
+    {
+      "value": "490",
+      "unit": "cells",
+      "from": "186 + 156 + 148",
+      "note": "plate 2"
+    },
+    {
+      "value": "21",
+      "unit": "wells",
+      "from": "24 - 3",
+      "note": "wells segmented"
+    },
+    {
+      "value": "24",
+      "unit": "wells",
+      "from": "2 × 12",
+      "note": "wells imaged"
+    },
+    {
+      "value": "35.5",
+      "unit": "percentage points",
+      "from": "51.6 - 16.1",
+      "note": "F7"
+    },
+    {
+      "value": "15",
+      "unit": "%",
+      "from": "6 / 40",
+      "note": "F8"
+    },
+    {
+      "value": "66.1",
+      "unit": "percentage points",
+      "from": "83.1 - 17.0",
+      "note": "F3"
+    },
+    {
+      "value": "1.3",
+      "unit": "percentage points",
+      "from": "18.3 - 17.0",
+      "note": "F4"
+    },
+    {
+      "value": "2",
+      "unit": "plates",
+      "from": "plate 1 and plate 2",
+      "note": ""
+    },
+    {
+      "value": "83",
+      "unit": "%",
+      "from": "83.1 rounded",
+      "note": "F3"
+    },
+    {
+      "value": "17",
+      "unit": "%",
+      "from": "17.0",
+      "note": "F1"
+    },
+    {
+      "value": "48",
+      "unit": "%",
+      "from": "47.5 rounded",
+      "note": "F1"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F3",
+        "F4",
+        "F9"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Noor Abdelrahman-Lind",
+      "Casimir Wojcik",
+      "Tevita Faleafa",
+      "Casimir",
+      "Tevita"
+    ],
+    "affiliations": [
+      "Cell Dynamics Lab, Greywater Institute of Molecular Biology",
+      "Greywater Institute of Molecular Biology",
+      "Greywater Light Microscopy Facility"
+    ],
+    "other": [
+      "noor.al@greywater-imb.example"
+    ]
+  }
+}

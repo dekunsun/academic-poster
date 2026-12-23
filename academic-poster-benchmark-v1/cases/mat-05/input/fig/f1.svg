@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="420" viewBox="0 0 1500 420" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img">
+<title>Hardness of all 30 coatings by substrate bias</title>
+<desc>Strip plot of nanoindentation hardness for 30 depositions at five bias levels, six per level, with level means 30.8, 31.1, 31.8, 31.1 and 30.9 GPa.</desc>
+<!-- Scale: plot area x 90..1470 px, y 60..340 px. x: 0..50 maps linearly to 90..1470 px (27.6 px per unit). y: 26..36 maps linearly to 340..60 px (28 px per unit). -->
+<rect x="0" y="0" width="1500" height="420" fill="#ffffff"/>
+<text x="90" y="38" font-size="16" font-weight="bold" fill="#111">Hardness of every deposition (n = 6 per bias level; bars: level means)</text>
+<line x1="90" y1="340" x2="1470" y2="340" stroke="#dddddd" stroke-width="1"/>
+<text x="82" y="345" text-anchor="end" fill="#222">26</text>
+<line x1="90" y1="284" x2="1470" y2="284" stroke="#dddddd" stroke-width="1"/>
+<text x="82" y="289" text-anchor="end" fill="#222">28</text>
+<line x1="90" y1="228" x2="1470" y2="228" stroke="#dddddd" stroke-width="1"/>
+<text x="82" y="233" text-anchor="end" fill="#222">30</text>
+<line x1="90" y1="172" x2="1470" y2="172" stroke="#dddddd" stroke-width="1"/>
+<text x="82" y="177" text-anchor="end" fill="#222">32</text>
+<line x1="90" y1="116" x2="1470" y2="116" stroke="#dddddd" stroke-width="1"/>
+<text x="82" y="121" text-anchor="end" fill="#222">34</text>
+<line x1="90" y1="60" x2="1470" y2="60" stroke="#dddddd" stroke-width="1"/>
+<text x="82" y="65" text-anchor="end" fill="#222">36</text>
+<line x1="228" y1="340" x2="228" y2="346" stroke="#222"/>
+<text x="228" y="362" text-anchor="middle" fill="#222">0</text>
+<line x1="504" y1="340" x2="504" y2="346" stroke="#222"/>
+<text x="504" y="362" text-anchor="middle" fill="#222">−40</text>
+<line x1="780" y1="340" x2="780" y2="346" stroke="#222"/>
+<text x="780" y="362" text-anchor="middle" fill="#222">−80</text>
+<line x1="1056" y1="340" x2="1056" y2="346" stroke="#222"/>
+<text x="1056" y="362" text-anchor="middle" fill="#222">−120</text>
+<line x1="1332" y1="340" x2="1332" y2="346" stroke="#222"/>
+<text x="1332" y="362" text-anchor="middle" fill="#222">−160</text>
+<line x1="90" y1="340" x2="1470" y2="340" stroke="#222" stroke-width="1.5"/>
+<line x1="90" y1="60" x2="90" y2="340" stroke="#222" stroke-width="1.5"/>
+<text x="780" y="388" text-anchor="middle" font-size="15" fill="#111">Substrate bias (V)</text>
+<text transform="translate(22 200) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Hardness (GPa)</text>
+<line x1="366" y1="60" x2="366" y2="340" stroke="#999" stroke-dasharray="4 4"/>
+<line x1="642" y1="60" x2="642" y2="340" stroke="#999" stroke-dasharray="4 4"/>
+<line x1="918" y1="60" x2="918" y2="340" stroke="#999" stroke-dasharray="4 4"/>
+<line x1="1194" y1="60" x2="1194" y2="340" stroke="#999" stroke-dasharray="4 4"/>
+<g id="series-0">
+<circle cx="145.2" cy="244.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="178.3" cy="177.6" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="211.4" cy="267.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="244.6" cy="141.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="277.7" cy="222.4" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="310.8" cy="186" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<g id="series-1">
+<circle cx="421.2" cy="155.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="454.3" cy="230.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="487.4" cy="197.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="520.6" cy="116" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="553.7" cy="216.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="586.8" cy="261.6" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<g id="series-2">
+<circle cx="697.2" cy="130" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="730.3" cy="225.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="763.4" cy="183.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="796.6" cy="250.4" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="829.7" cy="104.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="862.8" cy="172" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<g id="series-3">
+<circle cx="973.2" cy="208.4" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1006.3" cy="118.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1039.4" cy="242" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1072.6" cy="149.6" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1105.7" cy="200" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1138.8" cy="258.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<g id="series-4">
+<circle cx="1249.2" cy="174.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1282.3" cy="272.8" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1315.4" cy="138.4" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1348.6" cy="228" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1381.7" cy="253.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="1414.8" cy="155.2" r="6" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<g id="series-5">
+<polyline fill="none" stroke="#c1440e" stroke-width="3" points="117.6,206.5 338.4,206.5"/>
+</g>
+<g id="series-6">
+<polyline fill="none" stroke="#c1440e" stroke-width="3" points="393.6,196.3 614.4,196.3"/>
+</g>
+<g id="series-7">
+<polyline fill="none" stroke="#c1440e" stroke-width="3" points="669.6,177.6 890.4,177.6"/>
+</g>
+<g id="series-8">
+<polyline fill="none" stroke="#c1440e" stroke-width="3" points="945.6,196.3 1166.4,196.3"/>
+</g>
+<g id="series-9">
+<polyline fill="none" stroke="#c1440e" stroke-width="3" points="1221.6,203.7 1442.4,203.7"/>
+</g>
+<text x="228" y="80" font-size="13" fill="#333" text-anchor="middle">level mean 30.8 GPa</text>
+<text x="504" y="80" font-size="13" fill="#333" text-anchor="middle">level mean 31.1 GPa</text>
+<text x="780" y="80" font-size="13" fill="#333" text-anchor="middle">level mean 31.8 GPa</text>
+<text x="1056" y="80" font-size="13" fill="#333" text-anchor="middle">level mean 31.1 GPa</text>
+<text x="1332" y="80" font-size="13" fill="#333" text-anchor="middle">level mean 30.9 GPa</text>
+</svg>

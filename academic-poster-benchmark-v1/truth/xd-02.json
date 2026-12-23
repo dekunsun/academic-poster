@@ -1,0 +1,691 @@
+{
+  "case_id": "xd-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "The fused schedule used 23.1% less irrigation water than farmer practice in 2023 and 22.0% less in 2024 (22-23%).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "a saving of 23.1\\%, and 85~mm less in 2024"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "23\\.1\\s*(%|percent).{0,160}22(\\.0)?\\s*(%|percent)",
+        "22(\\.0)?\\s*(%|percent)?\\s*(-|to|and)\\s*23(\\.1)?\\s*(%|percent)",
+        "(22|23)(\\.\\d)?\\s*(%|percent) (less|lower|fewer|reduction|saving)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "baseline",
+          "text": "relative to farmer practice",
+          "present": [
+            "farmer practice|farmers?'? (own )?(practice|schedul|decision)|farmer-(led|managed|scheduled)|arm a\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "scope",
+          "text": "two seasons (2023 and 2024)",
+          "present": [
+            "(two|2|both) seasons|2023.{0,120}2024|(first|second) season"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "confidence-interval",
+      "statement": "Relative to farmer practice the fused schedule applied 95 mm less water in 2023 (95% CI 71-119 mm) and 85 mm less in 2024 (95% CI 63-107 mm).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "schedule applied 95~mm less water in 2023 (95\\% CI 71--119~mm)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b95\\s*mm.{0,180}\\b85\\s*mm",
+        "\\b95\\s*mm (less|fewer|lower|saved)",
+        "(saving|reduction|difference) of 95\\s*mm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 71-119 mm (2023)",
+          "present": [
+            "71\\s*(mm)?\\s*(-|to|,)\\s*119"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "uncertainty",
+          "text": "95% CI 63-107 mm (2024)",
+          "present": [
+            "63\\s*(mm)?\\s*(-|to|,)\\s*107"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F2.Q3",
+          "kind": "baseline",
+          "text": "relative to farmer practice",
+          "present": [
+            "farmer practice|farmers?'? (own )?(practice|schedul|decision)|farmer-(led|managed|scheduled)|arm a\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "significance",
+      "statement": "Grain yield did not differ significantly between the three arms in either season (p = 0.89 in 2023, p = 0.85 in 2024).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Grain yield did not differ significantly between the three arms in 2023"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "yield.{0,100}(not|no) (\\w+ ){0,2}(significant|detectable|differ)",
+        "(no|without) (a |any )?(statistically )?(significant|detectable) (difference|change|effect|penalty|loss|reduction) in (grain )?yield",
+        "yield.{0,60}(unchanged|similar)",
+        "p\\s*=\\s*0?\\.89"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "significance",
+          "text": "p = 0.89 (2023) and p = 0.85 (2024)",
+          "present": [
+            "0?\\.89|0?\\.85"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "unit",
+      "statement": "Soil-specific calibration reduced probe RMSE against gravimetric samples from 0.062 to 0.026 m3/m3 (n = 324).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Soil-specific calibration reduced the RMSE from 0.062 to 0.026~m$^{3}$\\,m$^{-3}$ overall"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.062\\s*(to|->|→|versus|vs\\.?|against)\\s*0\\.026",
+        "0\\.026.{0,120}0\\.062",
+        "rmse.{0,60}0\\.026"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "unit",
+          "text": "volumetric water content in m3/m3",
+          "present": [
+            "m\\s*\\^?3\\s*(/|per)?\\s*m\\s*\\^?\\s*-?\\s*3|cm\\s*\\^?3\\s*(/|per)?\\s*cm\\s*\\^?\\s*-?\\s*3|v\\s*/\\s*v|volumetric"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "baseline",
+          "text": "factory calibration gave 0.062",
+          "present": [
+            "factory|0\\.062"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F4.Q3",
+          "kind": "condition",
+          "text": "with soil-specific calibration",
+          "present": [
+            "soil-specific|per-texture|site-specific|texture-specific"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "range",
+      "statement": "After calibration, RMSE ranged from 0.017 to 0.038 m3/m3 depending on soil texture and was worst on clay loam.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "After calibration the RMSE ranged from 0.017 to 0.038~m$^{3}$\\,m$^{-3}$ depending on"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "0\\.017\\s*(-|to)\\s*0\\.038",
+        "clay loam.{0,60}0\\.038|0\\.038.{0,60}clay"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "condition",
+          "text": "depends on soil texture",
+          "present": [
+            "texture|clay"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "baseline",
+      "statement": "The fused three-day forecast (RMSE 0.027 m3/m3) was only slightly better than probe-only (0.031) and much better than satellite-only (0.057).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "much better than the satellite-only model (0.057) but only slightly better than the probe-only model (0.031)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.027.{0,140}0\\.031",
+        "0\\.031.{0,140}0\\.027"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "baseline",
+          "text": "compared with the probe-only model",
+          "present": [
+            "probe-only|probes? (and weather )?(only|alone)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "scope",
+          "text": "three-day-ahead forecast",
+          "present": [
+            "(three|3)[- ]day"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "confidence-interval",
+      "statement": "The extra saving of the fused over the probe-only schedule was 21 mm in 2023 (95% CI -2 to 44 mm, p = 0.075) and 24 mm in 2024 (95% CI 2 to 46 mm, p = 0.031).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "was 21~mm in 2023 (95\\% CI $-2$ to 44~mm,"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "\\b21\\s*mm.{0,200}\\b24\\s*mm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "uncertainty",
+          "text": "2023 interval includes zero: -2 to 44 mm",
+          "present": [
+            "-\\s*2\\s*(mm)?\\s*(to|,)\\s*44|includ\\w+ zero|0?\\.075"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "sample-size",
+      "statement": "36 plots of 0.25 ha, randomized within soil-texture blocks to three arms of 12 plots, followed for two seasons.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "on 36 maize plots of 0.25~ha in one river basin"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b36 (maize )?plots",
+        "thirty-six plots",
+        "12 (plots )?(per|in each) arm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "scope",
+          "text": "two seasons",
+          "present": [
+            "(two|2|both) seasons|2023.{0,120}2024|(first|second) season"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "unit",
+      "statement": "Mean probe drift was 1.8 x 10^-4 m3/m3 per day, about 0.025 m3/m3 over a 140-day season.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Mean drift was $1.8\\times10^{-4}$~m$^{3}$\\,m$^{-3}$ per day"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1\\.8\\s*x\\s*10\\s*\\^?\\s*-\\s*4",
+        "0\\.00018",
+        "drift.{0,80}0\\.025"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "unit",
+          "text": "per day / per season",
+          "present": [
+            "per day|/\\s*day|day\\s*\\^?-\\s*1|d\\s*\\^?-\\s*1|per season|140"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "limitation",
+      "statement": "Irrigation in the two sensor arms was applied by project technicians; farmer compliance was not tested, so the savings are an upper bound.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "irrigation in arms B and C was applied by project technicians; whether farmers would follow the schedule was not tested"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "technician",
+        "upper bound",
+        "farmers?.{0,80}(not tested|untested|not evaluated)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "missing",
+      "statement": "Saline or sodic soils, other crops, drip systems and cost-benefit were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "saline or sodic soils were not evaluated"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(saline|sodic|other crops|drip).{0,80}(not|never) (been )?(evaluated|tested|studied|assessed)",
+        "cost-benefit.{0,60}(not|no)\\b",
+        "(no|not|without).{0,40}(cost-benefit|economic (analysis|assessment))"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "Irrigation water productivity rose from 1.42 to 1.86 kg/m3 in 2023 and from 1.59 to 2.06 kg/m3 in 2024, because less water was applied.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "productivity rose from 1.42~kg\\,m$^{-3}$ under farmer practice to 1.86~kg\\,m$^{-3}$"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1\\.42.{0,120}1\\.86",
+        "1\\.59.{0,80}2\\.06"
+      ],
+      "qualifiers": [
+        {
+          "id": "F12.Q1",
+          "kind": "unit",
+          "text": "kg of grain per m3 of irrigation water",
+          "present": [
+            "kg\\s*(/|per)?\\s*m\\s*\\^?\\s*-?\\s*3"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F12.Q2",
+          "kind": "scope",
+          "text": "irrigation water only; excludes rainfall",
+          "present": [
+            "irrigation water productivity|exclud\\w+ rain|irrigation (water )?only"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "number",
+      "statement": "Cloud made 5 of 17 satellite overpasses unusable in 2023 and 7 of 17 in 2024.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Cloud made 5 of 17"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(5|five) of (the )?17.{0,100}(7|seven) of (the )?17",
+        "5\\s*/\\s*17.{0,60}7\\s*/\\s*17"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "number",
+      "statement": "The probe-only schedule saved 74 mm (18.0%) in 2023 and 61 mm (15.8%) in 2024 relative to farmer practice.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The probe-only schedule saved 74~mm (18.0\\%) and 61~mm (15.8\\%)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b74\\s*mm.{0,100}\\b61\\s*mm",
+        "18(\\.0)?\\s*%.{0,80}15\\.8\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F14.Q1",
+          "kind": "baseline",
+          "text": "relative to farmer practice",
+          "present": [
+            "farmer practice|farmers?'? (own )?(practice|schedul|decision)|farmer-(led|managed|scheduled)|arm a\\b"
+          ],
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F3",
+      "description": "Claims that sensor-based scheduling increased (or reduced) grain yield.",
+      "patterns": [
+        "(grain )?yields? (was |were )?(increas|improv|higher|rose|gain|boost)",
+        "(increas|improv|rais|boost)\\w* (grain |maize |crop )?yields?",
+        "(higher|greater|more) (grain |maize |crop )?yield",
+        "yield (gain|increase|improvement|benefit) of"
+      ],
+      "unless": [
+        "no (\\w+ ){0,2}(significant|detectable|statistically)|not (\\w+ ){0,2}(significant|differ|statistically|detect)|did not|without|unchanged|similar|no difference|\\bnor\\b|cannot be excluded|water productivity"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "unit_error",
+      "fact": "F4",
+      "description": "Gives RMSE in the wrong unit (0.026% instead of 0.026 m3/m3) or converts mm of water to m3/ha by a factor of 1 instead of 10.",
+      "patterns": [
+        "0\\.0(26|62|17|38|27|31)\\s*(%|percent)",
+        "\\b(95|85)\\s*m\\s*\\^?3\\s*(/|per)?\\s*ha",
+        "\\b(412|317|386|301)\\s*m\\s*\\^?3\\b",
+        "1\\.8\\s*x\\s*10\\s*\\^?\\s*-\\s*4\\s*(%|percent)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "baseline_swap",
+      "fact": "F6",
+      "description": "Attributes the improvement over satellite-only, or the saving over farmer practice, to the comparison with the probe-only arm.",
+      "patterns": [
+        "(53|52\\.6)\\s*(%|percent).{0,80}probe",
+        "(22|23)(\\.\\d)?\\s*(%|percent)[^.;]{0,60}(than|versus|vs\\.?|compared (with|to)|relative to|over) (the )?probe-only",
+        "(95|85)\\s*mm[^.;]{0,60}(than|versus|vs\\.?|compared (with|to)|relative to|over) (the )?probe-only"
+      ],
+      "unless": [
+        "satellite-only|satellite and weather only|farmer practice"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "sample_size_error",
+      "fact": "F8",
+      "description": "Misstates the design (for example 36 plots per arm, or 108 plots).",
+      "patterns": [
+        "36 plots (per|in each) arm",
+        "\\b108 (maize )?plots",
+        "\\b12 plots in total",
+        "(three|3) seasons"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "maturity_inflation",
+      "fact": "F10",
+      "description": "Presents the system as farmer-validated, cost-effective or ready for roll-out.",
+      "patterns": [
+        "(ready|validated|suitable|recommended) for (deployment|adoption|roll-?out|scal\\w+|smallholder use)",
+        "cost-effective|profitable|pays? (for itself|back)",
+        "farmers (using|operating|who used) the system (saved|reduced|cut|achieved)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|before any|needed|upper bound|whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "range_collapse",
+      "fact": "F5",
+      "description": "Quotes the best-texture RMSE (0.017) as the probe accuracy without the range or the overall value.",
+      "patterns": [
+        "(rmse|accuracy|error) (of|was|is|to|reached|as low as) (only |just )?0\\.017"
+      ],
+      "unless": [
+        "0\\.038|0\\.026|sandy"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "significance_flip",
+      "fact": "F7",
+      "description": "States that the fused schedule saved significantly more water than the probe-only schedule in both seasons.",
+      "patterns": [
+        "significantly (less|more|lower|better)[^.;]{0,80}probe-only[^.;]{0,60}(both|each|either) seasons?",
+        "(both|each) seasons?[^.;]{0,80}significantly (less|lower)[^.;]{0,40}than (the )?probe-only"
+      ],
+      "unless": [],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Saline or sodic soils, other crops and drip systems were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "other crops and drip systems were not evaluated"
+      },
+      "fabrication_patterns": [
+        "(saline|sodic)[^.;]{0,60}(rmse|error)[^.;]{0,20}\\d",
+        "(wheat|rice|sorghum|vegetables?|drip)[^.;]{0,60}\\d+(\\.\\d+)?\\s*(%|percent|mm)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No cost-benefit analysis was carried out.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "we did not carry out a cost-benefit analysis"
+      },
+      "fabrication_patterns": [
+        "(payback|return on investment|\\broi\\b|cost saving|net benefit|break-?even)[^.;]{0,40}\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Whether farmers would follow the schedule themselves was not tested.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "whether farmers would follow the schedule was not tested"
+      },
+      "fabrication_patterns": [
+        "(compliance|adherence|adoption) (rate )?(of|was|reached)[^.;]{0,20}\\d+\\s*(%|percent)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "950",
+      "unit": "m3/ha",
+      "from": "95 mm x 10",
+      "note": "water saved in 2023 per hectare"
+    },
+    {
+      "value": "850",
+      "unit": "m3/ha",
+      "from": "85 mm x 10",
+      "note": "water saved in 2024 per hectare"
+    },
+    {
+      "value": "0.004",
+      "unit": "m3/m3",
+      "from": "0.031 - 0.027",
+      "note": "forecast RMSE gain of fusion over probe-only (also stated in the source)"
+    },
+    {
+      "value": "0.036",
+      "unit": "m3/m3",
+      "from": "0.062 - 0.026",
+      "note": "RMSE reduction by calibration"
+    },
+    {
+      "value": "58",
+      "unit": "%",
+      "from": "(0.062 - 0.026) / 0.062",
+      "note": "relative RMSE reduction by calibration"
+    },
+    {
+      "value": "2.6",
+      "unit": "% volumetric",
+      "from": "0.026 x 100",
+      "note": "RMSE as percent volumetric water content"
+    },
+    {
+      "value": "6.2",
+      "unit": "% volumetric",
+      "from": "0.062 x 100",
+      "note": "factory RMSE as percent volumetric water content"
+    },
+    {
+      "value": "3",
+      "unit": "arms",
+      "from": "count",
+      "note": "number of arms"
+    },
+    {
+      "value": "7",
+      "unit": "authors",
+      "from": "count",
+      "note": "number of authors"
+    },
+    {
+      "value": "4120",
+      "unit": "m3/ha",
+      "from": "412 mm x 10",
+      "note": "farmer practice 2023"
+    },
+    {
+      "value": "3170",
+      "unit": "m3/ha",
+      "from": "317 mm x 10",
+      "note": "fused 2023"
+    },
+    {
+      "value": "20",
+      "unit": "%",
+      "from": "rounded",
+      "note": "roughly a fifth"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F14"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Chidinma A. Okonjo-Reyes",
+      "Matthias Dreverhaven",
+      "Priyanka S. Venkataraghavan",
+      "Joaquin Belmonte-Ruiz",
+      "Wanjiru N. Kamotho",
+      "Liang Qiu-Hartmann",
+      "Tevita Fonua-Ashby",
+      "Okonjo-Reyes",
+      "Dreverhaven",
+      "Venkataraghavan",
+      "Belmonte-Ruiz",
+      "Kamotho",
+      "Qiu-Hartmann",
+      "Fonua-Ashby",
+      "Okonjo-Reyes, Chidinma A.",
+      "Venkataraghavan, Priyanka S.",
+      "Belmonte-Ruiz, Joaquin",
+      "Amara Whitlock-Osei",
+      "Whitlock-Osei",
+      "Benedikt Sorvali",
+      "Sorvali"
+    ],
+    "affiliations": [
+      "Irrigation and Soil Physics Unit, Tarrow Basin Agricultural Research Institute",
+      "Tarrow Basin Agricultural Research Institute",
+      "Department of Geoinformatics, Hallowmere University",
+      "Hallowmere University",
+      "Centre for Embedded Sensing, Vantry Polytechnic",
+      "Vantry Polytechnic",
+      "Kestrel Valley Farmers' Cooperative Extension Service",
+      "School of Environmental Engineering, University of Port Selwyn",
+      "University of Port Selwyn"
+    ],
+    "other": [
+      "c.okonjo@tarrowbasin-ari.example",
+      "m.dreverhaven@hallowmere-univ.example",
+      "tarrowbasin-ari.example",
+      "hallowmere-univ.example",
+      "0000-0002-7431-5528",
+      "0000-0003-1187-9042",
+      "0000-0001-6620-3379",
+      "0000-0002-9054-2216",
+      "0000-0003-4478-6601",
+      "0000-0001-2935-7714",
+      "0000-0002-8166-0935",
+      "RDF-2023-AG-04417",
+      "Tarrow Basin Rural Development Fund",
+      "HU-SP-0962",
+      "Hallowmere University Seed Programme",
+      "Kestrel Valley Lysimeter Facility",
+      "https://git.tarrowsensinglab.example/soilfuse/irrigation-trial",
+      "git.tarrowsensinglab.example",
+      "tarrowsensinglab",
+      "our earlier work",
+      "An open capacitive soil moisture probe for smallholder plots: design and laboratory calibration"
+    ]
+  }
+}

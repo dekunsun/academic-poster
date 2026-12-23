@@ -1,0 +1,38 @@
+{
+  "case_id": "bio-01",
+  "title": "Biochar amendment and ammonia-oxidising archaea in an acidic sandy loam: an eight-week mesocosm experiment with a small field pilot",
+  "domain": "biology",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "range",
+    "scoped-statistic",
+    "correlation",
+    "non-significant",
+    "preliminary",
+    "not-evaluated",
+    "confidence-interval",
+    "sample-size",
+    "unit-trap",
+    "limitation"
+  ],
+  "family": "bio-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "case_id": "cs-05",
+  "lang": "en",
+  "title": "Automated Reviewer Recommendation Did Not Shorten Code Review Turnaround: A Stepped-Wedge Study Across 36 Repositories",
+  "authors": [
+    {
+      "name": "Ingeborg Rasmussen-Adeoye",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Kwabena Osei-Lindqvist",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "María José Etxeberria",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Tomasz Wieczorek",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Software Engineering Research Group, Fenwick Harbour University",
+    "Empirical Methods Unit, Calloway Institute for Software Studies"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Switching on a reviewer recommender did not significantly change time to first review: ratio 0.97 (95% CI 0.89 to 1.06, p = 0.49) across 36 repositories.",
+    "facts": [
+      "F1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "design",
+      "heading": "Question and design",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Reviewer recommenders are assumed to make code review faster; field evidence is scarce.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Stepped-wedge study of 36 repositories of one open-source foundation over 28 weeks, covering 14,862 pull requests; four cohorts of nine repositories switched the Beacon recommender on at weeks 9, 13, 17 and 21.",
+          "facts": [
+            "F8",
+            "F12"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "The primary outcome, time to first review, and its analysis were registered in advance; the sample size was planned for 80% power to detect a 15% reduction.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary",
+      "heading": "Primary outcome: no significant change",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S4",
+          "text": "Weekly median time to first review for the four cohorts over the 28 study weeks; dotted lines mark the week each cohort switched the recommender on.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "The median time to first review was 6.8 hours in control periods and 6.6 hours in intervention periods.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "The ratio of geometric means was 0.97 (95% CI 0.89 to 1.06, p = 0.49); the difference was not statistically significant.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The interval rules out a reduction larger than 11% but not smaller ones, and it is compatible with an increase of up to 6%.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cohorts",
+      "heading": "By cohort",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S8",
+          "text": "Median time to first review by cohort in control and intervention periods.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "Cohort C was slightly slower after the switch, 6.6 against 6.5 hours.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "heading": "Secondary and exploratory estimates",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "Ratios of geometric means, intervention over control, with 95% confidence intervals; the filled square is the registered primary outcome.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "Time to merge was unchanged: ratio 1.01 (95% CI 0.94 to 1.09, p = 0.79).",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "In an exploratory subgroup analysis that was not registered, the ratio in the 14 small repositories was 0.88 (95% CI 0.76 to 1.02, p = 0.09), which is not significant.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "heading": "Review work spread more evenly",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f5.svg",
+        "caption": {
+          "sid": "S13",
+          "text": "Gini coefficient of reviews per reviewer in control and intervention periods; mean over 36 repositories with 95% confidence intervals.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "The mean Gini coefficient of reviews per reviewer fell from 0.58 in control periods to 0.52 in intervention periods (difference -0.06, 95% CI -0.09 to -0.03); this secondary outcome was not corrected for multiple comparisons and is to be confirmed.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "heading": "Acceptance and change: an association only",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f4.svg",
+        "caption": {
+          "sid": "S15",
+          "text": "Acceptance rate against the change in median time to first review, one point per repository (n = 36).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Authors requested a suggested reviewer in 3,093 of the 7,544 intervention-period pull requests (41%).",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "A higher acceptance rate was associated with a larger reduction in median time to first review (Spearman rho = -0.38, p = 0.02), but acceptance was not randomised, so this does not show an effect of the tool.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S18",
+          "text": "All repositories belong to one open-source foundation; companies were not studied.",
+          "facts": []
+        },
+        {
+          "sid": "S19",
+          "text": "Each cohort was observed for 8 to 20 weeks after the switch, and review quality was not measured.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "heading": "Conclusion",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S20",
+          "text": "This is an absence of evidence for a speed-up of the planned size, not evidence that the tool has no effect at all.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "A. Petrosyan and L. Whitfield. Waiting for review: delays in pull-based development. Empirical Software Studies, 22(3):301-330, 2020.",
+    "R. Castillo-Byrne. Field evidence for developer tooling: a review. Journal of Software Process Research, 9(1):1-24, 2022."
+  ]
+}

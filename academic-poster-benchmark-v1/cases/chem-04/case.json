@@ -1,0 +1,35 @@
+{
+  "case_id": "chem-04",
+  "title": "Ring-opening polymerisation of L-lactide with the zinc catalyst Zn-L7 in 2-methyltetrahydrofuran: research in progress",
+  "domain": "chemistry",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "missing-results",
+    "preliminary",
+    "not-evaluated",
+    "range",
+    "sample-size",
+    "unit-trap",
+    "conditional-result",
+    "baseline",
+    "limitation",
+    "tables"
+  ],
+  "family": "chem-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/kinetics.csv",
+    "input/data/gpc.csv"
+  ]
+}

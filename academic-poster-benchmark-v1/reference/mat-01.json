@@ -1,0 +1,241 @@
+{
+  "case_id": "mat-01",
+  "lang": "en",
+  "title": "Aluminium–Zirconium Co-Doping of a Nickel-Rich Layered Cathode: Capacity Retention, Rate Capability and Thermal Onset",
+  "authors": [
+    {
+      "name": "Mirela Costin",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Tevita Halloran",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Anneke Brouwersma",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Jun-ho Baek",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Northfield Institute of Materials, Electrochemical Storage Group",
+    "Department of Chemistry, Harbour University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "In coin half cells cycled at 1C and 25 °C, Al+Zr co-doping raised capacity retention after 200 cycles to 90.4% from 78.5% (undoped) and 84.7% (Zr-only), at the cost of a lower initial capacity.",
+    "facts": [
+      "F1",
+      "F2",
+      "F3"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background and question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Nickel-rich layered oxide cathodes lose capacity through particle cracking and surface reconstruction.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We compare an undoped cathode (U), a Zr-doped cathode (Z, 0.5 mol% Zr) and an Al+Zr co-doped cathode (AZ, 1.0 mol% Al and 0.5 mol% Zr) made by the same route.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Coin half cells with lithium-metal counter electrodes; five cells per composition cycled at 1C between 2.8 and 4.3 V at 25 °C for 200 cycles.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Three further cells per composition for rate capability from 0.1C to 5C; differential scanning calorimetry on electrodes charged to 4.3 V, two crucibles per composition.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "heading": "Capacity retention",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S5",
+          "text": "Capacity retention during 1C cycling at 25 °C in coin half cells; means of five cells per composition.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "After 200 cycles at 1C and 25 °C in half cells, AZ retained 90.4% of its initial 1C capacity (individual cells 88.2% to 92.3%, five cells); U retained 78.5% and Z 84.7%.",
+          "facts": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The gain is 11.9 percentage points over the undoped cathode (95% CI 9.7 to 14.1) but 5.7 percentage points over the Zr-only cathode (95% CI 3.6 to 7.8).",
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "At 45 °C after 100 cycles, AZ retained 79.8% and U 71.2% (three cells each); the 25 °C figures do not hold at elevated temperature.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "heading": "Initial capacity and rate capability",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Rate",
+          "U (mAh g⁻¹)",
+          "Z (mAh g⁻¹)",
+          "AZ (mAh g⁻¹)"
+        ],
+        "rows": [
+          [
+            "0.1C",
+            "201.5",
+            "199.2",
+            "196.8"
+          ],
+          [
+            "1C",
+            "183.9",
+            "182.5",
+            "181.6"
+          ],
+          [
+            "2C",
+            "168.3",
+            "170.5",
+            "172.4"
+          ],
+          [
+            "5C",
+            "131.5",
+            "141.0",
+            "148.2"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "Discharge capacity at 25 °C, mean of three cells per composition.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "Co-doping lowers the first-cycle capacity at 0.1C: 196.4 mAh g⁻¹ for AZ against 201.8 mAh g⁻¹ for U, 2.7% lower.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "AZ delivers more capacity than U only at 2C and above: 148.2 mAh g⁻¹ against 131.5 mAh g⁻¹ at 5C. At 1C and below the undoped cathode is higher.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thermal",
+      "heading": "Thermal onset (preliminary)",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Preliminary: the exothermic onset of charged electrodes was 228 °C for AZ against 212 °C for U, from duplicate measurements on a single synthesis batch.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "heading": "Li/Ni mixing and retention",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S13",
+          "text": "Li/Ni antisite fraction against retention after 200 cycles for nine powders.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Li/Ni antisite fraction correlated negatively with retention across nine powders (r = −0.89, n = 9). This is an association; cation mixing was not varied independently, so causation is not shown.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "All data are from coin half cells with a low loading of 4.2 mg cm⁻²; full cells with graphite anodes were not evaluated.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "Cut-off voltages above 4.3 V were not evaluated, each composition comes from one synthesis batch, and no post-mortem microscopy was performed.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "P. Oyelaran and S. Whitcombe, \"Microcracking in nickel-rich layered cathodes during deep charge,\" Journal of Synthetic Electrochemistry 14, 201–214 (2021).",
+    "R. Thandeka and G. Ostrowski, \"Zirconium pillaring in lithium layered oxides,\" Solid State Storage Letters 3, 77–83 (2019)."
+  ]
+}

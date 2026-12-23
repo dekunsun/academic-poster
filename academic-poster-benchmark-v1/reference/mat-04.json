@@ -1,0 +1,211 @@
+{
+  "case_id": "mat-04",
+  "lang": "en",
+  "title": "ZIF-8 / 6FDA-DAM Mixed-Matrix Membranes for CO₂/N₂ Separation: Single-Gas Results in Progress",
+  "authors": [
+    {
+      "name": "Rutendo Okwuosa",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Caius Abergavenny",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Membrane Separations Lab, Tidewater Institute of Technology"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary (two films per loading): single-gas CO₂ permeability rises with ZIF-8 loading, to a mean of 654 Barrer at 10 wt%, 56% above the neat polymer, while ideal CO₂/N₂ selectivity is roughly maintained.",
+    "facts": [
+      "F1",
+      "F2",
+      "F8"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Does adding ZIF-8 nanoparticles to a 6FDA-DAM polyimide film raise CO₂ permeability without costing CO₂/N₂ selectivity?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Films and measurement",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S2",
+          "text": "Films were cast from chloroform at nominal ZIF-8 loadings of 0, 5, 10, 15 and 20 wt%; the actual loadings have not yet been checked by TGA.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "Preliminary design: two films per loading from one dope and one ZIF-8 batch; single-gas permeation at 35 °C and 2 bar.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permeability",
+      "heading": "CO₂ permeability against loading",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S4",
+          "text": "Single-gas CO₂ permeability at 35 °C and 2 bar; each point is one film. No data at 20 wt%.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "Single-gas CO₂ permeability was 420 Barrer for the neat polymer (mean of two films), 513 Barrer at 5 wt% and 654 Barrer at 10 wt% (films 640 and 668), 56% above the neat films.",
+          "facts": [
+            "F1",
+            "F7"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "At 15 wt% the two films disagree, 702 against 815 Barrer, and are not averaged; film B is a suspected defect.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selectivity",
+      "heading": "Ideal selectivity",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Loading (wt%)",
+          "Film",
+          "P(CO₂) (Barrer)",
+          "P(N₂) (Barrer)",
+          "Ideal selectivity"
+        ],
+        "rows": [
+          [
+            "0",
+            "A",
+            "412",
+            "18.9",
+            "21.8"
+          ],
+          [
+            "0",
+            "B",
+            "428",
+            "19.3",
+            "22.2"
+          ],
+          [
+            "10",
+            "A",
+            "640",
+            "27.1",
+            "23.6"
+          ],
+          [
+            "10",
+            "B",
+            "668",
+            "28.9",
+            "23.1"
+          ],
+          [
+            "15",
+            "A",
+            "702",
+            "33.0",
+            "21.3"
+          ],
+          [
+            "15",
+            "B",
+            "815",
+            "47.9",
+            "17.0"
+          ]
+        ],
+        "caption": {
+          "sid": "S7",
+          "text": "Single-gas permeabilities and their ratio (ideal selectivity) for individual films; 15-B is a suspected defect.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "Ideal selectivity (the ratio of single-gas permeabilities) was 23.6 and 23.1 at 10 wt% against 21.8 and 22.2 for the neat films: roughly maintained, and with two films per loading no improvement can be claimed.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Film 15-B has a much higher N₂ permeability and an ideal selectivity of 17.0, which suggests a defect; SEM cross-sections are pending.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aging",
+      "heading": "First aging check",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "One film only (10-A) was re-measured after 14 days in lab air: CO₂ permeability fell from 640 to 548 Barrer, a loss of 14.4%. The neat films have not been re-measured, so no aging comparison can be made.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "Not yet measured",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "Both 20 wt% films cracked during drying; no permeation data exist at that loading.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Mixed-gas permeation has not been measured yet; humid-feed and plasticisation measurements have also not been made.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": []
+}

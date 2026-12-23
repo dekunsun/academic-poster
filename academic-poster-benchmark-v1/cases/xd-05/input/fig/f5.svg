@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Scale: x = 380 + difference * 220 px (0 at x=380, -1 at x=160, +1.2 at x=644). Rows: all squares 0.10 [-0.22, 0.42] n=40; open pasture 0.43 [-0.20, 1.06] n=14; woodland -0.08 [-0.45, 0.30] n=26. -->
+<title>Mean paired difference by terrain class</title>
+<rect x="0" y="0" width="760" height="360" fill="#ffffff"/>
+<line x1="160.0" y1="60.0" x2="160.0" y2="270.0" stroke="#cccccc" stroke-width="0.8"/>
+<line x1="160.0" y1="270.0" x2="160.0" y2="276.0" stroke="#222" stroke-width="1.5"/>
+<text x="160.0" y="294.0" font-size="13" text-anchor="middle" fill="#111">-1.0</text>
+<line x1="270.0" y1="60.0" x2="270.0" y2="270.0" stroke="#cccccc" stroke-width="0.8"/>
+<line x1="270.0" y1="270.0" x2="270.0" y2="276.0" stroke="#222" stroke-width="1.5"/>
+<text x="270.0" y="294.0" font-size="13" text-anchor="middle" fill="#111">-0.5</text>
+<line x1="380.0" y1="60.0" x2="380.0" y2="270.0" stroke="#cccccc" stroke-width="0.8"/>
+<line x1="380.0" y1="270.0" x2="380.0" y2="276.0" stroke="#222" stroke-width="1.5"/>
+<text x="380.0" y="294.0" font-size="13" text-anchor="middle" fill="#111">0</text>
+<line x1="490.0" y1="60.0" x2="490.0" y2="270.0" stroke="#cccccc" stroke-width="0.8"/>
+<line x1="490.0" y1="270.0" x2="490.0" y2="276.0" stroke="#222" stroke-width="1.5"/>
+<text x="490.0" y="294.0" font-size="13" text-anchor="middle" fill="#111">+0.5</text>
+<line x1="600.0" y1="60.0" x2="600.0" y2="270.0" stroke="#cccccc" stroke-width="0.8"/>
+<line x1="600.0" y1="270.0" x2="600.0" y2="276.0" stroke="#222" stroke-width="1.5"/>
+<text x="600.0" y="294.0" font-size="13" text-anchor="middle" fill="#111">+1.0</text>
+<line x1="160.0" y1="270.0" x2="700.0" y2="270.0" stroke="#222" stroke-width="1.5"/>
+<line x1="380.0" y1="60.0" x2="380.0" y2="270.0" stroke="#111" stroke-width="1.4"/>
+<line x1="331.6" y1="100.0" x2="472.4" y2="100.0" stroke="#111" stroke-width="2"/>
+<line x1="331.6" y1="93.0" x2="331.6" y2="107.0" stroke="#111" stroke-width="2"/>
+<line x1="472.4" y1="93.0" x2="472.4" y2="107.0" stroke="#111" stroke-width="2"/>
+<rect x="395.0" y="93.0" width="14.0" height="14.0" fill="#111111" stroke="#222" stroke-width="1.2"/>
+<text x="150.0" y="105.0" font-size="14" text-anchor="end" fill="#111">All squares (n = 40)</text>
+<text x="710.0" y="105.0" font-size="13" text-anchor="start" fill="#111">+0.10</text>
+<line x1="336.0" y1="165.0" x2="613.2" y2="165.0" stroke="#111" stroke-width="2"/>
+<line x1="336.0" y1="158.0" x2="336.0" y2="172.0" stroke="#111" stroke-width="2"/>
+<line x1="613.2" y1="158.0" x2="613.2" y2="172.0" stroke="#111" stroke-width="2"/>
+<rect x="467.6" y="158.0" width="14.0" height="14.0" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="150.0" y="170.0" font-size="14" text-anchor="end" fill="#111">Open pasture (n = 14)</text>
+<text x="710.0" y="170.0" font-size="13" text-anchor="start" fill="#111">+0.43</text>
+<line x1="281.0" y1="230.0" x2="446.0" y2="230.0" stroke="#111" stroke-width="2"/>
+<line x1="281.0" y1="223.0" x2="281.0" y2="237.0" stroke="#111" stroke-width="2"/>
+<line x1="446.0" y1="223.0" x2="446.0" y2="237.0" stroke="#111" stroke-width="2"/>
+<rect x="355.4" y="223.0" width="14.0" height="14.0" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+<text x="150.0" y="235.0" font-size="14" text-anchor="end" fill="#111">Woodland (n = 26)</text>
+<text x="710.0" y="235.0" font-size="13" text-anchor="start" fill="#111">-0.08</text>
+<text x="430.0" y="326.0" font-size="14" text-anchor="middle" fill="#111">Model-guided minus grid (features per km), mean and 95% CI</text>
+<text x="430.0" y="46.0" font-size="13" text-anchor="middle" fill="#111">Terrain comparison is exploratory (not pre-registered)</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Scale: y = 410 - water_mm * 0.72 px (0 mm at y=410, 500 mm at y=50). Bars (mean, SD): 2023 A 412 29, B 338 28, C 317 27; 2024 A 386 27, B 325 26, C 301 25. -->
+<title>Seasonal irrigation water applied by arm and season</title>
+<rect x="0" y="0" width="820" height="500" fill="#ffffff"/>
+<line x1="84.0" y1="410.0" x2="90.0" y2="410.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="410.0" x2="790.0" y2="410.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="415.0" font-size="13" text-anchor="end" fill="#111">0</text>
+<line x1="84.0" y1="338.0" x2="90.0" y2="338.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="338.0" x2="790.0" y2="338.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="343.0" font-size="13" text-anchor="end" fill="#111">100</text>
+<line x1="84.0" y1="266.0" x2="90.0" y2="266.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="266.0" x2="790.0" y2="266.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="271.0" font-size="13" text-anchor="end" fill="#111">200</text>
+<line x1="84.0" y1="194.0" x2="90.0" y2="194.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="194.0" x2="790.0" y2="194.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="199.0" font-size="13" text-anchor="end" fill="#111">300</text>
+<line x1="84.0" y1="122.0" x2="90.0" y2="122.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="122.0" x2="790.0" y2="122.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="127.0" font-size="13" text-anchor="end" fill="#111">400</text>
+<line x1="84.0" y1="50.0" x2="90.0" y2="50.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="50.0" x2="790.0" y2="50.0" stroke="#cccccc" stroke-width="0.8"/>
+<text x="80.0" y="55.0" font-size="13" text-anchor="end" fill="#111">500</text>
+<line x1="90.0" y1="40.0" x2="90.0" y2="410.0" stroke="#222" stroke-width="1.5"/>
+<line x1="90.0" y1="410.0" x2="790.0" y2="410.0" stroke="#222" stroke-width="1.5"/>
+<rect x="130.0" y="113.4" width="84.0" height="296.6" fill="#d9d9d9" stroke="#222" stroke-width="1"/>
+<line x1="172.0" y1="134.2" x2="172.0" y2="92.5" stroke="#111" stroke-width="1.8"/>
+<line x1="166.0" y1="134.2" x2="178.0" y2="134.2" stroke="#111" stroke-width="1.8"/>
+<line x1="166.0" y1="92.5" x2="178.0" y2="92.5" stroke="#111" stroke-width="1.8"/>
+<text x="172.0" y="84.5" font-size="13" text-anchor="middle" fill="#111">412</text>
+<rect x="222.0" y="166.6" width="84.0" height="243.4" fill="#7f9fbf" stroke="#222" stroke-width="1"/>
+<line x1="264.0" y1="186.8" x2="264.0" y2="146.5" stroke="#111" stroke-width="1.8"/>
+<line x1="258.0" y1="186.8" x2="270.0" y2="186.8" stroke="#111" stroke-width="1.8"/>
+<line x1="258.0" y1="146.5" x2="270.0" y2="146.5" stroke="#111" stroke-width="1.8"/>
+<text x="264.0" y="138.5" font-size="13" text-anchor="middle" fill="#111">338</text>
+<rect x="314.0" y="181.8" width="84.0" height="228.2" fill="#1f4e79" stroke="#222" stroke-width="1"/>
+<line x1="356.0" y1="201.2" x2="356.0" y2="162.3" stroke="#111" stroke-width="1.8"/>
+<line x1="350.0" y1="201.2" x2="362.0" y2="201.2" stroke="#111" stroke-width="1.8"/>
+<line x1="350.0" y1="162.3" x2="362.0" y2="162.3" stroke="#111" stroke-width="1.8"/>
+<text x="356.0" y="154.3" font-size="13" text-anchor="middle" fill="#111">317</text>
+<text x="265.0" y="432.0" font-size="14" text-anchor="middle" fill="#111">2023 season</text>
+<rect x="470.0" y="132.1" width="84.0" height="277.9" fill="#d9d9d9" stroke="#222" stroke-width="1"/>
+<line x1="512.0" y1="151.5" x2="512.0" y2="112.6" stroke="#111" stroke-width="1.8"/>
+<line x1="506.0" y1="151.5" x2="518.0" y2="151.5" stroke="#111" stroke-width="1.8"/>
+<line x1="506.0" y1="112.6" x2="518.0" y2="112.6" stroke="#111" stroke-width="1.8"/>
+<text x="512.0" y="104.6" font-size="13" text-anchor="middle" fill="#111">386</text>
+<rect x="562.0" y="176.0" width="84.0" height="234.0" fill="#7f9fbf" stroke="#222" stroke-width="1"/>
+<line x1="604.0" y1="194.7" x2="604.0" y2="157.3" stroke="#111" stroke-width="1.8"/>
+<line x1="598.0" y1="194.7" x2="610.0" y2="194.7" stroke="#111" stroke-width="1.8"/>
+<line x1="598.0" y1="157.3" x2="610.0" y2="157.3" stroke="#111" stroke-width="1.8"/>
+<text x="604.0" y="149.3" font-size="13" text-anchor="middle" fill="#111">325</text>
+<rect x="654.0" y="193.3" width="84.0" height="216.7" fill="#1f4e79" stroke="#222" stroke-width="1"/>
+<line x1="696.0" y1="211.3" x2="696.0" y2="175.3" stroke="#111" stroke-width="1.8"/>
+<line x1="690.0" y1="211.3" x2="702.0" y2="211.3" stroke="#111" stroke-width="1.8"/>
+<line x1="690.0" y1="175.3" x2="702.0" y2="175.3" stroke="#111" stroke-width="1.8"/>
+<text x="696.0" y="167.3" font-size="13" text-anchor="middle" fill="#111">301</text>
+<text x="605.0" y="432.0" font-size="14" text-anchor="middle" fill="#111">2024 season</text>
+<text x="26.0" y="225.0" font-size="14" text-anchor="middle" transform="rotate(-90 26.0 225.0)" fill="#111">Irrigation water applied (mm per season)</text>
+<text x="440.0" y="462.0" font-size="14" text-anchor="middle" fill="#111">Season</text>
+<rect x="110.0" y="476.0" width="14.0" height="14.0" fill="#d9d9d9" stroke="#222" stroke-width="1"/>
+<text x="130.0" y="488.0" font-size="13" text-anchor="start" fill="#111">A: farmer practice</text>
+<rect x="330.0" y="476.0" width="14.0" height="14.0" fill="#7f9fbf" stroke="#222" stroke-width="1"/>
+<text x="350.0" y="488.0" font-size="13" text-anchor="start" fill="#111">B: probe-only schedule</text>
+<rect x="550.0" y="476.0" width="14.0" height="14.0" fill="#1f4e79" stroke="#222" stroke-width="1"/>
+<text x="570.0" y="488.0" font-size="13" text-anchor="start" fill="#111">C: fused schedule</text>
+</svg>

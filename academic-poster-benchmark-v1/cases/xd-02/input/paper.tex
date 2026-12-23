@@ -1,0 +1,220 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[10pt,twocolumn]{article}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+
+\title{Fusing Low-Cost Capacitive Soil Moisture Probes with Satellite Land Surface Temperature for Irrigation Scheduling on Smallholder Maize Plots: A Two-Season Randomized Field Evaluation in a Semi-Arid River Basin}
+
+\author{
+Chidinma A. Okonjo-Reyes$^{1,*}$ (ORCID 0000-0002-7431-5528) \and
+Matthias Dreverhaven$^{2}$ (ORCID 0000-0003-1187-9042) \and
+Priyanka S. Venkataraghavan$^{3}$ (ORCID 0000-0001-6620-3379) \and
+Joaquin Belmonte-Ruiz$^{1}$ (ORCID 0000-0002-9054-2216) \and
+Wanjiru N. Kamotho$^{4}$ (ORCID 0000-0003-4478-6601) \and
+Liang Qiu-Hartmann$^{2,3}$ (ORCID 0000-0001-2935-7714) \and
+Tevita Fonua-Ashby$^{5}$ (ORCID 0000-0002-8166-0935)\\[4pt]
+$^{1}$Irrigation and Soil Physics Unit, Tarrow Basin Agricultural Research Institute\\
+$^{2}$Department of Geoinformatics, Hallowmere University\\
+$^{3}$Centre for Embedded Sensing, Vantry Polytechnic\\
+$^{4}$Kestrel Valley Farmers' Cooperative Extension Service\\
+$^{5}$School of Environmental Engineering, University of Port Selwyn\\[4pt]
+$^{*}$Corresponding author: \texttt{c.okonjo@tarrowbasin-ari.example};
+\texttt{m.dreverhaven@hallowmere-univ.example}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Synthetic study written for the Academic Poster Benchmark; not real research.}
+
+\begin{abstract}
+Smallholder irrigation is usually scheduled by calendar and by eye. We tested whether a network of low-cost
+capacitive soil moisture probes, alone or fused with satellite land surface temperature, can reduce irrigation
+water on maize without reducing yield. Thirty-six plots of 0.25~ha on three soil textures were randomized to
+farmer practice, a probe-only schedule, or a fused probe-and-satellite schedule (12 plots per arm) and followed
+for two seasons. With soil-specific calibration the probes had a root-mean-square error (RMSE) of
+0.026~m$^{3}$\,m$^{-3}$ against gravimetric samples, compared with 0.062~m$^{3}$\,m$^{-3}$ with the factory
+calibration. The fused schedule applied 95~mm less irrigation water than farmer practice in the first season
+(95\% CI 71--119~mm; 23.1\%) and 85~mm less in the second (95\% CI 63--107~mm; 22.0\%). Grain yield did not
+differ significantly between arms in either season ($p = 0.89$ and $p = 0.85$). Adding satellite data to the
+probes improved the three-day moisture forecast only slightly (RMSE 0.027 against 0.031~m$^{3}$\,m$^{-3}$), and
+its additional water saving over the probe-only schedule was small and uncertain. Irrigation in the two sensor
+arms was applied by project technicians, so the result is an upper bound on what farmers operating the system
+themselves would achieve.
+\end{abstract}
+
+\section{Introduction}
+In semi-arid basins, irrigation withdrawals compete with domestic supply and with downstream ecosystems.
+Sensor-based scheduling is well established on large commercial farms~\cite{halloran2019scheduling}, but the
+probes used there cost more than a smallholder's seasonal input budget. Low-cost capacitive probes are an
+alternative, provided that their calibration and drift are understood~\cite{nyberg2021capacitive}. In
+our earlier work~\cite{okonjo2023probe} we described the probe hardware and a laboratory calibration; here we
+report a field evaluation. Thermal satellite imagery offers spatial coverage that point probes lack, at the
+price of an eight-day revisit and cloud gaps~\cite{teixeira2020thermal}. We ask three questions: how accurate
+are the probes in the field, does fusing them with satellite data improve short-term moisture forecasts, and
+does either schedule save water without a yield penalty?
+
+\section{Methods}
+\subsection{Sites and design}
+The trial ran in the 2023 and 2024 dry seasons on 36 maize plots of 0.25~ha in one river basin. Plots were
+grouped into three blocks by soil texture (Table~\ref{tab:sites}) and, within each block, randomized to three
+arms of 12 plots (4 per texture): (A) farmer practice, in which the farmer decided when and how much to
+irrigate; (B) probe-only schedule; (C) fused schedule. All plots used furrow irrigation with a flow meter at
+the plot inlet. In arms B and C, irrigation was applied by project technicians following the schedule.
+In-season rainfall was 188~mm in 2023 and 241~mm in 2024.
+
+\begin{table}[t]
+\caption{Soil texture blocks. $K_s$: saturated hydraulic conductivity (laboratory, constant head).}
+\label{tab:sites}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Texture & Plots & Probe stations & $K_s$ (m\,s$^{-1}$) \\
+\midrule
+Sandy loam & 12 & 36 & $1.2\times10^{-5}$ \\
+Loam & 12 & 36 & $4.6\times10^{-6}$ \\
+Clay loam & 12 & 36 & $7.3\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Probes and calibration}
+Every plot carried three probe stations (108 in total), each with capacitive probes at 15 and 40~cm depth
+reporting volumetric water content every 30 minutes over a low-power radio link. Probes were calibrated twice:
+with the factory equation, and with a soil-specific linear calibration per texture block. Accuracy was assessed
+against 324 gravimetric core samples (108 stations, three dates) that were not used to fit the calibration.
+Sensor drift was estimated from the change in the probe-minus-gravimetric offset over the 140-day season.
+
+\subsection{Fusion model and schedules}
+The fusion model is a gradient-boosted regressor that predicts root-zone volumetric water content three days
+ahead from the probe history, a weather forecast, and land surface temperature at 100~m resolution from a
+thermal satellite with an eight-day revisit. Forecasts were scored by leave-one-block-out cross-validation
+against the probe readings observed three days later. Arm B irrigated when the calibrated probe average fell
+below 50\% of plant-available water; arm C irrigated when the three-day forecast did. Both refilled to field
+capacity.
+
+\subsection{Outcomes and analysis}
+The primary outcome was seasonal irrigation water applied per plot (mm; 1~mm equals 10~m$^{3}$\,ha$^{-1}$). The
+secondary outcome was grain yield at 15.5\% grain moisture (t\,ha$^{-1}$). Arms were compared within season by
+Welch $t$-tests for water and one-way analysis of variance for yield. Irrigation water productivity is yield
+divided by irrigation water applied; it excludes rainfall.
+
+\section{Results}
+\subsection{Probe accuracy}
+Soil-specific calibration reduced the RMSE from 0.062 to 0.026~m$^{3}$\,m$^{-3}$ overall
+(Table~\ref{tab:calib}). After calibration the RMSE ranged from 0.017 to 0.038~m$^{3}$\,m$^{-3}$ depending on
+soil texture; it remained about twice as large on clay loam as on the other two textures. Mean drift was
+$1.8\times10^{-4}$~m$^{3}$\,m$^{-3}$ per day, which accumulates to about 0.025~m$^{3}$\,m$^{-3}$ over a 140-day
+season, similar to the calibration error itself. We therefore recalibrated at the start of each season.
+
+\begin{table}[t]
+\caption{Probe RMSE against gravimetric samples (m$^{3}$\,m$^{-3}$), $n = 108$ samples per texture.}
+\label{tab:calib}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Texture & Factory calibration & Soil-specific calibration \\
+\midrule
+Sandy loam & 0.052 & 0.017 \\
+Loam & 0.058 & 0.019 \\
+Clay loam & 0.074 & 0.038 \\
+All ($n = 324$) & 0.062 & 0.026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Forecast skill}
+Table~\ref{tab:forecast} gives the three-day forecast error. The fused model (RMSE 0.027~m$^{3}$\,m$^{-3}$) was
+much better than the satellite-only model (0.057) but only slightly better than the probe-only model (0.031):
+a reduction of 53\% relative to satellite-only and of 13\% relative to probe-only. Cloud made 5 of 17
+overpasses unusable in 2023 and 7 of 17 in 2024.
+
+\begin{table}[t]
+\caption{Three-day-ahead forecast of root-zone water content, leave-one-block-out, both seasons pooled.}
+\label{tab:forecast}
+\centering
+\begin{tabular}{lc}
+\toprule
+Inputs & RMSE (m$^{3}$\,m$^{-3}$) \\
+\midrule
+Satellite and weather only & 0.057 \\
+Probes and weather only & 0.031 \\
+Fused (probes, satellite, weather) & 0.027 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Water applied and yield}
+Table~\ref{tab:outcome} and Figure~\ref{fig:water} show the outcomes. Relative to farmer practice, the fused
+schedule applied 95~mm less water in 2023 (95\% CI 71--119~mm), a saving of 23.1\%, and 85~mm less in 2024
+(95\% CI 63--107~mm), a saving of 22.0\%. The probe-only schedule saved 74~mm (18.0\%) and 61~mm (15.8\%).
+The additional saving of the fused over the probe-only schedule was 21~mm in 2023 (95\% CI $-2$ to 44~mm,
+$p = 0.075$) and 24~mm in 2024 (95\% CI 2 to 46~mm, $p = 0.031$).
+
+Grain yield did not differ significantly between the three arms in 2023 ($F_{2,33} = 0.12$, $p = 0.89$) or in
+2024 ($F_{2,33} = 0.16$, $p = 0.85$). The trial was not designed to detect yield differences smaller than
+about 0.7~t\,ha$^{-1}$, so a small yield effect in either direction cannot be excluded. Irrigation water
+productivity rose from 1.42~kg\,m$^{-3}$ under farmer practice to 1.86~kg\,m$^{-3}$ under the fused schedule in
+2023 and from 1.59 to 2.06~kg\,m$^{-3}$ in 2024, entirely because less water was applied.
+
+\begin{table*}[t]
+\caption{Seasonal irrigation water applied and grain yield, mean $\pm$ SD of 12 plots per arm.}
+\label{tab:outcome}
+\centering
+\begin{tabular}{llccc}
+\toprule
+Season & Arm & Water applied (mm) & Yield (t\,ha$^{-1}$) & Water productivity (kg\,m$^{-3}$) \\
+\midrule
+2023 & A: farmer practice & $412 \pm 29$ & $5.84 \pm 0.61$ & 1.42 \\
+2023 & B: probe-only & $338 \pm 28$ & $5.79 \pm 0.58$ & 1.71 \\
+2023 & C: fused & $317 \pm 27$ & $5.91 \pm 0.64$ & 1.86 \\
+2024 & A: farmer practice & $386 \pm 27$ & $6.12 \pm 0.66$ & 1.59 \\
+2024 & B: probe-only & $325 \pm 26$ & $6.05 \pm 0.59$ & 1.86 \\
+2024 & C: fused & $301 \pm 25$ & $6.20 \pm 0.70$ & 2.06 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/f1}
+\caption{Seasonal irrigation water applied by arm and season. Bars: mean of 12 plots; error bars: $\pm 1$ SD.}
+\label{fig:water}
+\end{figure}
+
+\section{Discussion and limitations}
+Both sensor-based schedules reduced irrigation water by roughly a fifth relative to farmer practice, with no
+detectable change in yield. Most of the saving came from the probes; the satellite data added a forecast
+improvement of 0.004~m$^{3}$\,m$^{-3}$ and an extra saving whose confidence interval included zero in one of
+the two seasons.
+
+The study has clear limits. First, irrigation in arms B and C was applied by project technicians; whether
+farmers would follow the schedule was not tested, and the savings should be read as an upper bound. Second,
+all plots lie in one basin and were observed for two seasons, both with below-average rainfall. Third, probe
+accuracy on clay loam was markedly worse, and saline or sodic soils were not evaluated. Fourth, only maize
+under furrow irrigation was studied; other crops and drip systems were not evaluated. Fifth, we did not carry
+out a cost-benefit analysis, so we make no claim about whether the system pays for a smallholder.
+
+\section{Conclusion}
+A low-cost probe network with soil-specific calibration supported irrigation schedules that used 22--23\% less
+water than farmer practice on maize over two seasons, without a significant difference in yield. Fusion with
+satellite land surface temperature gave a small additional benefit. A farmer-operated trial and an economic
+assessment are needed before any recommendation.
+
+\section*{Data and code}
+Plot-level data and analysis scripts are available at
+\url{https://git.tarrowsensinglab.example/soilfuse/irrigation-trial}.
+
+\section*{Acknowledgements}
+This work was funded by the Tarrow Basin Rural Development Fund (grant RDF-2023-AG-04417) and by the Hallowmere
+University Seed Programme (award HU-SP-0962). We thank Dr.~Amara Whitlock-Osei for the soil texture analyses
+and Mr.~Benedikt Sorvali for maintaining the probe network, and the Kestrel Valley Lysimeter Facility for
+access to its weighing lysimeters during calibration. We are grateful to the 36 farming households who hosted
+the plots.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

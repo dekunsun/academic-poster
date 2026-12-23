@@ -1,0 +1,10 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+sample_id,manual_ml,robot_ml,difference_ml,robot_time_s
+A01,12.40,12.46,+0.06,388
+A02,8.85,8.88,+0.03,412
+A03,15.10,15.12,+0.02,395
+A04,10.25,10.33,+0.08,407
+A05,9.60,9.61,+0.01,391
+A06,13.75,13.82,+0.07,420
+A07,11.30,11.31,+0.01,384
+A08,14.45,14.51,+0.06,403

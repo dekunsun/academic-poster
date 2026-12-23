@@ -1,0 +1,5 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+# Re-measurement after storage in lab air. Same conditions as permeation.csv. Only film 10-A so far.
+membrane_id,days_since_first_measurement,p_co2_barrer,p_n2_barrer,ideal_selectivity_co2_n2,measured_on
+10-A,0,640,27.1,23.6,2026-10-21
+10-A,14,548,23.9,22.9,2026-11-03

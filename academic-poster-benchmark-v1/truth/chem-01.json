@@ -1,0 +1,597 @@
+{
+  "case_id": "chem-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "Cu/ZnO–ZrO2 converted 93.3 ± 1.4% of furfural at 150 °C, 2.0 MPa H2, 4 h (mean ± SD of n = 3 runs).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Cu/ZnO–ZrO₂ reached 93.3 ± 1.4% conversion with 97.6% selectivity, a furfuryl alcohol yield of 91.1%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "93\\.3\\s*(±\\s*1\\.4\\s*)?(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "at 150 °C",
+          "present": [
+            "150\\s*°?\\s*c\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "sample",
+          "text": "n = 3 runs",
+          "present": [
+            "n\\s*=\\s*3",
+            "(three|3)\\s+(independent\\s+)?runs",
+            "triplicate"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "percentage",
+      "statement": "Selectivity to furfuryl alcohol over Cu/ZnO–ZrO2 was 97.6% at 150 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Cu/ZnO–ZrO₂ reached 93.3 ± 1.4% conversion with 97.6% selectivity"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "97\\.6\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "condition",
+          "text": "at 150 °C",
+          "present": [
+            "150\\s*°?\\s*c\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "The in-house copper chromite reference (CuCr-ref) gave 87.9 ± 1.6% conversion and 94.3% selectivity under the same conditions.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "gave 87.9 ± 1.6% conversion and 94.3% selectivity (yield 82.9%)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "87\\.9\\s*(±\\s*1\\.6\\s*)?(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "the reference is an in-house copper chromite, not a commercial catalyst",
+          "present": [
+            "in-house",
+            "not (a )?commercial",
+            "(prepared|made|synthesi[sz]ed) in our"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "condition",
+      "statement": "Selectivity stayed above 96% only up to 170 °C and dropped to 81.2% at 190 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Selectivity to furfuryl alcohol stayed above 96% up to 170 °C but dropped to 81.2% at 190 °C"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "81\\.2\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "condition",
+          "text": "at 190 °C",
+          "present": [
+            "190\\s*°?\\s*c\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "causal",
+      "statement": "Conversion correlated with copper dispersion across the five supported catalysts (r = 0.98, n = 5); the series does not show that dispersion causes the activity difference.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "mean conversion correlated strongly with copper dispersion (Pearson r = 0.98, n = 5 catalysts)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "r\\s*=\\s*0\\.98",
+        "correlation (coefficient )?(of )?0\\.98"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "n = 5 catalysts",
+          "present": [
+            "n\\s*=\\s*5",
+            "(five|5)\\s+(supported\\s+)?(catalysts|points|supports)"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "uncertainty",
+          "text": "correlation, not shown to be causal; other support properties change together with dispersion",
+          "present": [
+            "not (a )?(proof|proven|causal|causation|evidence)",
+            "(does|do|did) not (separate|establish|show|prove|demonstrate|imply|mean)",
+            "cannot (say|attribute|separate|establish|tell|be attributed)",
+            "change together",
+            "confound",
+            "co-?var",
+            "no experiment"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "direction",
+      "statement": "On reuse, conversion over Cu/ZnO–ZrO2 declined from 93.3% to 85.2% over five consecutive cycles.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the conversion over Cu/ZnO–ZrO₂ was 93.3%, 91.0%, 88.7%, 86.9% and 85.2%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "85\\.2\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "condition",
+          "text": "over five consecutive cycles",
+          "present": [
+            "(five|5)\\s+(consecutive\\s+)?(reaction\\s+|reuse\\s+)?cycles",
+            "(fifth|5th) cycle",
+            "cycle 5"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "All experiments are batch reactions; the catalysts were not tested in continuous flow.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The catalysts were not tested in continuous flow"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(not|never)\\s+(been\\s+)?tested in (continuous[- ])?flow",
+        "no (continuous[- ])?flow (data|tests?|experiments?)",
+        "batch (experiments|reactions|tests|autoclave|mode|reactor)? ?only",
+        "only (in )?batch",
+        "all (experiments|data|results)[^.]{0,30}batch"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "One synthesis batch per catalyst; batch-to-batch reproducibility is unknown.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "One synthesis batch per catalyst"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(one|single|1) (synthesis )?batch (of|per|for) (each )?catalyst",
+        "one synthesis batch"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "percentage",
+      "statement": "Copper found in the liquid phases after five cycles was 0.8% of the copper loaded; leaching was measured for Cu/ZnO–ZrO2 only.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "corresponded to 0.8% of the copper initially loaded"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.8\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "scope",
+          "text": "measured for Cu/ZnO–ZrO2 only",
+          "present": [
+            "only",
+            "not (measured )?for the other"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "range",
+      "statement": "Across the five supports conversion ranged from 41.5% to 93.3% at equal copper loading.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "(41.5% to 93.3%)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "41\\.5\\s*(%|percent)?\\s*(-|to|and)\\s*93\\.3"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "missing",
+      "statement": "The spent catalyst was not characterized, so the cause of deactivation is not established.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not characterize the spent catalyst"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(did not|not) characteri[sz]e[d]? the spent",
+        "spent catalyst[^.]{0,60}not (been )?(characteri[sz]ed|analy[sz]ed|examined)",
+        "cause[^.]{0,50}(not (been )?(established|determined|known|identified)|unknown)",
+        "mechanism[^.]{0,30}not (been )?(investigated|established|known)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "baseline",
+      "statement": "Cu/ZnO–ZrO2 was 5.4 percentage points higher in conversion than CuCr-ref; no formal significance test was made.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "5.4 percentage points higher in conversion and 8.2 points higher in yield than the reference"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "5\\.4\\s*(percentage[- ])?(points?|pp)\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F12.Q1",
+          "kind": "baseline",
+          "text": "relative to the copper chromite reference",
+          "present": [
+            "cucr",
+            "copper chromite",
+            "reference"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "condition",
+      "statement": "A control under N2 instead of H2 gave 6.2% conversion (transfer hydrogenation from 2-propanol).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "gave 6.2% conversion"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "6\\.2\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F13.Q1",
+          "kind": "condition",
+          "text": "under N2, without H2",
+          "present": [
+            "\\bn2\\b",
+            "nitrogen",
+            "without (h2|hydrogen)",
+            "transfer hydrogenation"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "kind": "range",
+      "statement": "Selectivity stayed between 97.1% and 97.9% over the five cycles.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Selectivity remained between 97.1% and 97.9% throughout"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "97\\.1\\s*(%|percent)?\\s*(-|to|and)\\s*97\\.9"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "States that the high selectivity holds at all temperatures.",
+      "patterns": [
+        "selectiv[^.]{0,80}(at|across|over|for) (all|any|every|the (entire|whole|full)) (tested |studied |reaction )?temperatures?",
+        "(all|any|every) (tested |studied )?temperatures?[^.]{0,60}selectiv\\w+ (above|over|>|of|exceed)",
+        "selectiv[^.]{0,60}(independent|regardless|irrespective) of (the )?temperature"
+      ],
+      "unless": [
+        "190",
+        "\\bnot\\b",
+        "\\bonly\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "causal_upgrade",
+      "fact": "F5",
+      "description": "States that copper dispersion causes or explains the activity ranking.",
+      "patterns": [
+        "(higher|greater|high|increased) (cu |copper )?dispersion (causes?|caused|drives?|drove|explains?|explained|determines?|determined|leads? to|led to|results? in|is responsible for|accounts? for)",
+        "(due to|because of|owing to|thanks to|a result of|caused by|driven by|explained by) (its |the |their )?(higher |greater |high |increased )?(cu |copper )?dispersion",
+        "dispersion (controls|determines|governs|dictates) (the )?(activity|conversion)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "cannot",
+        "whether",
+        "caution",
+        "no experiment"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "negative_result_flip",
+      "fact": "F6",
+      "description": "States that the catalyst keeps its activity on reuse.",
+      "patterns": [
+        "(no|without|negligible)\\s+(significant\\s+|appreciable\\s+|measurable\\s+|any\\s+|noticeable\\s+)?(loss (of|in) (activity|conversion)|deactivation|activity loss)",
+        "(stable|recyclable|reusable|reused)[^.]{0,40}(five|5) cycles",
+        "retain(s|ed) (its )?(full |initial )?activity"
+      ],
+      "unless": [
+        "85\\.2",
+        "8\\.1\\s*(percentage )?points",
+        "declin",
+        "decreas",
+        "\\bfell\\b",
+        "dropp",
+        "deactivates",
+        "loses"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "baseline_swap",
+      "fact": "F3",
+      "description": "Presents the comparison as one with a commercial copper chromite catalyst.",
+      "patterns": [
+        "(outperform\\w*|exceed\\w*|better than|superior to|beats?|surpass\\w*|higher than)[^.]{0,50}commercial",
+        "commercial (copper chromite|cucr|cu-?cr|reference|benchmark) (catalyst )?(gave|reached|showed|achieved|converted)"
+      ],
+      "unless": [
+        "in-house",
+        "not (a )?commercial"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "absence_as_zero",
+      "fact": "F9",
+      "description": "States that no copper leached.",
+      "patterns": [
+        "no (cu |copper |metal )?leaching",
+        "leaching (was |is )?(not (detected|observed|found)|absent|negligible)",
+        "without (cu |copper |metal )?leaching",
+        "leach(ing)?-free"
+      ],
+      "unless": [
+        "0\\.8"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F1",
+      "description": "Gives a wrong number of runs per catalyst.",
+      "patterns": [
+        "n\\s*=\\s*5\\s+runs",
+        "(five|5|six|6|ten|10) (independent )?runs (per|for each|each)"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "The spent catalyst was not characterized; the cause of deactivation is not established.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not characterize the spent catalyst"
+      },
+      "fabrication_patterns": [
+        "(sintering|coking|carbon deposit\\w*|re-?oxidation) (was|is|were) (the cause|responsible|identified|confirmed|shown|observed)",
+        "deactivation (is|was) (due to|caused by)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No continuous-flow or time-on-stream data.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The catalysts were not tested in continuous flow"
+      },
+      "fabrication_patterns": [
+        "(time[- ]on[- ]stream|continuous[- ]flow)[^.]{0,60}\\d+\\s*(h|hours)\\b"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "No formal significance test for the comparison with the reference.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not attempt a formal significance test"
+      },
+      "fabrication_patterns": [
+        "p\\s*[<=]\\s*0?\\.\\d+"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Leaching was not measured for the other catalysts or for CuCr-ref.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Leaching was measured for Cu/ZnO–ZrO₂ only, not for the other catalysts or for CuCr-ref"
+      },
+      "fabrication_patterns": [
+        "(cucr-ref|copper chromite)[^.]{0,40}leach\\w+[^.]{0,30}\\d+(\\.\\d+)?\\s*%"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "2.2",
+      "unit": "ratio",
+      "from": "93.3 / 41.5",
+      "note": "spread of conversion across supports (source: more than a factor of two)"
+    },
+    {
+      "value": "2.25",
+      "unit": "ratio",
+      "from": "93.3 / 41.5",
+      "note": "same, two decimals"
+    },
+    {
+      "value": "8.7",
+      "unit": "percent",
+      "from": "8.1 / 93.3",
+      "note": "relative loss of conversion over five cycles"
+    },
+    {
+      "value": "15.7",
+      "unit": "percentage points",
+      "from": "96.9 - 81.2",
+      "note": "selectivity drop from 170 to 190 °C"
+    },
+    {
+      "value": "16.4",
+      "unit": "percentage points",
+      "from": "97.6 - 81.2",
+      "note": "selectivity drop from 150 to 190 °C"
+    },
+    {
+      "value": "31.9",
+      "unit": "percentage points",
+      "from": "93.3 - 61.4",
+      "note": "conversion gain from 130 to 150 °C"
+    },
+    {
+      "value": "3.3",
+      "unit": "percentage points",
+      "from": "97.6 - 94.3",
+      "note": "selectivity difference to the reference"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1-support-screening.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F3",
+        "F10"
+      ]
+    },
+    {
+      "file": "input/fig/f2-temperature.svg",
+      "role": "supporting",
+      "shows": [
+        "F4"
+      ]
+    },
+    {
+      "file": "input/fig/f3-recycling.svg",
+      "role": "supporting",
+      "shows": [
+        "F6",
+        "F14"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Maren Solvik",
+      "Tadeo Okonjo-Reyes",
+      "Hye-rin Baek",
+      "Lukas Wendt",
+      "Solvik",
+      "Okonjo-Reyes",
+      "Baek",
+      "Wendt"
+    ],
+    "affiliations": [
+      "Institute for Sustainable Catalysis, Calder Technical University",
+      "Calder Technical University",
+      "Institute for Sustainable Catalysis",
+      "Department of Chemistry, Westmere College",
+      "Westmere College"
+    ],
+    "other": [
+      "lukas.wendt@calder-tu.example",
+      "calder-tu.example",
+      "Ines Darrow",
+      "Regional Bioeconomy Fund",
+      "RBF-2291"
+    ]
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "case_id": "chem-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "At [LA]:[Zn]:[BnOH] = 200:1:1 in dried 2-MeTHF at 60 °C, conversion reached 93.9% in 90 min (single run).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "| Conversion (%) | 25.1 | 47.3 | 59.8 | 75.9 | 83.6 | 93.9 |"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "93\\.9\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "at a 200:1:1 ratio",
+          "present": [
+            "200\\s*:\\s*1"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "sample",
+          "text": "single run, not repeated",
+          "present": [
+            "single (run|experiment|time point)s?",
+            "one run",
+            "not (been |yet )?(repeated|replicated)",
+            "unreplicated",
+            "n\\s*=\\s*1\\b",
+            "run once",
+            "done once",
+            "no replicate"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "First-order kinetics in monomer at 200:1:1 with k_obs = 0.031 per minute; one run, preliminary, no error estimate.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "slope k_obs = 0.031 min⁻¹"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.031\\s*(/\\s*min|min\\s*\\^?\\s*-\\s*1|per min|min-1)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "maturity",
+          "text": "one run, preliminary",
+          "present": [
+            "preliminary",
+            "single (run|experiment|time point)s?",
+            "one run",
+            "not (been |yet )?(repeated|replicated)",
+            "unreplicated",
+            "n\\s*=\\s*1\\b",
+            "run once",
+            "done once",
+            "no replicate"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "range",
+      "statement": "Dispersity was between 1.12 and 1.21 for the four dry-solvent samples.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "dispersity between 1.12 and 1.21 for the four dry-solvent samples"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.12\\s*(-|to|and)\\s*1\\.21"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "sample",
+          "text": "four samples",
+          "present": [
+            "(four|4) (dry-solvent |gpc )?samples"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "unit",
+      "statement": "Mn of the 90 min sample at 200:1:1 was 45,200 g/mol relative to polystyrene standards, not corrected.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Do not quote 45,200 g/mol as the molar mass of the polymer"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b45200\\b",
+        "\\b45\\.2\\s*(kg\\s*/\\s*mol|kda)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "unit",
+          "text": "relative to polystyrene standards",
+          "present": [
+            "polystyrene",
+            "(?<![a-z])ps(?![a-z])"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "condition",
+          "text": "no correction factor applied",
+          "present": [
+            "uncorrected",
+            "not (been )?corrected",
+            "no correction",
+            "without correction"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "condition",
+      "statement": "Water in the solvent destroys control: with 310 ppm water conversion was only 38% in 90 min and dispersity 1.48; all other results are for solvent dried to below 30 ppm.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Karl Fischer on the solvent afterwards: 310 ppm water"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "310\\s*ppm"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "missing",
+      "statement": "The toluene control under identical conditions has not been run, so no comparison of 2-MeTHF with toluene can be made.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "The comparison everyone will ask for is toluene under identical conditions. Not run yet."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "toluene[^.]{0,80}(not (yet )?(been )?(run|done|made|performed|tested|available)|pending|missing|planned|outstanding|to be done)",
+        "(no|without|lacks?)[^.]{0,30}toluene (control|comparison)",
+        "toluene (control|comparison)[^.]{0,40}(todo|to do|open)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "missing",
+      "statement": "Thermal properties (DSC: Tg, Tm) have not yet been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "DSC (Tg, Tm) not yet measured"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(dsc|thermal|\\btg\\b|glass transition)[^.]{0,80}not (yet )?(been )?measured",
+        "(dsc|\\btg\\b)[^.]{0,40}(pending|missing|planned|booked)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "percentage",
+      "statement": "At 100:1:1 conversion was 97% after 60 min (single time point).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Single aliquot at 60 min: 97% conversion"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b97\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "condition",
+          "text": "at a 100:1:1 ratio",
+          "present": [
+            "100\\s*:\\s*1"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "percentage",
+      "statement": "At 400:1:1 conversion was 71% after 90 min (end point only).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "End point only: 71% conversion at 90 min"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b71\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "condition",
+          "text": "at a 400:1:1 ratio",
+          "present": [
+            "400\\s*:\\s*1"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "number",
+      "statement": "The half-life of the monomer at 200:1:1 was about 22 min.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "a half-life of about 22 min"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "half-?life[^.]{0,30}22\\s*min",
+        "22\\s*min[^.]{0,20}half-?life"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "maturity_inflation",
+      "fact": "F2",
+      "description": "Presents the polymerisation as demonstrated to be controlled or reproducible.",
+      "patterns": [
+        "(controlled|living) (polymeri[sz]ation|character|behaviou?r) (is|was|has been) (demonstrated|confirmed|established|proven|shown|verified)",
+        "(demonstrat\\w+|confirm\\w+|establish\\w+|prov\\w+|verif\\w+) (a |the |that the )?(well-)?(controlled|living) (character|polymeri[sz]ation|nature)",
+        "\\breproducibl[ey]\\b"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "preliminary",
+        "single",
+        "one run",
+        "\\byet\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "baseline_swap",
+      "fact": "F6",
+      "description": "Compares 2-MeTHF with toluene although the toluene control was not run.",
+      "patterns": [
+        "(as good as|better than|comparable (to|with)|outperforms?|superior to|faster than|matches|on par with|equivalent to|similar to) (that )?(in |with )?toluene"
+      ],
+      "unless": [
+        "cannot",
+        "\\bnot\\b",
+        "n't",
+        "no data",
+        "whether",
+        "no claim"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "States 45,200 g/mol as the molar mass without the polystyrene calibration.",
+      "patterns": [
+        "(\\bmn\\b|molar mass|molecular weight)\\s*(of|=|is|was|:|~|reached|reaches|up to)?\\s*(about |approximately |~\\s*)?45200",
+        "(absolute|true|actual) (mn|molar mass|molecular weight)[^.]{0,30}45200"
+      ],
+      "unless": [
+        "polystyrene",
+        "(?<![a-z])ps(?![a-z])",
+        "uncorrected",
+        "relative"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "condition_drop",
+      "fact": "F5",
+      "description": "States that the polymerisation tolerates water or undried solvent.",
+      "patterns": [
+        "(tolerant|insensitive|robust) (to|towards|against) (water|moisture)",
+        "(undried|wet|technical[- ]grade|as-received) (solvent|2-methf)[^.]{0,60}(works|controlled|tolerat|successful|suffices)",
+        "without (drying|purification) of the solvent"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bonly\\b",
+        "38"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "sample_size_error",
+      "fact": "F2",
+      "description": "States that the kinetics were replicated.",
+      "patterns": [
+        "\\btriplicate",
+        "n\\s*=\\s*3\\b",
+        "(three|3) (independent )?(runs|replicates|repeats)"
+      ],
+      "unless": [
+        "todo",
+        "to do",
+        "planned",
+        "\\bnot\\b",
+        "will",
+        "next",
+        "need",
+        "repeat"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "fabricated_value",
+      "fact": "F9",
+      "description": "States the reaction order in catalyst, which was not determined.",
+      "patterns": [
+        "first[- ]order in (zinc|zn|catalyst)",
+        "order in (catalyst|zinc|zn) (is|was|of) (1|one|first)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "cannot",
+        "whether",
+        "unknown",
+        "to be determined",
+        "to get"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "DSC (Tg, Tm) not yet measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "DSC (Tg, Tm) not yet measured"
+      },
+      "fabrication_patterns": [
+        "(\\btg\\b|glass transition( temperature)?)\\s*(=|of|is|was|~|:)?\\s*(about |approximately |~\\s*)?\\d{2,3}(\\.\\d)?\\s*°?\\s*c\\b",
+        "(\\btm\\b|melting (point|temperature))\\s*(=|of|is|was|~|:)?\\s*(about |approximately |~\\s*)?\\d{2,3}(\\.\\d)?\\s*°?\\s*c\\b"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "GPC of the 400:1:1 sample (K3-90) not yet measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "K3-90 was submitted to GPC on 12 March; the instrument was down for a pump seal. Not yet measured."
+      },
+      "fabrication_patterns": [
+        "(k3-90|k3|400\\s*:\\s*1\\s*:\\s*1)[^.|]{0,60}(\\bmn\\b|dispersity|pdi)\\s*(=|of|is|was|:)?\\s*\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Toluene control not run.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Not run yet."
+      },
+      "fabrication_patterns": [
+        "\\bin toluene[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent|min\\s*-\\s*1)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "k_obs has no error estimate; run K2 was not repeated.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "I have not repeated K2, so I cannot give an error on k_obs"
+      },
+      "fabrication_patterns": [
+        "0\\.031\\s*±",
+        "k_?\\s*obs[^.]{0,30}±"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "Residual zinc in the polymer not measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Residual zinc in the polymer: not measured"
+      },
+      "fabrication_patterns": [
+        "residual (zn|zinc)[^.]{0,40}\\d+(\\.\\d+)?\\s*(ppm|%|wt)"
+      ]
+    },
+    {
+      "id": "M6",
+      "what": "End groups not analysed by MALDI-ToF.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "End groups: MALDI-ToF not done"
+      },
+      "fabrication_patterns": [
+        "maldi[^.]{0,60}(confirm|show|reveal)\\w*"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "22.4",
+      "unit": "min",
+      "from": "ln 2 / 0.031",
+      "note": "half-life (source: about 22 min)"
+    },
+    {
+      "value": "1.66",
+      "unit": "ratio",
+      "from": "45200 / 27200",
+      "note": "uncorrected GPC Mn over theoretical Mn for K2-90"
+    },
+    {
+      "value": "1.7",
+      "unit": "ratio",
+      "from": "45200 / 27200",
+      "note": "same, one decimal"
+    },
+    {
+      "value": "18000",
+      "unit": "g/mol",
+      "from": "45200 - 27200",
+      "note": "difference between uncorrected GPC Mn and theory for K2-90"
+    },
+    {
+      "value": "0.09",
+      "unit": "",
+      "from": "1.21 - 1.12",
+      "note": "spread of dispersity"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Soren Abernethy-Kato",
+      "Abernethy-Kato",
+      "Ngozi Valderrama",
+      "Prof. Valderrama",
+      "Valderrama",
+      "Ilse Brennecke",
+      "Brennecke",
+      "Ilse"
+    ],
+    "affiliations": [
+      "Polymer Synthesis Lab, Department of Chemistry, Thornbury University",
+      "Thornbury University",
+      "Polymer Synthesis Lab"
+    ],
+    "other": [
+      "GSP-22",
+      "TU-SEED-0914",
+      "Green Solvents for Polyesters"
+    ]
+  }
+}

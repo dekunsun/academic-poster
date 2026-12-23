@@ -1,0 +1,37 @@
+{
+  "case_id": "inst-06",
+  "title": "野外三分量磁通门磁力仪零点漂移的温湿度联合补偿：60 天对比观测",
+  "domain": "scientific instrumentation",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh"
+  ],
+  "features": [
+    "cjk",
+    "figures",
+    "tables",
+    "range",
+    "baseline",
+    "correlation",
+    "non-significant",
+    "conditional-result",
+    "not-evaluated",
+    "limitation",
+    "sample-size",
+    "unit-trap"
+  ],
+  "family": "inst-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

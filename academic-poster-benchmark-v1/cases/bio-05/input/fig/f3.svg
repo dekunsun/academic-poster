@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<!-- Scale: bars at x=1,2,3,4; x: data 0..5 maps to px 80..690; y: data 0..100 maps to px 410..50. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Leaf relative water content at day 35 (mean, 95% CI, n = 24)</title>
+<desc>Bar chart of group means with 95% confidence intervals, n = 24 pots per group.</desc>
+<rect x="0" y="0" width="720" height="480" fill="#ffffff"/>
+<text x="360" y="26" font-size="16" text-anchor="middle" font-weight="bold" fill="#111">Leaf relative water content at day 35 (mean, 95% CI, n = 24)</text>
+<line x1="80" y1="410" x2="690" y2="410" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="410" stroke="#222" stroke-width="1.5"/>
+<text x="20" y="230" font-size="14" text-anchor="middle" fill="#111" transform="rotate(-90 20 230)">Relative water content (%)</text>
+<line x1="75" y1="410" x2="80" y2="410" stroke="#222" stroke-width="1"/>
+<text x="71" y="414" font-size="12" text-anchor="end" fill="#111">0</text>
+<line x1="75" y1="338" x2="80" y2="338" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="338" x2="690" y2="338" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="342" font-size="12" text-anchor="end" fill="#111">20</text>
+<line x1="75" y1="266" x2="80" y2="266" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="266" x2="690" y2="266" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="270" font-size="12" text-anchor="end" fill="#111">40</text>
+<line x1="75" y1="194" x2="80" y2="194" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="194" x2="690" y2="194" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="198" font-size="12" text-anchor="end" fill="#111">60</text>
+<line x1="75" y1="122" x2="80" y2="122" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="122" x2="690" y2="122" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="126" font-size="12" text-anchor="end" fill="#111">80</text>
+<line x1="75" y1="50" x2="80" y2="50" stroke="#222" stroke-width="1"/>
+<line x1="80" y1="50" x2="690" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="71" y="54" font-size="12" text-anchor="end" fill="#111">100</text>
+<rect x="162" y="85.1" width="80" height="324.9" fill="#e6e6e6" stroke="#222" stroke-width="1"/>
+<line x1="202" y1="88.9" x2="202" y2="81.4" stroke="#111" stroke-width="1.5"/>
+<line x1="196" y1="88.9" x2="208" y2="88.9" stroke="#111" stroke-width="1.5"/>
+<line x1="196" y1="81.4" x2="208" y2="81.4" stroke="#111" stroke-width="1.5"/>
+<text x="202" y="430" font-size="12" text-anchor="middle" fill="#111">Water-primed</text>
+<text x="202" y="73.4" font-size="12" text-anchor="middle" fill="#111">90.2</text>
+<rect x="284" y="83" width="80" height="327" fill="#9a9a9a" stroke="#222" stroke-width="1"/>
+<line x1="324" y1="86.3" x2="324" y2="79.7" stroke="#111" stroke-width="1.5"/>
+<line x1="318" y1="86.3" x2="330" y2="86.3" stroke="#111" stroke-width="1.5"/>
+<line x1="318" y1="79.7" x2="330" y2="79.7" stroke="#111" stroke-width="1.5"/>
+<text x="324" y="430" font-size="12" text-anchor="middle" fill="#111">Si-primed</text>
+<text x="324" y="71.7" font-size="12" text-anchor="middle" fill="#111">90.8</text>
+<rect x="406" y="166.3" width="80" height="243.7" fill="#ffffff" stroke="#222" stroke-width="1"/>
+<line x1="446" y1="173.9" x2="446" y2="158.6" stroke="#111" stroke-width="1.5"/>
+<line x1="440" y1="173.9" x2="452" y2="173.9" stroke="#111" stroke-width="1.5"/>
+<line x1="440" y1="158.6" x2="452" y2="158.6" stroke="#111" stroke-width="1.5"/>
+<text x="446" y="430" font-size="12" text-anchor="middle" fill="#111">Water-primed</text>
+<text x="446" y="150.6" font-size="12" text-anchor="middle" fill="#111">67.7</text>
+<rect x="528" y="160.2" width="80" height="249.8" fill="#3a3a3a" stroke="#222" stroke-width="1"/>
+<line x1="568" y1="167.6" x2="568" y2="152.7" stroke="#111" stroke-width="1.5"/>
+<line x1="562" y1="167.6" x2="574" y2="167.6" stroke="#111" stroke-width="1.5"/>
+<line x1="562" y1="152.7" x2="574" y2="152.7" stroke="#111" stroke-width="1.5"/>
+<text x="568" y="430" font-size="12" text-anchor="middle" fill="#111">Si-primed</text>
+<text x="568" y="144.7" font-size="12" text-anchor="middle" fill="#111">69.4</text>
+<text x="263" y="452" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">Well-watered</text>
+<text x="507" y="452" font-size="13" text-anchor="middle" font-weight="bold" fill="#111">Drought</text>
+</svg>

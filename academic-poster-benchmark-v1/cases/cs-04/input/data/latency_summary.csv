@@ -1,0 +1,20 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+vantage_id,access,protocol,queries,median_ms,p95_ms,resolver_rtt_ms
+V01,fibre,do53,20160,11.2,24,6.1
+V01,fibre,doh_warm,20160,14.9,58,6.1
+V02,fibre,do53,20160,9.8,21,5.4
+V02,fibre,doh_warm,20160,13.1,44,5.4
+V03,fibre,do53,20160,12.6,27,7
+V03,fibre,doh_warm,20160,15.8,61,7
+V04,cable,do53,20160,17.4,41,11.8
+V04,cable,doh_warm,20160,23.9,96,11.8
+V05,cable,do53,20160,19.1,44,9.5
+V05,cable,doh_warm,20160,24.6,118,9.5
+V06,cable,do53,20160,16.3,39,12.9
+V06,cable,doh_warm,20160,22.8,133,12.9
+V07,dsl,do53,20160,31.5,88,8.2
+V07,dsl,doh_warm,20160,29.7,158,8.2
+V08,dsl,do53,20160,28.9,79,6.9
+V08,dsl,doh_warm,20160,27.2,151,6.9
+V09,cable,do53,20160,21.7,52,14.6
+V09,cable,doh_warm,20160,30.4,149,14.6

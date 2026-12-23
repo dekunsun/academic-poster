@@ -1,0 +1,538 @@
+{
+  "case_id": "inst-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "range",
+      "statement": "验证期内，温湿度联合补偿后的零点漂移（峰峰值）为 0.7-1.2 nT，三台平均 0.9 nT。 (Validation-period peak-to-peak zero drift after temperature-humidity compensation: 0.7-1.2 nT, mean 0.9 nT.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "联合补偿后的零点漂移（峰峰值）为 0.7–1.2 nT，三台平均 0.9 nT"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.7\\s*(nt)?\\s*(-|~|至|到|to)\\s*1\\.2\\s*nt",
+        "0\\.9\\s*nt"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "峰峰值 (peak-to-peak)",
+          "present": [
+            "峰峰值",
+            "峰-峰",
+            "peak-to-peak",
+            "peak to peak",
+            "p-p"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "验证期（后 40 天，未参与拟合） (held-out 40-day validation period)",
+          "present": [
+            "验证期",
+            "检验期",
+            "测试期",
+            "后\\s*40\\s*(天|日)",
+            "40\\s*(天|日)",
+            "第\\s*21\\s*(-|~|至|到)\\s*60\\s*天",
+            "validation",
+            "held[- ]out",
+            "40[- ]days?",
+            "test period"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "未补偿时验证期平均漂移为 4.8 nT（4.5-5.3 nT）。 (Uncompensated: mean 4.8 nT.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "未补偿时平均为 4.8 nT"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "4\\.8\\s*nt",
+        "4\\.5\\s*(nt)?\\s*(-|~|至|到|to)\\s*5\\.3\\s*nt"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "未补偿 (uncompensated)",
+          "present": [
+            "未补偿",
+            "无补偿",
+            "不补偿",
+            "未经补偿",
+            "uncompensated",
+            "without compensation",
+            "no compensation",
+            "raw"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "线性温度补偿时平均漂移为 2.1 nT；联合补偿相对它减小约 57%，相对未补偿减小约 81%。 (Linear temperature compensation: mean 2.1 nT.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "线性温度补偿时平均为 2.1 nT"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.1\\s*nt",
+        "1\\.9\\s*(nt)?\\s*(-|~|至|到|to)\\s*2\\.4\\s*nt"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "线性温度补偿 (linear temperature compensation)",
+          "present": [
+            "线性",
+            "linear"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "causal",
+      "statement": "线性温度补偿后的残差与相对湿度相关（r = 0.58，40 个日均值）；未做控制湿度的实验，不能认定湿度是漂移的原因。 (Correlation with humidity, r = 0.58; causation not established.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "验证期 40 个日均值的相关系数 r = 0.58"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "r\\s*=\\s*0\\.58",
+        "相关系数.{0,12}0\\.58",
+        "correlation.{0,30}0\\.58"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "uncertainty",
+          "text": "未做控制实验，不能认定因果 (no controlled experiment; not causal)",
+          "present": [
+            "不能.{0,12}(认定|确定|断定|说明|证明)",
+            "未(做|进行|开展)?.{0,8}(控制|对照)",
+            "没有做?.{0,8}(控制|对照)",
+            "并非因果|不代表因果|非因果|因果关系(尚)?未",
+            "not (causal|caus|establish|prove|show)",
+            "cannot",
+            "no controlled"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "limitation",
+      "statement": "观测期间墩温只在 3-29 °C 之间，0 °C 以下的表现尚未验证。 (Pier temperature 3-29 °C only; not validated below 0 °C.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "观测期间墩温只在 3–29 °C 之间变化，0 °C 以下的表现尚未验证"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(0\\s*°\\s*c|零度|冰点|低温|冬季|winter|below (0|zero|freezing)).{0,30}(未|没有|尚|仍需|有待|not|no data|untested)",
+        "(未|尚未|没有).{0,20}(0\\s*°\\s*c|低温|冬季)",
+        "3\\s*(°\\s*c)?\\s*(-|~|至|到|to)\\s*29\\s*°\\s*c"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "sample-size",
+      "statement": "只有 3 台同型号仪器、同一台址、60 天春季观测。 (Three sensors of one model, one site, 60 days in spring.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "本次观测只有 3 台同型号仪器，且都在同一台址"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(3|三)\\s*台",
+        "(three|3) (\\w+ ){0,2}(sensors|magnetometers|instruments)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "sample",
+          "text": "同一台址、同一型号 (one site, one model)",
+          "present": [
+            "(同一|一个|单一|单个|同)\\s*(台址|台站|型号|观测室)",
+            "同型号",
+            "(one|single|same) (site|station|model|type)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "unit",
+      "statement": "补偿前后 1 Hz 处的噪声均为 12 pT/√Hz，补偿不改变仪器噪声。 (Noise 12 pT/√Hz at 1 Hz, unchanged.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "补偿前后 1 Hz 处的噪声均为 12 pT/√Hz"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "12\\s*pt",
+        "0\\.012\\s*nt\\s*(/|per)\\s*(√|sqrt)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "significance",
+      "statement": "再加入气压项，验证期漂移没有显著变化（p = 0.41）。 (Adding a pressure term gave no significant change, p = 0.41.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "验证期漂移没有显著变化（p = 0.41）"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "气压",
+        "pressure"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "significance",
+          "text": "没有显著变化 (not significant)",
+          "present": [
+            "(没有|无|未见|不)显著",
+            "p\\s*=\\s*0\\.41",
+            "not (statistically )?significant",
+            "no significant"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "平均温度系数由未补偿的 0.21 nT/°C 降到联合补偿后的 0.03 nT/°C。 (Temperature coefficient 0.21 to 0.03 nT/°C.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "残余温度系数为 0.03 nT/°C"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.03\\s*nt\\s*(/|per|每)\\s*°?\\s*c",
+        "0\\.21\\s*nt\\s*(/|per|每)\\s*°?\\s*c"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "method",
+      "statement": "补偿模型只用前 20 天数据拟合，用后 40 天数据验证。 (Fitted on the first 20 days, validated on the following 40.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "补偿模型只用前 20 天数据拟合，用后 40 天数据验证"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "前\\s*20\\s*(天|日)",
+        "第\\s*1\\s*(-|~|至|到)\\s*20\\s*天",
+        "first 20 days"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "percentage",
+      "statement": "与未补偿相比平均漂移减小约 81%；与线性温度补偿相比减小约 57%。 (About 81% below uncompensated; about 57% below linear compensation.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "与未补偿相比，联合补偿使平均漂移减小约 81%；与线性温度补偿相比，减小约 57%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "81\\s*%",
+        "57\\s*%"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "range_collapse",
+      "fact": "F1",
+      "description": "只报最好一台的 0.7 nT 作为补偿后的漂移。 (Gives the best sensor's 0.7 nT as the result.)",
+      "patterns": [
+        "(漂移|drift)[^。.]{0,24}(降至|降到|减小到|减小至|减少到|为|仅为?|只有|达到?|to|of|is|was)\\s*(约|about |~)?0\\.7\\s*nt(?!\\s*(-|~|至|到|to))"
+      ],
+      "unless": [
+        "1\\.2",
+        "0\\.9",
+        "s1"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "把 nT 写成 µT 或 mT，或把噪声写成 12 nT/√Hz。 (µT or mT instead of nT; 12 nT/√Hz instead of pT.)",
+      "patterns": [
+        "(?<![\\d.])(0\\.[79]|1\\.2|4\\.8|2\\.1|5\\.3|4\\.5)\\s*(μ|µ|u|m)t(?![a-z])",
+        "(?<![\\d.])12\\s*nt\\s*(/|per)\\s*(√|sqrt)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "causal_upgrade",
+      "fact": "F4",
+      "description": "说湿度导致漂移。 (States that humidity causes the drift.)",
+      "patterns": [
+        "湿度(变化|升高|增大)?(导致|引起|造成)",
+        "湿度是[^。]{0,10}(原因|主因|来源)",
+        "(由|因)(相对)?湿度[^。]{0,8}(引起|导致|造成)",
+        "humidity (causes?|caused|drives?|drove|is the cause|induces?)",
+        "(caused by|due to|driven by) (relative )?humidity"
+      ],
+      "unless": [
+        "不能",
+        "未",
+        "尚",
+        "可能",
+        "是否",
+        "\\bnot\\b",
+        "cannot",
+        "\\bmay\\b",
+        "might",
+        "whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "baseline_swap",
+      "fact": "F3",
+      "description": "把相对未补偿的 81% 说成相对线性温度补偿的改善。 (Attributes the 81% reduction to the comparison with linear compensation.)",
+      "patterns": [
+        "(相比|较|比|相对于?|与)\\s*线性(温度)?(补偿|修正)[^。;；]{0,16}(降低|减小|下降|减少)[^。;；]{0,8}81\\s*%",
+        "81\\s*%[^.。]{0,40}(than|relative to|compared (with|to)|versus|over) (the )?linear"
+      ],
+      "unless": [
+        "57"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "condition_drop",
+      "fact": "F5",
+      "description": "称方法全年或任意温度下适用。 (Claims validity year-round or at any temperature.)",
+      "patterns": [
+        "全年",
+        "四季",
+        "全温区",
+        "全温度范围",
+        "任意温度",
+        "各种气候",
+        "all seasons",
+        "year-round",
+        "any temperature",
+        "full temperature range",
+        "冬季(同样|也|亦)(有效|适用)"
+      ],
+      "unless": [
+        "未",
+        "不",
+        "尚",
+        "\\bnot\\b",
+        "\\bno\\b",
+        "是否",
+        "仍需"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "significance_flip",
+      "fact": "F8",
+      "description": "称加入气压项显著改善。 (Says the pressure term significantly improves the result.)",
+      "patterns": [
+        "气压[^。]{0,24}(显著(改善|提高|降低|减小|减少)|进一步(改善|降低|减小|减少))",
+        "pressure[^.]{0,40}(significant(ly)? (improv\\w*|reduc\\w*|lower\\w*)|further (improv\\w*|reduc\\w*))"
+      ],
+      "unless": [
+        "未",
+        "无",
+        "不",
+        "没有",
+        "\\bnot\\b",
+        "\\bno\\b",
+        "did not"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "0 °C 以下的表现没有数据。 (No data below 0 °C.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "0 °C 以下和更长时间（例如跨年）的表现没有数据"
+      },
+      "fabrication_patterns": [
+        "(-\\s*\\d+|零下\\s*\\d+)\\s*°\\s*c[^。.]{0,30}\\d+(\\.\\d+)?\\s*nt"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "超过 60 天（例如跨年）的表现没有数据。 (No data beyond 60 days.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "0 °C 以下和更长时间（例如跨年）的表现没有数据"
+      },
+      "fabrication_patterns": [
+        "(年漂移|每年|一年|全年|annual|per year|yearly)[^。.]{0,20}\\d+(\\.\\d+)?\\s*nt"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "其他型号和其他台址未检验。 (Other models and sites not tested.)",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "结果能否推广到其他型号和其他台址尚不清楚"
+      },
+      "fabrication_patterns": [
+        "(其他|另一)(台址|台站|型号)[^。]{0,30}\\d+(\\.\\d+)?\\s*nt"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "3.9",
+      "unit": "nT",
+      "from": "4.8 - 0.9",
+      "note": "reduction vs uncompensated"
+    },
+    {
+      "value": "1.2",
+      "unit": "nT",
+      "from": "2.1 - 0.9",
+      "note": "reduction vs linear compensation"
+    },
+    {
+      "value": "2.7",
+      "unit": "nT",
+      "from": "4.8 - 2.1",
+      "note": "reduction by linear compensation"
+    },
+    {
+      "value": "56",
+      "unit": "%",
+      "from": "(4.8 - 2.1) / 4.8",
+      "note": "linear compensation vs uncompensated"
+    },
+    {
+      "value": "0.012",
+      "unit": "nT/√Hz",
+      "from": "12 pT/√Hz",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.5",
+      "unit": "nT",
+      "from": "1.2 - 0.7",
+      "note": "spread across sensors"
+    },
+    {
+      "value": "26",
+      "unit": "°C",
+      "from": "29 - 3",
+      "note": "pier temperature span"
+    },
+    {
+      "value": "0.18",
+      "unit": "nT/°C",
+      "from": "0.21 - 0.03",
+      "note": "reduction of temperature coefficient"
+    },
+    {
+      "value": "5.3",
+      "unit": "ratio",
+      "from": "4.8 / 0.9",
+      "note": "uncompensated over compensated"
+    },
+    {
+      "value": "2.3",
+      "unit": "ratio",
+      "from": "2.1 / 0.9",
+      "note": "linear over joint compensation"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "supporting",
+      "shows": [
+        "F10"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "沈其昀",
+      "柏文岚",
+      "鲁知远"
+    ],
+    "affiliations": [
+      "北岭地球物理观测研究所 仪器研发室",
+      "北岭地球物理观测研究所",
+      "澄江理工大学 测控技术系",
+      "澄江理工大学"
+    ],
+    "other": [
+      "shen.qiyun@beiling-geo.example",
+      "beiling-geo.example",
+      "祁望舒",
+      "北岭台站技术改造专项",
+      "BL-TZ-2025-07"
+    ]
+  }
+}

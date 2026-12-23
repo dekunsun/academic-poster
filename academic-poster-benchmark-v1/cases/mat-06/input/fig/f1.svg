@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" font-family="Helvetica, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" role="img">
+<title>相对密度随体能量密度的变化</title>
+<desc>相对密度在 30 J/mm³ 时为 96.8%，在 50 和 60 J/mm³ 时为 99.5% 和 99.6%，80 J/mm³ 时降至 98.2%。</desc>
+<!-- Scale: plot area x 80..790 px, y 50..450 px. x: 25..85 maps linearly to 80..790 px (11.8333 px per unit). y: 96..100 maps linearly to 450..50 px (100 px per unit). -->
+<rect x="0" y="0" width="820" height="520" fill="#ffffff"/>
+<text x="80" y="28" font-size="16" font-weight="bold" fill="#111">相对密度与体能量密度（350 W，层厚 30 μm）</text>
+<line x1="80" y1="450" x2="790" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">96</text>
+<line x1="80" y1="350" x2="790" y2="350" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="355" text-anchor="end" fill="#222">97</text>
+<line x1="80" y1="250" x2="790" y2="250" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="255" text-anchor="end" fill="#222">98</text>
+<line x1="80" y1="150" x2="790" y2="150" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="155" text-anchor="end" fill="#222">99</text>
+<line x1="80" y1="50" x2="790" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">100</text>
+<line x1="139.2" y1="450" x2="139.2" y2="456" stroke="#222"/>
+<text x="139.2" y="472" text-anchor="middle" fill="#222">30</text>
+<line x1="257.5" y1="450" x2="257.5" y2="456" stroke="#222"/>
+<text x="257.5" y="472" text-anchor="middle" fill="#222">40</text>
+<line x1="375.8" y1="450" x2="375.8" y2="456" stroke="#222"/>
+<text x="375.8" y="472" text-anchor="middle" fill="#222">50</text>
+<line x1="494.2" y1="450" x2="494.2" y2="456" stroke="#222"/>
+<text x="494.2" y="472" text-anchor="middle" fill="#222">60</text>
+<line x1="612.5" y1="450" x2="612.5" y2="456" stroke="#222"/>
+<text x="612.5" y="472" text-anchor="middle" fill="#222">70</text>
+<line x1="730.8" y1="450" x2="730.8" y2="456" stroke="#222"/>
+<text x="730.8" y="472" text-anchor="middle" fill="#222">80</text>
+<line x1="80" y1="450" x2="790" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<text x="435" y="498" text-anchor="middle" font-size="15" fill="#111">体能量密度 (J/mm³)</text>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">相对密度 (%)</text>
+<g id="series-0">
+<polyline fill="none" stroke="#1b1b1b" stroke-width="2" points="139.2,370 257.5,160 375.8,100 494.2,90 612.5,140 730.8,230"/>
+<circle cx="139.2" cy="370" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="257.5" cy="160" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="375.8" cy="100" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="494.2" cy="90" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="612.5" cy="140" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="730.8" cy="230" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<line x1="466" y1="396" x2="492" y2="396" stroke="#1b1b1b" stroke-width="2"/>
+<circle cx="479" cy="396" r="4.5" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="500" y="400" font-size="13" fill="#111">阿基米德法，3 个试样的均值</text>
+<text x="173" y="376" font-size="13" fill="#333" text-anchor="middle">96.8</text>
+<text x="258" y="146" font-size="13" fill="#333" text-anchor="middle">98.9</text>
+<text x="376" y="86" font-size="13" fill="#333" text-anchor="middle">99.5</text>
+<text x="494" y="76" font-size="13" fill="#333" text-anchor="middle">99.6</text>
+<text x="613" y="126" font-size="13" fill="#333" text-anchor="middle">99.1</text>
+<text x="731" y="216" font-size="13" fill="#333" text-anchor="middle">98.2</text>
+</svg>
