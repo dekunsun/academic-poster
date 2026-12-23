@@ -1,6 +1,6 @@
 // Shared helpers for the academic-poster scripts. No network access, no dependencies beyond Node.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +23,17 @@ export function parseArgs(argv, valued = []) {
     } else positional.push(a);
   }
   return { flags, values, positional, has: (k) => flags.has(k), get: (k) => values[k] };
+}
+
+/* ---------- Output ---------- */
+// A report printed just before the process exits can be cut off at the size of the pipe it is written to (64 KiB
+// on Linux), because Node queues the rest. Written piece by piece, synchronously, it always arrives whole.
+export function printJson(value) {
+  const buf = Buffer.from(JSON.stringify(value, null, 2) + "\n");
+  for (let off = 0; off < buf.length;) {
+    try { off += writeSync(1, buf, off, Math.min(16384, buf.length - off)); }
+    catch (e) { if (e.code !== "EAGAIN") throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); } // the reader is behind: wait a moment
+  }
 }
 
 /* ---------- Boards ---------- */

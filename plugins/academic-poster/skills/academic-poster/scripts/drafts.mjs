@@ -12,7 +12,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser } from "./lib.mjs";
+import { ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node drafts.mjs <draft.html> <draft.html> [...] [--out drafts/index.html] [--layout auto|keep] [--require-distinct] [--json]";
 const args = parseArgs(process.argv.slice(2), ["out", "layout", "chrome"]);
@@ -83,7 +83,7 @@ if (pw) {
 const distinctFail = args.has("require-distinct") && dupes.length > 0;
 const hardFail = rows.some((r) => r.error || r.failed?.length);
 const result = { index: outHtml, image: png, drafts: rows, sameLayout: dupes, distinct: dupes.length === 0 };
-if (args.has("json")) console.log(JSON.stringify(result, null, 2));
+if (args.has("json")) printJson(result);
 else {
   for (const r of rows) console.log(`${r.letter}  ${basename(r.file)}  ${r.style || "?"} style, grid ${gridOf(r.skeleton) || "?"}  ${r.error ? `✗ ${r.error}` : r.failed.length ? `✗ ${r.failed.join("; ")}` : "✓ hard checks pass"}`);
   if (dupes.length) console.log(`${args.has("require-distinct") ? "✗" : "!"} same grid and panel order: ${dupes.map((d) => d.join("=")).join(", ")}`);

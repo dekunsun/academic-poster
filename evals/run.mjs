@@ -695,6 +695,14 @@ test("style: reads a palette from a poster image", () => {
   const r = run("style.mjs", [join(FIX, "fig", "f1-by-text.png"), "--json"]);
   eq(r.code, 0, "exit code"); ok(/^#[0-9a-f]{6}$/.test(r.json.background), "background colour");
 }, ["browser"]);
+test("reports: a JSON report larger than a pipe's buffer arrives whole", () => {
+  // Node can cut off output written just before the process exits; a long report (many claims) must still parse.
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
+  writeFileSync(join(d, "big.mjs"), `import { printJson } from ${JSON.stringify(join(SCRIPTS, "lib.mjs"))};\nprintJson({ items: Array.from({ length: 6000 }, (_, i) => ({ id: "C" + i, text: "x".repeat(40) })) });\nprocess.exit(0);\n`);
+  const r = spawnSync(process.execPath, [join(d, "big.mjs")], { encoding: "utf8", maxBuffer: 1 << 26 });
+  eq(r.status, 0, "exit code"); ok(r.stdout.length > 300000, `only ${r.stdout.length} characters arrived`);
+  eq(JSON.parse(r.stdout).items.length, 6000, "items");
+});
 test("settings: save, show, forget, and refuse bad values", () => {
   const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
   const at = ["--file", join(d, "style.json")];

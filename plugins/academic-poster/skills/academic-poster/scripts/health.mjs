@@ -8,7 +8,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import { SCRIPT_DIR, mmToPt, parseArgs, pdfPages, printChecks, sha256File, namesOf } from "./lib.mjs";
+import { SCRIPT_DIR, mmToPt, parseArgs, pdfPages, printChecks, sha256File, namesOf, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node health.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--manifest fig/figures.json] [--report <poster-report.json>] [--chrome <path>] [--allow-unsandboxed] [--json]\n  --report  the report render.mjs wrote, when it is not beside the poster (render.mjs --out <folder>)";
 const args = parseArgs(process.argv.slice(2), ["claims", "sources", "manifest", "chrome", "report"]);
@@ -130,7 +130,7 @@ const report = {
     browserSandbox: render.out?.browserSandbox === true ? "on" : render.out?.browserSandbox === false ? "off (allowed by --allow-unsandboxed)" : "not started",
   },
 };
-if (args.has("json")) console.log(JSON.stringify(report, null, 2));
+if (args.has("json")) printJson(report);
 else {
   if (report.warning) console.log(`! ${report.warning}`);
   console.log(`${verdict} · quality ${qualityScore ?? "n/a"}/100 · required checks ${ran.length}/${list.length} ran (coverage ${Math.round(coverage * 100)}%)`);
