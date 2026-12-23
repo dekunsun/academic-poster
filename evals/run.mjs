@@ -125,11 +125,11 @@ test("claims: a number with no record in the text fails", () => {
 });
 test("claims: label lists, names with a slash and affiliation marks are not findings; a bare number still is", () => {
   const d = workdir(), p = join(d, "poster.html");
-  edit(p, "Where does reliability break down?", "Where does reliability break down? See Tables 1 and 2 and Figs. 3, 4 and 5, with a ViT-B/16 encoder.");
+  edit(p, "Where does reliability break down?", "Where does reliability break down? See Tables 1 and 2, Figs. 3, 4 and 5 and Theorems 4.2, 4.3, with a ViT-B/16 encoder and a 95% CI.");
   edit(p, "<strong>Dekun Sun</strong>", "<strong>Dekun Sun</strong><sup>1,2</sup>");
   let r = run("claims.mjs", [p, "--json"]);
   ok(!codes(r).includes("UNTRACED_NUMBER"), `flagged: ${JSON.stringify((r.json.items || []).filter((i) => i.code === "UNTRACED_NUMBER").map((i) => i.message.slice(0, 60)))}`);
-  edit(p, "with a ViT-B/16 encoder.", "with a ViT-B/16 encoder, scores 3 and 2.");
+  edit(p, "and a 95% CI.", "and a 95% CI, scores 3 and 2.");
   r = run("claims.mjs", [p, "--json"]);
   ok(codes(r).includes("UNTRACED_NUMBER"), "bare numbers after a word that is not a label must still be flagged");
 });

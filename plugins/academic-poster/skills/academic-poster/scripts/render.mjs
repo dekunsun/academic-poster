@@ -261,7 +261,7 @@ if (noBrowser) {
   const gone = figs.filter((x) => x.hPct < 3), tiny = figs.filter((x) => x.hPct >= 3 && (x.hPct < 8 || (x.areaPct !== undefined && x.areaPct < 2.5)));
   add("figure-size", gone.length ? "FAIL" : tiny.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
     gone.length ? `figure(s) squeezed to almost nothing: ${gone.map((x) => `${x.src} ${x.hPct}% of the page height`).join(", ")} (cut words, change preset, or drop a figure)`
-      : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct}% of the page height, ${x.areaPct ?? "?"}% of its area`).join("; ")} (aim for 8% of the height and 2.5% of the area or more: give the panel more room, or crop the figure to the part that matters)`
+      : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct < 8 ? `${x.hPct}% of the page height (aim for 8% or more)` : `${x.areaPct}% of the page area (aim for 2.5% or more)`}`).join("; ")}: give the panel more room, or crop the figure to the part that matters`
         : figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures");
   const broken = f.images.filter((i) => !i.loaded).map((i) => i.src);
   add("images", broken.length ? "FAIL" : "PASS", broken.length ? `images not loading: ${broken.join(", ")}` : `all ${f.images.length} images load`);

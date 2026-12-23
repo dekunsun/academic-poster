@@ -283,8 +283,8 @@ if (ledger) {
   const claimValues = new Set((ledger.claims || []).flatMap((c) => numbers(c.value || "")));
   const SKIP_TAGS = new Set(["script", "style", "math", "svg", "img", "title", "head", "template", "noscript"]);
   const skip = (n) => (n.tag && SKIP_TAGS.has(n.tag)) || n.tag === "sub" || (n.tag === "sup" && /^\^?[\d\s,;*†‡§¶]{1,12}$/.test(textOf(n).trim()) && closest(n, (p) => hasClass(p, "masthead") || hasClass(p, "authors") || hasClass(p, "byline") || p.tag === "header")) || (n.attrs && ("data-claim" in n.attrs || "data-noclaim" in n.attrs || hasClass(n, "num") || hasClass(n, "toolbar") || hasClass(n, "qr") || (n.attrs["aria-hidden"] === "true")));
-  const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|prop(?:osition)?|def(?:inition)?|step|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version|label|seed|fold|layer|class|subject|config)\.?)\s*$/;
-  const LABEL_LIST = /\b(?:figs?|figures?|tabs?|tables?|eqs?|equations?|secs?|sections?|appendix|appendices|algs?|algorithms?|theorems?|lemmas?|steps?|stages?|panels?|rows?|cols?|columns?|lines?)\.?\s*\d+[a-z]?(?:\s*(?:,|and|&|or|to|–|-)\s*\d+[a-z]?)*\s*(?:,|and|&|or|to|–|-|,\s*and)\s*$/i;
+  const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|corollaries|prop(?:osition)?s?|def(?:inition)?s?|theorems|lemmas|steps|stages|panels|rows|columns|lines|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version|label|seed|fold|layer|class|subject|config)\.?)\s*$/;
+  const LABEL_LIST = /\b(?:figs?|figures?|tabs?|tables?|eqs?|equations?|secs?|sections?|appendix|appendices|algs?|algorithms?|theorems?|lemmas?|corollar(?:y|ies)|propositions?|definitions?|steps?|stages?|panels?|rows?|cols?|columns?|lines?)\.?\s*\d+(?:\.\d+)*[a-z]?(?:\s*(?:,|and|&|or|to|–|-)\s*\d+(?:\.\d+)*[a-z]?)*\s*(?:,|and|&|or|to|–|-|,\s*and)\s*$/i;
   const untraced = [];
   const visit = (n) => {
     if (n.text !== undefined) {
@@ -296,6 +296,8 @@ if (ledger) {
         if (LABEL.test(lead)) continue;
         // "Tables 1 and 2", "Figs. 3, 4 and 5", "Sections 2–4": the later numbers of a label list.
         if (LABEL_LIST.test(text.slice(Math.max(0, t.index - 48), t.index))) continue;
+        // A confidence level is a convention, not a finding: "95% CI", "95% confidence interval".
+        if (/^\s?%\s*(CI\b|confidence|credible)/i.test(text.slice(t.index + t.length, t.index + t.length + 16))) continue;
         // A name written with a slash, such as ViT-B/16 or DiT-XL/2.
         if (/[A-Za-z]\/$/.test(lead) && /^\d{1,3}$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue;
         if (/^(1[89]|20)\d\d$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue; // a year

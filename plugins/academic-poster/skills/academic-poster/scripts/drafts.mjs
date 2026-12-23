@@ -4,11 +4,13 @@
 //   node drafts.mjs drafts/a.html drafts/b.html drafts/c.html [--out drafts/index.html]
 //        [--layout auto|keep] [--require-distinct] [--chrome <path>] [--allow-unsandboxed] [--json]
 //
+// Without --layout, a draft that render.mjs has already laid out is shown as it is, and one that has not been
+// is laid out now.
 // --require-distinct fails when two drafts have the same grid and panel order: three recolours of
 // one layout are not three drafts.
 // Exit: 0 ok · 1 a draft failed a hard gate or drafts are not distinct · 2 usage error · 3 no browser
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser } from "./lib.mjs";
 
@@ -18,8 +20,8 @@ if (args.has("help")) { console.log(USAGE); process.exit(0); }
 const drafts = args.positional.map((p) => resolve(p));
 if (drafts.length < 2 || drafts.length > 6) { console.error(`${USAGE}\n(two to six drafts)`); process.exit(2); }
 for (const d of drafts) if (!existsSync(d)) { console.error(`not found: ${d}`); process.exit(2); }
-const layout = args.get("layout") || "auto";
-if (!["auto", "keep"].includes(layout)) { console.error("--layout must be auto or keep"); process.exit(2); }
+const layout = args.get("layout") || null;
+if (layout && !["auto", "keep"].includes(layout)) { console.error("--layout must be auto or keep"); process.exit(2); }
 const outHtml = resolve(args.get("out") || join(dirname(drafts[0]), "index.html"));
 const outPng = outHtml.replace(/\.html?$/i, "") + ".png";
 mkdirSync(dirname(outHtml), { recursive: true });
@@ -28,7 +30,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const LETTERS = "ABCDEF";
 
 const rows = drafts.map((file, i) => {
-  const r = spawnSync(process.execPath, [join(SCRIPT_DIR, "render.mjs"), file, "--layout", layout, "--no-pdf", "--draft", "--json", ...(args.has("allow-unsandboxed") ? ["--allow-unsandboxed"] : []), ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])], { encoding: "utf8", maxBuffer: 1 << 26 });
+  const r = spawnSync(process.execPath, [join(SCRIPT_DIR, "render.mjs"), file, "--layout", layout || (/--rows\s*:/.test(readFileSync(file, "utf8")) ? "keep" : "auto"), "--no-pdf", "--draft", "--json", ...(args.has("allow-unsandboxed") ? ["--allow-unsandboxed"] : []), ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])], { encoding: "utf8", maxBuffer: 1 << 26 });
   let rep = null;
   try { rep = JSON.parse(r.stdout); } catch {}
   if (r.status === 3 || (rep && rep.engine === "none")) { console.error("drafts.mjs needs a browser: install Playwright (npm i playwright) or Chrome."); process.exit(3); }

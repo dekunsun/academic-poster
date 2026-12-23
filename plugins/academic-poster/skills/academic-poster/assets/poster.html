@@ -467,6 +467,12 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
         const used = (contentBottom(pb) - pb.getBoundingClientRect().top) / zoom;
         unused = Math.max(0, pb.clientHeight - used - pad) * pb.clientWidth;
       }
+      // One half of a split that holds no figure can stop short while the other half runs on.
+      if (imgs.length) for (const k of pb.querySelectorAll(".split > *")) {
+        if (k.querySelector(".fig img, .fig svg") || getComputedStyle(k).display === "none") continue;
+        const gap = (k.getBoundingClientRect().bottom - contentBottom(k)) / zoom;
+        if (gap > 0.02 * pageH) unused += gap * k.clientWidth;
+      }
       waste += unused + letterbox;
       per.push({ title: titleOf(p), overflowPx: Math.round(o), unusedPct: +(100 * unused / pageArea).toFixed(2), letterboxPct: +(100 * letterbox / pageArea).toFixed(2), figures: figs });
     }

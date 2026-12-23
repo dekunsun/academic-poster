@@ -87,13 +87,13 @@ One range for every board: **400–600 words per square metre**. `render.mjs` gi
 
 | Preset | Grid |
 |---|---|
-| `columns-2` | Two panels per band |
-| `columns-3` | Three panels per band; suits landscape |
-| `story` | Opening two panels, then the results panel full width, then the rest |
-| `results-first` | Results panel full width at the top |
-| `hero` | The panel with the largest figure gets the most space |
-| `side-by-side` | Figure panels alternate with text panels |
-| `rows` | One panel per band; for text-heavy posters |
+| `columns-2` | Two panels per band; keeps the panel order |
+| `columns-3` | Three panels per band; suits landscape; keeps the panel order |
+| `story` | Opening two panels, then the results panel full width, then the rest; moves the results panel |
+| `results-first` | Results panel full width at the top; moves it there |
+| `hero` | The opening panel beside a large results panel, then the rest; moves the results panel up |
+| `side-by-side` | Figure panels alternate with text panels; reorders them to do so |
+| `rows` | One panel per band; for text-heavy posters; keeps the panel order |
 | `best` | Tries every preset and the current grid; keeps the least empty space, then the largest figures |
 
 The results panel is the one marked `data-role="results"` on its `<section class="panel">`; failing that,
