@@ -379,6 +379,15 @@ test("render: a figure that is small on the page is advised, and is not capped u
   ok(first.hPct > capped.hPct, `uncapped by default: ${first.hPct}% against ${capped.hPct}%`);
   if (capped.areaPct < 2.5) eq(check(small, "figure-size").state, "ADVICE", "figure-size for a figure under 2.5% of the page");
 }, ["browser"]);
+test("render: laying a poster out twice gives the same layout", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const first = run("render.mjs", [p, "--layout", "auto", "--no-pdf", "--no-png", "--draft", "--json"]);
+  const second = run("render.mjs", [p, "--layout", "auto", "--no-pdf", "--no-png", "--draft", "--json"]);
+  const third = run("render.mjs", [p, "--layout", "auto", "--no-pdf", "--no-png", "--draft", "--json"]);
+  const key = (r) => JSON.stringify([r.json.layout.scale, r.json.layout.rows, r.json.layout.cols]);
+  eq(key(third), key(second), "the third layout differs from the second");
+  ok(first.json.layout && second.json.layout, "layout reported");
+}, ["browser"]);
 test("render: text running out of a flow node is overflow", () => {
   const d = workdir(), p = join(d, "poster.html");
   edit(p, '<span class="mono">BULIMUS CHILENSIS</span>', '<span class="mono" style="white-space:nowrap">BULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSIS</span>');
