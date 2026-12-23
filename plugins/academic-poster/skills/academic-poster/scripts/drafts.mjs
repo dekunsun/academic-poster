@@ -1,17 +1,18 @@
-#!/usr/bin/env node
 // Renders two or more drafts and puts them side by side, lettered A, B, C…, so the person can pick one.
 // Writes <out> (an HTML page) and <out stem>.png (the same page as one image).
 //
 //   node drafts.mjs drafts/a.html drafts/b.html drafts/c.html [--out drafts/index.html]
-//        [--layout auto|keep] [--require-distinct] [--chrome <path>] [--json]
+//        [--layout auto|keep] [--require-distinct] [--chrome <path>] [--allow-unsandboxed] [--json]
 //
+// Without --layout, a draft that render.mjs has already laid out is shown as it is, and one that has not been
+// is laid out now.
 // --require-distinct fails when two drafts have the same grid and panel order: three recolours of
 // one layout are not three drafts.
 // Exit: 0 ok · 1 a draft failed a hard gate or drafts are not distinct · 2 usage error · 3 no browser
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser } from "./lib.mjs";
+import { ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node drafts.mjs <draft.html> <draft.html> [...] [--out drafts/index.html] [--layout auto|keep] [--require-distinct] [--json]";
 const args = parseArgs(process.argv.slice(2), ["out", "layout", "chrome"]);
@@ -19,8 +20,8 @@ if (args.has("help")) { console.log(USAGE); process.exit(0); }
 const drafts = args.positional.map((p) => resolve(p));
 if (drafts.length < 2 || drafts.length > 6) { console.error(`${USAGE}\n(two to six drafts)`); process.exit(2); }
 for (const d of drafts) if (!existsSync(d)) { console.error(`not found: ${d}`); process.exit(2); }
-const layout = args.get("layout") || "auto";
-if (!["auto", "keep"].includes(layout)) { console.error("--layout must be auto or keep"); process.exit(2); }
+const layout = args.get("layout") || null;
+if (layout && !["auto", "keep"].includes(layout)) { console.error("--layout must be auto or keep"); process.exit(2); }
 const outHtml = resolve(args.get("out") || join(dirname(drafts[0]), "index.html"));
 const outPng = outHtml.replace(/\.html?$/i, "") + ".png";
 mkdirSync(dirname(outHtml), { recursive: true });
@@ -29,7 +30,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const LETTERS = "ABCDEF";
 
 const rows = drafts.map((file, i) => {
-  const r = spawnSync(process.execPath, [join(SCRIPT_DIR, "render.mjs"), file, "--layout", layout, "--no-pdf", "--draft", "--json", ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])], { encoding: "utf8", maxBuffer: 1 << 26 });
+  const r = spawnSync(process.execPath, [join(SCRIPT_DIR, "render.mjs"), file, "--layout", layout || (/--rows\s*:/.test(readFileSync(file, "utf8")) ? "keep" : "auto"), "--no-pdf", "--draft", "--json", ...(args.has("allow-unsandboxed") ? ["--allow-unsandboxed"] : []), ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])], { encoding: "utf8", maxBuffer: 1 << 26 });
   let rep = null;
   try { rep = JSON.parse(r.stdout); } catch {}
   if (r.status === 3 || (rep && rep.engine === "none")) { console.error("drafts.mjs needs a browser: install Playwright (npm i playwright) or Chrome."); process.exit(3); }
@@ -69,7 +70,7 @@ let png = null;
 const pw = loadPlaywright([dirname(drafts[0])]);
 if (pw) {
   try {
-    const browser = await launchBrowser(pw, args.get("chrome"));
+    const browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed"));
     const page = await offline(await browser.newPage({ viewport: { width: 500 * Math.min(3, rows.length) + 60, height: 900 }, deviceScaleFactor: 1 }));
     await page.goto("file://" + outHtml);
     await page.waitForLoadState("load");
@@ -82,7 +83,7 @@ if (pw) {
 const distinctFail = args.has("require-distinct") && dupes.length > 0;
 const hardFail = rows.some((r) => r.error || r.failed?.length);
 const result = { index: outHtml, image: png, drafts: rows, sameLayout: dupes, distinct: dupes.length === 0 };
-if (args.has("json")) console.log(JSON.stringify(result, null, 2));
+if (args.has("json")) printJson(result);
 else {
   for (const r of rows) console.log(`${r.letter}  ${basename(r.file)}  ${r.style || "?"} style, grid ${gridOf(r.skeleton) || "?"}  ${r.error ? `✗ ${r.error}` : r.failed.length ? `✗ ${r.failed.join("; ")}` : "✓ hard checks pass"}`);
   if (dupes.length) console.log(`${args.has("require-distinct") ? "✗" : "!"} same grid and panel order: ${dupes.map((d) => d.join("=")).join(", ")}`);

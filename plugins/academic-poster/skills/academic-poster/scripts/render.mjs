@@ -1,14 +1,12 @@
-#!/usr/bin/env node
 // Render an Academic Poster: lay it out in a real browser, export an exact-size PDF and a preview, and run the
 // layout and print checks. It never calls a poster print-ready on its own: evidence is checked by claims.mjs,
 // and health.mjs gives the verdict.
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   TEMPLATE, parseArgs, parseBoard, boardFromHtml, boardNames, parseLength, pdfPages, mmToPt, ptToMm,
-  loadPlaywright, withPolicy, activeContent, sha256File, mathFontAvailable, printChecks, offline, launchBrowser } from "./lib.mjs";
+  loadPlaywright, withPolicy, activeContent, sha256File, mathFontAvailable, printChecks, offline, launchBrowser, namesOf, printJson } from "./lib.mjs";
 
 const USAGE = `usage:
   node render.mjs new <poster.html> [--size <board>] [--force]
@@ -32,6 +30,8 @@ options:
                         that were there are left as they were)
   --no-pdf, --no-png    skip an output
   --chrome <path>       a Chrome, Chromium or Edge binary for Playwright to drive, instead of its own
+  --allow-unsandboxed   render although Chromium's sandbox cannot start; for the person to decide, in an
+                        environment that is already isolated. The report records it
   --json                print the report as JSON
 
 exit codes: 0 no failed check · 1 a check failed · 2 usage error · 3 could not verify (no browser)`;
@@ -74,19 +74,19 @@ const round = args.get("round") ? parseInt(args.get("round"), 10) : null;
 if (round !== null && !(round >= 1)) fail("--round takes 1, 2 or 3");
 if (round > 3) {
   const out = { verdict: "STOP_AFTER_3_ROUNDS", round, message: "Three repair rounds are done. Stop patching: report the remaining failures and suggest another preset, a larger board, or less content." };
-  args.has("json") ? console.log(JSON.stringify(out, null, 2)) : console.log(`STOP_AFTER_3_ROUNDS: ${out.message}`);
+  args.has("json") ? printJson(out) : console.log(`STOP_AFTER_3_ROUNDS: ${out.message}`);
   process.exit(1);
 }
 // Named palettes: plain, deep colours with no institution behind them.
 const PALETTES = { navy: "#12305f", teal: "#0e5560", forest: "#1d4d31", plum: "#4f2457", ember: "#7d2a1c", slate: "#2b3646", ochre: "#6b4a0c", ink: "#1b1f27" };
 const palette = args.get("palette") ? args.get("palette").split(",").map((s) => PALETTES[s.trim().toLowerCase()] || s.trim()) : null;
-if (palette && !palette.every((c) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c))) fail(`--palette takes hex colours ("#12305f" or "#12305f,#0b6e4f") or a name: ${Object.keys(PALETTES).join(", ")}`);
+if (palette && !palette.every((c) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c))) fail(`--palette takes hex colours ("#12305f" or "#12305f,#0b6e4f") or a name: ${namesOf(PALETTES).join(", ")}`);
 const STYLE_VALUES = { masthead: ["band", "plain", "split", "centered"], panels: ["card", "open", "bar", "side"], type: ["sans", "serif", "mixed"], paper: ["white", "tinted"] };
 const STYLE_NAMES = ["classic", "editorial", "bold", "minimal", "scholarly", "split"];
 const styleName = args.get("style");
 if (styleName && !STYLE_NAMES.includes(styleName)) fail(`--style is one of ${STYLE_NAMES.join(", ")}`);
 const styleParts = {};
-for (const k of Object.keys(STYLE_VALUES)) if (args.get(k)) { if (!STYLE_VALUES[k].includes(args.get(k))) fail(`--${k} is ${STYLE_VALUES[k].join(", ")}`); styleParts[k] = args.get(k); }
+for (const k of namesOf(STYLE_VALUES)) if (args.get(k)) { if (!STYLE_VALUES[k].includes(args.get(k))) fail(`--${k} is ${STYLE_VALUES[k].join(", ")}`); styleParts[k] = args.get(k); }
 
 const outDir = resolve(args.get("out") || dirname(htmlPath));
 mkdirSync(outDir, { recursive: true });
@@ -95,9 +95,9 @@ const pdfPath = join(outDir, `${stem}.pdf`);
 const pngPath = join(outDir, `${stem}-preview.png`);
 const reportPath = join(outDir, `${stem}-report.json`);
 // Nothing the person already has is touched until this run has succeeded: the PDF and preview are made in a
-// private folder and moved into place at the end. --dry-run moves nothing and writes no report file.
+// private hidden folder inside the output folder and moved into place at the end. --dry-run moves nothing and writes no report file.
 const dryRun = args.has("dry-run");
-const workDir = mkdtempSync(join(tmpdir(), "academic-poster-render-"));
+const workDir = mkdtempSync(join(outDir, ".academic-poster-render-"));
 process.on("exit", () => { try { rmSync(workDir, { recursive: true, force: true }); } catch {} });
 const wPdf = join(workDir, `${stem}.pdf`), wPng = join(workDir, `${stem}-preview.png`);
 const px = board.mm.map((v) => Math.round((v / 25.4) * 96));
@@ -109,7 +109,7 @@ const sheetIn = bleedMm
 
 const checks = [];
 const add = (id, state, detail, extra = {}) => checks.push({ id, state, detail, ...extra });
-let facts = null, layoutResult = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
+let facts = null, layoutResult = null, reorder = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
 
 // The layout code and the checks always come from this skill's template, never from the poster file: an old
 // or hand-edited copy of the script inside a poster must not decide whether that poster passes.
@@ -128,7 +128,7 @@ const scriptChanged = upgraded !== source;
 
 async function withPlaywright(pw) {
   let browser;
-  try { browser = await launchBrowser(pw, args.get("chrome")); }
+  try { browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed")); }
   catch (e) { const err = new Error(String(e.message).split("\n")[0]); err.launch = true; err.sandbox = !!e.sandbox; throw err; }
   try {
     sandboxed = browser.sandboxed;
@@ -147,13 +147,14 @@ async function withPlaywright(pw) {
     if (errors.length) throw new Error(`the poster's script failed: ${errors[0]}`);
 
     const changed = { layout: false };
+    const orderBefore = await page.evaluate(() => window.poster.check().panels.map((p) => p.title));
     // A named style first, then any single part given on its own.
     if (styleName) { await page.evaluate((n) => window.poster.applyStyle(n), styleName); changed.layout = true; }
-    if (Object.keys(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
+    if (namesOf(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
     if (palette) { await page.evaluate((p) => window.poster.setPalette(...p), palette); changed.layout = true; }
     if (args.get("preset")) {
       layoutResult = await page.evaluate((n) => window.poster.applyPreset(n), args.get("preset"));
-      if (!layoutResult) fail(`unknown preset "${args.get("preset")}": ${Object.keys(await page.evaluate(() => window.poster.presets)).join(", ")}`);
+      if (!layoutResult) fail(`unknown preset "${args.get("preset")}": ${namesOf(await page.evaluate(() => window.poster.presets)).join(", ")}`);
       changed.layout = true;
     } else if (layoutMode === "auto") {
       layoutResult = await page.evaluate(() => window.poster.autoLayout());
@@ -161,6 +162,8 @@ async function withPlaywright(pw) {
     }
     if (boardName !== boardFromHtml(source) || scriptChanged) changed.layout = true;
     facts = await page.evaluate(() => window.poster.check());
+    const orderAfter = facts.panels.map((p) => p.title);
+    if (orderAfter.join("\n") !== orderBefore.join("\n")) reorder = { before: orderBefore, after: orderAfter };
 
     // Write the layout back, so the HTML, the PDF and the preview agree.
     if (changed.layout && !dryRun) {
@@ -244,7 +247,7 @@ const noBrowser = !facts;
 const why = active.length ? "not rendered: the file contains active content" : browserNote || "Playwright with Chromium is needed to render and measure: npm i -D playwright && npx playwright install chromium";
 
 if (noBrowser) {
-  for (const id of ["overflow", "images", "figure-size", "fonts", "whitespace", "alignment", "density", "type", "figures", "colours", "resolution", "key-finding", "contrast"])
+  for (const id of ["overflow", "images", "figure-size", "fonts", "whitespace", "alignment", "density", "type", "figures", "colours", "resolution", "main-finding", "contrast"])
     notVerified(id, why);
 } else {
   const f = facts;
@@ -253,10 +256,12 @@ if (noBrowser) {
   add("overflow", over.length ? "FAIL" : "PASS", over.length ? `content overflows or overlaps: ${over.join("; ")}` : "no text is clipped, overflows or overlaps");
   // A figure squeezed to a sliver is as broken as a missing one.
   const figs = f.figures || [];
-  const gone = figs.filter((x) => x.hPct < 3), tiny = figs.filter((x) => x.hPct >= 3 && x.hPct < 8);
+  // Small by height, or small on the page whatever its shape: under 2.5% of the page area a paper figure's
+  // lettering is rarely readable from a poster's distance.
+  const gone = figs.filter((x) => x.hPct < 3), tiny = figs.filter((x) => x.hPct >= 3 && (x.hPct < 8 || (x.areaPct !== undefined && x.areaPct < 2.5)));
   add("figure-size", gone.length ? "FAIL" : tiny.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
     gone.length ? `figure(s) squeezed to almost nothing: ${gone.map((x) => `${x.src} ${x.hPct}% of the page height`).join(", ")} (cut words, change preset, or drop a figure)`
-      : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct}%`).join(", ")} of the page height (aim for 8% or more)`
+      : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct < 8 ? `${x.hPct}% of the page height (aim for 8% or more)` : `${x.areaPct}% of the page area (aim for 2.5% or more)`}`).join("; ")}: give the panel more room, or crop the figure to the part that matters`
         : figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures");
   const broken = f.images.filter((i) => !i.loaded).map((i) => i.src);
   add("images", broken.length ? "FAIL" : "PASS", broken.length ? `images not loading: ${broken.join(", ")}` : `all ${f.images.length} images load`);
@@ -266,7 +271,9 @@ if (noBrowser) {
       : mathOk === false ? "MathML on a machine with no maths font: equations will print in mixed fonts (apt install fonts-stix)"
         : `every character has a font (${f.glyphs.checked} non-ASCII characters checked)`);
   // Advice.
-  add("whitespace", f.wastePct > 12 ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)`);
+  // One panel left part empty shows, even when the page as a whole is well filled.
+  const holes = (f.panels || []).map((p) => ({ title: p.title, pct: +((p.unusedPct || 0) + (p.sideEmptyPct || 0)).toFixed(2) })).filter((p) => p.pct > 4);
+  add("whitespace", f.wastePct > 12 || holes.length ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${holes.length ? `; part empty: ${holes.map((h) => `"${h.title}" leaves ${h.pct}% of the page blank`).join(", ")} (narrow the panel, add to it, or merge it with a neighbour)` : ""}`);
   add("alignment", f.bandSpreadPct > 1 ? "ADVICE" : "PASS", `column bottoms within a row differ by ${f.bandSpreadPct}% of the page height`);
   add("density", f.wordsPerM2 > 600 ? "ADVICE" : "PASS", `${f.words} words on ${f.areaM2} m² = ${f.wordsPerM2} per m² (aim for 400 to 600)`);
   const bodyFloor = +(24 * Math.sqrt((board.mm[0] * board.mm[1]) / (841 * 1189))).toFixed(1);
@@ -276,7 +283,7 @@ if (noBrowser) {
   add("colours", f.hueFamilies > 2 ? "ADVICE" : "PASS", `${f.hueFamilies} main hue famil${f.hueFamilies === 1 ? "y" : "ies"} besides neutrals (aim for two or fewer)`);
   const lowRes = f.images.filter((i) => i.role === "figure" && i.loaded && i.ppi && i.ppi < 150);
   add("resolution", lowRes.length ? "ADVICE" : "PASS", lowRes.length ? `under 150 ppi at print size: ${lowRes.map((i) => `${i.src} ${i.ppi} ppi`).join(", ")}` : "every figure has 150 ppi or more at print size");
-  add("key-finding", !f.keyFinding.present || f.keyFinding.words > 35 ? "ADVICE" : "PASS", f.keyFinding.present ? `key finding: ${f.keyFinding.words} words (aim for 35 or fewer)` : "no key finding in the masthead (.lead)");
+  add("main-finding", !f.mainFinding.present || f.mainFinding.words > 35 ? "ADVICE" : "PASS", f.mainFinding.present ? `main finding: ${f.mainFinding.words} words (aim for 35 or fewer)` : "no main finding in the masthead (.lead)");
   const cLow = f.contrast.lowCount, cvd = f.contrast.cvdLowCount;
   add("contrast", cLow || cvd ? "ADVICE" : "PASS", cLow || cvd ? `${cLow} text element(s) under WCAG AA; ${cvd} more only under simulated colour blindness${f.contrast.low[0] ? ` (e.g. "${f.contrast.low[0].text}" ${f.contrast.low[0].ratio}:1)` : ""}` : `all ${f.contrast.checked} text elements meet WCAG AA, also under simulated colour blindness`);
 }
@@ -316,14 +323,14 @@ const readReport = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } 
 const previous = readReport(reportPath), previousDraft = readReport(draftReportPath);
 const ours = new Set([previous, previousDraft].flatMap((r) => Object.values(r?.outputs || {})).map((o) => o?.sha256).filter(Boolean));
 const backups = [], outputs = {};
-function place(from, to, key) {
+function place(from, to, slot) {
   if (!existsSync(from)) return;
   if (existsSync(to) && !ours.has(sha256File(to))) {
     let bak = `${to}.bak`; for (let k = 2; existsSync(bak); k++) bak = `${to}.bak-${k}`;
     copyFileSync(to, bak); backups.push(bak);
   }
   copyFileSync(from, to);
-  outputs[key] = { path: to, sha256: sha256File(to) };
+  outputs[slot] = { path: to, sha256: sha256File(to) };
 }
 let wPortable = null;
 if (!dryRun && facts && args.has("portable")) {
@@ -372,6 +379,7 @@ const report = {
   browserSandbox: sandboxed,
   board: { name: boardName, mm: board.mm.map((v) => +v.toFixed(2)), bleedMm: bleedMm || 0, sheetIn: bleedMm ? sheetIn : null },
   round,
+  reordered: reorder,
   layout: layoutResult ? { mode: args.get("preset") ? `preset:${args.get("preset")}` : layoutMode, chosen: layoutResult.preset ?? null, tried: layoutResult.tried ?? undefined, fits: layoutResult.fits, scale: layoutResult.scale, rows: layoutResult.rows, cols: layoutResult.cols, wastePct: { before: layoutResult.before?.wastePct, after: layoutResult.after?.wastePct } } : { mode: layoutMode },
   wroteLayout: wrote,
   dryRun,
@@ -397,15 +405,17 @@ if (!dryRun && facts) {
   writeFileSync(writtenReportPath, JSON.stringify(onDisk, null, 2));
 }
 
-if (args.has("json")) console.log(JSON.stringify(report, null, 2));
+if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
   if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
+  if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or use --layout keep.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);
   for (const b of backups) console.log(`kept the file that was there as ${b}`);
   if (report.savedAsDraft) console.log(`a check failed: ${basename(htmlPath)} and its earlier PDF and preview were left as they were; this version is saved under "-draft" names`);
   printChecks(checks);
-  console.log(`${verdict}${report.stop ? ` · ${report.stop}` : ""}${!dryRun && facts ? ` (report: ${writtenReportPath})` : dryRun ? " (dry run: nothing written)" : ""}`);
+  // This script checks layout and print only, so its own verdict is never more than DRAFT. Say what that means.
+  console.log(`${verdict === "DRAFT" ? "LAYOUT AND PRINT CHECKS PASS · no verdict yet: run health.mjs, which also checks the evidence" : verdict}${report.stop ? ` · ${report.stop}` : ""}${!dryRun && facts ? ` (report: ${writtenReportPath})` : dryRun ? " (dry run: nothing written)" : ""}`);
 }
 process.exit(!facts ? 3 : failed.length ? 1 : 0);

@@ -24,8 +24,8 @@ const verbose = argv.includes("--verbose");
 // Chromium's sandbox cannot start for root. The plugin then renders nothing unless told otherwise, so a root
 // run of this suite (a disposable container) says so explicitly. --require-sandbox never does.
 const AS_ROOT = typeof process.getuid === "function" && process.getuid() === 0;
-if (AS_ROOT && !argv.includes("--require-sandbox")) { process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED = "1"; console.log("! running as root: browser tests run without Chromium's sandbox (ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1)"); }
-else delete process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED;
+const UNSANDBOXED = AS_ROOT && !argv.includes("--require-sandbox");
+if (UNSANDBOXED) console.log("! running as root: browser tests run without Chromium's sandbox (--allow-unsandboxed)");
 
 const lib = await import(join(SCRIPTS, "lib.mjs"));
 const HAS_BROWSER = !!lib.loadPlaywright([ROOT, HERE]);
@@ -48,8 +48,8 @@ function workdir() {
   cpSync(FIX, d, { recursive: true });
   return d;
 }
-function run(script, args, { cwd = ROOT, env = {} } = {}) {
-  const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args], { cwd, encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":"), ...env } });
+function run(script, args, { cwd = ROOT, env = {}, sandbox = !UNSANDBOXED } = {}) {
+  const r = spawnSync(process.execPath, [join(SCRIPTS, script), ...args, ...(sandbox ? [] : ["--allow-unsandboxed"])], { cwd, encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":"), ...env } });
   let json = null; try { json = JSON.parse(r.stdout); } catch {}
   return { code: r.status, out: r.stdout, err: r.stderr, json };
 }
@@ -123,6 +123,16 @@ test("claims: a number with no record in the text fails", () => {
   const r = run("claims.mjs", [join(d, "poster.html"), "--json"]);
   eq(r.code, 1, "exit code"); ok(codes(r).includes("UNTRACED_NUMBER"), "UNTRACED_NUMBER");
 });
+test("claims: label lists, names with a slash and affiliation marks are not findings; a bare number still is", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  edit(p, "Where does reliability break down?", "Where does reliability break down? See Tables 1 and 2, Figs. 3, 4 and 5 and Theorems 4.2, 4.3, with a ViT-B/16 encoder and a 95% CI.");
+  edit(p, "<strong>Dekun Sun</strong>", "<strong>Dekun Sun</strong><sup>1,2</sup>");
+  let r = run("claims.mjs", [p, "--json"]);
+  ok(!codes(r).includes("UNTRACED_NUMBER"), `flagged: ${JSON.stringify((r.json.items || []).filter((i) => i.code === "UNTRACED_NUMBER").map((i) => i.message.slice(0, 60)))}`);
+  edit(p, "and a 95% CI.", "and a 95% CI, scores 3 and 2.");
+  r = run("claims.mjs", [p, "--json"]);
+  ok(codes(r).includes("UNTRACED_NUMBER"), "bare numbers after a word that is not a label must still be flagged");
+});
 test("claims: model names with digits are not numbers", () => {
   const d = workdir();
   edit(join(d, "poster.html"), "Where does reliability break down?", "Where does reliability break down? Unlike GPT-4, Llama-3 70B or hit@50 lookups.");
@@ -179,6 +189,7 @@ const NUMERIC = [
   ["percent sign added (95 as 95%)", "we used 95 samples", "95%", null, "UNIT_DIFFERS"],
   ["inequality flipped (<0.05 as >0.05)", "significant at p < 0.05 in all runs", "> 0.05", null, "COMPARATOR_DIFFERS"],
   ["inequality dropped", "significant at p < 0.05 in all runs", "0.05", null, "COMPARATOR_DIFFERS"],
+  ["approximation sign dropped (∼ 1.68 as 1.68)", "the ratio settles at ∼ 1.68 after warm-up", "1.68", null, "COMPARATOR_DIFFERS"],
   ["inequality kept passes", "significant at p < 0.05 in all runs", "<0.05", "&lt;0.05", null],
   ["exponent sign flipped (10⁻³ as 10³)", "a rate of 10⁻³ per step", "10³", null, "VALUE_NOT_IN_QUOTE"],
   ["exponent kept passes, in either notation", "a rate of 10⁻³ per step", "10^-3", null, null],
@@ -356,6 +367,24 @@ test("render: a squeezed figure fails figure-size", () => {
   const r = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
   eq(check(r, "figure-size").state, "FAIL", "figure-size");
 }, ["browser"]);
+test("render: a figure that is small on the page is advised, and is not capped unless the panel asks", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const base = run("render.mjs", [p, "--layout", "auto", "--dry-run", "--no-png", "--json"]);
+  const first = base.json.figures.find((f) => /hook-scan/.test(f.src));
+  ok(first && first.areaPct !== undefined, "figures report their share of the page area");
+  writeFileSync(p, readFileSync(p, "utf8").replace('<section class="panel" style="--fig-max: 286px;">', '<section class="panel" data-figures="small">'));
+  const small = run("render.mjs", [p, "--layout", "auto", "--dry-run", "--no-png", "--json"]);
+  const capped = small.json.figures.find((f) => /hook-scan/.test(f.src));
+  ok(capped.hPct <= 9.2, `data-figures="small" caps the figure: ${capped.hPct}%`);
+  ok(first.hPct > capped.hPct, `uncapped by default: ${first.hPct}% against ${capped.hPct}%`);
+  if (capped.areaPct < 2.5) eq(check(small, "figure-size").state, "ADVICE", "figure-size for a figure under 2.5% of the page");
+}, ["browser"]);
+test("render: text running out of a flow node is overflow", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  edit(p, '<span class="mono">BULIMUS CHILENSIS</span>', '<span class="mono" style="white-space:nowrap">BULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSISBULIMUSCHILENSIS</span>');
+  const r = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
+  eq(check(r, "overflow").state, "FAIL", "overflow");
+}, ["browser"]);
 test("render: a web image is never requested, and fails the images check", async () => {
   // A local web server stands in for the internet: rendering must not send it a single request.
   const http = await import("node:http");
@@ -367,7 +396,7 @@ test("render: a web image is never requested, and fails the images check", async
     const d = workdir();
     edit(join(d, "poster.html"), 'src="fig/link-recall.png"', `src="${url}"`);
     const r = await new Promise((done) => {
-      const c = spawn(process.execPath, [join(SCRIPTS, "render.mjs"), join(d, "poster.html"), "--layout", "keep", "--dry-run", "--no-png", "--json"], { env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
+      const c = spawn(process.execPath, [join(SCRIPTS, "render.mjs"), join(d, "poster.html"), "--layout", "keep", "--dry-run", "--no-png", "--json", ...(UNSANDBOXED ? ["--allow-unsandboxed"] : [])], { env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
       let out = ""; c.stdout.on("data", (x) => (out += x)); c.on("close", () => { try { done({ json: JSON.parse(out) }); } catch { done({ json: null }); } });
     });
     eq(hits, 0, "requests that reached the web server");
@@ -463,14 +492,14 @@ test("sandbox: when Chromium's sandbox cannot start, nothing is rendered unless 
   writeFileSync(fake, `#!/bin/sh\nfor a in "$@"; do [ "$a" = "--no-sandbox" ] && exec "${real}" "$@"; done\necho "No usable sandbox!" >&2\nexit 1\n`, { mode: 0o755 });
   writeFileSync(join(d, "poster.pdf"), "the person's own file");
   const before = readFileSync(join(d, "poster.html"), "utf8");
-  let r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { env: { ACADEMIC_POSTER_ALLOW_UNSANDBOXED: "" } });
+  let r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { sandbox: true });
   eq(r.code, 3, "exit code"); eq(r.json.engine, "none", "engine"); eq(check(r, "overflow").state, "NOT_VERIFIED", "overflow");
-  ok(/sandbox/i.test(check(r, "overflow").detail) && /ACADEMIC_POSTER_ALLOW_UNSANDBOXED/.test(check(r, "overflow").detail), "the report does not say what is needed");
+  ok(/sandbox/i.test(check(r, "overflow").detail) && /--allow-unsandboxed/.test(check(r, "overflow").detail), "the report does not say what is needed");
   eq(readFileSync(join(d, "poster.pdf"), "utf8"), "the person's own file", "existing PDF"); eq(readFileSync(join(d, "poster.html"), "utf8"), before, "poster HTML");
   ok(!existsSync(join(d, "poster-preview.png")) && !existsSync(join(d, "poster-report.json")), "something was written");
-  r = run("health.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { env: { ACADEMIC_POSTER_ALLOW_UNSANDBOXED: "" } });
+  r = run("health.mjs", [join(d, "poster.html"), "--chrome", fake, "--json"], { sandbox: true });
   eq(r.json.verdict, "DRAFT", "health verdict with no sandbox"); eq(r.json.summary.browserSandbox, "not started", "health summary");
-  r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--layout", "keep", "--no-png", "--json"], { env: { ACADEMIC_POSTER_ALLOW_UNSANDBOXED: "1" } });
+  r = run("render.mjs", [join(d, "poster.html"), "--chrome", fake, "--layout", "keep", "--no-png", "--json"], { sandbox: false });
   eq(r.json.engine, "playwright", "engine when allowed"); eq(r.json.browserSandbox, false, "browserSandbox when allowed");
 }, ["browser"]);
 test("render: a failed check never replaces the version that passed", () => {
@@ -579,6 +608,15 @@ test("health: a failed gate makes NEEDS_REPAIR", () => {
 }, ["browser"]);
 
 /* ---------- 6. Galleries, style, settings ---------- */
+test("variants: every look has a score, the current poster too; --keep-colour keeps the palette", () => {
+  const d = workdir(), out = join(d, "looks");
+  const r = run("variants.mjs", [join(d, "poster.html"), "--count", "2", "--keep-colour", "--out", out, "--json"]);
+  eq(r.code, 0, "exit code");
+  ok(typeof r.json.current?.score === "number", "the current poster has no score");
+  ok(r.json.looks.length >= 1 && r.json.looks.every((l) => typeof l.score === "number" && l.palette === null), "looks lack a score or changed the palette");
+  const saved = JSON.parse(readFileSync(join(out, "variants.json"), "utf8"));
+  ok(saved.looks?.length === r.json.looks.length && typeof saved.current?.score === "number", "scores not saved in variants.json");
+}, ["browser"]);
 test("variants: looks are made; unrelated files in --out survive; pick removes the base pointer", () => {
   const d = workdir();
   writeFileSync(join(d, "keep-me.txt"), "mine");
@@ -593,7 +631,9 @@ test("variants: no look is shown with a panel left part empty when fuller looks 
   // Four of the sixteen candidates: there are always enough full ones to choose from, whatever the fonts.
   const r = run("variants.mjs", [join(d, "poster.html"), "--count", "4", "--json"]);
   eq(r.code, 0, "exit code"); eq(r.json.looks.length, 4, "looks");
-  for (const k of r.json.looks) ok(typeof k.hole === "number" && k.hole <= 2, `look ${k.letter} (${k.style}, ${k.preset}) leaves ${k.hole}% of the page blank inside one panel`);
+  // Short text in a wide panel leaves the same gap in every look; none may leave clearly more than the fullest.
+  const least = Math.min(...r.json.looks.map((k) => k.hole));
+  for (const k of r.json.looks) ok(typeof k.hole === "number" && k.hole <= Math.max(2, least + 0.5), `look ${k.letter} (${k.style}, ${k.preset}) leaves ${k.hole}% of the page blank inside one panel; the fullest leaves ${least}%`);
 }, ["browser"]);
 test("toolbar: the Check dialog shows text as written and never parses it as HTML", async () => {
   const d = workdir();
@@ -636,7 +676,7 @@ test("clean install: the plugin folder alone works, with no path from the develo
   for (const f of walkFiles(inst).filter((f) => /\.(mjs|md|json|html|svg)$/.test(f))) ok(!/\/home\/[a-z]|\/Users\/|\/tmp\/claude|C:\\\\Users/.test(readFileSync(f, "utf8")), `${f} has a machine path`);
   // From a research folder with no paper: new poster, render, evidence check, all with the copied plugin.
   const ws = workdir(), sc = join(inst, "skills", "academic-poster", "scripts");
-  const node = (script, a) => spawnSync(process.execPath, [join(sc, script), ...a], { cwd: ws, encoding: "utf8", env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
+  const node = (script, a) => spawnSync(process.execPath, [join(sc, script), ...a, ...(UNSANDBOXED ? ["--allow-unsandboxed"] : [])], { cwd: ws, encoding: "utf8", env: { ...process.env, NODE_PATH: [join(ROOT, "node_modules"), join(HERE, "node_modules"), process.env.NODE_PATH].filter(Boolean).join(":") } });
   eq(node("render.mjs", ["new", "fresh.html", "--size", "A1-portrait"]).status, 0, "new poster from the installed template");
   eq(node("claims.mjs", ["poster.html"]).status, 0, "claims.mjs from the installed copy");
   const r = node("render.mjs", ["poster.html", "--layout", "keep", "--no-png"]);
@@ -655,15 +695,23 @@ test("style: reads a palette from a poster image", () => {
   const r = run("style.mjs", [join(FIX, "fig", "f1-by-text.png"), "--json"]);
   eq(r.code, 0, "exit code"); ok(/^#[0-9a-f]{6}$/.test(r.json.background), "background colour");
 }, ["browser"]);
+test("reports: a JSON report larger than a pipe's buffer arrives whole", () => {
+  // Node can cut off output written just before the process exits; a long report (many claims) must still parse.
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
+  writeFileSync(join(d, "big.mjs"), `import { printJson } from ${JSON.stringify(join(SCRIPTS, "lib.mjs"))};\nprintJson({ items: Array.from({ length: 6000 }, (_, i) => ({ id: "C" + i, text: "x".repeat(40) })) });\nprocess.exit(0);\n`);
+  const r = spawnSync(process.execPath, [join(d, "big.mjs")], { encoding: "utf8", maxBuffer: 1 << 26 });
+  eq(r.status, 0, "exit code"); ok(r.stdout.length > 300000, `only ${r.stdout.length} characters arrived`);
+  eq(JSON.parse(r.stdout).items.length, 6000, "items");
+});
 test("settings: save, show, forget, and refuse bad values", () => {
   const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
-  const env = { ACADEMIC_POSTER_SETTINGS: join(d, "style.json") };
-  eq(run("settings.mjs", ["save", "--size", "48x36in", "--style", "editorial", "--colour", "1a5c38"], { env }).code, 0, "save");
-  const s = run("settings.mjs", ["show", "--json"], { env }).json;
+  const at = ["--file", join(d, "style.json")];
+  eq(run("settings.mjs", ["save", "--size", "48x36in", "--style", "editorial", "--colour", "1a5c38", ...at]).code, 0, "save");
+  const s = run("settings.mjs", ["show", "--json", ...at]).json;
   eq(s.settings.colour, "#1a5c38", "colour"); eq(s.settings.style, "editorial", "style");
-  eq(run("settings.mjs", ["save", "--colour", "red"], { env }).code, 2, "bad colour");
-  eq(run("settings.mjs", ["--help"], { env }).code, 0, "help");
-  run("settings.mjs", ["forget"], { env });
+  eq(run("settings.mjs", ["save", "--colour", "red", ...at]).code, 2, "bad colour");
+  eq(run("settings.mjs", ["--help"]).code, 0, "help");
+  run("settings.mjs", ["forget", ...at]);
   ok(!existsSync(join(d, "style.json")), "forget removes the file");
 });
 

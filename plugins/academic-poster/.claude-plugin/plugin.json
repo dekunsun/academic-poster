@@ -1,6 +1,6 @@
 {
   "name": "academic-poster",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources.",
   "author": {
     "name": "Dekun Sun",
@@ -17,5 +17,10 @@
     "latex"
   ],
   "repository": "https://github.com/dekunsun/academic-poster",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/dekunsun/academic-poster#readme",
+  "supportUrl": "https://github.com/dekunsun/academic-poster/issues",
+  "privacyPolicyUrl": "https://github.com/dekunsun/academic-poster/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/dekunsun/academic-poster/blob/main/TERMS.md"
 }

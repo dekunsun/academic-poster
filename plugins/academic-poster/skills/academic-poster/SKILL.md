@@ -100,13 +100,18 @@ before using it.
 Start from the template:
 
 ```bash
-node "$SKILL_DIR/scripts/render.mjs" new drafts/a.html --size A1-portrait
+node "$SKILL_DIR/scripts/render.mjs" new draft-a.html --size A1-portrait
 ```
+
+Keep the drafts in the same folder as `fig/` and `claims.json`, where the poster will be, so image paths
+(`fig/figure-1.png`) are the same in a draft and in the poster made from it.
 
 Build three drafts that tell the story in different orders. For example:
 - problem first;
 - results first;
 - one hero figure.
+
+Set each draft's `<title>` to the poster's title (the template says "Poster title").
 
 Give each draft a **different preset and a different style** (`--preset story --style editorial`, and so
 on; both are in [references/layout.md](references/layout.md)). Do not recolour one grid three times. If the
@@ -114,8 +119,13 @@ work asks one clear question, put it in a `p.question` line under the masthead o
 show them side by side:
 
 ```bash
-node "$SKILL_DIR/scripts/drafts.mjs" drafts/a.html drafts/b.html drafts/c.html --out drafts/index.html
+node "$SKILL_DIR/scripts/drafts.mjs" draft-a.html draft-b.html draft-c.html --out drafts.html
 ```
+
+`drafts.mjs` shows a draft that `render.mjs` has already laid out as it is, and lays out one that has not
+been. `story`, `results-first`, `hero` and `side-by-side` move panels: after using one, read the panel order
+that `render.mjs` prints and renumber or retitle if the story no longer reads in order. `columns-2`,
+`columns-3` and `rows` keep the order you wrote.
 
 The person picks one by letter.
 
@@ -123,11 +133,17 @@ The person picks one by letter.
 (styles, palettes and grids; never different content):
 
 ```bash
-node "$SKILL_DIR/scripts/variants.mjs" poster.html --count 12
+node "$SKILL_DIR/scripts/variants.mjs" poster.html --count 12 --keep-colour
 node "$SKILL_DIR/scripts/variants.mjs" pick poster.html <letter>
 ```
 
 Looks that do not fit are dropped before the person sees them. Show `variants/index.png` and let them choose.
+- `--keep-colour` keeps the colour the person chose in every look; leave it out only when they want to see
+  other palettes. `--keep-grid` keeps the grid.
+- Each look has a score (lower is better) and the poster as it is now has one too; both are printed and saved
+  in `variants/variants.json`. A look that does not beat the current score is not an improvement: say so.
+- A look marked "panels reordered" changes the order of the story. Check that the order still reads right.
+- Rendering a dozen looks takes a few minutes; give the command time.
 
 ### 4. Render and check
 
@@ -155,6 +171,8 @@ node "$SKILL_DIR/scripts/health.mjs" poster.html
 ```
 
 `claims.mjs` opens each source file and checks that the quote is there and that the number is in the quote.
+It reads text files only. For a paper PDF, save `pdftotext -layout paper.pdf paper.txt` beside `claims.json`
+and cite `paper.txt`; for a repository, pass its folder with `--sources` to both commands.
 A source that cannot be opened is **NOT VERIFIED**, never a pass.
 
 `render.mjs` must have exported the PDF first: `health.mjs` verifies that exported file, and withdraws
@@ -191,7 +209,7 @@ If a check failed, `render.mjs` left the earlier poster, PDF and preview as they
 version under `-draft` names. Say which files are the drafts; never present a `-draft` file as the poster.
 
 If Chromium's sandbox could not start, `render.mjs` rendered nothing. Tell the person what it printed. Do not
-set `ACADEMIC_POSTER_ALLOW_UNSANDBOXED` yourself: that is the person's decision about their own machine.
+add `--allow-unsandboxed` yourself: that is the person's decision about their own machine.
 
 Call the poster **print-ready** only when all three hold:
 - every hard gate passes;

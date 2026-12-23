@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Check every number on a poster against claims.json, and every Verified claim against its source file.
 //
 //   node claims.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--json]
@@ -9,7 +8,7 @@
 // Exit: 0 pass · 1 a check failed · 2 usage error · 3 nothing failed but something could not be verified.
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
-import { parseArgs } from "./lib.mjs";
+import { parseArgs, namesOf, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node claims.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--accept-edits] [--json]";
 const args = parseArgs(process.argv.slice(2), ["claims", "sources"]);
@@ -60,8 +59,8 @@ const plain = (s) => String(s)
 // A minus counts only when it is not a hyphen inside a name: "GPT-4" and "rank-256" are 4 and 256.
 // Number words (one … twenty, thirty … ninety, hundred) count as numbers, so "nine" never matches "eight".
 const WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, twice: 2, thrice: 3, half: 0.5, single: 1, double: 2, triple: 3 };
-const WORD_RE = new RegExp(`\\b(${Object.keys(WORDS).join("|")})\\b`, "g");
-function numberTokens(raw) {
+const WORD_RE = new RegExp(`\\b(${namesOf(WORDS).join("|")})\\b`, "g");
+function numberParts(raw) {
   const s = plain(String(raw).replace(/(\d)[\u2009\u202f](?=\d{3}\b)/g, "$1")).replace(/(?<![\d.])(\d{1,3})((?:,\d{3})+)(?![\d])/g, (_, a, b) => a + b.replace(/,/g, ""));
   const out = [];
   // A number, with an exponent if it has one: 1e-3, 2 × 10^-3, 10^-3 (superscripts were turned into ^).
@@ -75,16 +74,17 @@ function numberTokens(raw) {
     const named = /[\p{L}@#_]/u.test(before); // GPT-4, L2, x86, rank-256, hit@50
     // What qualifies the number: a comparison sign before it, a percent sign or a unit word after it.
     const lead = s.slice(Math.max(0, m.index - 3), m.index + (m[1] && !minus ? 0 : 0));
-    const cmp = (lead.match(/(<=|>=|<|>|≈|~)\s?$/) || [])[1] || "";
+    // The signs a source may write differently are read as one: ∼ and ≃ as ≈, ≤ as <=, ≥ as >=.
+    const cmp = ({ "∼": "≈", "~": "≈", "≃": "≈", "≤": "<=", "≥": ">=", "≲": "<=", "≳": ">=" })[(lead.match(/(<=|>=|≤|≥|≲|≳|<|>|≈|≃|∼|~)\s?$/) || [])[1]] ?? ((lead.match(/(<=|>=|<|>|≈)\s?$/) || [])[1] || "");
     const tail = s.slice(m.index + m[0].length, m.index + m[0].length + 14);
     const pct = /^\s?%/.test(tail);
     const unit = pct ? "%" : (tail.match(/^\s?([\p{L}µ°][\p{L}µ°/]{0,11})/u) || [])[1] || "";
     out.push({ value: (minus ? "-" : "") + num, index: m.index, length: m[0].length, named: !!named, unitAfter: after, cmp, pct, unit });
   }
   for (const m of s.matchAll(WORD_RE)) out.push({ value: String(WORDS[m[1]]), index: m.index, length: m[0].length, named: false, word: true, cmp: "", pct: false, unit: "" });
-  return { text: s, tokens: out };
+  return { text: s, parts: out };
 }
-const numbers = (s) => numberTokens(s).tokens.map((t) => t.value);
+const numbers = (s) => numberParts(s).parts.map((t) => t.value);
 
 /* ---------- Load ---------- */
 const html = readFileSync(posterPath, "utf8");
@@ -172,16 +172,16 @@ if (ledger) {
         // Every number of the value must be in the quote exactly as written: same digits, same sign, same
         // exponent, with the same comparison sign and the same percent sign or unit word. Rounding is accepted
         // only when the record says so ("rounded": true in source).
-        const want = numberTokens(c.value).tokens, have = numberTokens(src.quote).tokens;
+        const want = numberParts(c.value).parts, have = numberParts(src.quote).parts;
         const dec = (v) => (v.split("e")[0].split(".")[1] || "").length;
         const roundsTo = (q, w) => src.rounded === true && !/[e^]/.test(q + w) && dec(q) > dec(w) && Math.abs(+(+q).toFixed(dec(w)) - +w) < 1e-9 && (+q < 0) === (+w < 0);
         const problems = [];
-        const matchIn = (tokens) => {
+        const matchIn = (parts) => {
           for (const w of want) {
-            const same = tokens.filter((q) => q.value === w.value || roundsTo(q.value, w.value));
+            const same = parts.filter((q) => q.value === w.value || roundsTo(q.value, w.value));
             if (!same.length) {
-              const flipped = tokens.some((q) => q.value.replace(/^-/, "") === w.value.replace(/^-/, ""));
-              const near = tokens.some((q) => !/[e^]/.test(q.value + w.value) && dec(q.value) > dec(w.value) && Math.abs(+(+q.value).toFixed(dec(w.value)) - +w.value) < 1e-9);
+              const flipped = parts.some((q) => q.value.replace(/^-/, "") === w.value.replace(/^-/, ""));
+              const near = parts.some((q) => !/[e^]/.test(q.value + w.value) && dec(q.value) > dec(w.value) && Math.abs(+(+q.value).toFixed(dec(w.value)) - +w.value) < 1e-9);
               problems.push(["VALUE_NOT_IN_QUOTE", `${w.value} is not in its quote from ${src.file}${flipped ? " (the quote has it with the other sign)" : near ? ' (the quote has a longer number: record "rounded": true in source if rounding is intended)' : ""}`]);
               continue;
             }
@@ -198,7 +198,7 @@ if (ledger) {
           if (!problems.length) {
             const before = problems.length;
             if (cell == null) problems.push(["WRONG_CELL", `cell ${src.cell} of the quoted row is missing`]);
-            else { const inCell = numberTokens(cell).tokens; const saved = problems.length; matchIn(inCell); if (problems.length > saved) { problems.length = before; problems.push(["WRONG_CELL", `cell ${src.cell} of the quoted row is "${cell}", not ${c.value}`]); } }
+            else { const inCell = numberParts(cell).parts; const saved = problems.length; matchIn(inCell); if (problems.length > saved) { problems.length = before; problems.push(["WRONG_CELL", `cell ${src.cell} of the quoted row is "${cell}", not ${c.value}`]); } }
           }
         } else matchIn(have);
         if (problems.length) { add("FAIL", problems[0][0], `${label}: ${problems[0][1]}`, { id: c.id }); counts.conflicting++; break; }
@@ -216,7 +216,7 @@ if (ledger) {
   // Derived claims: the formula must reproduce the value from settled inputs.
   const numOf = (c) => { const n = numbers(c.value); return n.length === 1 ? +n[0] : NaN; };
   let pending = claims.filter((c) => c.status === "Derived");
-  for (let pass = 0; pass < 5 && pending.length; pass++) {
+  for (let sweep = 0; sweep < 5 && pending.length; sweep++) {
     const next = [];
     for (const c of pending) {
       const d = c.derived || {}, label = `${c.id} (${c.value})`;
@@ -282,17 +282,24 @@ if (ledger) {
 if (ledger) {
   const claimValues = new Set((ledger.claims || []).flatMap((c) => numbers(c.value || "")));
   const SKIP_TAGS = new Set(["script", "style", "math", "svg", "img", "title", "head", "template", "noscript"]);
-  const skip = (n) => (n.tag && SKIP_TAGS.has(n.tag)) || n.tag === "sub" || (n.tag === "sup" && textOf(n).trim().length <= 3 && closest(n, (p) => hasClass(p, "masthead") || hasClass(p, "authors"))) || (n.attrs && ("data-claim" in n.attrs || "data-noclaim" in n.attrs || hasClass(n, "num") || hasClass(n, "toolbar") || hasClass(n, "qr") || (n.attrs["aria-hidden"] === "true")));
-  const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|prop(?:osition)?|def(?:inition)?|step|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version)\.?)\s*$/;
+  const skip = (n) => (n.tag && SKIP_TAGS.has(n.tag)) || n.tag === "sub" || (n.tag === "sup" && /^\^?[\d\s,;*†‡§¶]{1,12}$/.test(textOf(n).trim()) && closest(n, (p) => hasClass(p, "masthead") || hasClass(p, "authors") || hasClass(p, "byline") || p.tag === "header")) || (n.attrs && ("data-claim" in n.attrs || "data-noclaim" in n.attrs || hasClass(n, "num") || hasClass(n, "toolbar") || hasClass(n, "qr") || (n.attrs["aria-hidden"] === "true")));
+  const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|corollaries|prop(?:osition)?s?|def(?:inition)?s?|theorems|lemmas|steps|stages|panels|rows|columns|lines|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version|label|seed|fold|layer|class|subject|config)\.?)\s*$/;
+  const LABEL_LIST = /\b(?:figs?|figures?|tabs?|tables?|eqs?|equations?|secs?|sections?|appendix|appendices|algs?|algorithms?|theorems?|lemmas?|corollar(?:y|ies)|propositions?|definitions?|steps?|stages?|panels?|rows?|cols?|columns?|lines?)\.?\s*\d+(?:\.\d+)*[a-z]?(?:\s*(?:,|and|&|or|to|–|-)\s*\d+(?:\.\d+)*[a-z]?)*\s*(?:,|and|&|or|to|–|-|,\s*and)\s*$/i;
   const untraced = [];
   const visit = (n) => {
     if (n.text !== undefined) {
-      const { text, tokens } = numberTokens(decode(n.text));
-      for (const t of tokens) {
+      const { text, parts } = numberParts(decode(n.text));
+      for (const t of parts) {
         if (t.named || t.word) continue;
         if (/^\p{L}/u.test(t.unitAfter) && !/^[x×]\b/i.test(t.unitAfter + text.slice(t.index + t.length + 1, t.index + t.length + 2))) continue; // 3D, 27B, 4o are names; 2x counts
         const lead = text.slice(Math.max(0, t.index - 14), t.index);
         if (LABEL.test(lead)) continue;
+        // "Tables 1 and 2", "Figs. 3, 4 and 5", "Sections 2–4": the later numbers of a label list.
+        if (LABEL_LIST.test(text.slice(Math.max(0, t.index - 48), t.index))) continue;
+        // A confidence level is a convention, not a finding: "95% CI", "95% confidence interval".
+        if (/^\s?%\s*(CI\b|confidence|credible)/i.test(text.slice(t.index + t.length, t.index + t.length + 16))) continue;
+        // A name written with a slash, such as ViT-B/16 or DiT-XL/2.
+        if (/[A-Za-z]\/$/.test(lead) && /^\d{1,3}$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue;
         if (/^(1[89]|20)\d\d$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue; // a year
         const v = t.value.replace(/^-/, "");
         if (claimValues.has(t.value) || claimValues.has(v)) continue;
@@ -304,7 +311,7 @@ if (ledger) {
     for (const c of n.children || []) visit(c);
   };
   visit(bodyNode);
-  for (const u of untraced) add("FAIL", "UNTRACED_NUMBER", `"${u.value}" has no claim: …${u.context}… (add it to claims.json and wrap it in data-claim, or mark a non-finding data-noclaim)`);
+  for (const u of untraced) add("FAIL", "UNTRACED_NUMBER", `"${u.value}" has no claim: …${u.context}… (add it to claims.json and wrap it in data-claim; if it is part of a name, a version or a label, not a finding, mark it data-noclaim)`);
   if (untraced.length) counts.untraced = untraced.length;
 }
 
@@ -340,7 +347,7 @@ const qualifiers = {
 // What no script can judge: whether each number's unit, baseline and conditions are the ones the poster states.
 const humanReview = (ledger?.claims || []).filter((c) => c.id && (c.conditions || c.unit)).map((c) => ({ id: c.id, value: c.value, unit: c.unit || "", conditions: c.conditions || "" }));
 const out = { humanReview, claimsFile: existsSync(claimsPath) ? claimsPath : null, checks: [evidence, qualifiers], counts, bound: bound.length, acceptedEdits: [...new Set(accepted)], items };
-if (args.has("json")) console.log(JSON.stringify(out, null, 2));
+if (args.has("json")) printJson(out);
 else {
   for (const c of out.checks) console.log(`${c.state === "PASS" ? "✓" : c.state === "FAIL" ? "✗" : "?"} ${c.id}: ${c.detail}`);
   for (const i of items.filter((i) => i.state !== "PASS")) console.log(`   ${i.state === "FAIL" ? "✗" : "?"} [${i.code}] ${i.message}`);

@@ -9,7 +9,7 @@
     <div class="masthead-text">
       <p class="eyebrow">Project · context</p>
       <h1>The title states the finding</h1>
-      <p class="lead"><strong>Key finding:</strong> one sentence with its number.</p>
+      <p class="lead"><strong>Main finding:</strong> one sentence with its number.</p>
       <p class="byline"><strong>Author Name</strong> · Affiliation</p>
     </div>
     <div class="marks"><figure class="qr"><img src="fig/qr.svg" alt="QR code to the code"><figcaption>Code</figcaption></figure></div>
@@ -36,7 +36,7 @@
 |---|---|
 | `<p class="lede">` | The panel's point in one sentence, in bold |
 | `<div class="stats">` of `<div class="stat"><span class="stat-value" data-claim="C1">0.95</span><span class="stat-label">value F1</span></div>` | Headline numbers. Every `.stat-value` needs `data-claim` |
-| `<figure class="fig"><img …><figcaption>…</figcaption></figure>` | A figure; the image fills the space the panel leaves, without distortion |
+| `<figure class="fig"><img …><figcaption>…</figcaption></figure>` | A figure; the image fills the space the panel leaves, without distortion. On a panel, `data-figures="small"` keeps its figures to 9% of the page height, for a supporting picture |
 | `<div class="fig-row">` of figures | Figures side by side |
 | `<div class="split">` with two children | Text beside a figure |
 | `<ul>`, `<ol>` | Bullets; prefer them to paragraphs |
@@ -54,7 +54,7 @@ There are five sizes and no others:
 |---|---|---|
 | Title | `--t-title` | 66 px |
 | Numbers | `--t-stat` | 54 px |
-| Panel titles and the key finding | `--t-head` | 30 px |
+| Panel titles and the main finding | `--t-head` | 30 px |
 | Body | `--t-body` | 24 px |
 | Notes and captions | `--t-note` | 19 px |
 
@@ -87,13 +87,13 @@ One range for every board: **400–600 words per square metre**. `render.mjs` gi
 
 | Preset | Grid |
 |---|---|
-| `columns-2` | Two panels per band |
-| `columns-3` | Three panels per band; suits landscape |
-| `story` | Opening two panels, then the results panel full width, then the rest |
-| `results-first` | Results panel full width at the top |
-| `hero` | The panel with the largest figure gets the most space |
-| `side-by-side` | Figure panels alternate with text panels |
-| `rows` | One panel per band; for text-heavy posters |
+| `columns-2` | Two panels per band; keeps the panel order |
+| `columns-3` | Three panels per band; suits landscape; keeps the panel order |
+| `story` | Opening two panels, then the results panel full width, then the rest; moves the results panel |
+| `results-first` | Results panel full width at the top; moves it there |
+| `hero` | The opening panel beside a large results panel, then the rest; moves the results panel up |
+| `side-by-side` | Figure panels alternate with text panels; reorders them to do so |
+| `rows` | One panel per band; for text-heavy posters; keeps the panel order |
 | `best` | Tries every preset and the current grid; keeps the least empty space, then the largest figures |
 
 The results panel is the one marked `data-role="results"` on its `<section class="panel">`; failing that,
@@ -106,7 +106,7 @@ Explain with diagrams, not only bullets. They print sharp, stay editable, and an
 
 | Component | Markup | Use for |
 |---|---|---|
-| Flow | `<div class="flow">` with `<div class="node">` children; `.flow.down` runs top to bottom | a pipeline or method; `.node.bad` marks a failure, `.node.good` the target, `.node.key` the outcome |
+| Flow | `<div class="flow">` with `<div class="node">` children; `.flow.down` runs top to bottom | a pipeline or method; `.node.bad` marks a failure, `.node.good` the target, `.node.main` the outcome |
 | Parallel set | `<div class="flow set">` | inputs side by side, with no arrows |
 | Step chain | `<ol class="chain">` with `<li>`; `<li class="lost">` in red | where something breaks along a sequence |
 | Bars | `<div class="bars">`: label, `<i class="bar" style="--v:0.87"></i>`, value | a short comparison; `--v` is the value on a 0–1 scale |
@@ -125,7 +125,7 @@ Explain with diagrams, not only bullets. They print sharp, stay editable, and an
 | `bold` | coloured band | solid title bars | sans | tinted |
 | `minimal` | centred, white | an accent rule down the left | sans | white |
 | `scholarly` | centred, white | no boxes; ruled titles | serif | white |
-| `split` | band beside the key finding | cards | serif titles, sans text | tinted |
+| `split` | band beside the main finding | cards | serif titles, sans text | tinted |
 
 - Pick a style for the content, not at random: `scholarly` or `editorial` suits theory and position papers;
   `bold` or `classic` suits benchmarks with headline numbers; `minimal` suits figure-led posters.
@@ -180,4 +180,4 @@ render with `--layout keep` and run `health.mjs` again.
 |---|---|
 | `band` | Solid colour band |
 | `plain` | White, with a coloured rule |
-| `split` | Colour block with the title, and a white side for the key finding |
+| `split` | Colour block with the title, and a white side for the main finding |

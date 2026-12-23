@@ -1,6 +1,6 @@
 // Shared helpers for the academic-poster scripts. No network access, no dependencies beyond Node.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,17 @@ export function parseArgs(argv, valued = []) {
   return { flags, values, positional, has: (k) => flags.has(k), get: (k) => values[k] };
 }
 
+/* ---------- Output ---------- */
+// A report printed just before the process exits can be cut off at the size of the pipe it is written to (64 KiB
+// on Linux), because Node queues the rest. Written piece by piece, synchronously, it always arrives whole.
+export function printJson(value) {
+  const buf = Buffer.from(JSON.stringify(value, null, 2) + "\n");
+  for (let off = 0; off < buf.length;) {
+    try { off += writeSync(1, buf, off, Math.min(16384, buf.length - off)); }
+    catch (e) { if (e.code !== "EAGAIN") throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); } // the reader is behind: wait a moment
+  }
+}
+
 /* ---------- Boards ---------- */
 const PRESET_BOARDS = {
   "A0-portrait": [841, 1189], "A0-landscape": [1189, 841],
@@ -43,7 +54,8 @@ export function parseBoard(name) {
   if (!(w >= 100 && h >= 100 && w <= 5000 && h <= 5000)) return null;
   return { name: raw, mm: [w, h], unit };
 }
-export const boardNames = () => Object.keys(PRESET_BOARDS);
+export const namesOf = (o) => Object.entries(o).map(([name]) => name);
+export const boardNames = () => namesOf(PRESET_BOARDS);
 
 export function boardFromHtml(html) {
   const m = html.match(/<body\b[^>]*\bdata-board="([^"]+)"/i);
@@ -70,7 +82,7 @@ export const ptToMm = (pt) => (pt / 72) * 25.4;
 
 /* ---------- Browsers ---------- */
 export function loadPlaywright(extraDirs = []) {
-  const bases = [process.cwd(), ...extraDirs, SCRIPT_DIR, ...(process.env.NODE_PATH || "").split(":").filter(Boolean)];
+  const bases = [process.cwd(), ...extraDirs, SCRIPT_DIR];
   for (const base of bases) {
     for (const mod of ["playwright", "playwright-core", "@playwright/test"]) {
       try {
@@ -139,7 +151,7 @@ export function galleryHtml({ title, lead, cards, cols = 3 }) {
 `;
 }
 // Plain words for the advice a gallery card can show.
-export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "small figures", whitespace: "empty space", alignment: "uneven columns", density: "many words", type: "small type", contrast: "low contrast", figures: "few figures", colours: "many colours", "key-finding": "no key finding" };
+export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "small figures", whitespace: "empty space", alignment: "uneven columns", density: "many words", type: "small type", contrast: "low contrast", figures: "few figures", colours: "many colours", "main-finding": "no main finding" };
 
 /* ---------- Offline browsing ---------- */
 // Every browser page the scripts open may load local files and inline data only. A poster that points at a
@@ -155,14 +167,14 @@ export async function offline(page) {
 /* ---------- Launching the browser ---------- */
 // Chromium's own sandbox is required. Playwright leaves it off by default, so it is asked for here; when it
 // cannot start (the process is root, or the system refuses it) nothing is rendered. The one way round is for
-// the person to say so themselves: ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1, for an environment that is already
+// the person to say so themselves: --allow-unsandboxed, for an environment that is already
 // isolated, such as a disposable container. The report records which way the browser ran.
-export const SANDBOX_HELP = "Chromium's sandbox could not start, so nothing was rendered. Run as a normal user (not root) on a system that lets Chromium use its sandbox. In an environment that is already isolated, such as a disposable container, set ACADEMIC_POSTER_ALLOW_UNSANDBOXED=1 to render without it; the report will say so.";
-export async function launchBrowser(pw, executablePath) {
+export const SANDBOX_HELP = "Chromium's sandbox could not start, so nothing was rendered. Run as a normal user (not root) on a system that lets Chromium use its sandbox. In an environment that is already isolated, such as a disposable container, add --allow-unsandboxed to render without it; the report will say so.";
+export async function launchBrowser(pw, executablePath, allowUnsandboxed = false) {
   const opts = executablePath ? { executablePath } : {};
   let first;
   try { const b = await pw.chromium.launch({ ...opts, chromiumSandbox: true }); b.sandboxed = true; return b; } catch (e) { first = e; }
-  if (process.env.ACADEMIC_POSTER_ALLOW_UNSANDBOXED !== "1") {
+  if (!allowUnsandboxed) {
     // Tell a missing or broken browser apart from a refused sandbox: only the second is worth the advice above.
     const text = String(first?.message || "");
     const missing = /Executable doesn't exist|ENOENT|EACCES|Failed to launch.*spawn/i.test(text) && !/sandbox|root/i.test(text);
