@@ -7,7 +7,7 @@
 // Tests that need a browser or Poppler are skipped when those are missing, unless --require-* says otherwise.
 // Exit: 0 all ran tests passed · 1 a test failed, or a required tool is missing.
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -689,6 +689,24 @@ test("variants: a file it did not write is never overwritten", () => {
   eq(run("variants.mjs", [join(d, "poster.html"), "--count", "2", "--out", other]).code, 2, "exit code");
   eq(readFileSync(join(other, "A.html"), "utf8"), "mine", "foreign A.html");
 }, ["browser"]);
+test("figures: a one-page PDF in a workspace becomes SVG and PNG; a longer PDF is left out with a note", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-ws-")); temps.push(d);
+  mkdirSync(join(d, "ws", "figures"), { recursive: true });
+  const pw = lib.loadPlaywright([ROOT, HERE]), b = await pw.chromium.launch();
+  try {
+    const page = await b.newPage();
+    await page.setContent('<div style="width:300px;height:200px;background:#246;color:#fff;font:40px sans-serif">figure</div>');
+    await page.pdf({ path: join(d, "ws", "figures", "one.pdf"), width: "4in", height: "3in" });
+    await page.setContent('<p>page one</p><p style="page-break-before:always">page two</p>');
+    await page.pdf({ path: join(d, "ws", "doc.pdf"), width: "4in", height: "3in" });
+  } finally { await b.close(); }
+  const r = run("figures.mjs", [join(d, "ws"), "--out", join(d, "fig"), "--dpi", "100", "--json"]);
+  eq(r.code, 0, "exit code");
+  const files = r.json.figures.map((f) => f.file);
+  ok(files.includes("figures-one.svg") && files.includes("figures-one.png"), `one-page PDF not drawn: ${files.join(", ")}`);
+  ok(!files.some((f) => /doc/.test(f)) && !files.some((f) => /\.pdf$/.test(f)), `a PDF was copied as a figure: ${files.join(", ")}`);
+  ok(JSON.stringify(r.json).includes("2-page PDF"), "the longer PDF is not explained");
+}, ["browser", "poppler"]);
 test("figures: a folder scan does not follow links or read hidden files", () => {
   const d = workdir(), ws = join(d, "ws"), outside = join(d, "outside");
   cpSync(join(d, "fig"), join(ws, "figures"), { recursive: true }); cpSync(join(d, "fig"), outside, { recursive: true });

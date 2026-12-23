@@ -650,7 +650,9 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     // The author's reading order matters: a layout that moves panels out of it pays for that.
     const order0 = panels().map(titleOf).join(">");
     const reordered = () => (panels().map(titleOf).join(">") === order0 ? 0 : 1);
-    const score = (r) => (r.fits ? 0 : 1000) + 200 * (r.collapsed || 0) + r.after.wastePct - 0.5 * r.bal.res + 3 * r.bal.over + 8 * r.moved;
+    // Empty space decides; larger results figures only break ties (worth at most 3 points of empty space).
+    // Rewarded without a limit, a grid with one huge results panel won while leaving a third of the page blank.
+    const score = (r) => (r.fits ? 0 : 1000) + 200 * (r.collapsed || 0) + r.after.wastePct - Math.min(3, 0.1 * r.bal.res) + Math.min(6, 3 * r.bal.over) + 8 * r.moved;
     const tried = [];
     const oneColumn = bands().length > 2 && bands().every((b) => b.querySelectorAll(":scope > .panel").length === 1);
     if (!(oneColumn && poster.querySelector(".fig"))) { const cur = autoLayout(); cur.bal = balance(); cur.moved = reordered(); tried.push({ name: null, r: cur, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } }); }

@@ -277,7 +277,7 @@ if (noBrowser) {
   const blanks = (f.holes || []).slice().sort((x, y) => y.pct - x.pct);
   const blankAll = f.holesPct || 0, blankBig = blanks.filter((h) => h.pct >= 3);
   const blankNote = blankBig.length || blankAll >= 6
-    ? `; blank blocks take ${blankAll}% of the page: ${(blankBig.length ? blankBig : blanks.slice(0, 3)).map((h) => `"${h.panel}" ${h.pct}% (${h.wPct}% of the panel's width by ${h.hPct}% of its height)`).join(", ")}. Give that panel less room, add to it, or let its figure or table grow`
+    ? `; blank blocks take ${blankAll}% of the page: ${Object.entries((blankBig.length ? blankBig : blanks.slice(0, 3)).reduce((o, h) => ((o[h.panel] = o[h.panel] || []).push(h), o), {})).map(([panel, hs]) => `"${panel}" ${hs.length > 1 ? `${hs.length} blocks, ${+hs.reduce((t, h) => t + h.pct, 0).toFixed(2)}%` : `${hs[0].pct}% (${hs[0].wPct}% of the panel's width by ${hs[0].hPct}% of its height)`}`).join(", ")}. Give that panel less room, add to it, or let its figure or table grow`
     : "";
   add("whitespace", f.wastePct > 12 || blankNote ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${blankNote}`);
   add("alignment", f.bandSpreadPct > 1 ? "ADVICE" : "PASS", `column bottoms within a row differ by ${f.bandSpreadPct}% of the page height`);
@@ -414,7 +414,7 @@ if (!dryRun && facts) {
 if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
-  if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
+  if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${facts?.wastePct ?? layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
   if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or add --keep-order.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);

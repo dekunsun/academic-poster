@@ -12,7 +12,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { parseArgs, printJson } from "./lib.mjs";
+import { parseArgs, printJson, pdfPages } from "./lib.mjs";
 
 const USAGE = `usage:
   node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out <dir> [--dpi 600] [--json]
@@ -389,6 +389,24 @@ function fromWorkspace(dir) {
       if (statSync(p).isDirectory()) { walk(p); continue; }
       const ext = extname(n).toLowerCase();
       if (!IMAGE_EXT.has(ext) || statSync(p).size < 2048) continue;
+      if (ext === ".pdf") {
+        // A one-page PDF is a figure saved as a vector file: a browser cannot show it, so it is drawn as SVG and
+        // PNG, as a LaTeX figure is. A longer PDF is a document; its figures are cropped by running this
+        // script on that file.
+        // Poppler counts the pages; the file's own page objects are read when it is not there to ask.
+        let pages = 0;
+        const info = spawnSync("pdfinfo", [p], { encoding: "utf8" });
+        if (info.status === 0) pages = +(info.stdout.match(/^Pages:\s*(\d+)/m) || [])[1] || 0;
+        else { try { pages = pdfPages(p).count; } catch {} }
+        if (pages !== 1) { warnings.push(`${relative(dir, p)}: ${pages ? `a ${pages}-page PDF` : "a PDF whose pages could not be counted"} is taken for a document, not a figure, and was left out. To take figures from it: figures.mjs ${relative(dir, p)} --out <dir>`); continue; }
+        needPoppler("pdftocairo");
+        const base = slug(relative(dir, p).replace(/\.[^.]+$/, "")), svg = uniqueName(base, ".svg"), png = uniqueName(base, ".png");
+        const okSvg = runPoppler("pdftocairo", ["-svg", "-f", "1", "-l", "1", p, join(outDir, svg)], svg) !== null && existsSync(join(outDir, svg));
+        const okPng = runPoppler("pdftocairo", ["-png", "-r", String(dpi), "-singlefile", "-f", "1", "-l", "1", p, join(outDir, png.replace(/\.png$/, ""))], png) !== null && existsSync(join(outDir, png));
+        if (okSvg) record(svg, "workspace-vector", { file: relative(dir, p) });
+        if (okPng) record(png, "workspace-vector-raster", { file: relative(dir, p), dpi });
+        continue;
+      }
       const name = uniqueName(slug(relative(dir, p).replace(/\.[^.]+$/, "")), ext);
       copyFileSync(p, join(outDir, name));
       record(name, "workspace-file", { file: relative(dir, p) });
