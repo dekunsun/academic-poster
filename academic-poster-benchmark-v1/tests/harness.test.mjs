@@ -100,7 +100,7 @@ test("absent graders give null metrics and a limitation, not an error", async ()
   const dir = scratch();
   const { lines } = await runMock(dir, ["--graders", path.join(dir, "no-such-graders")]);
   const l = lines[0];
-  assert.deepEqual(l.metrics, { fidelity: null, artifact: null, geometry: null });
+  assert.deepEqual(l.metrics, { fidelity: null, artifact: null, geometry: null, task: null });
   assert.equal(l.checks.output_valid, null);
   assert.equal(l.status, "completed");
   assert.ok(l.limitations.some((s) => s.startsWith("fidelity grader absent")));

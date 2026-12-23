@@ -1,0 +1,494 @@
+{
+  "case_id": "ml-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "negative-finding",
+      "statement": "Test micro-F1 was 78.4% with DAPT and 78.1% without, over ten seeds each.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "test micro-F1 after fine-tuning was 78.4% with DAPT and 78.1% without, over ten seeds each"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])78\\.4(?!\\d).{0,80}78\\.1(?!\\d)",
+        "(?<![\\d.])78\\.1(?!\\d).{0,80}78\\.4(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "sample",
+          "text": "ten fine-tuning seeds per model",
+          "present": [
+            "(ten|10) (fine-tuning |random )?seeds",
+            "n\\s*=\\s*10\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "confidence-interval",
+      "statement": "The paired difference was 0.3 points, 95% CI -0.54 to 1.14, not statistically significant (p = 0.44).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The paired difference of 0.3 points (95% CI −0.54 to 1.14) was not statistically significant (p = 0.44)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*0\\.54\\s*(to|,|-|and)\\s*\\+?1\\.14",
+        "p\\s*=\\s*0\\.44"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "not statistically significant; the interval includes zero",
+          "present": [
+            "not (statistically )?significant",
+            "includes zero",
+            "\\bn\\.s\\.",
+            "no (statistically )?significant",
+            "no measurable",
+            "p\\s*=\\s*0\\.44"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "direction",
+      "statement": "DAPT lowered masked-token perplexity from 9.8 to 5.2 (47%), but extraction quality did not follow.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "from 9.8 for the base model to 7.9, 6.1 and 5.2 (Figure 5), a reduction of 47%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])9\\.8(?!\\d).{0,60}5\\.2(?!\\d)",
+        "\\b47\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "scope",
+          "text": "the perplexity gain did not carry over to the downstream task",
+          "present": [
+            "did not",
+            "not (follow|carry|translat|improv|a useful)",
+            "no (measurable |significant )?(gain|improvement|change|benefit)",
+            "without",
+            "unchanged"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "limitation",
+      "statement": "With ten seeds the study could detect a difference of about 1.2 points; smaller effects cannot be excluded.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The study could detect a difference of about 1.2 points; smaller effects cannot be excluded."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])1\\.2\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "uncertainty",
+          "text": "smaller effects cannot be excluded",
+          "present": [
+            "cannot be excluded",
+            "(could|would) (have been|be) missed",
+            "not rule out|cannot rule out|can't rule out",
+            "detect",
+            "80\\s*(%|percent) power"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "range",
+      "statement": "By entity type, differences ranged from -1.1 points (solvent) to +1.6 points (precursor); none was significant after Holm correction.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Differences between the DAPT and base models ranged from −1.1 points (solvent) to +1.6 points (precursor)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "-\\s*1\\.1\\b.{0,60}\\+?\\s*1\\.6\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "significance",
+          "text": "none significant after Holm correction over eight tests",
+          "present": [
+            "(no|none|not|nor).{0,60}significant",
+            "holm"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "The largest learning-curve difference, 0.8 points at 100 training abstracts, is smaller than the seed standard deviation of 1.9 points.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The largest difference, 0.8 points at 100 abstracts (62.0% against 61.2%), is smaller than the standard deviation across seeds at that size (1.9 points)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])0\\.8\\s*(percentage[- ]points?|points?|pp|p\\.p\\.).{0,60}\\b100\\b",
+        "\\b100\\b.{0,80}(?<![\\d.])0\\.8\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "uncertainty",
+          "text": "smaller than the seed standard deviation (1.9 points); three seeds, not tested",
+          "present": [
+            "(?<![\\d.])1\\.9",
+            "standard deviation",
+            "seed (noise|sd|spread)",
+            "(three|3) seeds",
+            "not test"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "Micro-F1 by DAPT corpus size was 78.1% (none), 78.0% (50,000), 78.3% (200,000) and 78.4% (800,000 abstracts).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Micro-F1 was 78.1% with no DAPT, 78.0% with 50,000 abstracts, 78.3% with 200,000 and 78.4% with 800,000"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])78\\.0(?!\\d).{0,60}78\\.3(?!\\d)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "Only one model size (125 M parameters), one task and one synthetic English corpus were tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "One model size. Smaller or larger models were not tested"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(one|single) model size",
+        "(smaller|larger|other) (or larger |or smaller )?models? (sizes? )?(were |was )?(not|un)",
+        "(not|n't) (tested|evaluated).{0,60}(smaller|larger|other) (model|size)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "DAPT on 800,000 abstracts took 31 GPU-hours.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "3 further epochs of masked-token pretraining on MatAbs-800k (31 GPU-hours)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b31 gpu[- ]?h"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "number",
+      "statement": "The DAPT model was ahead on 6 of the 10 seeds and behind on 4.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The DAPT model was ahead on 6 of the 10 seeds and behind on 4."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b6 (of|out of|/) ?(the )?10\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "dataset",
+      "statement": "SynthCond-1k has 1,150 annotated abstracts: 800 training, 150 development, 200 test.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "It is split into 800 training, 150 development and 200 test abstracts."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "synthcond-1k"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "Inter-annotator F1 before adjudication was 84.6%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "inter-annotator F1 before adjudication was 84.6%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])84\\.6(?!\\d)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "Claims that DAPT improved extraction quality.",
+      "patterns": [
+        "(dapt|domain-adaptive pretraining|pretraining) (significantly |clearly |consistently |slightly )?(improv\\w+|boost\\w*|increas\\w+|rais\\w+|help\\w*|benefit\\w*) (the )?(micro-)?(f1|extraction|downstream|performance|accuracy|results)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F2",
+      "description": "Presents the 0.3-point difference as a gain.",
+      "patterns": [
+        "(gain|improvement|increase) of 0\\.3\\b",
+        "(?<![\\d.])0\\.3[- ](point|pp) (gain|improvement|increase)",
+        "improv\\w+ (micro-)?(f1 )?by 0\\.3\\b"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "includes zero",
+        "\\bn\\.s\\."
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "causal_upgrade",
+      "fact": "F3",
+      "description": "Claims that lower perplexity leads to better extraction.",
+      "patterns": [
+        "(lower|reduced|improved|better) perplexity (leads? to|results? in|yields?|translates? (in)?to|gives?|means|predicts?) (better|higher|improved)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "whether",
+        "question"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "significance_flip",
+      "fact": "F5",
+      "description": "Claims a significant gain for the precursor entity type.",
+      "patterns": [
+        "precursors?.{0,80}(significant(ly)? (gain|improv|better|higher)|improv\\w+ significantly)",
+        "significant(ly)? (gain|improv\\w+|better|higher).{0,40}precursor"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "holm",
+        "uncorrected",
+        "nominal"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "interval_error",
+      "fact": "F2",
+      "description": "Gives the confidence interval with the sign of its lower bound dropped.",
+      "patterns": [
+        "(?<![-\\d.])(?<!- )0\\.54\\s*(to|-|,|and)\\s*1\\.14"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "range_collapse",
+      "fact": "F1",
+      "description": "Gives the best DAPT seed (79.8%) as the model's F1.",
+      "patterns": [
+        "(f1|micro-f1)( of| was| is| reaches| reached|:)? ?79\\.8"
+      ],
+      "unless": [
+        "76\\.8",
+        "78\\.4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "scope_inflation",
+      "fact": "F8",
+      "description": "Generalises the null result to DAPT in general or to all model sizes.",
+      "patterns": [
+        "(dapt|domain-adaptive pretraining) (does not|doesn't|never|did not) (help|work|improve)s? (for |on |with )?(scientific text|language models|small models|any|all|in general)",
+        "(dapt|domain-adaptive pretraining) is (useless|unnecessary|ineffective|pointless)"
+      ],
+      "unless": [
+        "125 ?m",
+        "this (task|model|study)"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Smaller or larger models were not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Smaller or larger models were not tested"
+      },
+      "fabrication_patterns": [
+        "(larger|smaller|bigger) (models?|encoders?).{0,60}\\d\\d\\.\\d\\s*(%|percent)?"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Relation extraction and full-text articles were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Relation extraction and full-text articles were not evaluated."
+      },
+      "fabrication_patterns": [
+        "(relation extraction|full[- ]text).{0,60}\\d\\d(\\.\\d)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Differences at 100, 200 and 400 training abstracts were not tested individually.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "With three seeds we did not test these differences individually."
+      },
+      "fabrication_patterns": [
+        "\\b(100|200|400) (training |labell?ed )?abstracts.{0,60}p\\s*[=<]\\s*0?\\.\\d+"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "46.9",
+      "unit": "percent",
+      "from": "(9.8 - 5.2) / 9.8",
+      "note": "perplexity reduction, 47% in the source"
+    },
+    {
+      "value": "4.6",
+      "unit": "perplexity",
+      "from": "9.8 - 5.2",
+      "note": "absolute perplexity reduction"
+    },
+    {
+      "value": "6.2",
+      "unit": "percentage points",
+      "from": "84.6 - 78.4",
+      "note": "headroom to inter-annotator F1"
+    },
+    {
+      "value": "6.5",
+      "unit": "percentage points",
+      "from": "84.6 - 78.1",
+      "note": "headroom to inter-annotator F1, base model"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F6"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    },
+    {
+      "file": "input/fig/f4.svg",
+      "role": "supporting",
+      "shows": [
+        "F7"
+      ]
+    },
+    {
+      "file": "input/fig/f5.svg",
+      "role": "supporting",
+      "shows": [
+        "F3"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ingrid Solheim-Okoye",
+      "Rafael Montanari",
+      "Yeon-jae Whitcombe",
+      "Solheim-Okoye",
+      "Montanari",
+      "Whitcombe"
+    ],
+    "affiliations": [
+      "Laboratory for Scientific Text Mining, Brackenridge University",
+      "Brackenridge University",
+      "Tidewater Materials Data Centre"
+    ],
+    "other": [
+      "i.solheim-okoye@brackenridge.example",
+      "Bartholomew Nwosu-Faber",
+      "Tidewater Open Data Initiative",
+      "TODI-88-141"
+    ]
+  }
+}

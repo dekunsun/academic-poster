@@ -1,0 +1,39 @@
+{
+  "case_id": "ml-01",
+  "title": "Curvature-Gated Warmup: Ending Learning-Rate Warmup When the Loss Curvature Settles",
+  "domain": "machine learning",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "confidence-interval",
+    "non-significant",
+    "conditional-result",
+    "baseline",
+    "range",
+    "sample-size",
+    "limitation",
+    "not-evaluated",
+    "scoped-statistic",
+    "unit-trap"
+  ],
+  "family": "ml-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg"
+  ]
+}

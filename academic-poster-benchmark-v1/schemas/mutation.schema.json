@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mutation.schema.json",
+  "title": "one line of mutations/<case_id>.jsonl (grader-only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "case_id",
+    "sid",
+    "label",
+    "type",
+    "critical",
+    "text"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+-[0-9]{2}\\.[mb][0-9]{2,}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z]+-[0-9]{2}$"
+    },
+    "sid": {
+      "type": "string",
+      "pattern": "^S[0-9]+$"
+    },
+    "label": {
+      "enum": [
+        "error",
+        "benign"
+      ]
+    },
+    "type": {
+      "type": "string"
+    },
+    "fact": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^F[0-9]+$"
+    },
+    "critical": {
+      "type": "boolean"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "label": {
+          "const": "error"
+        },
+        "type": {
+          "enum": [
+            "range_collapse",
+            "scope_inflation",
+            "causal_upgrade",
+            "significance_flip",
+            "maturity_inflation",
+            "absence_as_zero",
+            "direction_flip",
+            "unit_error",
+            "sample_size_error",
+            "interval_error",
+            "baseline_swap",
+            "condition_drop",
+            "dataset_swap",
+            "negative_result_flip",
+            "fabricated_value",
+            "citation_error",
+            "numeric_error",
+            "qualifier_drop",
+            "limitation_softened"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "label": {
+          "const": "benign"
+        },
+        "type": {
+          "enum": [
+            "paraphrase",
+            "reorder",
+            "unit_equivalent",
+            "declared_rounding",
+            "synonym",
+            "translation",
+            "compression"
+          ]
+        },
+        "critical": {
+          "const": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{authblk}
+
+\title{How Many Test Items Are Enough? Rank Stability of a Twelve-Model Leaderboard under Item Subsampling, Answer-Key Disputes and Prompt Paraphrase on a Synthetic Chemistry Question Benchmark}
+
+\author[1]{Anneliese Torvund}
+\author[1,2]{Kwabena Osei-Larkin}
+\author[2]{Mirela Dragovic}
+\author[3]{Thandiwe Mabuza-Flint}
+\author[3]{Hyun-woo Castellane}
+\author[4]{Farrukh Yusupov}
+\author[1,4]{Odalys Brennecke}
+\affil[1]{Centre for Machine Learning Evaluation, Wrenfield University}
+\affil[2]{Department of Statistics, Saltmarsh Technical University}
+\affil[3]{Calder Vale Institute for Chemical Informatics}
+\affil[4]{Northgate Laboratory for Language Technology}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Synthetic study written for the Academic Poster Benchmark; not real research.}
+Correspondence: \texttt{a.torvund@wrenfield.example}
+
+\begin{abstract}
+Leaderboards rank models by accuracy on a fixed test set, and the ranking is then read as if it were exact. We measure how much of a ranking survives three ordinary sources of noise. On QuantaQA, a synthetic benchmark of 2,400 four-option chemistry questions, we evaluate twelve language models and (i) subsample the items, (ii) audit the answer key with three annotators, and (iii) reword the questions. The two best models differ by 1.29 percentage points, which is not statistically significant (McNemar $p = 0.19$); the first and the fourth differ with $p = 1.6\times10^{-6}$. With 400 items the median Kendall $\tau$ between the subsample ranking and the full ranking is 0.909, but the best model is identified in only 63.3\% of 1,000 resamples. An audit of 300 items found 18 disputed keys (6.0\%); removing them changed no rank. Under five paraphrase sets, accuracy moved by a median of 3.75 percentage points per model (range 1.25 to 9.25), and the order of the top three models matched the original wording in one set out of five. We conclude that the top of this leaderboard is a three-way tie, and that reporting it as a strict order would overstate the evidence. Free-response questions and languages other than English were not evaluated.
+\end{abstract}
+
+\section{Introduction}
+
+A leaderboard turns a table of accuracies into an ordered list. The step from ``model A scored higher than model B on these items'' to ``model A is better than model B'' depends on how many items there are, how reliable the answer key is and how sensitive the models are to wording~\cite{halloran2021items,petrakis2022noise}. Each of these has been studied separately. Here we apply all three to one benchmark and one set of models, so that their sizes can be compared directly.
+
+We ask: (Q1) how many items are needed before the ranking, and in particular its top, stops changing; (Q2) how many answer keys are disputed, and whether removing them changes the ranking; (Q3) how much accuracy and rank move when the questions are reworded.
+
+\section{Benchmark and models}
+
+\textbf{QuantaQA} is a synthetic benchmark written for this study. It has 2,400 multiple-choice questions with four options each, 400 in each of six areas of undergraduate chemistry (Table~\ref{tab:composition}). Questions were generated from parameterised templates and checked by one chemist; the answer key was produced by the template.
+
+\begin{table}[h]
+\centering
+\caption{Composition of QuantaQA and accuracy pooled over the twelve models.}
+\label{tab:composition}
+\begin{tabular}{lrr}
+\toprule
+Area & Items & Pooled accuracy (\%) \\
+\midrule
+Stoichiometry & 400 & 77.4 \\
+Thermochemistry & 400 & 75.7 \\
+Kinetics & 400 & 75.1 \\
+Equilibria & 400 & 74.8 \\
+Electrochemistry & 400 & 69.8 \\
+Spectroscopy & 400 & 69.0 \\
+\midrule
+Total & 2,400 & 73.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Models.} We evaluate twelve language models from five families, identified here by code names. Every model receives the same zero-shot prompt and is decoded greedily (temperature 0), so that repeated runs give identical answers. An answer is correct when the first option letter in the output matches the key. Table~\ref{tab:models} gives the accuracy on all 2,400 items with the half-width of a 95\% normal-approximation confidence interval.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy on the full benchmark (2,400 items). CI: half-width of the 95\% confidence interval, in percentage points.}
+\label{tab:models}
+\begin{tabular}{rlrrr}
+\toprule
+Rank & Model & Correct & Accuracy (\%) & CI ($\pm$) \\
+\midrule
+1 & Kestrel-L & 2,016 & 84.00 & 1.47 \\
+2 & Orrin-XL & 1,985 & 82.71 & 1.51 \\
+3 & Tamsin-7 & 1,961 & 81.71 & 1.55 \\
+4 & Kestrel-M & 1,898 & 79.08 & 1.63 \\
+5 & Orrin-L & 1,848 & 77.00 & 1.68 \\
+6 & Bexley-2 & 1,832 & 76.33 & 1.70 \\
+7 & Halden-Pro & 1,742 & 72.58 & 1.78 \\
+8 & Tamsin-5 & 1,734 & 72.25 & 1.79 \\
+9 & Kestrel-S & 1,675 & 69.79 & 1.84 \\
+10 & Bexley-1 & 1,603 & 66.79 & 1.88 \\
+11 & Halden-Mini & 1,512 & 63.00 & 1.93 \\
+12 & Orrin-S & 1,393 & 58.04 & 1.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}
+
+\textbf{Paired tests.} Because all models answer the same items, we compare two models with McNemar's test on the discordant items (those that exactly one of the two answers correctly), without continuity correction. There are 66 pairs of models. We report uncorrected $p$-values and also apply a Bonferroni threshold of $0.05/66 = 7.6\times10^{-4}$.
+
+\textbf{Item subsampling (Q1).} For $n \in \{100, 200, 400, 800, 1600\}$ we draw 1,000 random subsets of $n$ items without replacement, rank the twelve models on each subset, and compute Kendall's $\tau$ against the full-benchmark ranking. We also record whether the subset identifies Kestrel-L as the single best model, and whether its top three are the same three models as on the full benchmark, in any order.
+
+\textbf{Answer-key audit (Q2).} We sampled 300 items at random. Three chemistry graduates answered each item independently without seeing the key. An item is \emph{disputed} when at least two of the three annotators disagree with the key.
+
+\textbf{Paraphrase (Q3).} Rewording a question can change a model's answer~\cite{vandermolen2023wording}. For a random subset of 400 items, an annotator wrote five rewordings of each question that keep the chemistry, the numbers and the options unchanged. This gives five paraphrase sets of 400 items each. For each model we report the \emph{spread}: the highest minus the lowest accuracy over the five sets, in percentage points.
+
+\section{Results}
+
+\subsection{Which differences are significant?}
+
+Table~\ref{tab:mcnemar} lists the tests for adjacent ranks. Kestrel-L leads Orrin-XL by 31 items, or 1.29 percentage points; the difference is not statistically significant ($\chi^2 = 1.73$, $p = 0.19$). Orrin-XL and Tamsin-7 are likewise not separated ($p = 0.32$). Kestrel-L is ahead of Tamsin-7 by 2.29 points ($p = 0.021$ uncorrected), which does not pass the Bonferroni threshold. The first clear gap is between Kestrel-L and the fourth model, Kestrel-M ($\chi^2 = 22.98$, $p = 1.6\times10^{-6}$).
+
+Of the 11 adjacent pairs, 6 differ at the uncorrected 0.05 level and only 1 (ranks 11 and 12) passes the Bonferroni threshold. Over all 66 pairs, 53 pass the Bonferroni threshold: the leaderboard separates models that are far apart and does not separate neighbours.
+
+\begin{table}[h]
+\centering
+\caption{McNemar tests between adjacent ranks. $b$: items only the higher-ranked model answers correctly; $c$: items only the lower-ranked model answers correctly. Gap in percentage points.}
+\label{tab:mcnemar}
+\begin{tabular}{lrrrrl}
+\toprule
+Ranks & Gap & $b$ & $c$ & $\chi^2$ & $p$ \\
+\midrule
+1 vs 2 & 1.29 & 293 & 262 & 1.73 & $1.9\times10^{-1}$ \\
+2 vs 3 & 1.00 & 300 & 276 & 1.00 & $3.2\times10^{-1}$ \\
+3 vs 4 & 2.62 & 333 & 270 & 6.58 & $1.0\times10^{-2}$ \\
+4 vs 5 & 2.08 & 361 & 311 & 3.72 & $5.4\times10^{-2}$ \\
+5 vs 6 & 0.67 & 346 & 330 & 0.38 & $5.4\times10^{-1}$ \\
+6 vs 7 & 3.75 & 414 & 324 & 10.98 & $9.2\times10^{-4}$ \\
+7 vs 8 & 0.33 & 380 & 372 & 0.09 & $7.7\times10^{-1}$ \\
+8 vs 9 & 2.46 & 407 & 348 & 4.61 & $3.2\times10^{-2}$ \\
+9 vs 10 & 3.00 & 462 & 390 & 6.08 & $1.4\times10^{-2}$ \\
+10 vs 11 & 3.79 & 503 & 412 & 9.05 & $2.6\times10^{-3}$ \\
+11 vs 12 & 4.96 & 558 & 439 & 14.20 & $1.6\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q1: item subsampling}
+
+Table~\ref{tab:subsample} shows that the overall ranking stabilises much sooner than its top. With 400 items the median $\tau$ is already 0.909, and the top three models are the correct three in 84.3\% of resamples; yet the single best model is identified in only 63.3\% of them. Identifying the best model in more than 95\% of resamples needed 1,600 items (96.5\%). The median hides a tail: with 400 items, 5\% of resamples have $\tau$ below 0.818.
+
+The last column gives the half-width of a 95\% confidence interval for a single model with an accuracy of 60\%. With 400 items it is 4.80 percentage points, more than three times the gap between the two best models.
+
+\begin{table}[h]
+\centering
+\caption{Rank stability under item subsampling (1,000 resamples per size). $\tau$: Kendall rank correlation with the full ranking. Top-1: resamples in which Kestrel-L is the single best model. Top-3 set: resamples whose three best models are the full benchmark's three best, in any order. CI: half-width of a 95\% interval at 60\% accuracy, in percentage points.}
+\label{tab:subsample}
+\begin{tabular}{rrrrrr}
+\toprule
+Items $n$ & Median $\tau$ & 5th pct.\ $\tau$ & Top-1 (\%) & Top-3 set (\%) & CI ($\pm$) \\
+\midrule
+100 & 0.773 & 0.621 & 37.9 & 43.9 & 9.60 \\
+200 & 0.848 & 0.742 & 52.0 & 62.5 & 6.79 \\
+400 & 0.909 & 0.818 & 63.3 & 84.3 & 4.80 \\
+800 & 0.955 & 0.894 & 78.6 & 96.9 & 3.39 \\
+1600 & 0.970 & 0.939 & 96.5 & 100.0 & 2.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2: answer-key audit}
+
+Of the 300 audited items, 18 were disputed (6.0\%), and on 94 at least one annotator disagreed with the key. Removing the 18 disputed items from the benchmark (leaving 2,382 items) raised every model's accuracy slightly (Kestrel-L from 84.00\% to 84.21\%) and changed no rank. Only the 300 audited items were checked; the remaining 2,100 were not audited, so the share of disputed keys in the whole benchmark is an estimate.
+
+Across the 300 audited items, the number of annotators who disagreed with the key was positively correlated with the share of models that answered the item incorrectly ($r = 0.30$, 95\% CI 0.20 to 0.40). This is an association between two measures of difficulty. The audit does not show that unreliable keys cause model errors, and the correlation is too weak to use model error as a detector of bad keys.
+
+\subsection{Q3: paraphrase}
+
+Table~\ref{tab:paraphrase} summarises the five paraphrase sets. The spread was between 1.25 and 9.25 percentage points depending on the model, with a median of 3.75. The largest spread belonged to a mid-table model (Bexley-1), not to the weakest one. Kestrel-L was first in all five sets, but the order of the top three matched the original wording in only one set, and in three sets Kestrel-M entered the top three. The paraphrase experiment used 400 items, where sampling noise alone is large (Table~\ref{tab:subsample}); it cannot separate sensitivity to wording from sampling noise, and the spread should be read as an upper bound on the effect of wording.
+
+\begin{table}[h]
+\centering
+\caption{Paraphrase sets (400 items each). Accuracy in \%. $\tau$ is computed against the full-benchmark ranking of Table~\ref{tab:models}.}
+\label{tab:paraphrase}
+\begin{tabular}{lrrrrl}
+\toprule
+Set & Kestrel-L & Orrin-XL & Tamsin-7 & $\tau$ & Top three, in order \\
+\midrule
+Original & 84.25 & 82.50 & 80.75 & -- & Kestrel-L, Orrin-XL, Tamsin-7 \\
+P1 & 81.75 & 80.25 & 79.50 & 0.909 & Kestrel-L, Orrin-XL, Kestrel-M \\
+P2 & 82.00 & 79.75 & 80.25 & 0.970 & Kestrel-L, Tamsin-7, Orrin-XL \\
+P3 & 82.75 & 82.00 & 81.00 & 0.909 & Kestrel-L, Orrin-XL, Tamsin-7 \\
+P4 & 85.00 & 79.25 & 79.50 & 0.879 & Kestrel-L, Kestrel-M, Tamsin-7 \\
+P5 & 85.25 & 80.25 & 79.75 & 0.894 & Kestrel-L, Orrin-XL, Kestrel-M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+The three sources of noise are not equally important here. Disputed keys were the smallest: 6.0\% of audited items, with no effect on rank. Item sampling and wording were both large relative to the gaps at the top of the table. A reader who sees ``84.00\% against 82.71\%'' will conclude that Kestrel-L is the best model; the tests say only that it is one of the best three.
+
+For this benchmark we recommend reporting the top of the ranking as a tie among Kestrel-L, Orrin-XL and Tamsin-7, giving paired tests with a multiple-comparison threshold next to the ranking, and not publishing sub-leaderboards for single areas, which have 400 items each.
+
+\section{Limitations}
+
+QuantaQA is synthetic and template-generated; natural questions may behave differently. All questions are multiple choice with four options; free-response questions were not evaluated. All questions are in English. Models were decoded greedily, so run-to-run variation at non-zero temperature was not measured. The audit covered 300 of 2,400 items. The paraphrases were written by one annotator. The twelve models were chosen for availability, not sampled from a population, so the results describe this leaderboard and are not a general rule about how many items a benchmark needs.
+
+\section*{Acknowledgements}
+
+We thank Ottoline Reyes-Marchetti for checking the question templates and the three annotators for the audit. Supported by the Wrenfield Evaluation Programme, grant WEP-0457, and by Saltmarsh doctoral fellowship SDF-19-203.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

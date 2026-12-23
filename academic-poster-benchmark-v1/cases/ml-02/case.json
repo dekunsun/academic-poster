@@ -1,0 +1,38 @@
+{
+  "case_id": "ml-02",
+  "title": "How Many Test Items Are Enough? Rank Stability of a Twelve-Model Leaderboard under Item Subsampling, Answer-Key Disputes and Prompt Paraphrase on a Synthetic Chemistry Question Benchmark",
+  "domain": "machine learning",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "tables",
+    "table-heavy",
+    "long-title",
+    "many-affiliations",
+    "scientific-notation",
+    "non-significant",
+    "scoped-statistic",
+    "correlation",
+    "confidence-interval",
+    "sample-size",
+    "range",
+    "unit-trap",
+    "not-evaluated",
+    "limitation"
+  ],
+  "family": "ml-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib"
+  ]
+}

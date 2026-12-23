@@ -10,3 +10,9 @@
 | 6 | 2026-12-23 | The checkers are tested with mutations written blind to the grading patterns. | A checker must not be scored on cases tuned to it. |
 | 7 | 2026-12-23 | 28 development and 14 holdout cases, fixed before any result; shared tasks use development cases. | Fixes are developed on one set and confirmed on the other. |
 | 8 | 2026-12-23 | Old PR #18 is not merged; its ideas are re-implemented for the skills-only product where still useful. | It was written for an earlier architecture. |
+| 9 | 2026-12-23 | Failure precedence in the runner follows the frozen protocol (earliest cause first), not the order in which SPEC section 9 lists the names. | The protocol was frozen first; the SPEC list has no stated order. |
+| 10 | 2026-12-23 | Overflow is measured on the delivered HTML by `graders/geometry.mjs`, which shares no code with the plugin. | The plugin's own layout report cannot be the evidence that its layout is sound. |
+| 11 | 2026-12-23 | L3 runs pin `--model claude-opus-5-6` and load a copy of the plugin (1.4.0 at `57054d4`) from outside the repository. | One named model per configuration; an agent under test must not find the repository's `truth/` folder next to the plugin. |
+| 12 | 2026-12-23 | L3 runs use the signed-in subscription. The client reports overage as disabled for the organisation, so a run can use quota but cannot be billed. `cost_usd` is the client's list-price estimate. | No extra API cost. |
+| 13 | 2026-12-23 | An existing poster given for revision (AP-011, AP-012) does not count as evidence for numbers. | AP-012's poster contains two planted slips. |
+| 14 | 2026-12-23 | A trigger suite (10 requests that should start the skill, 10 that should not) was added after the audit. Exploratory: it is not in the frozen protocol. | The audit found no measure of wrong triggering. |

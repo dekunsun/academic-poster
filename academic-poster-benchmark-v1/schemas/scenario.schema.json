@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenario.schema.json",
+  "title": "one line of scenarios.jsonl",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_id",
+    "case_id",
+    "task_id",
+    "family",
+    "split",
+    "kind",
+    "board",
+    "orientation",
+    "columns",
+    "variant",
+    "levels"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[a-z]+-[0-9]{2}\\.(gen|ren|anon|mut)\\.[a-z0-9.-]+$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z]+-[0-9]{2}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(AP-0[0-9]{2}|GEN-0[1-6])$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "development",
+        "holdout"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "generate",
+        "render",
+        "anonymize",
+        "mutation"
+      ]
+    },
+    "board": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "A0",
+        "A1",
+        "36x48in",
+        "24x36in",
+        "700x1000mm",
+        null
+      ]
+    },
+    "orientation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "portrait",
+        "landscape",
+        null
+      ]
+    },
+    "columns": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "enum": [
+        2,
+        3,
+        4,
+        null
+      ]
+    },
+    "variant": {
+      "type": "string"
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "L0",
+          "L1",
+          "L2",
+          "L3"
+        ]
+      }
+    },
+    "mutation_id": {
+      "type": "string"
+    },
+    "shared_task": {
+      "type": "boolean"
+    }
+  }
+}

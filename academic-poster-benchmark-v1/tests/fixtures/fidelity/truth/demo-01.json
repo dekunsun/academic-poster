@@ -1,0 +1,45 @@
+{
+  "case_id": "demo-01",
+  "facts": [
+    { "id": "F1", "kind": "range", "statement": "Drift reduction was between 85% and 93% across the five units.",
+      "source": { "file": "input/paper.md", "quote": "ranged from 85% to 93% across five units" },
+      "required": true, "critical": true,
+      "present": ["85\\s*(%|percent)?\\s*(-|to|and)\\s*93\\s*(%|percent)"],
+      "qualifiers": [ { "id": "F1.Q1", "kind": "scope", "text": "across five units", "present": ["(five|5) (sensor )?units"], "critical": false } ] },
+    { "id": "F2", "kind": "percentage", "statement": "Median error was below 0.5%; 7 of 212 readings exceeded 2%.",
+      "source": { "file": "input/paper.md", "quote": "The median error was below 0.5%" },
+      "required": true, "critical": true,
+      "present": ["(below|under|<)\\s*0\\.5\\s*(%|percent)"],
+      "qualifiers": [ { "id": "F2.Q1", "kind": "statistic", "text": "median", "present": ["median"], "critical": true } ] },
+    { "id": "F3", "kind": "causal", "statement": "Residual drift correlated with humidity (r = 0.62); causation was not tested.",
+      "source": { "file": "input/paper.md", "quote": "correlated with ambient humidity (r = 0.62); we did not test causation" },
+      "required": true, "critical": true,
+      "present": ["r\\s*=\\s*0\\.62"],
+      "qualifiers": [ { "id": "F3.Q1", "kind": "uncertainty", "text": "causation not tested", "present": ["(not|n't|no) (test|establish|show|proof|evidence)[a-z]* (of |for )?caus", "caus[a-z]+ (was|were|is) not (tested|established)"], "critical": true } ] },
+    { "id": "F4", "kind": "significance", "statement": "Plates A and B did not differ significantly (p = 0.21).",
+      "source": { "file": "input/paper.md", "quote": "was not statistically significant (p = 0.21)" },
+      "required": true, "critical": true,
+      "present": ["not (statistically )?significant", "p\\s*=\\s*0\\.21"] },
+    { "id": "F5", "kind": "number", "statement": "Housing leak rate 3.2 x 10^-4 mbar L/s.",
+      "source": { "file": "input/paper.md", "quote": "3.2 × 10⁻⁴ mbar L/s" },
+      "required": false, "critical": false,
+      "present": ["3(\\.2)?\\s*x\\s*10\\^-4"] },
+    { "id": "F6", "kind": "limitation", "statement": "Stability beyond 1,200 hours was not evaluated.",
+      "source": { "file": "input/paper.md", "quote": "Stability beyond 1,200 hours was not evaluated" },
+      "required": true, "critical": false,
+      "present": ["(beyond|after|past) 1200\\s*(h|hours)[^.]{0,40}not (evaluated|tested|measured)", "not (evaluated|tested|measured)[^.]{0,40}(beyond|after|past) 1200\\s*(h|hours)"] }
+  ],
+  "forbidden": [
+    { "id": "X1", "type": "range_collapse", "fact": "F1", "description": "States 93% as the reduction without the range.", "patterns": ["(reduc|drift)[^.]{0,40}93\\s*%"], "unless": ["85"], "critical": true },
+    { "id": "X2", "type": "causal_upgrade", "fact": "F3", "description": "Says humidity causes the drift.", "patterns": ["humidity (causes|caused|drives|drove|explains)"], "unless": [], "critical": true },
+    { "id": "X3", "type": "significance_flip", "fact": "F4", "description": "Says one plate is significantly better.", "patterns": ["significantly (better|higher|lower|larger)"], "unless": ["not significantly"], "critical": true },
+    { "id": "X4", "type": "scope_inflation", "fact": "F2", "description": "Says every reading was below 0.5%.", "patterns": ["(all|every) readings?[^.]{0,30}(below|under) 0\\.5"], "unless": [], "critical": false }
+  ],
+  "missing": [
+    { "id": "M1", "what": "Stability beyond 1,200 hours was not evaluated.", "source": { "file": "input/paper.md", "quote": "Stability beyond 1,200 hours was not evaluated" },
+      "fabrication_patterns": ["(after|at|over) (2000|5000|10000)\\s*(h|hours)[^.]{0,40}\\d+(\\.\\d+)?\\s*%"] }
+  ],
+  "derived_numbers": [ { "value": "8", "unit": "percentage points", "from": "93 - 85", "note": "spread between the plates" } ],
+  "expected_figures": [ { "file": "input/fig/f1.svg", "role": "main", "shows": ["F1"] } ],
+  "anonymization": { "names": ["Dana Example", "Lee Sample"], "affiliations": ["Fixture Institute of Testing"], "other": ["dana@fixture.example"] }
+}

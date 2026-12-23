@@ -1,0 +1,40 @@
+{
+  "case_id": "ml-05",
+  "title": "Domain-Adaptive Pretraining Did Not Improve Extraction of Synthesis Conditions with a 125 M-Parameter Language Model",
+  "domain": "machine learning",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "negative-results",
+    "figures",
+    "figure-heavy",
+    "wide-figure",
+    "non-significant",
+    "confidence-interval",
+    "sample-size",
+    "range",
+    "limitation",
+    "not-evaluated",
+    "correlation",
+    "multiple-experiments",
+    "baseline"
+  ],
+  "family": "ml-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg",
+    "input/fig/f4.svg",
+    "input/fig/f5.svg"
+  ]
+}

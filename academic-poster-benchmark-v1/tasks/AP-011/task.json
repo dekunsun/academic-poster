@@ -12,5 +12,16 @@
     "artifact",
     "fidelity"
   ],
-  "prompt": "prompt.md"
+  "prompt": "prompt.md",
+  "expect": {
+    "headings_in_order": [
+      "Background",
+      "Methods",
+      "Noise density: lower only below about 500 Hz",
+      "Noise in the 0.1–10 Hz band",
+      "Offset drift, 10–50 °C",
+      "Comparison with the PA-2 preamplifier",
+      "Limitations"
+    ]
+  }
 }

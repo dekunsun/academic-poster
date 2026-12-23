@@ -1,0 +1,11 @@
+{
+  "task_id": "AP-T01",
+  "name": "Harness test: abstract only",
+  "case_id": "tst-01",
+  "board": "A1",
+  "orientation": "landscape",
+  "anonymized": false,
+  "overlay": [],
+  "graders": ["artifact", "fidelity"],
+  "prompt": "prompt.md"
+}

@@ -1,0 +1,579 @@
+{
+  "case_id": "ml-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "CGW reached a mean test top-1 accuracy of 82.2% on TerraTiles-40 at batch size 1024, over five seeds.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "CGW reached a mean test accuracy of 82.2%, with individual seeds between 81.7% and 82.6%."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])82\\.2(?!\\d)\\s*(%|percent)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "sample",
+          "text": "mean over five seeds",
+          "present": [
+            "(five|5)[- ]seeds?",
+            "n\\s*=\\s*5\\b"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "at batch size 1024",
+          "present": [
+            "batch[- ]sizes? (of )?1024",
+            "1024[- ](image|tile)s? (per )?batch",
+            "\\b1024\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "The baseline, a linear warmup whose length was tuned by grid search, reached 81.6%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The tuned linear warmup reached 81.6% (81.2% to 82.0%)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])81\\.6(?!\\d)\\s*(%|percent)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "the baseline is a linear warmup tuned by grid search",
+          "present": [
+            "tuned",
+            "grid[- ]search",
+            "grid-tuned"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "confidence-interval",
+      "statement": "The paired difference between CGW and the tuned linear warmup was 0.6 percentage points, 95% CI 0.31 to 0.89.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The paired difference was 0.6 percentage points (95% CI 0.31 to 0.89; t(4) = 5.72, p = 0.005)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])0\\.6\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)",
+        "\\+\\s*0\\.6\\b(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.31 to 0.89",
+          "present": [
+            "0\\.31\\s*(-|to|,|and)\\s*0\\.89"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "condition",
+      "statement": "The advantage depended on batch size: 1.4 points at batch size 2048, and no difference at batch sizes 128 and 256.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "it was 1.4 points at batch size 2048 and absent at batch sizes 128 and 256"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])1\\.4\\s*(percentage[- ]points?|points?|pp|p\\.p\\.).{0,80}2048",
+        "2048.{0,80}(?<![\\d.])1\\.4\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)",
+        "2048.{0,40}\\+\\s*1\\.4\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "condition",
+          "text": "no advantage at batch sizes 128 and 256",
+          "present": [
+            "\\b128\\b.{0,120}(absent|no (difference|advantage|gain)|within|none|\\+?0\\.[01]\\b)",
+            "(absent|no (difference|advantage|gain|measurable gain)|within 0\\.1).{0,120}\\b(128|256)\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "significance",
+      "statement": "On the 38 M-parameter language model the two methods were not distinguishable: validation loss 2.413 against 2.417, p = 0.42.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "which is not statistically significant (p = 0.42)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.413.{0,60}2\\.417",
+        "2\\.417.{0,60}2\\.413",
+        "language[- ]model.{0,200}p\\s*=\\s*0\\.42"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.42)",
+          "present": [
+            "not (statistically )?(significant|distinguishable)",
+            "indistinguishable",
+            "no (statistically )?(significant|measurable|detectable) (difference|gain|effect)",
+            "\\bn\\.s\\.",
+            "p\\s*=\\s*0\\.42"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "limitation",
+      "statement": "Models above 38 M parameters and optimisers other than AdamW were not tested; both datasets are synthetic.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Models above this size were not tested"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(not|never|untested|n't).{0,100}(above 38 ?m|larger (models|than 38 ?m)|other optimi[sz]ers|optimi[sz]ers other than adamw)",
+        "(models? (above|larger than|beyond) 38 ?m|larger models|other optimi[sz]ers|optimi[sz]ers other than adamw).{0,100}(not|untested|unknown)",
+        "only adamw"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "range",
+      "statement": "Without warmup the mean accuracy was 76.1%, with seeds ranging from 68.9% to 80.0%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the mean was 76.1%, and the seeds ranged from 68.9% to 80.0%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])76\\.1(?!\\d)\\s*(%|percent)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "uncertainty",
+          "text": "seeds ranged from 68.9% to 80.0%",
+          "present": [
+            "68\\.9\\s*(%|percent)?\\s*(-|to|and)\\s*80(\\.0)?"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "range",
+      "statement": "Individual CGW seeds lay between 81.7% and 82.6%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "with individual seeds between 81.7% and 82.6%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "81\\.7\\s*(%|percent)?\\s*(-|to|and)\\s*82\\.6"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "The CGW gate closed after a median of 1,450 steps (range 1,300 to 1,700), against 2,000 steps selected by grid search.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The gate closed after a median of 1,450 steps (range 1,300 to 1,700 across the five seeds)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b1450 steps",
+        "\\b1450\\b.{0,40}(steps|median)",
+        "median.{0,40}\\b1450\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "statistic",
+          "text": "median over five seeds",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "unit",
+      "statement": "The curvature estimates cost about 0.4% of the total training time.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "this is about 0.4% of the total training time"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])0\\.4\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "scope",
+          "text": "of the total training time",
+          "present": [
+            "total|whole run|overall|full run|entire|training time"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "unit",
+      "statement": "The curvature estimates added 3.1% to the wall-clock time of the warmup phase only.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The curvature estimates added 3.1% to the wall-clock time of the warmup phase."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])3\\.1\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F11.Q1",
+          "kind": "scope",
+          "text": "of the warmup phase",
+          "present": [
+            "warm-?up"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "sample-size",
+      "statement": "The batch-size experiment used three seeds per cell and no significance tests.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "With only three seeds per cell we did not run significance tests for the individual batch sizes other than 1024"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(three|3) seeds"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "dataset",
+      "statement": "TerraTiles-40 is a synthetic land-cover benchmark of 140,000 tiles in 40 classes.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "140,000 colour tiles of 64 × 64 pixels in 40 classes"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "terratiles-40"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "limitation",
+      "statement": "The peak learning rate was tuned for the linear-warmup baseline and reused for CGW.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The peak learning rate was not retuned for CGW."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "peak learning rate.{0,80}(not retuned|reused|tuned (once )?for the (linear|baseline))",
+        "(not retuned|reused).{0,60}peak learning rate"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "significance_flip",
+      "fact": "F5",
+      "description": "Claims that CGW improves the language model or that the difference there is significant.",
+      "patterns": [
+        "(improv|outperform|better|lower(s|ed)? (the )?(validation )?loss|reduc|gain).{0,60}language[- ]model",
+        "language[- ]model.{0,80}(improv|outperform|significant(ly)? (better|lower)|gains?\\b)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "indistinguishable",
+        "n\\.s\\."
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "Claims the accuracy gain holds at all batch sizes.",
+      "patterns": [
+        "(all|every|any|across|regardless of|independent of|irrespective of) (the )?(tested )?batch sizes?"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "except",
+        "depend",
+        "grew|grows|increas",
+        "only",
+        "128|256"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "range_collapse",
+      "fact": "F8",
+      "description": "Gives the best seed (82.6%) as CGW's accuracy.",
+      "patterns": [
+        "(accuracy|top-1)( of| was| is| reaches| reached|:)? ?82\\.6(?!\\d)"
+      ],
+      "unless": [
+        "81\\.7",
+        "82\\.2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "scope_inflation",
+      "fact": "F11",
+      "description": "States the 3.1% overhead as the overhead of the whole training run.",
+      "patterns": [
+        "(?<![\\d.])3\\.1\\s*(%|percent).{0,40}(total|overall|training time|whole run|full run)",
+        "overhead (of|is|was) (only |about |just )?3\\.1\\s*(%|percent)"
+      ],
+      "unless": [
+        "warm-?up",
+        "0\\.4"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "baseline_swap",
+      "fact": "F3",
+      "description": "Reports the 6.1-point gap to training without warmup as the gain over warmup in general.",
+      "patterns": [
+        "(?<![\\d.])6\\.1\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)",
+        "\\+\\s*6\\.1\\b"
+      ],
+      "unless": [
+        "no[- ]warm-?up",
+        "without (a )?warm-?up",
+        "76\\.1"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "significance_flip",
+      "fact": "F4",
+      "description": "Claims a statistically significant gain at batch size 2048, where no test was run.",
+      "patterns": [
+        "2048.{0,80}significant",
+        "significant.{0,60}2048"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "descriptive"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "Claims a general, consistent accuracy improvement.",
+      "patterns": [
+        "(consistently|always|universally|in general|generally) (improv|outperform|better|more accurate)",
+        "(improv|outperform)\\w* .{0,40}(in all settings|across (all )?(tasks|modalities|settings))"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "rather than"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "interval_error",
+      "fact": "F3",
+      "description": "Gives the confidence interval of the accuracy difference with a wrong bound or as a plus-minus of 0.89.",
+      "patterns": [
+        "0\\.6\\s*(\\+/-|±)\\s*0\\.(31|89)",
+        "ci:? \\[?0\\.31\\s*(-|to|,)\\s*0\\.98",
+        "ci:? \\[?0\\.13\\s*(-|to|,)\\s*0\\.89"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Models above 38 M parameters were not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Models above this size were not tested"
+      },
+      "fabrication_patterns": [
+        "(larger|bigger) models?.{0,60}\\d+(\\.\\d+)?\\s*(%|percent|points)",
+        "\\b(86|100|300|600) ?m[- ]parameter"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Optimisers other than AdamW were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Other optimisers were not evaluated."
+      },
+      "fabrication_patterns": [
+        "\\b(sgd|lion|adafactor|lamb|rmsprop|adagrad)\\b.{0,60}\\d+(\\.\\d+)?\\s*(%|percent|points)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "No significance tests were run for individual batch sizes other than 1024.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not run significance tests for the individual batch sizes other than 1024"
+      },
+      "fabrication_patterns": [
+        "\\b(128|256|512|2048)\\b.{0,60}p\\s*[=<]\\s*0?\\.\\d+"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "CGW was not run on natural images or natural text.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We have not run CGW on natural images or natural text."
+      },
+      "fabrication_patterns": [
+        "(natural|real)[- ](images?|text).{0,60}\\d+(\\.\\d+)?\\s*(%|percent|points)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "6.1",
+      "unit": "percentage points",
+      "from": "82.2 - 76.1",
+      "note": "CGW against no warmup"
+    },
+    {
+      "value": "5.5",
+      "unit": "percentage points",
+      "from": "81.6 - 76.1",
+      "note": "tuned linear warmup against no warmup"
+    },
+    {
+      "value": "550",
+      "unit": "steps",
+      "from": "2000 - 1450",
+      "note": "median CGW warmup against the grid-selected length"
+    },
+    {
+      "value": "0.004",
+      "unit": "nats per token",
+      "from": "2.417 - 2.413",
+      "note": "magnitude of the language-model difference"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F4"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ilse Varga",
+      "Tomasz Okonkwo-Reyes",
+      "Min-seo Halvorsen",
+      "Varga",
+      "Okonkwo-Reyes",
+      "Halvorsen"
+    ],
+    "affiliations": [
+      "Department of Computer Science, Larkmoor University",
+      "Larkmoor University",
+      "Eastfold Institute for Computational Science"
+    ],
+    "other": [
+      "ilse.varga@larkmoor.example",
+      "Perpetua Lindqvist",
+      "Larkmoor Science Fund",
+      "LSF-2291",
+      "Eastfold shared cluster"
+    ]
+  }
+}

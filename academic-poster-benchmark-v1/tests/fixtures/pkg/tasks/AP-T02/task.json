@@ -1,0 +1,11 @@
+{
+  "task_id": "AP-T02",
+  "name": "Harness test: revision with an overlay file",
+  "case_id": "tst-01",
+  "board": "A1",
+  "orientation": "landscape",
+  "anonymized": false,
+  "overlay": ["input/existing/poster.html"],
+  "graders": ["artifact", "fidelity"],
+  "prompt": "prompt.md"
+}

@@ -136,7 +136,8 @@ export async function gradeAndClassify(line, { work, workspace, pkg, gradersDir,
   if (ran && task) graded = await gradeWorkspace({ gradersDir, pkg, workspace, task });
   line.metrics = graded.metrics;
   line.limitations = [...line.limitations.filter((s) => !GRADER_LIMITATION.test(s)), ...graded.limitations];
-  line.checks.task_completed = ran ? outputs.html_exists && outputs.pdf_exists : null;
+  // Both files are there and the task's own acceptance conditions, if it has any, are met.
+  line.checks.task_completed = ran ? outputs.html_exists && outputs.pdf_exists && graded.metrics.task?.met !== false : null;
   line.checks.output_valid = graded.signals.artifact ? graded.signals.artifact.output_valid : null;
   line.artifact_paths.poster_html = outputs.html_exists ? rel(work, htmlPath) : null;
   line.artifact_paths.poster_pdf = outputs.pdf_exists ? rel(work, pdfPath) : null;

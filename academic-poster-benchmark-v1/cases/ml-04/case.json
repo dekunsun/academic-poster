@@ -1,0 +1,36 @@
+{
+  "case_id": "ml-04",
+  "title": "Does a patch transformer beat gradient-boosted trees for day-ahead load forecasting of campus buildings? Preliminary results",
+  "domain": "machine learning",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "missing-results",
+    "preliminary",
+    "scoped-statistic",
+    "non-significant",
+    "baseline",
+    "sample-size",
+    "range",
+    "not-evaluated",
+    "limitation",
+    "figures"
+  ],
+  "family": "ml-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/mase_24h_fold1.csv",
+    "input/data/run_status.csv",
+    "input/fig/f1.svg"
+  ]
+}

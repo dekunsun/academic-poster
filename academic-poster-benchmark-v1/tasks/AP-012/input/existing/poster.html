@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A9TAY5wfCr+VOtcdS0B4Fm9qnO4KhODuEOvGR/dVHJY='; style-src 'unsafe-inline'; img-src file: data: blob:; font-src file: data:; base-uri file:; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="academic-poster 1.0.0">
+<title>Tidewater: Deferring Compaction to Idle Zones Reduces Write Amplification in Log-Structured Stores on Zoned Flash</title>
+<!--
+  Academic Poster template. One self-contained file: no external fonts, scripts or images are loaded.
+  Board: the data-board attribute on body (A0/A1 portrait or landscape, or width x height with a unit: 48x36in).
+  Grid: main.grid (row heights in --rows) holds .band rows; each .band (widths in --cols) holds .panel boxes.
+  Type: five sizes only (--t-title, --t-stat, --t-head, --t-body, --t-note), scaled by the board and --scale.
+  Numbers: every .stat-value and every number in running text carries a data-claim id from claims.json.
+  Style: data-masthead (band, plain, split, centered), data-panels (card, open, bar, side), data-type (sans, serif,
+  mixed) and data-paper (white, tinted) on body; render.mjs --style sets all four. An optional p.question after the
+  masthead carries the research question in large type.
+-->
+<style id="poster-style">
+:root {
+  --band: #12305f;        /* masthead colour */
+  --band-ink: #ffffff;    /* text on the masthead */
+  --accent: #12305f;      /* panel titles and highlights */
+  --tint: #eef2f8;        /* panel-title background and stat cards */
+  --ink: #15181d;
+  --muted: #555c66;
+  --rule: #d5dbe4;
+  --paper: #ffffff;
+  --alert: #b3261e;
+  --accent-ink: #ffffff;  /* text on an accent-coloured heading bar */
+  --serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Georgia, "Noto Serif", "DejaVu Serif",
+    "Liberation Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --math-font: "STIX Two Math", "Cambria Math", "Latin Modern Math", "STIX Math", math;
+}
+body {
+  /* Board in px (96 per inch) and mm; set by the script from data-board. */
+  --pw: 2245px; --ph: 3179px; --pmw: 594mm; --pmh: 841mm;
+  --area: 1;              /* sqrt(board area / A1 area) */
+  --scale: 1;             /* type scale chosen by the layout */
+  --u: calc(var(--area) * var(--scale));
+  /* Title and headline numbers grow at half the rate of the text, so filling a big board with readable text
+     never makes the title shout. */
+  --u-big: calc(var(--area) * (0.5 + var(--scale) * 0.5));
+  --t-title: calc(66px * var(--u-big));
+  --t-stat:  calc(54px * var(--u-big));
+  --t-head:  calc(30px * var(--u));
+  --t-body:  calc(24px * var(--u));
+  --t-note:  calc(19px * var(--u));
+  --gap: calc(22px * var(--area));
+  --pad: calc(26px * var(--area));
+  --radius: calc(10px * var(--area));
+  margin: 0;
+  background: #dfe3ea;
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+* { box-sizing: border-box; }
+
+/* Page */
+.poster {
+  width: var(--pw); height: var(--ph);
+  background: var(--paper);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  margin: 0 auto;
+  transform-origin: top left;
+  position: relative;
+}
+
+/* Masthead */
+.masthead {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap);
+  padding: calc(var(--pad) * 1.3) calc(var(--pad) * 1.5) calc(var(--pad) * 1.1);
+  background: var(--band); color: var(--band-ink);
+  flex: none;
+}
+.masthead h1 { font-size: var(--t-title); line-height: 1.07; font-weight: 800; margin: 0 0 0.22em; letter-spacing: -0.01em; text-wrap: balance; }
+.eyebrow { font-size: var(--t-note); font-weight: 600; margin: 0 0 0.6em; opacity: 0.9; }
+.lead { font-size: var(--t-head); line-height: 1.3; margin: 0 0 0.55em; max-width: 46em; font-weight: 500; }
+.lead strong { font-weight: 800; }
+.byline { font-size: var(--t-note); margin: 0; opacity: 0.92; }
+.marks { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: calc(var(--gap) * 0.6); }
+.marks img.logo { height: calc(84px * var(--area)); width: auto; }
+.qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.3em; font-size: var(--t-note); }
+.qr img { width: calc(130px * var(--area)); height: calc(130px * var(--area)); background: #fff; padding: calc(6px * var(--area)); border-radius: calc(4px * var(--area)); }
+body[data-masthead="plain"] .masthead { background: var(--paper); color: var(--ink); border-bottom: calc(8px * var(--area)) solid var(--band); }
+body[data-masthead="plain"] .masthead h1 { color: var(--accent); }
+body[data-masthead="split"] .masthead { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto; padding: 0; gap: 0; background: var(--paper); color: var(--ink); }
+body[data-masthead="split"] .masthead-text { display: contents; }
+body[data-masthead="split"] .masthead-text > :not(.lead) { grid-column: 1; background: var(--band); color: var(--band-ink); margin: 0; padding-left: calc(var(--pad) * 1.5); padding-right: var(--pad); opacity: 1; box-shadow: 0 2px 0 var(--band), 0 -2px 0 var(--band); }
+body[data-masthead="split"] .eyebrow, body[data-masthead="split"] .byline { color: color-mix(in srgb, var(--band-ink) 86%, var(--band)); }
+body[data-masthead="split"] .masthead-text > :first-child { padding-top: calc(var(--pad) * 1.3); }
+body[data-masthead="split"] .masthead-text > .byline { padding-bottom: calc(var(--pad) * 1.1); }
+body[data-masthead="split"] .masthead h1 { padding-bottom: 0.2em; }
+body[data-masthead="split"] .lead { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0 var(--pad); padding: calc(var(--pad) * 0.6) var(--pad); border-left: calc(8px * var(--area)) solid var(--accent); background: var(--tint); border-radius: 0 var(--radius) var(--radius) 0; }
+body[data-masthead="split"] .marks { grid-column: 3; grid-row: 1 / span 4; padding: var(--pad); }
+
+body[data-masthead="centered"] .masthead { grid-template-columns: minmax(0, 1fr); text-align: center; background: transparent; color: var(--ink);
+  border-bottom: calc(5px * var(--area)) solid var(--accent); position: relative; }
+body[data-masthead="centered"] .masthead h1 { color: var(--accent); }
+body[data-masthead="centered"] .lead { margin-left: auto; margin-right: auto; }
+body[data-masthead="centered"] .marks { position: absolute; top: calc(var(--pad) * 1.3); right: calc(var(--pad) * 1.5); }
+/* Keep the centred text clear of a QR code or logo in the corner, on both sides so it stays centred. */
+body[data-masthead="centered"] .masthead:has(.marks > *) .masthead-text { padding: 0 calc(150px * var(--area) + var(--pad)); }
+body[data-masthead="plain"] .masthead { background: transparent; }
+
+/* The research question: an optional full-width line between the masthead and the grid. */
+.question {
+  flex: none; margin: var(--gap) calc(var(--pad) * 1.2) 0; padding: 0.35em 0.8em;
+  font-size: var(--t-stat); line-height: 1.12; font-weight: 750; color: var(--accent); text-align: center;
+  background: var(--tint); border-radius: var(--radius); text-wrap: balance;
+}
+.question + .grid { padding-top: var(--gap); }
+
+/* Grid */
+.grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-rows: var(--rows, 1fr); gap: var(--gap);
+  padding: var(--gap) calc(var(--pad) * 1.2);
+}
+.band { display: grid; grid-template-columns: var(--cols, 1fr); gap: var(--gap); min-height: 0; }
+.panel {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden;
+  background: var(--paper);
+}
+.panel > h2 {
+  margin: 0; flex: none;
+  font-size: var(--t-head); line-height: 1.2; font-weight: 750; color: var(--accent);
+  background: var(--tint); padding: 0.42em var(--pad);
+}
+.panel > h2 .num { font-variant-numeric: tabular-nums; margin-right: 0.45em; opacity: 0.75; }
+.panel-body {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; gap: calc(var(--gap) * 0.65);
+  padding: calc(var(--pad) * 0.85) var(--pad);
+  font-size: var(--t-body); line-height: 1.38;
+}
+.panel-body > * { margin: 0; }
+.panel-body ul, .panel-body ol { padding-left: 1.15em; display: flex; flex-direction: column; gap: 0.3em; }
+.lede { font-weight: 700; }
+.note { font-size: var(--t-note); color: var(--muted); line-height: 1.32; }
+.callout { border-left: calc(6px * var(--area)) solid var(--accent); background: var(--tint); padding: 0.55em 0.8em; border-radius: calc(var(--radius) * 0.6); font-weight: 600; }
+.alert { color: var(--alert); font-weight: 700; }
+
+/* Headline numbers */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--t-stat) * 3.2)), 1fr)); gap: calc(var(--gap) * 0.6); }
+.stat { background: var(--tint); border-radius: calc(var(--radius) * 0.8); padding: 0.45em 0.6em 0.55em; display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
+.stat-value { font-size: var(--t-stat); line-height: 1.02; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: var(--t-note); color: var(--muted); line-height: 1.25; }
+
+/* Figures */
+.fig { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.35em; margin: 0; }
+.fig img, .fig svg.inline { flex: 1 1 0; min-height: 0; width: 100%; max-height: var(--fig-max, none); object-fit: contain; object-position: center; display: block; }
+.fig figcaption { font-size: var(--t-note); color: var(--muted); line-height: 1.3; flex: none; }
+.fig-row { flex: 1 1 0; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(var(--gap) * 0.8); }
+.fig-row > .fig { min-width: 0; }
+.split { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: var(--split, 1fr 1.4fr); gap: var(--gap); align-items: stretch; }
+.split > * { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: calc(var(--gap) * 0.6); }
+table.data { border-collapse: collapse; width: 100%; font-size: var(--t-note); }
+table.data th, table.data td { padding: 0.32em 0.5em; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+table.data th { color: var(--accent); font-weight: 700; }
+math { font-family: var(--math-font); font-size: 1.06em; }
+math[display="block"] { display: block math; margin: 0.25em 0; font-size: 1.12em; }
+
+/* Diagrams drawn in the page, so they print sharp and stay editable. Any number in them needs a claim. */
+.flow { display: flex; align-items: stretch; font-size: var(--t-note); line-height: 1.25; }
+.flow > .node { flex: 1 1 0; min-width: 0; display: block; align-self: stretch; padding-block: 0.4em;
+  border: 2px solid var(--rule); border-radius: calc(var(--radius) * 0.7); padding: 0.4em 0.55em; background: var(--paper); text-align: center; position: relative; }
+.flow > .node + .node { margin-left: 1.7em; }
+.flow > .node + .node::before { content: "→"; position: absolute; left: -1.45em; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+.flow.down { flex-direction: column; align-items: center; }
+.flow.down > .node { flex: none; width: min(100%, 22em); }
+.flow.down > .node + .node { margin-left: 0; margin-top: 1.5em; }
+.flow.down > .node + .node::before { content: "↓"; left: 50%; top: -1.35em; transform: translateX(-50%); }
+.node .k { display: block; color: var(--muted); font-size: 0.92em; }
+.node.main .k { color: inherit; opacity: 0.85; }
+.flow.set > .node + .node { margin-left: 0.6em; }
+.flow.set > .node + .node::before { content: none; }
+.node.bad { border-color: var(--alert); color: var(--alert); background: color-mix(in srgb, var(--alert) 7%, var(--paper)); }
+.node.good { border-color: var(--accent); background: var(--tint); }
+.node.main { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.mono, .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+pre.code { margin: 0; font-size: var(--t-note); line-height: 1.35; background: var(--tint); border-radius: calc(var(--radius) * 0.6); padding: 0.5em 0.7em; white-space: pre-wrap; }
+.panel-body ol.chain, ol.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.35em 1.5em; font-size: var(--t-note); }
+ol.chain > li { position: relative; border: 2px solid var(--rule); border-radius: 999px; padding: 0.15em 0.9em; background: var(--paper); }
+ol.chain > li + li::before { content: "→"; position: absolute; left: -1.3em; color: var(--muted); font-weight: 700; }
+ol.chain > li.lost { border-color: var(--alert); color: var(--alert); background: color-mix(in srgb, var(--alert) 7%, var(--paper)); font-weight: 700; }
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 0.35em 0.6em; align-items: center; font-size: var(--t-note); }
+.bars > .bar { height: 1em; width: calc(var(--v, 0) * 100%); background: var(--accent); border-radius: 2px; }
+.bars > .bar.muted { background: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
+.stat-kicker { font-size: var(--t-note); color: var(--muted); }
+
+/* Panel styles: card (boxes with a tinted title), open (no boxes, ruled titles), bar (solid title bars),
+   side (an accent rule down the left). */
+body[data-panels="open"] .panel { border: 0; border-radius: 0; background: transparent; }
+body[data-panels="open"] .panel > h2 { background: none; padding: 0 0 0.28em; border-bottom: calc(5px * var(--area)) solid var(--accent); }
+body[data-panels="open"] .panel-body { padding: calc(var(--pad) * 0.7) 0 calc(var(--pad) * 0.3); }
+body[data-panels="bar"] .panel { border: 0; border-radius: calc(var(--radius) * 0.5); }
+body[data-panels="bar"] .panel > h2 { background: var(--accent); color: var(--accent-ink); }
+body[data-panels="side"] .panel { border: 0; border-left: calc(8px * var(--area)) solid var(--accent); border-radius: 0; background: transparent; }
+body[data-panels="side"] .panel > h2 { background: none; padding: 0.05em var(--pad) 0.15em; }
+body[data-panels="side"] .panel-body { padding-top: calc(var(--pad) * 0.5); }
+body[data-panels="open"] .question, body[data-panels="side"] .question { background: none; border-radius: 0;
+  border-top: calc(3px * var(--area)) solid var(--accent); border-bottom: calc(3px * var(--area)) solid var(--accent); }
+
+body:is([data-masthead="centered"], [data-masthead="plain"]) .masthead + .question { border-top: 0; margin-top: calc(var(--gap) * 0.5); }
+
+/* Page tone: white, or tinted so that card and bar panels stand out. */
+body[data-paper="tinted"] .poster { background: color-mix(in srgb, var(--tint) 75%, #ffffff); }
+body[data-paper="tinted"][data-panels="open"] .stat, body[data-paper="tinted"][data-panels="side"] .stat { background: var(--paper); }
+
+/* Type: sans throughout, serif throughout, or serif titles over sans text. */
+body[data-type="serif"] { font-family: var(--serif); }
+body[data-type="mixed"] .masthead h1, body[data-type="mixed"] .panel > h2, body[data-type="mixed"] .question,
+body[data-type="mixed"] .stat-value { font-family: var(--serif); }
+body[data-type="serif"] .masthead h1, body[data-type="mixed"] .masthead h1 { letter-spacing: 0; font-weight: 700; }
+
+.colophon {
+  flex: none; display: flex; justify-content: space-between; gap: var(--gap);
+  font-size: var(--t-note); color: var(--muted);
+  padding: 0 calc(var(--pad) * 1.2) calc(var(--gap) * 0.9);
+}
+
+/* Editing tools (screen only) */
+.ap-tools { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: #10151d; color: #fff; padding: 7px 9px; border-radius: 10px; font: 13px/1.2 system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: calc(100vw - 20px); }
+.ap-tools button, .ap-tools select, .ap-tools label { font: inherit; color: #fff; background: #263041; border: 0; border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.ap-tools button[aria-pressed="true"] { background: #e8b33a; color: #10151d; }
+.ap-tools input[type="color"] { width: 26px; height: 22px; border: 0; padding: 0; background: none; vertical-align: middle; }
+.ap-tools .ap-msg { padding: 0 6px; color: #cfd7e3; max-width: 420px; }
+body.ap-editing [contenteditable="true"]:focus { outline: 2px dashed #e8b33a; outline-offset: 2px; }
+body.ap-swapping .panel { cursor: pointer; }
+body.ap-swapping .panel:hover, .panel.ap-picked { outline: 4px dashed #e8b33a; outline-offset: -4px; }
+.ap-grip { position: absolute; z-index: 40; background: rgba(232,179,58,.0); }
+body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
+.ap-grip.row { cursor: row-resize; height: 10px; }
+.ap-grip.col { cursor: col-resize; width: 10px; }
+[data-edited="true"] { box-shadow: inset 0 -3px 0 #e8b33a; }
+.ap-report { position: fixed; right: 12px; bottom: 12px; z-index: 60; width: min(440px, 90vw); max-height: 60vh; overflow: auto; background: #fff; color: #10151d;
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font: 13px/1.45 system-ui, sans-serif; padding: 12px 14px; }
+.ap-report h3 { margin: 0 0 6px; font-size: 14px; }
+.ap-report li { margin: 2px 0; }
+
+@media print {
+  body { background: #fff; }
+  .ap-tools, .ap-grip, .ap-report { display: none !important; }
+  .poster { transform: none !important; margin: 0; }
+  [data-edited="true"] { box-shadow: none; }
+}
+</style>
+<style id="poster-page">@page { size: 841mm 1189mm; margin: 0; }</style>
+</head>
+<body data-board="A0-portrait" data-masthead="band" data-panels="card" data-type="sans" data-paper="white" style="--scale: 1.281;">
+<article class="poster">
+  <header class="masthead">
+    <div class="masthead-text">
+      <h1>Tidewater: Deferring Compaction to Idle Zones Reduces Write Amplification in Log-Structured Stores on Zoned Flash</h1>
+      <p class="lead"><strong>Main finding:</strong> With 4 KB values, deferring compaction until a zone is idle lowered write amplification by 18% to 31% across four workloads relative to leveled compaction (LC) in the same engine, at the cost of more space.</p>
+      <p class="byline authors"><strong>Marisol Okonjo-Brandt</strong><sup>1</sup> · <strong>Teodor Halvorsen</strong><sup>1</sup> · <strong>Priyanka Deshmukh-Laine</strong><sup>2</sup></p>
+      <p class="byline affiliations"><sup>1</sup>Department of Computer Science, Kestrel Bay University · <sup>2</sup>Storage Systems Group, Aldermoor Institute of Technology</p>
+    </div>
+    <div class="marks"></div>
+  </header>
+  <main class="grid" style="--rows: 0.423fr 1.000fr 0.638fr 0.303fr;">
+    <div class="band" style="--cols: 0.601fr 1.000fr;">
+      <section class="panel" data-section="background">
+        <h2><span class="num">01</span>Why wait to compact?</h2>
+        <div class="panel-body">
+          <ul><li>On zoned flash the host performs all garbage collection, so every rewrite during compaction costs device lifetime.</li><li>Leveled compaction merges a level while its zones are still being invalidated, and part of that output is invalidated again before the next merge.</li></ul>
+        </div>
+      </section>
+      <section class="panel" data-section="method">
+        <h2><span class="num">02</span>Tidewater and setup</h2>
+        <div class="panel-body">
+          <ul><li>Tidewater marks an over-full level as pending and compacts it only when one of its zones becomes idle or when the store exceeds a space budget of 1.35 times the live data.</li><li>Implemented in the Harrowdb engine and compared with its default leveled compaction on a 4 TB zoned NVMe drive with 1 GiB zones; every configuration was run five times.</li><li>Tiered and universal compaction were not compared.</li></ul>
+        </div>
+      </section>
+    </div>
+    <div class="band" style="--cols: 0.890fr 1.000fr;">
+      <section class="panel" data-section="results-wa" data-role="results">
+        <h2><span class="num">03</span>Write amplification across workloads</h2>
+        <div class="panel-body">
+          <figure class="fig"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDgwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQ4MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiPgo8IS0tIEZpZ3VyZSAxOiB3cml0ZSBhbXBsaWZpY2F0aW9uIGJ5IHdvcmtsb2FkLCA0IEtCIHZhbHVlcywgbWVhbiBvZiA1IHJ1bnMsIGVycm9yIGJhcnMgKy8tIDEgU0QuIFN5bnRoZXRpYyBkYXRhLCBBY2FkZW1pYyBQb3N0ZXIgQmVuY2htYXJrLiAtLT4KPCEtLSBTY2FsZTogcGxvdCBhcmVhIHggODAuLjg3MCwgeSA1MC4uNDEwOyB5IGF4aXMgMC4uMTYgbGluZWFyLCAyMi41IHB4IHBlciB1bml0LiAgLS0+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI5MDAiIGhlaWdodD0iNDgwIiBmaWxsPSIjZmZmZmZmIi8+CjxsaW5lIHgxPSI4MCIgeTE9IjQxMCIgeDI9Ijg3MCIgeTI9IjQxMCIgc3Ryb2tlPSIjZGRkZGRkIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNzIiIHk9IjQxNCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzIyMjIyMiI+MDwvdGV4dD4KPGxpbmUgeDE9IjgwIiB5MT0iMzIwIiB4Mj0iODcwIiB5Mj0iMzIwIiBzdHJva2U9IiNkZGRkZGQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI3MiIgeT0iMzI0IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMjIyMjIyIj40PC90ZXh0Pgo8bGluZSB4MT0iODAiIHkxPSIyMzAiIHgyPSI4NzAiIHkyPSIyMzAiIHN0cm9rZT0iI2RkZGRkZCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjcyIiB5PSIyMzQiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMyMjIyMjIiPjg8L3RleHQ+CjxsaW5lIHgxPSI4MCIgeTE9IjE0MCIgeDI9Ijg3MCIgeTI9IjE0MCIgc3Ryb2tlPSIjZGRkZGRkIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNzIiIHk9IjE0NCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzIyMjIyMiI+MTI8L3RleHQ+CjxsaW5lIHgxPSI4MCIgeTE9IjUwIiB4Mj0iODcwIiB5Mj0iNTAiIHN0cm9rZT0iI2RkZGRkZCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjcyIiB5PSI1NCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzIyMjIyMiI+MTY8L3RleHQ+CjxsaW5lIHgxPSI4MCIgeTE9IjUwIiB4Mj0iODAiIHkyPSI0MTAiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjgwIiB5MT0iNDEwIiB4Mj0iODcwIiB5Mj0iNDEwIiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyIDIzMCkgcm90YXRlKC05MCkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxMTExMTEiPldyaXRlIGFtcGxpZmljYXRpb24gKGRldmljZSBieXRlcyAvIHVzZXIgYnl0ZXMpPC90ZXh0Pgo8dGV4dCB4PSI0NzUiIHk9IjQ2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzExMTExMSI+V29ya2xvYWQgKDQgS0IgdmFsdWVzKTwvdGV4dD4KPHJlY3QgeD0iMTE4LjgiIHk9IjE0My42IiB3aWR0aD0iNTciIGhlaWdodD0iMjY2LjQiIGZpbGw9IiMxZjNiNWMiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9IjE0Ny4zIiB5MT0iMTQ2LjEiIHgyPSIxNDcuMyIgeTI9IjE0MS4xIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSIxNDIuMyIgeTE9IjE0Ni4xIiB4Mj0iMTUyLjMiIHkyPSIxNDYuMSIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMTQyLjMiIHkxPSIxNDEuMSIgeDI9IjE1Mi4zIiB5Mj0iMTQxLjEiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMTQ3LjMiIHk9IjEzNi4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj4xMS44NDwvdGV4dD4KPHJlY3QgeD0iMTc4LjgiIHk9IjE5MS41IiB3aWR0aD0iNTciIGhlaWdodD0iMjE4LjUiIGZpbGw9IiM5Y2MzZTYiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9IjIwNy4zIiB5MT0iMTkzLjEiIHgyPSIyMDcuMyIgeTI9IjE5MCIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMjAyLjMiIHkxPSIxOTMuMSIgeDI9IjIxMi4zIiB5Mj0iMTkzLjEiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjIwMi4zIiB5MT0iMTkwIiB4Mj0iMjEyLjMiIHkyPSIxOTAiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMjA3LjMiIHk9IjE4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+OS43MTwvdGV4dD4KPHRleHQgeD0iMTc4LjgiIHk9IjQyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzExMTExMSI+SW5nZXN0PC90ZXh0Pgo8cmVjdCB4PSIzMTYuMyIgeT0iODEuMSIgd2lkdGg9IjU3IiBoZWlnaHQ9IjMyOSIgZmlsbD0iIzFmM2I1YyIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjAuOCIvPgo8bGluZSB4MT0iMzQ0LjgiIHkxPSI4NS4zIiB4Mj0iMzQ0LjgiIHkyPSI3Ni44IiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSIzMzkuOCIgeTE9Ijg1LjMiIHgyPSIzNDkuOCIgeTI9Ijg1LjMiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjMzOS44IiB5MT0iNzYuOCIgeDI9IjM0OS44IiB5Mj0iNzYuOCIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIzNDQuOCIgeT0iNzEuOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+MTQuNjI8L3RleHQ+CjxyZWN0IHg9IjM3Ni4zIiB5PSIxODMiIHdpZHRoPSI1NyIgaGVpZ2h0PSIyMjciIGZpbGw9IiM5Y2MzZTYiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9IjQwNC44IiB5MT0iMTg1IiB4Mj0iNDA0LjgiIHkyPSIxODEiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjM5OS44IiB5MT0iMTg1IiB4Mj0iNDA5LjgiIHkyPSIxODUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjM5OS44IiB5MT0iMTgxIiB4Mj0iNDA5LjgiIHkyPSIxODEiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNDA0LjgiIHk9IjE3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+MTAuMDk8L3RleHQ+Cjx0ZXh0IHg9IjM3Ni4zIiB5PSI0MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxMTExMTEiPlVwZGF0ZS1oZWF2eTwvdGV4dD4KPHJlY3QgeD0iNTEzLjgiIHk9IjExOC42IiB3aWR0aD0iNTciIGhlaWdodD0iMjkxLjQiIGZpbGw9IiMxZjNiNWMiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9IjU0Mi4zIiB5MT0iMTIxLjEiIHgyPSI1NDIuMyIgeTI9IjExNi4yIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI1MzcuMyIgeTE9IjEyMS4xIiB4Mj0iNTQ3LjMiIHkyPSIxMjEuMSIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iNTM3LjMiIHkxPSIxMTYuMiIgeDI9IjU0Ny4zIiB5Mj0iMTE2LjIiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNTQyLjMiIHk9IjExMS4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj4xMi45NTwvdGV4dD4KPHJlY3QgeD0iNTczLjgiIHk9IjE4OC42IiB3aWR0aD0iNTciIGhlaWdodD0iMjIxLjQiIGZpbGw9IiM5Y2MzZTYiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9IjYwMi4zIiB5MT0iMTkwLjkiIHgyPSI2MDIuMyIgeTI9IjE4Ni40IiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI1OTcuMyIgeTE9IjE5MC45IiB4Mj0iNjA3LjMiIHkyPSIxOTAuOSIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iNTk3LjMiIHkxPSIxODYuNCIgeDI9IjYwNy4zIiB5Mj0iMTg2LjQiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNjAyLjMiIHk9IjE4MS40IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj45Ljg0PC90ZXh0Pgo8dGV4dCB4PSI1NzMuOCIgeT0iNDI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj5NaXhlZDwvdGV4dD4KPHJlY3QgeD0iNzExLjMiIHk9IjEzNy44IiB3aWR0aD0iNTciIGhlaWdodD0iMjcyLjMiIGZpbGw9IiMxZjNiNWMiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9IjczOS44IiB5MT0iMTQxLjQiIHgyPSI3MzkuOCIgeTI9IjEzNC4xIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI3MzQuOCIgeTE9IjE0MS40IiB4Mj0iNzQ0LjgiIHkyPSIxNDEuNCIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iNzM0LjgiIHkxPSIxMzQuMSIgeDI9Ijc0NC44IiB5Mj0iMTM0LjEiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNzM5LjgiIHk9IjEyOS4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj4xMi4xMDwvdGV4dD4KPHJlY3QgeD0iNzcxLjMiIHk9IjE5Ny42IiB3aWR0aD0iNTciIGhlaWdodD0iMjEyLjQiIGZpbGw9IiM5Y2MzZTYiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KPGxpbmUgeDE9Ijc5OS44IiB5MT0iMjAwLjEiIHgyPSI3OTkuOCIgeTI9IjE5NS4xIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI3OTQuOCIgeTE9IjIwMC4xIiB4Mj0iODA0LjgiIHkyPSIyMDAuMSIgc3Ryb2tlPSIjMTExMTExIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iNzk0LjgiIHkxPSIxOTUuMSIgeDI9IjgwNC44IiB5Mj0iMTk1LjEiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNzk5LjgiIHk9IjE5MC4xIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj45LjQ0PC90ZXh0Pgo8dGV4dCB4PSI3NzEuMyIgeT0iNDI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj5TY2FuLWhlYXZ5PC90ZXh0Pgo8cmVjdCB4PSI5MCIgeT0iMzEiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzFmM2I1YyIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjAuOCIvPgo8dGV4dCB4PSIxMTQiIHk9IjQyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj5MZXZlbGVkIGNvbXBhY3Rpb24gKExDLCBiYXNlbGluZSk8L3RleHQ+CjxyZWN0IHg9IjM1NyIgeT0iMzEiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzljYzNlNiIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjAuOCIvPgo8dGV4dCB4PSIzODEiIHk9IjQyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj5UaWRld2F0ZXI8L3RleHQ+Cjwvc3ZnPgo=" alt="Write amplification by workload with 4 KB values; means of five runs, error bars ± 1 standard deviation."><figcaption>Write amplification by workload with 4 KB values; means of five runs, error bars ± 1 standard deviation.</figcaption></figure>
+          <ul><li>With 4 KB values the reduction ranged from 18.0% (Ingest) to 31.0% (Update-heavy) relative to LC across the four workloads.</li><li>On Update-heavy, write amplification was 14.62 with LC and 10.09 with Tidewater.</li><li>Update-heavy throughput was 61.3 MiB/s with Tidewater and 58.9 MiB/s with LC; the difference was not statistically significant (p = 0.09).</li></ul>
+        </div>
+      </section>
+      <section class="panel" data-section="results-size">
+        <h2><span class="num">04</span>The benefit depends on value size</h2>
+        <div class="panel-body">
+          <figure class="fig"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDgwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQ4MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiPgo8IS0tIEZpZ3VyZSAyOiB3cml0ZSBhbXBsaWZpY2F0aW9uIHZzIHZhbHVlIHNpemUsIHVwZGF0ZS1oZWF2eSB3b3JrbG9hZCwgbWVhbiBvZiA1IHJ1bnMuIFN5bnRoZXRpYyBkYXRhLCBBY2FkZW1pYyBQb3N0ZXIgQmVuY2htYXJrLiAtLT4KPCEtLSBTY2FsZTogcGxvdCBhcmVhIHggODAuLjg3MCwgeSA1MC4uNDEwOyB5IGF4aXMgMC4uMTYgbGluZWFyLCAyMi41IHB4IHBlciB1bml0LiB4IGF4aXMgY2F0ZWdvcmljYWwsIGZpdmUgdmFsdWUgc2l6ZXMgZXF1YWxseSBzcGFjZWQuIC0tPgo8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iI2ZmZmZmZiIvPgo8bGluZSB4MT0iODAiIHkxPSI0MTAiIHgyPSI4NzAiIHkyPSI0MTAiIHN0cm9rZT0iI2RkZGRkZCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjcyIiB5PSI0MTQiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMyMjIyMjIiPjA8L3RleHQ+CjxsaW5lIHgxPSI4MCIgeTE9IjMyMCIgeDI9Ijg3MCIgeTI9IjMyMCIgc3Ryb2tlPSIjZGRkZGRkIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNzIiIHk9IjMyNCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzIyMjIyMiI+NDwvdGV4dD4KPGxpbmUgeDE9IjgwIiB5MT0iMjMwIiB4Mj0iODcwIiB5Mj0iMjMwIiBzdHJva2U9IiNkZGRkZGQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI3MiIgeT0iMjM0IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMjIyMjIyIj44PC90ZXh0Pgo8bGluZSB4MT0iODAiIHkxPSIxNDAiIHgyPSI4NzAiIHkyPSIxNDAiIHN0cm9rZT0iI2RkZGRkZCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjcyIiB5PSIxNDQiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMyMjIyMjIiPjEyPC90ZXh0Pgo8bGluZSB4MT0iODAiIHkxPSI1MCIgeDI9Ijg3MCIgeTI9IjUwIiBzdHJva2U9IiNkZGRkZGQiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI3MiIgeT0iNTQiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMyMjIyMjIiPjE2PC90ZXh0Pgo8bGluZSB4MT0iODAiIHkxPSI1MCIgeDI9IjgwIiB5Mj0iNDEwIiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI4MCIgeTE9IjQxMCIgeDI9Ijg3MCIgeTI9IjQxMCIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMiAyMzApIHJvdGF0ZSgtOTApIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTExMTExIj5Xcml0ZSBhbXBsaWZpY2F0aW9uIChkZXZpY2UgYnl0ZXMgLyB1c2VyIGJ5dGVzKTwvdGV4dD4KPHRleHQgeD0iNDc1IiB5PSI0NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxMTExMTEiPlZhbHVlIHNpemUgKHVwZGF0ZS1oZWF2eSB3b3JrbG9hZCk8L3RleHQ+Cjx0ZXh0IHg9IjE1OSIgeT0iNDI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj4xMjggQjwvdGV4dD4KPHRleHQgeD0iMzE3IiB5PSI0MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxMTExMTEiPjUxMiBCPC90ZXh0Pgo8dGV4dCB4PSI0NzUiIHk9IjQyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzExMTExMSI+MSBLQjwvdGV4dD4KPHRleHQgeD0iNjMzIiB5PSI0MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxMTExMTEiPjQgS0I8L3RleHQ+Cjx0ZXh0IHg9Ijc5MSIgeT0iNDI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj4xNiBLQjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFmM2I1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHBvaW50cz0iMTU5LDE5OC4xIDMxNywxNjAuNyA0NzUsMTI2LjMgNjMzLDgxLjEgNzkxLDY1LjgiLz4KPGNpcmNsZSBjeD0iMTU5IiBjeT0iMTk4LjEiIHI9IjQiIGZpbGw9IiMxZjNiNWMiIHN0cm9rZT0iIzFmM2I1YyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMTU5IiB5PSIxODkuMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+OS40MjwvdGV4dD4KPGNpcmNsZSBjeD0iMzE3IiBjeT0iMTYwLjciIHI9IjQiIGZpbGw9IiMxZjNiNWMiIHN0cm9rZT0iIzFmM2I1YyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMzE3IiB5PSIxNTEuNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+MTEuMDg8L3RleHQ+CjxjaXJjbGUgY3g9IjQ3NSIgY3k9IjEyNi4zIiByPSI0IiBmaWxsPSIjMWYzYjVjIiBzdHJva2U9IiMxZjNiNWMiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjQ3NSIgeT0iMTE3LjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMxMTExMTEiPjEyLjYxPC90ZXh0Pgo8Y2lyY2xlIGN4PSI2MzMiIGN5PSI4MS4xIiByPSI0IiBmaWxsPSIjMWYzYjVjIiBzdHJva2U9IiMxZjNiNWMiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjYzMyIgeT0iNzIuMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+MTQuNjI8L3RleHQ+CjxjaXJjbGUgY3g9Ijc5MSIgY3k9IjY1LjgiIHI9IjQiIGZpbGw9IiMxZjNiNWMiIHN0cm9rZT0iIzFmM2I1YyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNzkxIiB5PSI1Ni44IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj4xNS4zMDwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5OGMyYiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNCIgcG9pbnRzPSIxNTksMTk1LjYgMzE3LDE2NS43IDQ3NSwxNjguOCA2MzMsMTgzIDc5MSwxNjUuNyIvPgo8cmVjdCB4PSIxNTUiIHk9IjE5MS42IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZDk4YzJiIiBzdHJva2U9IiNkOThjMmIiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjE1OSIgeT0iMjE1LjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMxMTExMTEiPjkuNTM8L3RleHQ+CjxyZWN0IHg9IjMxMyIgeT0iMTYxLjciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNkOThjMmIiIHN0cm9rZT0iI2Q5OGMyYiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMzE3IiB5PSIxODUuNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+MTAuODY8L3RleHQ+CjxyZWN0IHg9IjQ3MSIgeT0iMTY0LjgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNkOThjMmIiIHN0cm9rZT0iI2Q5OGMyYiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNDc1IiB5PSIxODguOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzExMTExMSI+MTAuNzI8L3RleHQ+CjxyZWN0IHg9IjYyOSIgeT0iMTc5IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZDk4YzJiIiBzdHJva2U9IiNkOThjMmIiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjYzMyIgeT0iMjAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj4xMC4wOTwvdGV4dD4KPHJlY3QgeD0iNzg3IiB5PSIxNjEuNyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iI2Q5OGMyYiIgc3Ryb2tlPSIjZDk4YzJiIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI3OTEiIHk9IjE4NS43IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMTExMTExIj4xMC44NjwvdGV4dD4KPGxpbmUgeDE9IjkwIiB5MT0iMzgiIHgyPSIxMTYiIHkyPSIzOCIgc3Ryb2tlPSIjMWYzYjVjIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8dGV4dCB4PSIxMjIiIHk9IjQyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTExMTExIj5MZXZlbGVkIGNvbXBhY3Rpb24gKExDLCBiYXNlbGluZSk8L3RleHQ+CjxsaW5lIHgxPSIzNjUiIHkxPSIzOCIgeDI9IjM5MSIgeTI9IjM4IiBzdHJva2U9IiNkOThjMmIiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtZGFzaGFycmF5PSI3IDQiLz4KPHRleHQgeD0iMzk3IiB5PSI0MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzExMTExMSI+VGlkZXdhdGVyPC90ZXh0Pgo8L3N2Zz4K" alt="Write amplification against value size on the Update-heavy workload; means of five runs." style=""><figcaption>Write amplification against value size on the Update-heavy workload; means of five runs.</figcaption></figure>
+          <ul><li>The benefit appears only for values of 1 KB or larger: 15.0%, 31.0% and 29.0% lower write amplification at 1 KB, 4 KB and 16 KB.</li><li>At 512 B and 128 B the difference from LC was not statistically significant (p = 0.18 and p = 0.41).</li><li>In the 128 B runs, 94% of compactions were triggered by the space budget rather than by an idle zone.</li></ul>
+        </div>
+      </section>
+    </div>
+    <div class="band" style="--cols: 1.000fr 0.359fr;">
+      <section class="panel" data-section="results-latency">
+        <h2><span class="num">05</span>Tail latency</h2>
+        <div class="panel-body">
+          <table class="data"><thead><tr><th>Workload</th><th>LC median p99 (ms)</th><th>LC slowest (ms)</th><th>Tidewater median p99 (ms)</th><th>Tidewater slowest (ms)</th></tr></thead><tbody><tr><td>Ingest</td><td>5.2</td><td>6.1</td><td>3.6</td><td>4.4</td></tr><tr><td>Update-heavy</td><td>6.8</td><td>8.9</td><td>4.1</td><td>4.8</td></tr><tr><td>Mixed</td><td>6.4</td><td>7.7</td><td>4.3</td><td>5.6</td></tr><tr><td>Scan-heavy</td><td>7.1</td><td>10.4</td><td>4.7</td><td>9.7</td></tr></tbody></table>
+          <p class="note">p99 write latency with 4 KB values: median and slowest of five runs.</p>
+          <ul><li>Over all 20 runs per system, the median p99 write latency was 4.52 ms for Tidewater and 6.4 ms for LC.</li><li>Tidewater stayed below the 5 ms target in 19 of 20 runs; the slowest run, on Scan-heavy, reached 9.7 ms.</li><li>Mean write latency on Update-heavy was 212 µs with Tidewater and 198 µs with LC, about 7% higher.</li></ul>
+        </div>
+      </section>
+      <section class="panel" data-section="cost">
+        <h2><span class="num">06</span>Cost in space</h2>
+        <div class="panel-body">
+          <p>Peak space amplification on Update-heavy rose from 1.12 with LC to 1.31 with Tidewater, about 17% more drive capacity at the peak.</p>
+        </div>
+      </section>
+    </div>
+    <div class="band" style="--cols: 1.000fr 0.617fr;">
+      <section class="panel" data-section="limits">
+        <h2><span class="num">07</span>Limitations</h2>
+        <div class="panel-body">
+          <ul><li>All measurements come from two units of a single drive model on one server.</li><li>Multi-tenant devices were not evaluated, and crash-recovery time was not measured.</li><li>The idle threshold was chosen on the Update-heavy workload and reused; its sensitivity was not studied.</li></ul>
+        </div>
+      </section>
+      <section class="panel" data-section="references">
+        <h2><span class="num">08</span>References</h2>
+        <div class="panel-body" data-noclaim="">
+          <ol class="refs"><li class="note">R. Lindqvist and A. Oyelaran. Leveled merging in log-structured stores: cost bounds and practice. Journal of Storage Engineering, 14(2):101-129, 2019.</li><li class="note">H. Takemura, S. Brightwater and J. Elizondo. Host-managed garbage collection for zoned flash. Proceedings of the Workshop on Storage Architectures, pages 33-41, 2021.</li></ol>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="colophon" data-noclaim=""><span>Synthetic benchmark case cs-01: an invented study. Reference poster built without an agent.</span><span></span></footer>
+</article>
+<script id="poster-script">
+(() => {
+  "use strict";
+  const doc = document, body = doc.body;
+  const poster = doc.querySelector(".poster");
+  const grid = doc.querySelector("main.grid");
+  if (!poster || !grid) return;
+
+  /* ---------- Board ---------- */
+  const PRESET_BOARDS = {
+    "A0-portrait": [841, 1189], "A0-landscape": [1189, 841],
+    "A1-portrait": [594, 841], "A1-landscape": [841, 594],
+    "A2-portrait": [420, 594], "A2-landscape": [594, 420],
+  };
+  const UNIT_MM = { mm: 1, cm: 10, in: 25.4 };
+  const A1_AREA = 594 * 841;
+
+  function parseBoard(name) {
+    const raw = String(name || "").trim();
+    if (PRESET_BOARDS[raw]) return { name: raw, mm: PRESET_BOARDS[raw].slice() };
+    const m = raw.replace(/\s+/g, "").replace(/[×X]/g, "x").match(/^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)(mm|cm|in)$/i);
+    if (!m) return null;
+    const f = UNIT_MM[m[3].toLowerCase()];
+    const w = +m[1] * f, h = +m[2] * f;
+    if (!(w >= 100 && h >= 100 && w <= 5000 && h <= 5000)) return null;
+    return { name: raw, mm: [w, h], unit: m[3].toLowerCase() };
+  }
+
+  let board = null;
+  function applyBoard(name) {
+    board = parseBoard(name) || parseBoard("A1-portrait");
+    const [w, h] = board.mm;
+    const set = (k, v) => body.style.setProperty(k, v);
+    set("--pw", `${Math.round((w / 25.4) * 96)}px`);
+    set("--ph", `${Math.round((h / 25.4) * 96)}px`);
+    set("--pmw", `${+w.toFixed(2)}mm`);
+    set("--pmh", `${+h.toFixed(2)}mm`);
+    set("--area", Math.sqrt((w * h) / A1_AREA).toFixed(4));
+    let page = doc.getElementById("poster-page");
+    if (!page) { page = doc.createElement("style"); page.id = "poster-page"; doc.head.appendChild(page); }
+    page.textContent = `@page { size: ${+w.toFixed(2)}mm ${+h.toFixed(2)}mm; margin: 0; }`;
+    return board;
+  }
+  applyBoard(body.dataset.board);
+  new MutationObserver(() => { if (!board || body.dataset.board !== board.name) { applyBoard(body.dataset.board); fit(); } })
+    .observe(body, { attributes: true, attributeFilter: ["data-board"] });
+
+  /* ---------- Structure helpers ---------- */
+  const bands = () => [...grid.querySelectorAll(":scope > .band")];
+  const panels = () => bands().flatMap((b) => [...b.querySelectorAll(":scope > .panel")]);
+  const parseFr = (s, n) => {
+    const v = String(s || "").trim().split(/\s+/).map((x) => parseFloat(x)).filter((x) => x > 0);
+    return v.length === n ? v : Array(n).fill(1);
+  };
+  const toFr = (arr) => arr.map((x) => `${(+x).toFixed(3)}fr`).join(" ");
+  const titleOf = (p) => (p.querySelector(":scope > h2")?.textContent || "").replace(/^\s*\d+\s*/, "").trim();
+  const hasFigure = (p) => p.querySelector(".fig img, .fig svg") !== null;
+  const scaleNow = () => parseFloat(body.style.getPropertyValue("--scale")) || 1;
+
+  function renumber() {
+    panels().forEach((p, i) => {
+      const n = p.querySelector(":scope > h2 .num");
+      if (n) n.textContent = String(i + 1).padStart(2, "0");
+    });
+  }
+
+  function getLayout() {
+    return {
+      board: board.name,
+      scale: scaleNow(),
+      rows: grid.style.getPropertyValue("--rows").trim(),
+      cols: bands().map((b) => b.style.getPropertyValue("--cols").trim()),
+      masthead: body.dataset.masthead || "band",
+      panels: body.dataset.panels || "card", type: body.dataset.type || "sans", paper: body.dataset.paper || "white",
+      palette: { band: cssVar("--band"), accent: cssVar("--accent"), tint: cssVar("--tint"), bandInk: cssVar("--band-ink") },
+    };
+  }
+  function setLayout(l) {
+    if (!l) return;
+    if (l.board) body.dataset.board = l.board, applyBoard(l.board);
+    if (l.scale) body.style.setProperty("--scale", String(l.scale));
+    if (l.rows) grid.style.setProperty("--rows", l.rows);
+    (l.cols || []).forEach((c, i) => { const b = bands()[i]; if (b && c) b.style.setProperty("--cols", c); });
+    if (l.masthead) body.dataset.masthead = l.masthead;
+    for (const k of ["panels", "type", "paper"]) if (l[k]) body.dataset[k] = l[k];
+    if (l.palette) for (const [k, v] of Object.entries({ "--band": l.palette.band, "--accent": l.palette.accent, "--tint": l.palette.tint, "--band-ink": l.palette.bandInk, "--accent-ink": l.palette.accentInk })) if (v) body.style.setProperty(k, v);
+  }
+  const cssVar = (k) => getComputedStyle(body).getPropertyValue(k).trim();
+
+  /* ---------- Measuring ---------- */
+  function drawnSize(img) {
+    const fw = img.clientWidth, fh = img.clientHeight;
+    const nw = img.naturalWidth || (img.viewBox?.baseVal?.width) || 0;
+    const nh = img.naturalHeight || (img.viewBox?.baseVal?.height) || 0;
+    if (!fw || !fh || !nw || !nh) return { fw, fh, w: 0, h: 0 };
+    const r = Math.min(fw / nw, fh / nh);
+    return { fw, fh, w: nw * r, h: nh * r };
+  }
+
+  function contentBottom(el) {
+    let bottom = el.getBoundingClientRect().top;
+    for (const k of el.children) {
+      if (getComputedStyle(k).display === "none") continue;
+      bottom = Math.max(bottom, k.getBoundingClientRect().bottom);
+    }
+    return bottom;
+  }
+
+  // Waste: area that carries nothing. Overflow costs far more than space, so the layout never trades one for the other.
+  // Snug figures: after layout, each image box shrinks to the picture it holds and the picture and its caption
+  // sit together, centred in the space. Measuring always undoes this first, so empty space is still counted.
+  function unsnug() {
+    poster.querySelectorAll(".fig img[data-snug]").forEach((i) => { i.style.removeProperty("height"); i.style.removeProperty("flex"); i.removeAttribute("data-snug"); });
+  }
+  function snug() {
+    unsnug();
+    const sizes = [...poster.querySelectorAll(".fig img")].map((i) => [i, drawnSize(i), i.clientHeight]);
+    for (const [i, d, h] of sizes) if (d.h > 2 && d.h < h - 1) { i.style.height = `${d.h.toFixed(1)}px`; i.style.flex = "none"; i.setAttribute("data-snug", ""); }
+  }
+
+  function measure() {
+    unsnug();
+    const zoom = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+    const pageArea = poster.offsetWidth * poster.offsetHeight;
+    const pageH = poster.offsetHeight;
+    let waste = 0, over = 0, figArea = 0, small = 0, rootSum = 0, nFig = 0, collapsed = 0, overlapPx = 0;
+    const per = [], figList = [];
+    over += Math.max(0, grid.scrollHeight - grid.clientHeight) * grid.clientWidth;
+    for (const p of panels()) {
+      const pb = p.querySelector(":scope > .panel-body") || p;
+      // Blocks that sit on top of each other (text over a figure in a .split, a table over a note) overflow too.
+      const ov = overlapIn(pb) / zoom;
+      overlapPx += ov;
+      // Text that runs out of a flow node, a headline number's card or one half of a split is clipped or lands
+      // on its neighbour, although the panel itself still fits.
+      let inner = 0;
+      for (const el of pb.querySelectorAll(".node, .stat, .split > *")) {
+        const dx = el.scrollWidth - el.clientWidth, dy = el.scrollHeight - el.clientHeight;
+        if (dx > 2) inner += dx; if (dy > 2) inner += dy;
+      }
+      const o = Math.max(0, pb.scrollHeight - pb.clientHeight, p.scrollHeight - p.clientHeight) + Math.max(0, pb.scrollWidth - pb.clientWidth) + ov + inner / zoom;
+      over += o * pb.clientWidth;
+      let unused = 0, letterbox = 0, figs = 0;
+      const imgs = [...pb.querySelectorAll(".fig img, .fig svg")];
+      if (imgs.length) {
+        for (const img of imgs) {
+          const d = drawnSize(img);
+          figList.push({ src: img.getAttribute("src") || "(inline svg)", panel: titleOf(p), hPct: +(100 * d.h / pageH).toFixed(2), wPct: +(100 * d.w / poster.offsetWidth).toFixed(2), areaPct: +(100 * d.w * d.h / pageArea).toFixed(2), boxPct: d.fw && d.fh ? +(100 * d.w * d.h / (d.fw * d.fh)).toFixed(0) : 0 });
+          if (!d.w || d.h < 0.03 * pageH) collapsed++;
+          if (!d.w || d.h < 2) { small += 0.12 * pageH * Math.max(d.fw || pb.clientWidth, 0.25 * poster.offsetWidth); continue; }
+          letterbox += d.fw * d.fh - d.w * d.h;
+          // Space a capped image leaves inside its figure box is empty too.
+          const fig = img.closest(".fig");
+          if (fig) { const cap = fig.querySelector("figcaption"); const slack = fig.clientHeight - d.fh - (cap ? cap.offsetHeight : 0) - (cap ? parseFloat(getComputedStyle(fig).rowGap) || 0 : 0); if (slack > 2) letterbox += slack * fig.clientWidth; }
+          figArea += d.w * d.h; rootSum += Math.sqrt(d.w * d.h); nFig++; figs++;
+          small += Math.max(0, 0.12 * pageH - d.h) * Math.max(d.fw, 0.25 * poster.offsetWidth);
+        }
+      } else {
+        const pad = parseFloat(getComputedStyle(pb).paddingBottom) || 0;
+        const used = (contentBottom(pb) - pb.getBoundingClientRect().top) / zoom;
+        unused = Math.max(0, pb.clientHeight - used - pad) * pb.clientWidth;
+      }
+      // One half of a split that holds no figure can stop short while the other half runs on.
+      if (imgs.length) for (const k of pb.querySelectorAll(".split > *")) {
+        if (k.querySelector(".fig img, .fig svg") || getComputedStyle(k).display === "none") continue;
+        const gap = (k.getBoundingClientRect().bottom - contentBottom(k)) / zoom;
+        if (gap > 0.02 * pageH) unused += gap * k.clientWidth;
+      }
+      waste += unused + letterbox;
+      per.push({ title: titleOf(p), overflowPx: Math.round(o), unusedPct: +(100 * unused / pageArea).toFixed(2), letterboxPct: +(100 * letterbox / pageArea).toFixed(2), figures: figs });
+    }
+    const evenFig = nFig ? (rootSum * rootSum) / nFig : 0;
+    // A figure squeezed below 12% of the page height costs more than the blank space it would fill.
+    const cost = waste + 40 * over + 4 * small - 0.25 * evenFig;
+    return { cost, over: Math.round(over / Math.max(1, grid.clientWidth)), wastePct: +(100 * waste / pageArea).toFixed(2), figurePct: +(100 * figArea / pageArea).toFixed(2), collapsed, overlapPx: Math.round(overlapPx), figures: figList, panels: per };
+  }
+
+  // Overlap between sibling blocks in a panel body, its .split halves and .fig-row items, in px of height.
+  function overlapIn(pb) {
+    let total = 0;
+    const boxes = (el) => [...el.children].filter((k) => { const cs = getComputedStyle(k); return cs.display !== "none" && cs.position !== "absolute" && cs.position !== "fixed" && !k.classList.contains("grip"); }).map((k) => k.getBoundingClientRect()).filter((r) => r.width > 1 && r.height > 1);
+    for (const host of [pb, ...pb.querySelectorAll(".split, .split > *, .fig-row, .stats")]) {
+      const rs = boxes(host);
+      for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
+        const w = Math.min(rs[i].right, rs[j].right) - Math.max(rs[i].left, rs[j].left) - 1;
+        const h = Math.min(rs[i].bottom, rs[j].bottom) - Math.max(rs[i].top, rs[j].top) - 1;
+        if (w > 1 && h > 1) total += h;
+      }
+    }
+    return total;
+  }
+
+  /* ---------- Automatic layout ---------- */
+  // Coordinate search over row heights, column widths and (optionally) the type scale.
+  function searchGrid(maxSweeps = 12) {
+    const bs = bands();
+    let rows = parseFr(grid.style.getPropertyValue("--rows"), bs.length);
+    let cols = bs.map((b) => parseFr(b.style.getPropertyValue("--cols"), b.querySelectorAll(":scope > .panel").length));
+    const apply = () => {
+      grid.style.setProperty("--rows", toFr(rows));
+      bs.forEach((b, i) => b.style.setProperty("--cols", toFr(cols[i])));
+    };
+    apply();
+    let best = measure().cost;
+    const vars = [];
+    rows.forEach((_, i) => vars.push(["r", i]));
+    cols.forEach((c, bi) => c.length > 1 && c.forEach((_, j) => vars.push(["c", bi, j])));
+    for (let sweep = 0; sweep < maxSweeps; sweep++) {
+      let improved = false;
+      for (const v of vars) {
+        for (const f of [1.3, 1 / 1.3, 1.1, 1 / 1.1, 1.03, 1 / 1.03]) {
+          const arr = v[0] === "r" ? rows : cols[v[1]];
+          const idx = v[0] === "r" ? v[1] : v[2];
+          const old = arr[idx];
+          const nv = Math.min(8, Math.max(0.2, old * f));
+          if (nv === old) continue;
+          // Keep panels readable: no column under 35% of its widest neighbour, no row under 12% of the tallest
+          // (a short row of two short lists is fine; overflow stops it from being too short).
+          const trial = arr.slice(); trial[idx] = nv;
+          if (Math.min(...trial) / Math.max(...trial) < (v[0] === "r" ? 0.12 : 0.35)) continue;
+          arr[idx] = nv; apply();
+          const c = measure().cost;
+          if (c < best - 1) { best = c; improved = true; } else { arr[idx] = old; apply(); }
+        }
+      }
+      if (!improved) break;
+    }
+    // Normalise so the largest track is 1.
+    const norm = (a) => { const m = Math.max(...a); return a.map((x) => x / m); };
+    rows = norm(rows); cols = cols.map(norm); apply();
+    return measure();
+  }
+
+  // Type may grow to fill spare space, up to 1.6x for text and headings (the title and big numbers grow half
+  // as fast), and only while every figure keeps its room.
+  // Every figure takes the room its panel leaves. A panel marked data-figures="small" keeps its figures to at
+  // most 9% of the page height, for a supporting picture that should not compete with the results.
+  function capSupporting() {
+    for (const p of panels()) {
+      if (p.dataset.figures === "small" && p.querySelector(".fig")) p.style.setProperty("--fig-max", `${Math.round(0.09 * poster.offsetHeight)}px`);
+      else p.style.removeProperty("--fig-max");
+    }
+  }
+  function autoLayout({ fitType = true, minScale = 0.7, maxScale = 1.6 } = {}) {
+    capSupporting();
+    const before = measure();
+    const start = { scale: body.style.getPropertyValue("--scale"), rows: grid.style.getPropertyValue("--rows"), cols: bands().map((b) => b.style.getPropertyValue("--cols")) };
+    let m = searchGrid();
+    if (fitType) {
+      // Start from normal type (never from a scale an earlier run grew to), shrink until it fits, then grow
+      // only while it still fits and the figures keep their room.
+      let s = Math.min(1, scaleNow());
+      body.style.setProperty("--scale", String(s));
+      m = searchGrid();
+      while (m.over > 0 && s > minScale) { s = Math.max(minScale, +(s * 0.95).toFixed(3)); body.style.setProperty("--scale", String(s)); m = searchGrid(6); }
+      // A collapsed figure is worse than smaller type: shrink further until every figure is back.
+      while (m.over === 0 && m.collapsed > 0 && s > minScale) { s = Math.max(minScale, +(s * 0.95).toFixed(3)); body.style.setProperty("--scale", String(s)); m = searchGrid(6); }
+      // Type grows only while figures keep their room: none collapses, total figure area stays within 8%.
+      const base = m;
+      let lo = s, hi = Math.min(maxScale, s * 1.5);
+      if (m.over === 0) {
+        for (let i = 0; i < 6; i++) {
+          const mid = +((lo + hi) / 2).toFixed(3);
+          body.style.setProperty("--scale", String(mid));
+          const t = searchGrid(4);
+          // Figures keep their room: total area within 8%, unless every main figure is already tall (over 26%
+          // of the page height, as on wide boards), where larger type serves the page better.
+          const main = t.figures.filter((f) => f.hPct > 9.5);
+          const tallEnough = main.length > 0 && main.every((f) => f.hPct >= 26);
+          if (t.over === 0 && t.wastePct <= before.wastePct + 25 && t.collapsed <= base.collapsed && (t.figurePct >= 0.92 * base.figurePct || tallEnough)) lo = mid; else hi = mid;
+        }
+        body.style.setProperty("--scale", String(lo));
+        m = searchGrid();
+      }
+    }
+    // The search starts from wherever the page is, so a second run can land somewhere else that is no better.
+    // When the layout that was there fits, with every figure in place, and the new one does not carry clearly
+    // more (under 1% of the page), the page stays as it was: laying a poster out twice gives the same poster.
+    let kept = false;
+    if (before.over === 0 && before.collapsed === 0 && (before.cost - m.cost) / (poster.offsetWidth * poster.offsetHeight) * 100 < 1) {
+      const put = (el, name, v) => (v ? el.style.setProperty(name, v) : el.style.removeProperty(name));
+      put(body, "--scale", start.scale); put(grid, "--rows", start.rows);
+      bands().forEach((b, i) => put(b, "--cols", start.cols[i]));
+      m = measure(); kept = true;
+    }
+    renumber(); placeGrips();
+    snug();
+    return { ...getLayout(), kept, fits: m.over === 0, collapsed: m.collapsed, before: { wastePct: before.wastePct, figurePct: before.figurePct }, after: { wastePct: m.wastePct, figurePct: m.figurePct }, panels: m.panels };
+  }
+
+  /* ---------- Presets ---------- */
+  const chunk = (a, n) => a.reduce((o, x, i) => (i % n ? o[o.length - 1].push(x) : o.push([x]), o), []);
+  function resultsIndex(ps) {
+    let best = 0, bestW = -1;
+    ps.forEach((p, i) => {
+      const w = (p.dataset.role === "results" ? 1000 : 0) + (/result|finding|evidence|outcome|结果|发现/i.test(titleOf(p)) ? 100 : 0) + 10 * p.querySelectorAll(".fig img, .fig svg").length + 3 * p.querySelectorAll(".stat").length;
+      if (w > bestW) { bestW = w; best = i; }
+    });
+    return best;
+  }
+  const PRESETS = {
+    "columns-2": { label: "Two columns", groups: (ps) => chunk(ps, 2) },
+    "columns-3": { label: "Three columns", groups: (ps) => chunk(ps, 3) },
+    rows: { label: "One panel per row", groups: (ps) => ps.map((p) => [p]) },
+    // "ordered" is the same idea with the panels left in the order the author wrote them: the results panel
+    // keeps its place and gets the band to itself, or the wide share of a band.
+    "results-first": { label: "Results first", groups: (ps, land, r) => [[ps[r]], ...chunk(ps.filter((_, i) => i !== r), land ? 3 : 2)],
+      ordered: (ps, land, r) => [...chunk(ps.slice(0, r), land ? 3 : 2), [ps[r]], ...chunk(ps.slice(r + 1), land ? 3 : 2)] },
+    story: { label: "Story", groups: (ps, land, r) => r > 1 ? [ps.slice(0, 2), [ps[r]], ...chunk(ps.filter((_, i) => i > 1 && i !== r), land ? 3 : 2)] : chunk(ps, land ? 3 : 2),
+      ordered: (ps, land, r) => r > 0 ? [...chunk(ps.slice(0, r), land ? 3 : 2), [ps[r]], ...chunk(ps.slice(r + 1), land ? 3 : 2)] : chunk(ps, land ? 3 : 2) },
+    hero: { label: "Hero figure", groups: (ps, land, r) => {
+      // The opener beside a large results panel, then everything else in one or two rows.
+      const first = r === 0 ? 1 : 0, rest = ps.filter((_, i) => i !== r && i !== first);
+      return [[ps[first], ps[r]], ...chunk(rest, land ? 4 : 3)];
+    }, ordered: (ps, land, r) => {
+      // The results panel beside the panel before it (or after it, when it comes first).
+      const mate = r === 0 ? 1 : r - 1, a = Math.min(r, mate), b = Math.max(r, mate);
+      return [...chunk(ps.slice(0, a), land ? 4 : 3), [ps[a], ps[b]].filter(Boolean), ...chunk(ps.slice(b + 1), land ? 4 : 3)];
+    }, weights: (g, ps, r) => g.map((p) => (p === ps[r] ? 2.2 : 1)) },
+    "side-by-side": { label: "Figure beside text", groups: (ps) => {
+      const f = ps.filter(hasFigure), t = ps.filter((p) => !hasFigure(p)), out = [];
+      while (f.length || t.length) { const g = [f.shift(), t.shift()].filter(Boolean); out.push(out.length % 2 ? g.reverse() : g); }
+      return out;
+    }, ordered: (ps) => chunk(ps, 2) },
+  };
+  // Try the presets (and the current grid) and keep the one with the least empty space and no collapsed
+  // or overflowing content; bigger figures break ties.
+  function bestPreset(opts = {}) {
+    const start = { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" };
+    const restore = (st) => { grid.innerHTML = st.grid; grid.setAttribute("style", st.gridStyle); body.setAttribute("style", st.bodyStyle); };
+    // The results figures should be the largest thing on the page: reward their area, and penalise any other
+    // figure (an opening example, a diagram) taller than 8% of the page or larger than 5% of its area.
+    const resTitle = titleOf(panels()[resultsIndex(panels())] || poster);
+    const balance = () => {
+      unsnug();
+      const figs = measure().figures;
+      const res = figs.filter((f) => f.panel === resTitle).reduce((t, f) => t + (f.hPct * f.wPct) / 100, 0);
+      // Height and area both count: a wide opening image can be short and still fill a quarter of the page.
+      const over = figs.filter((f) => f.panel !== resTitle).reduce((t, f) => t + Math.max(0, f.hPct - 8) + Math.max(0, (f.hPct * f.wPct) / 100 - 5), 0);
+      snug();
+      return { res, over };
+    };
+    // The author's reading order matters: a layout that moves panels out of it pays for that.
+    const order0 = panels().map(titleOf).join(">");
+    const reordered = () => (panels().map(titleOf).join(">") === order0 ? 0 : 1);
+    // Empty space decides; larger results figures only break ties (worth at most 3 points of empty space).
+    // Rewarded without a limit, a grid with one huge results panel won while leaving a third of the page blank.
+    const score = (r) => (r.fits ? 0 : 1000) + 200 * (r.collapsed || 0) + r.after.wastePct - Math.min(3, 0.1 * r.bal.res) + Math.min(6, 3 * r.bal.over) + 8 * r.moved;
+    const tried = [];
+    const oneColumn = bands().length > 2 && bands().every((b) => b.querySelectorAll(":scope > .panel").length === 1);
+    if (!(oneColumn && poster.querySelector(".fig"))) { const cur = autoLayout(); cur.bal = balance(); cur.moved = reordered(); tried.push({ name: null, r: cur, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } }); }
+    // "rows" (one panel per row) is left out: it suits text-only posters and is chosen by name.
+    for (const name of Object.entries(PRESETS).map(([k]) => k).filter((k) => k !== "rows" || !poster.querySelector(".fig"))) {
+      restore(start);
+      const r = applyPreset(name, opts); undoStack.pop(); r.bal = balance(); r.moved = reordered();
+      tried.push({ name, r, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } });
+    }
+    tried.sort((a, b) => score(a.r) - score(b.r));
+    snapshot();
+    restore(tried[0].st); renumber(); placeGrips();
+    return { preset: tried[0].name || "current", ...tried[0].r, tried: tried.map((t) => ({ preset: t.name || "current", wastePct: t.r.after.wastePct, figurePct: t.r.after.figurePct, fits: t.r.fits })) };
+  }
+  function applyPreset(name, opts = {}) {
+    if (name === "best") return bestPreset(opts);
+    const pr = PRESETS[name]; if (!pr) return null;
+    snapshot();
+    const ps = panels();
+    const land = poster.offsetWidth > poster.offsetHeight;
+    const resIdx = resultsIndex(ps);
+    const groups = (opts.keepOrder && pr.ordered ? pr.ordered : pr.groups)(ps, land, resIdx).filter((g) => g.length);
+    bands().forEach((b) => b.remove());
+    for (const g of groups) {
+      const b = doc.createElement("div"); b.className = "band";
+      g.forEach((p) => b.appendChild(p));
+      b.style.setProperty("--cols", toFr(pr.weights ? pr.weights(g, ps, resIdx) : g.map((p) => (hasFigure(p) ? 1.5 : 1))));
+      grid.appendChild(b);
+    }
+    grid.style.setProperty("--rows", toFr(groups.map((g) => (g.some(hasFigure) ? 1.5 : 1))));
+    renumber();
+    const r = autoLayout();
+    return { preset: name, label: pr.label, ...r };
+  }
+  function skeleton() {
+    return bands().map((b) => b.querySelectorAll(":scope > .panel").length).join("-") + "|" + panels().map((p) => titleOf(p).toLowerCase()).join(">");
+  }
+
+  /* ---------- Colour ---------- */
+  const hexToRgb = (h) => { const m = String(h).trim().replace("#", "").match(/^([0-9a-f]{6}|[0-9a-f]{3})$/i); if (!m) return null; let s = m[1]; if (s.length === 3) s = [...s].map((c) => c + c).join(""); return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
+  const rgbToHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  const parseRgb = (s) => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return hexToRgb(s); const v = m[1].split(/[\s,/]+/).map(Number); return v.length >= 4 && v[3] === 0 ? null : v.slice(0, 3); };
+  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const luminance = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+  const contrast = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  function toHsl(c) {
+    const [r, g, b] = c.map((v) => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (!d) return [0, 0, l];
+    const sat = d / (1 - Math.abs(2 * l - 1));
+    const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, sat, l];
+  }
+  function fromHsl(h, sat, l) {
+    const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+    const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [r, g, b].map((v) => (v + m) * 255);
+  }
+
+  function setPalette(bandHex, accentHex) {
+    const band = hexToRgb(bandHex); if (!band) return null;
+    snapshot();
+    const white = [255, 255, 255], ink = [21, 24, 29];
+    const bandInk = contrast(band, white) >= 4.5 ? white : ink;
+    // Without an accent, use the band's own hue, deep enough to read on white.
+    let accent = hexToRgb(accentHex) || (luminance(band) < 0.18 ? band : fromHsl(...((h, sat) => [h, Math.max(sat, 0.55), 0.3])(...toHsl(band))));
+    let tint = mix(accent, white, 0.9);
+    for (let i = 0; i < 12 && contrast(accent, tint) < 4.5; i++) { const [h, sat, l] = toHsl(accent); accent = fromHsl(h, sat, Math.max(0, l - 0.05)); tint = mix(accent, white, 0.9); }
+    const accentInk = contrast(accent, white) >= 4.5 ? white : ink;
+    const pal = { band: rgbToHex(band), accent: rgbToHex(accent), tint: rgbToHex(tint), bandInk: rgbToHex(bandInk), accentInk: rgbToHex(accentInk) };
+    setLayout({ palette: pal });
+    return pal;
+  }
+
+  /* ---------- Styles: masthead, panels, type and page tone together ---------- */
+  const STYLE_PARTS = ["masthead", "panels", "type", "paper"];
+  const STYLES = {
+    classic:   { label: "Classic",   masthead: "band",     panels: "card", type: "sans",  paper: "white" },
+    editorial: { label: "Editorial", masthead: "plain",    panels: "open", type: "mixed", paper: "white" },
+    bold:      { label: "Bold",      masthead: "band",     panels: "bar",  type: "sans",  paper: "tinted" },
+    minimal:   { label: "Minimal",   masthead: "centered", panels: "side", type: "sans",  paper: "white" },
+    scholarly: { label: "Scholarly", masthead: "centered", panels: "open", type: "serif", paper: "white" },
+    split:     { label: "Split",     masthead: "split",    panels: "card", type: "mixed", paper: "tinted" },
+  };
+  const STYLE_VALUES = { masthead: ["band", "plain", "split", "centered"], panels: ["card", "open", "bar", "side"], type: ["sans", "serif", "mixed"], paper: ["white", "tinted"] };
+  function applyStyle(nameOrParts) {
+    const st = typeof nameOrParts === "string" ? STYLES[nameOrParts] : nameOrParts;
+    if (!st) return null;
+    snapshot();
+    for (const k of STYLE_PARTS) if (st[k] && STYLE_VALUES[k].includes(st[k])) body.dataset[k] = st[k];
+    return Object.fromEntries(STYLE_PARTS.map((k) => [k, body.dataset[k]]));
+  }
+  function styleName() {
+    return Object.entries(STYLES).find(([, v]) => STYLE_PARTS.every((k) => (body.dataset[k] || STYLES.classic[k]) === v[k]))?.[0] || "custom";
+  }
+
+  /* ---------- In-page checks (facts; render.mjs decides the states) ---------- */
+  // Machado, Oliveira & Fernandes (2009), severity 1.0.
+  const CVD = {
+    protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+    tritanopia: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+  };
+  const gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055) * 255;
+  const simulate = (c, m) => { const l = c.map(lin); return m.map((row) => gam(Math.max(0, Math.min(1, row[0] * l[0] + row[1] * l[1] + row[2] * l[2])))); };
+
+  function backgroundOf(el) {
+    for (let e = el; e && e !== doc.documentElement; e = e.parentElement) {
+      const c = parseRgb(getComputedStyle(e).backgroundColor);
+      if (c) return c;
+    }
+    return [255, 255, 255];
+  }
+
+  function textElements() {
+    const out = [];
+    const walker = doc.createTreeWalker(poster, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const seen = new Set();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!el || seen.has(el) || el.closest(".ap-tools, .ap-report")) continue;
+      if (getComputedStyle(el).display === "none" || el.closest("svg")) continue;
+      seen.add(el); out.push(el);
+    }
+    return out;
+  }
+
+  // A character has no font when it draws exactly like an unassigned code point in the same font stack.
+  function missingGlyphs() {
+    const chars = new Set();
+    for (const el of textElements()) for (const ch of el.textContent) if (ch.trim() && ch.codePointAt(0) > 0x7f) chars.add(ch);
+    const cv = doc.createElement("canvas"); cv.width = 64; cv.height = 64;
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    const out = [];
+    for (const el of textElements().slice(0, 1)) ctx.font = `40px ${getComputedStyle(el).fontFamily}`;
+    if (!ctx.font.includes("40px")) ctx.font = `40px ${getComputedStyle(body).fontFamily}`;
+    const draw = (ch) => { ctx.clearRect(0, 0, 64, 64); ctx.fillText(ch, 4, 48); return ctx.getImageData(0, 0, 64, 64).data.join(","); };
+    const tofu = draw("\u{10FFFD}");
+    const mathEls = new Set([...poster.querySelectorAll("math")].flatMap((m) => [...m.querySelectorAll("*"), m]));
+    for (const ch of chars) if (draw(ch) === tofu) out.push(ch);
+    return { missing: out.slice(0, 40), checked: chars.size, hasMath: mathEls.size > 0 };
+  }
+
+  const hueFamily = (c) => {
+    const [r, g, b] = c.map((v) => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (mx === 0 || d / mx < 0.25 || d < 0.12) return null;
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return Math.round(((h * 60 + 360) % 360) / 40) % 9;
+  };
+
+  function check() {
+    const pageMm = board.mm, areaM2 = (pageMm[0] * pageMm[1]) / 1e6;
+    const pxToPt = 72 / 96;
+    const m = measure();
+    // Panels
+    const overflow = m.panels.filter((p) => p.overflowPx > 1).map((p) => ({ panel: p.title, px: p.overflowPx }));
+    const gridOver = Math.max(0, grid.scrollHeight - grid.clientHeight);
+    // Images
+    const images = [...poster.querySelectorAll("img")].map((img) => {
+      const d = drawnSize(img);
+      const ppi = d.w ? img.naturalWidth / (d.w / 96) : 0;
+      return { src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0, ppi: Math.round(ppi), inFigure: !!img.closest(".fig"), role: img.closest(".qr") ? "qr" : img.classList.contains("logo") ? "logo" : "figure" };
+    });
+    // Claims and headline numbers
+    const claims = [...poster.querySelectorAll("[data-claim]")].map((el) => ({ id: el.dataset.claim, text: el.textContent.trim(), edited: el.dataset.edited === "true", panel: titleOf(el.closest(".panel") || poster) || "masthead", context: (el.closest(".panel-body, .masthead") || poster).textContent.replace(/\s+/g, " ").trim() }));
+    const untraced = [...poster.querySelectorAll(".stat-value")].filter((el) => !el.dataset.claim).map((el) => el.textContent.trim());
+    // Words and type
+    const els = textElements();
+    let words = 0, minPx = Infinity;
+    const sizes = [];
+    for (const el of els) {
+      const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ");
+      const w = (own.match(/[A-Za-z0-9\u00C0-\u024F]+(?:['’.-][A-Za-z0-9]+)*/g) || []).length + (own.match(/[\u3400-\u9FFF\uF900-\uFAFF]/g) || []).length / 2;
+      if (!own.trim()) continue;
+      words += w;
+      const px = parseFloat(getComputedStyle(el).fontSize);
+      if (!el.closest("math, sub, sup")) minPx = Math.min(minPx, px); // indices are small by design
+      if (el.closest(".panel-body") && !el.closest(".note, .stat, figcaption, table, .lede")) sizes.push(px);
+    }
+    sizes.sort((a, b) => a - b);
+    const bodyPx = sizes.length ? sizes[Math.floor(sizes.length / 2)] : 24;
+    // CSS variables hold calc() expressions, so measure the note size on a probe element.
+    const probe = doc.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(--t-note)"; poster.appendChild(probe);
+    const notePx = parseFloat(getComputedStyle(probe).fontSize) || 0; probe.remove();
+    // Contrast
+    const lows = [], cvdLows = [];
+    for (const el of els) {
+      const cs = getComputedStyle(el);
+      const fg = parseRgb(cs.color); if (!fg) continue;
+      const bg = backgroundOf(el);
+      const large = parseFloat(cs.fontSize) * pxToPt >= 18 || (parseFloat(cs.fontSize) * pxToPt >= 14 && +cs.fontWeight >= 700);
+      const need = large ? 3 : 4.5;
+      const c = contrast(fg, bg);
+      const snippet = el.textContent.trim().slice(0, 40);
+      if (c < need) lows.push({ text: snippet, ratio: +c.toFixed(2) });
+      for (const [k, mat] of Object.entries(CVD)) {
+        const cc = contrast(simulate(fg, mat), simulate(bg, mat));
+        if (cc < need && c >= need) { cvdLows.push({ text: snippet, type: k, ratio: +cc.toFixed(2) }); break; }
+      }
+    }
+    // Colours used by the poster's own chrome and text
+    const fam = new Set();
+    for (const el of [poster.querySelector(".masthead"), ...poster.querySelectorAll(".panel > h2, .stat-value, .callout, .alert, .lede")]) {
+      if (!el) continue;
+      const cs = getComputedStyle(el);
+      for (const c of [parseRgb(cs.color), parseRgb(cs.backgroundColor), parseRgb(cs.borderLeftColor)]) { if (c) { const f = hueFamily(c); if (f !== null) fam.add(f); } }
+    }
+    // Column bottoms: unused space at the foot of text panels in the same band.
+    const bandSpread = bands().map((b) => {
+      const vals = [...b.querySelectorAll(":scope > .panel")].map((p) => {
+        const pb = p.querySelector(".panel-body") || p;
+        return pb.getBoundingClientRect().bottom - contentBottom(pb);
+      });
+      return vals.length > 1 ? Math.max(...vals) - Math.min(...vals) : 0;
+    });
+    const zoom = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+    // A panel whose text stops well short of its right edge is part empty, although nothing is left below it:
+    // short bullets in a full-width panel. Measured once here, on the text's own line boxes.
+    const pageArea = poster.offsetWidth * poster.offsetHeight;
+    let sideWaste = 0;
+    const range = document.createRange();
+    for (const p of panels()) {
+      const pb = p.querySelector(":scope > .panel-body") || p;
+      const box = pb.getBoundingClientRect(), cs = getComputedStyle(pb);
+      const inner = box.right - (parseFloat(cs.paddingRight) || 0), innerLeft = box.left + (parseFloat(cs.paddingLeft) || 0);
+      let right = -Infinity;
+      for (const k of pb.children) {
+        if (getComputedStyle(k).display === "none") continue;
+        if (!/^(P|UL|OL|H3|H4|BLOCKQUOTE)$/.test(k.tagName)) { right = Infinity; break; } // a figure, table, flow or split uses its width
+        const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) { if (!w.currentNode.nodeValue.trim()) continue; range.selectNodeContents(w.currentNode); for (const q of range.getClientRects()) if (q.width > 0) right = Math.max(right, q.right); }
+      }
+      if (!isFinite(right)) continue;
+      const empty = inner - right, width = inner - innerLeft;
+      if (width > 0 && empty > 0.3 * width) {
+        const used = contentBottom(pb) - box.top;
+        const pct = 100 * (empty / zoom) * (used / zoom) / pageArea;
+        sideWaste += pct;
+        const rec = m.panels.find((x) => x.title === titleOf(p)); if (rec) rec.sideEmptyPct = +pct.toFixed(2);
+      }
+    }
+    // Blank blocks: what a person sees as a hole. Each panel's content box is laid on a coarse grid; text lines,
+    // pictures as drawn, and anything with a fill or a border mark their cells; the largest empty rectangles
+    // that are big enough to notice are the holes. Measured once here, not during the layout search.
+    const holes = [];
+    for (const p of panels()) {
+      const pb = p.querySelector(":scope > .panel-body") || p;
+      const box = pb.getBoundingClientRect(), cs = getComputedStyle(pb);
+      const x0 = box.left + (parseFloat(cs.paddingLeft) || 0), x1 = box.right - (parseFloat(cs.paddingRight) || 0);
+      const y0 = box.top + (parseFloat(cs.paddingTop) || 0), y1 = box.bottom - (parseFloat(cs.paddingBottom) || 0);
+      const W = x1 - x0, H = y1 - y0;
+      if (W < 20 || H < 20) continue;
+      const cols = 48, cell = W / cols, rowsN = Math.max(1, Math.round(H / cell));
+      const occ = new Uint8Array(cols * rowsN);
+      const mark = (r, pad) => {
+        const a = Math.max(0, Math.floor((r.left - pad - x0) / cell)), b = Math.min(cols - 1, Math.floor((r.right + pad - x0) / cell));
+        const c = Math.max(0, Math.floor((r.top - pad - y0) / cell)), d = Math.min(rowsN - 1, Math.floor((r.bottom + pad - y0) / cell));
+        for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) occ[y * cols + x] = 1;
+      };
+      const pad = cell * 0.6;
+      const w = document.createTreeWalker(pb, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { if (!w.currentNode.nodeValue.trim()) continue; range.selectNodeContents(w.currentNode); for (const q of range.getClientRects()) if (q.width > 0 && q.height > 0) mark(q, pad); }
+      for (const el of pb.querySelectorAll("*")) {
+        if (el.matches("img, svg")) {
+          const d = drawnSize(el), r = el.getBoundingClientRect();
+          if (d.w && d.h) { const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, hw = d.w * zoom / 2, hh = d.h * zoom / 2; mark({ left: cx - hw, right: cx + hw, top: cy - hh, bottom: cy + hh }, pad); }
+          continue;
+        }
+        if (el.closest("svg")) continue;
+        const s = getComputedStyle(el);
+        const filled = s.backgroundColor && !/rgba?\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)|transparent/.test(s.backgroundColor);
+        const bordered = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none");
+        if (el.tagName === "TABLE" || filled || bordered) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) mark(r, 0); }
+      }
+      // The largest empty rectangle, up to three times; one counts when it is at least 4 cells each way and
+      // 0.5% of the page.
+      const pageAreaPx = poster.getBoundingClientRect().width * poster.getBoundingClientRect().height;
+      for (let n = 0; n < 3; n++) {
+        const h = new Int32Array(cols); let best = null;
+        for (let y = 0; y < rowsN; y++) {
+          for (let x = 0; x < cols; x++) h[x] = occ[y * cols + x] ? 0 : h[x] + 1;
+          const st = [];
+          for (let x = 0; x <= cols; x++) {
+            const cur = x < cols ? h[x] : 0; let startX = x;
+            while (st.length && st[st.length - 1][1] > cur) { const [sx, sh] = st.pop(); const area = sh * (x - sx); if (!best || area > best.area) best = { area, x: sx, y: y - sh + 1, w: x - sx, h: sh }; startX = sx; }
+            if (!st.length || st[st.length - 1][1] < cur) st.push([startX, cur]);
+          }
+        }
+        if (!best || best.w < 4 || best.h < 4) break;
+        const pct = 100 * best.area * cell * cell / pageAreaPx;
+        if (pct < 0.5) break;
+        const pr = poster.getBoundingClientRect();
+        holes.push({ panel: titleOf(p), pct: +pct.toFixed(2), wPct: +(100 * best.w / cols).toFixed(0), hPct: +(100 * best.h / rowsN).toFixed(0), page: [(x0 + best.x * cell - pr.left) / pr.width, (y0 + best.y * cell - pr.top) / pr.height, best.w * cell / pr.width, best.h * cell / pr.height].map((v) => +(100 * v).toFixed(1)) });
+        for (let y = best.y; y < best.y + best.h; y++) for (let x = best.x; x < best.x + best.w; x++) occ[y * cols + x] = 1;
+      }
+    }
+    const holesPct = +holes.reduce((t, h) => t + h.pct, 0).toFixed(2);
+    const lead = poster.querySelector(".lead");
+    const leadText = lead ? lead.textContent.replace(/^\s*\w+ finding:\s*/i, "").trim() : "";
+    return {
+      board: { name: board.name, mm: pageMm, px: [poster.offsetWidth, poster.offsetHeight] },
+      layout: getLayout(),
+      overflow, gridOverflowPx: Math.round(gridOver),
+      wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), holes, holesPct, figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
+      images,
+      claims, untraced,
+      words: Math.round(words), areaM2: +areaM2.toFixed(3), wordsPerM2: Math.round(words / areaM2),
+      bodyPt: +(bodyPx * pxToPt).toFixed(1), minPt: +((isFinite(minPx) ? minPx : bodyPx) * pxToPt).toFixed(1), notePt: +(notePx * pxToPt).toFixed(1),
+      contrast: { low: lows.slice(0, 20), lowCount: lows.length, cvdLow: cvdLows.slice(0, 20), cvdLowCount: cvdLows.length, checked: els.length },
+      hueFamilies: fam.size,
+      bandSpreadPct: +((100 * Math.max(0, ...bandSpread) / zoom) / poster.offsetHeight).toFixed(2),
+      mainFinding: { present: leadText.length > 0, words: (leadText.match(/\S+/g) || []).length },
+      glyphs: missingGlyphs(),
+      skeleton: skeleton(),
+      style: { name: styleName(), ...Object.fromEntries(STYLE_PARTS.map((k) => [k, body.dataset[k] || STYLES.classic[k]])) },
+      figuresFromWork: images.filter((i) => i.role === "figure" && i.inFigure).length,
+    };
+  }
+
+  /* ---------- Undo ---------- */
+  const undoStack = [];
+  function snapshot() {
+    undoStack.push({ grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "", masthead: body.dataset.masthead || "band", style: Object.fromEntries(["panels", "type", "paper"].map((k) => [k, body.dataset[k] || ""])), head: poster.querySelector(".masthead")?.innerHTML || "" });
+    if (undoStack.length > 40) undoStack.shift();
+  }
+  function undo() {
+    const s = undoStack.pop(); if (!s) return false;
+    grid.innerHTML = s.grid; grid.setAttribute("style", s.gridStyle); body.setAttribute("style", s.bodyStyle); body.dataset.masthead = s.masthead; for (const [k, v] of Object.entries(s.style || {})) if (v) body.dataset[k] = v;
+    const h = poster.querySelector(".masthead"); if (h && s.head) h.innerHTML = s.head;
+    applyBoard(body.dataset.board); renumber(); placeGrips(); fit();
+    return true;
+  }
+
+  /* ---------- Screen fit ---------- */
+  const rendering = () => body.hasAttribute("data-render") || innerWidth >= poster.offsetWidth;
+  function fit() {
+    if (rendering()) { poster.style.transform = ""; body.style.removeProperty("height"); poster.style.margin = "0"; snug(); placeGrips(); return; }
+    const s = Math.min(1, (innerWidth - 40) / poster.offsetWidth);
+    poster.style.transform = `scale(${s})`;
+    poster.style.margin = "64px 20px 20px";
+    body.style.height = `${poster.offsetHeight * s + 90}px`;
+    snug(); placeGrips();
+  }
+
+  /* ---------- Editing tools ---------- */
+  let tools = null, msg = null, editing = false, swapping = false, picked = null;
+  const say = (t) => { if (msg) msg.textContent = t; };
+
+  function placeGrips() {
+    doc.querySelectorAll(".ap-grip").forEach((g) => g.remove());
+    if (!editing || rendering()) return;
+    const s = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+    const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+    const drag = (g, onMove) => g.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); const x0 = e.clientX, y0 = e.clientY; snapshot();
+      const mv = (ev) => onMove((ev.clientX - x0) / s, (ev.clientY - y0) / s);
+      const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); placeGrips(); };
+      addEventListener("pointermove", mv); addEventListener("pointerup", up);
+    });
+    const bs = bands();
+    bs.slice(0, -1).forEach((b, i) => {
+      const r = box(b), g = doc.createElement("div"); g.className = "ap-grip row";
+      Object.assign(g.style, { left: `${r.x}px`, top: `${r.y + r.h - 1}px`, width: `${r.w}px` });
+      body.appendChild(g);
+      const start = parseFr(grid.style.getPropertyValue("--rows"), bs.length), hA = bs[i].offsetHeight, hB = bs[i + 1].offsetHeight;
+      drag(g, (_, dy) => {
+        const a = Math.max(60, hA + dy), bb = Math.max(60, hB - dy), tot = start[i] + start[i + 1];
+        const rows = start.slice(); rows[i] = (tot * a) / (a + bb); rows[i + 1] = (tot * bb) / (a + bb);
+        grid.style.setProperty("--rows", toFr(rows));
+      });
+    });
+    bs.forEach((b) => {
+      const ps = [...b.querySelectorAll(":scope > .panel")];
+      ps.slice(0, -1).forEach((p, j) => {
+        const r = box(p), g = doc.createElement("div"); g.className = "ap-grip col";
+        Object.assign(g.style, { left: `${r.x + r.w}px`, top: `${r.y}px`, height: `${r.h}px` });
+        body.appendChild(g);
+        const start = parseFr(b.style.getPropertyValue("--cols"), ps.length), wA = ps[j].offsetWidth, wB = ps[j + 1].offsetWidth;
+        drag(g, (dx) => {
+          const a = Math.max(120, wA + dx), bb = Math.max(120, wB - dx), tot = start[j] + start[j + 1];
+          const cols = start.slice(); cols[j] = (tot * a) / (a + bb); cols[j + 1] = (tot * bb) / (a + bb);
+          b.style.setProperty("--cols", toFr(cols));
+        });
+      });
+    });
+  }
+
+  function setEditing(on) {
+    editing = on;
+    body.classList.toggle("ap-editing", on);
+    poster.querySelectorAll("h1, .eyebrow, .lead, .byline, .panel > h2, .panel-body p, .panel-body li, .stat-value, .stat-label, figcaption, td, th, .colophon span").forEach((el) => {
+      if (on) el.setAttribute("contenteditable", "true"); else el.removeAttribute("contenteditable");
+    });
+    placeGrips();
+    say(on ? "Click any text to edit it. Drag the yellow bars to resize rows and columns." : "");
+  }
+  // A number bound to a claim that is edited by hand becomes User-modified until it is checked again.
+  poster.addEventListener("focusin", (e) => { const el = e.target.closest?.("[data-claim]"); if (el && !el.dataset.original) el.dataset.original = el.textContent.trim(); });
+  poster.addEventListener("input", (e) => {
+    const t = e.target.closest?.("[contenteditable]"); if (!t) return;
+    for (const el of [t, ...t.querySelectorAll("[data-claim]")]) {
+      if (!el.dataset?.claim) continue;
+      if (el.dataset.original && el.textContent.trim() !== el.dataset.original) el.dataset.edited = "true"; else el.removeAttribute("data-edited");
+    }
+    const c = t.closest("[data-claim]"); if (c && c.dataset.original) c.textContent.trim() !== c.dataset.original ? (c.dataset.edited = "true") : c.removeAttribute("data-edited");
+  });
+  poster.addEventListener("click", (e) => {
+    if (!swapping) return;
+    const p = e.target.closest(".panel"); if (!p) return;
+    e.preventDefault();
+    if (!picked) { picked = p; p.classList.add("ap-picked"); say("Now click the panel to swap with."); return; }
+    if (picked !== p) {
+      snapshot();
+      const a = picked, b = p, mark = doc.createElement("div");
+      a.replaceWith(mark); b.replaceWith(a); mark.replaceWith(b);
+      renumber();
+    }
+    picked.classList.remove("ap-picked"); picked = null; swapping = false;
+    tools?.querySelector('[data-act="swap"]')?.setAttribute("aria-pressed", "false");
+    body.classList.remove("ap-swapping"); placeGrips(); say("Swapped. Use Layout to rebalance.");
+  });
+
+  function showReport(r) {
+    doc.querySelector(".ap-report")?.remove();
+    const d = doc.createElement("div"); d.className = "ap-report";
+    // Built with textContent only: panel titles, file names and edited numbers are shown as written, never
+    // parsed as HTML (a hand-edited "<0.05" stays "<0.05").
+    const el = (tag, text, style) => { const e = doc.createElement(tag); if (text != null) e.textContent = text; if (style) e.setAttribute("style", style); return e; };
+    const ul = el("ul", null, "padding-left:16px;margin:0");
+    const li = (ok, t) => ul.appendChild(el("li", `${ok === null ? "•" : ok ? "✓" : "✗"} ${t}`));
+    const edited = r.claims.filter((c) => c.edited).map((c) => c.id);
+    const broken = r.images.filter((i) => !i.loaded).map((i) => i.src);
+    d.appendChild(el("h3", "Poster check (in this browser)"));
+    li(!r.overflow.length && !r.gridOverflowPx, r.overflow.length || r.gridOverflowPx ? `Overflow: ${r.overflow.map((o) => `${o.panel} +${o.px}px`).join(", ") || `grid +${r.gridOverflowPx}px`}` : "No text overflows");
+    li(!broken.length, broken.length ? `Images not loading: ${broken.join(", ")}` : "Every image loads");
+    li(!r.untraced.length, r.untraced.length ? `Headline numbers without data-claim: ${r.untraced.join(", ")}` : "Every headline number names its claim");
+    li(!edited.length, edited.length ? `Edited by hand, check against the source: ${edited.join(", ")}` : "No hand-edited numbers");
+    li(!r.glyphs.missing.length, r.glyphs.missing.length ? `Characters with no font: ${r.glyphs.missing.join(" ")}` : "Every character has a font");
+    li(null, `${r.words} words, ${r.wordsPerM2} per m²; body ${r.bodyPt} pt; empty space ${r.wastePct}%`);
+    d.appendChild(ul);
+    d.appendChild(el("p", "Sources and claims.json are checked by claims.mjs; print size by render.mjs.", "margin:8px 0 0;color:#555"));
+    const close = el("p", null, "margin:6px 0 0"); close.appendChild(el("button", "Close")).type = "button"; d.appendChild(close);
+    d.querySelector("button").onclick = () => d.remove();
+    body.appendChild(d);
+  }
+
+  function savedHtml() {
+    const clone = doc.documentElement.cloneNode(true);
+    clone.querySelectorAll(".ap-tools, .ap-grip, .ap-report").forEach((e) => e.remove());
+    clone.querySelectorAll("[data-snug]").forEach((e) => { e.style.removeProperty("height"); e.style.removeProperty("flex"); e.removeAttribute("data-snug"); if (!e.getAttribute("style")) e.removeAttribute("style"); });
+    clone.querySelectorAll("[contenteditable]").forEach((e) => e.removeAttribute("contenteditable"));
+    clone.querySelectorAll(".ap-picked").forEach((e) => e.classList.remove("ap-picked"));
+    clone.querySelectorAll("[data-original]").forEach((e) => e.removeAttribute("data-original"));
+    const b = clone.querySelector("body");
+    b.classList.remove("ap-editing", "ap-swapping"); if (!b.classList.length) b.removeAttribute("class");
+    b.style.removeProperty("height");
+    for (const k of ["--pw", "--ph", "--pmw", "--pmh", "--area"]) b.style.removeProperty(k);
+    const p = clone.querySelector(".poster"); if (p) { p.style.removeProperty("transform"); p.style.removeProperty("margin"); if (!p.getAttribute("style")) p.removeAttribute("style"); }
+    return "<!doctype html>\n" + clone.outerHTML;
+  }
+
+  function buildTools() {
+    // Automated browsers (the render script) get no toolbar, unless the URL ends in #tools (used by the tests).
+    if (tools || rendering() || (navigator.webdriver && location.hash !== "#tools")) return;
+    tools = doc.createElement("div"); tools.className = "ap-tools"; tools.setAttribute("role", "toolbar");
+    const opts = Object.entries(PRESETS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
+    tools.innerHTML = `
+      <button type="button" data-act="edit" aria-pressed="false">Edit</button>
+      <button type="button" data-act="swap" aria-pressed="false">Swap</button>
+      <button type="button" data-act="layout">Layout</button>
+      <select data-act="preset" aria-label="Preset layout"><option value="">Preset…</option>${opts}</select>
+      <select data-act="style" aria-label="Style"><option value="">Style…</option>${Object.entries(STYLES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("")}</select>
+      <button type="button" data-act="smaller" aria-label="Smaller type">A−</button>
+      <button type="button" data-act="larger" aria-label="Larger type">A+</button>
+      <label title="Masthead colour">Band <input type="color" data-act="band" value="${rgbToHex(parseRgb(cssVar("--band")) || [18, 48, 95])}"></label>
+      <label title="Title colour">Accent <input type="color" data-act="accent" value="${rgbToHex(parseRgb(cssVar("--accent")) || [18, 48, 95])}"></label>
+      <button type="button" data-act="undo">Undo</button>
+      <button type="button" data-act="check">Check</button>
+      <button type="button" data-act="save">Save HTML</button>
+      <button type="button" data-act="print">Print</button>
+      <span class="ap-msg" aria-live="polite"></span>`;
+    body.appendChild(tools);
+    msg = tools.querySelector(".ap-msg");
+    tools.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "edit") { const on = !editing; e.target.setAttribute("aria-pressed", String(on)); setEditing(on); }
+      if (act === "swap") { swapping = !swapping; e.target.setAttribute("aria-pressed", String(swapping)); body.classList.toggle("ap-swapping", swapping); say(swapping ? "Click a panel, then the panel to swap with." : ""); }
+      if (act === "layout") { snapshot(); say("Laying out…"); setTimeout(() => { const r = autoLayout(); fit(); say(r.fits ? `Empty space ${r.before.wastePct}% → ${r.after.wastePct}%.` : "Content does not fit: cut text or choose another preset."); }, 20); }
+      if (act === "smaller" || act === "larger") { snapshot(); body.style.setProperty("--scale", String(+(scaleNow() * (act === "larger" ? 1.05 : 1 / 1.05)).toFixed(3))); fit(); say(`Type scale ${scaleNow()}`); }
+      if (act === "undo") say(undo() ? "Undone." : "Nothing to undo.");
+      if (act === "check") showReport(check());
+      if (act === "print") print();
+      if (act === "save") {
+        const a = doc.createElement("a");
+        a.href = URL.createObjectURL(new Blob([savedHtml()], { type: "text/html" }));
+        a.download = (location.pathname.split("/").pop() || "poster.html").replace(/(\.html?)?$/, ".html");
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        say("Saved. Run claims.mjs again if you changed any number.");
+      }
+    });
+    tools.addEventListener("change", (e) => {
+      const act = e.target.dataset.act;
+      if (act === "preset" && e.target.value) { say("Applying preset…"); const v = e.target.value; e.target.value = ""; setTimeout(() => { const r = applyPreset(v); fit(); say(r.fits ? `${r.label}: empty space ${r.after.wastePct}%.` : `${r.label}: content does not fit; Undo to go back.`); }, 20); }
+      if (act === "style" && e.target.value) { const v = e.target.value; e.target.value = ""; applyStyle(v); setTimeout(() => { const r = autoLayout(); fit(); say(`${STYLES[v].label} style${r.fits ? "" : ": content does not fit; Undo to go back"}.`); }, 20); }
+      if (act === "band" || act === "accent") { const band = tools.querySelector('[data-act="band"]').value, acc = tools.querySelector('[data-act="accent"]').value; setPalette(band, act === "accent" ? acc : null); say("Colours set; titles keep 4.5:1 contrast."); }
+    });
+  }
+
+  addEventListener("resize", () => fit());
+  addEventListener("load", () => { renumber(); buildTools(); fit(); });
+  if (doc.readyState === "complete") { renumber(); buildTools(); fit(); }
+
+  window.poster = {
+    version: "1.0.0",
+    get board() { return board; }, parseBoard, applyBoard,
+    panels, bands, renumber, getLayout, setLayout,
+    measure, autoLayout, presets: Object.fromEntries(Object.entries(PRESETS).map(([k, v]) => [k, v.label])), applyPreset, skeleton,
+    setPalette, check, missingGlyphs, undo, fit, savedHtml,
+    styles: Object.fromEntries(Object.entries(STYLES).map(([k, v]) => [k, v.label])), applyStyle, styleName,
+  };
+})();
+</script>
+
+
+</body></html>

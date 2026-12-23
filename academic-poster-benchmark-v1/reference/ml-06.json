@@ -1,0 +1,251 @@
+{
+  "case_id": "ml-06",
+  "lang": "zh",
+  "title": "基于离线强化学习的实验室恒温水浴温度控制：仿真增益在实机上未能复现 / Offline Reinforcement Learning for Temperature Control of a Laboratory Water Bath: A Simulation Gain That Did Not Carry Over to Hardware",
+  "authors": [
+    {
+      "name": "沈若溪 (Shen Ruoxi)",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "欧阳启明 (Ouyang Qiming)",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Marta Kowalczyk-Idowu",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "贺文岚 (He Wenlan)",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "青岚理工学院 自动化系 / Department of Automation, Qinglan Institute of Technology",
+    "北岸实验仪器研究所 / Northshore Institute for Laboratory Instrumentation"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "离线强化学习策略 CQ-Bath 在仿真中将稳态 MAE 从 0.19 °C 降到 0.12 °C，但在实机的 12 次配对运行中差异无统计学显著性（0.21 °C 对 0.23 °C，p = 0.16）。 In simulation CQ-Bath lowered steady-state MAE from 0.19 °C to 0.12 °C, but in 12 paired runs on hardware the difference was not statistically significant (0.21 °C against 0.23 °C, p = 0.16).",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "背景 / Background",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "教学实验室的恒温水浴通常使用厂家默认参数的 PID 控制器，升温后常有超调，稳定时间较长。",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "离线强化学习只使用已有日志，不需要在设备上探索。问题是：仿真中的改进能否在真实水浴上复现？",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "方法 / Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "设备：20 L 水浴，1.5 kW 继电器加热，设定点 25 °C 至 60 °C。数据：3 台同型号水浴在厂家默认 PID 下共 310 小时的 1 Hz 日志。",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "策略 CQ-Bath 采用保守 Q 学习；基线为厂家默认参数的 PID，未重新整定。",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "每次试验为一次 5 °C 的设定点阶跃；指标为稳态 MAE（°C）、调节时间（s）和超调量（°C）。仿真 200 个回合；实机为一台未参与日志采集的水浴上的 12 次配对运行。",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-mae",
+      "heading": "仿真与实机结果 / Simulation and hardware",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "仿真（200 个回合）与实机（12 次配对运行）的稳态 MAE。 Steady-state MAE in simulation (200 episodes) and on hardware (12 paired runs).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "仿真：CQ-Bath 的稳态 MAE 为 0.12 °C，PID 为 0.19 °C，降低约 37%；调节时间从 418 s 缩短到 352 s。 Simulation: MAE 0.12 °C against 0.19 °C.",
+          "facts": [
+            "F1",
+            "F10",
+            "F12"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "实机：12 次配对运行中，CQ-Bath 的稳态 MAE 为 0.21 °C，PID 为 0.23 °C，差异无统计学显著性（p = 0.16）。 Hardware: 0.21 °C against 0.23 °C in 12 paired runs, not statistically significant (p = 0.16).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "实机配对差值为 −0.02 °C（95% 置信区间 −0.049 至 0.009 °C），区间包含零。",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-table",
+      "heading": "指标汇总 / Summary of metrics",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "指标 / Metric",
+          "仿真 PID / Sim. PID",
+          "仿真 CQ-Bath / Sim. CQ-Bath",
+          "实机 PID / Hardware PID",
+          "实机 CQ-Bath / Hardware CQ-Bath"
+        ],
+        "rows": [
+          [
+            "稳态 MAE / Steady-state MAE (°C)",
+            "0.19",
+            "0.12",
+            "0.23",
+            "0.21"
+          ],
+          [
+            "调节时间 / Settling time (s)",
+            "418",
+            "352",
+            "402",
+            "371"
+          ],
+          [
+            "超调量 / Overshoot (°C)",
+            "0.52",
+            "0.31",
+            "0.49",
+            "0.44"
+          ],
+          [
+            "试验次数 / Trials",
+            "200",
+            "200",
+            "12",
+            "12"
+          ]
+        ],
+        "caption": {
+          "sid": "S10",
+          "text": "仿真与实机结果（均值）；实机的调节时间和超调量未做显著性检验。 Means; hardware settling time and overshoot were not tested for significance.",
+          "facts": []
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "results-runs",
+      "heading": "实机逐次结果 / Hardware runs",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S11",
+          "text": "实机 12 次配对运行的稳态 MAE；方形为 PID，圆点为 CQ-Bath。 Steady-state MAE in each paired hardware run.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "CQ-Bath 在 12 次运行中有 7 次误差较低，5 次较高。",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-disturbance",
+      "heading": "开盖扰动 / Lid-open disturbance",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "开盖 60 s（每种控制器 6 次）：最大温度偏差的均值为 CQ-Bath 0.84 °C，PID 0.61 °C，CQ-Bath 更差。 With the lid open for 60 s, the peak deviation was 0.84 °C for CQ-Bath against 0.61 °C for PID: the learned policy was worse.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "训练日志中只有 9 次开盖事件，这可能是原因；这一解释尚未验证。",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "局限 / Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "实机试验只有一台水浴、12 次配对运行，属于初步结果；仿真中的优势目前不能视为实机结论。 One bath and 12 paired runs: preliminary.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "基线是厂家默认参数的 PID，没有与重新整定的 PID 比较。 No comparison with a re-tuned PID.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "没有评估 60 °C 以上的设定点、其他容积的水浴和油浴，也没有评估超过 2 小时的长时间运行。 Setpoints above 60 °C, other bath volumes, oil baths and runs longer than 2 hours were not evaluated.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "罗世安, 丁可欣. 实验室恒温设备的 PID 整定经验. 《虚构仪器与控制学报》, 2021.",
+    "B. Thorsen and A. Mukherjee-Vale. Conservative value estimates for control from logged data. Proceedings of the Symposium on Invented Control Learning, 2022."
+  ]
+}

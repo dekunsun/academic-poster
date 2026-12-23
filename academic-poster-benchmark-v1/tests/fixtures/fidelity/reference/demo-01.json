@@ -1,0 +1,22 @@
+{
+  "case_id": "demo-01",
+  "lang": "en",
+  "title": "A Cooling Plate Reduces Thermal Drift in a Bench Humidity Sensor",
+  "authors": [ { "name": "Dana Example", "affiliations": [1] }, { "name": "Lee Sample", "affiliations": [1] } ],
+  "affiliations": ["Fixture Institute of Testing"],
+  "main_finding": { "sid": "S0", "text": "A passive cooling plate cut thermal drift by 85% to 93% across five units.", "facts": ["F1"] },
+  "sections": [
+    { "id": "background", "heading": "Background", "kind": "text",
+      "statements": [ { "sid": "S1", "text": "Five sensor units were fitted with a passive plate and logged for 1,200 hours (212 readings).", "facts": [] } ] },
+    { "id": "results", "heading": "Drift reduction", "kind": "figure",
+      "figure": { "file": "input/fig/f1.svg", "caption": { "sid": "S2", "text": "Drift reduction ranged from 85% to 93% across five units, a spread of 8 percentage points.", "facts": ["F1"] } },
+      "statements": [ { "sid": "S3", "text": "The median error was below 0.5%, although 7 of 212 readings exceeded 2%.", "facts": ["F2"] } ] },
+    { "id": "plates", "heading": "Plate comparison", "kind": "table",
+      "table": { "columns": ["Plate", "Drift reduction (%)", "Readings"], "rows": [["A", "93", "106"], ["B", "85", "106"]], "caption": { "sid": "S4", "text": "The difference between plates A and B was not statistically significant (p = 0.21).", "facts": ["F4"] } },
+      "statements": [ { "sid": "S5", "text": "Residual drift correlated with ambient humidity (r = 0.62); causation was not tested.", "facts": ["F3"] },
+                      { "sid": "S6", "text": "The housing leak rate was 3.2 × 10⁻⁴ mbar L/s.", "facts": ["F5"] } ] },
+    { "id": "limits", "heading": "Limitations", "kind": "text",
+      "statements": [ { "sid": "S7", "text": "Stability beyond 1,200 hours was not evaluated, and all units came from one production batch.", "facts": ["F6"] } ] }
+  ],
+  "references": ["R. Placeholder and S. Placeholder. Notes on passive plates. Fixture Reports 12(3), 44-50, 2019."]
+}

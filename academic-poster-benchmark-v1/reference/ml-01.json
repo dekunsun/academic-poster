@@ -1,0 +1,274 @@
+{
+  "case_id": "ml-01",
+  "lang": "en",
+  "title": "Curvature-Gated Warmup: Ending Learning-Rate Warmup When the Loss Curvature Settles",
+  "authors": [
+    {
+      "name": "Ilse Varga",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Tomasz Okonkwo-Reyes",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Min-seo Halvorsen",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Department of Computer Science, Larkmoor University",
+    "Eastfold Institute for Computational Science"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Curvature-Gated Warmup (CGW) needs no warmup-length search and, at batch size 1024 over five seeds, reached 82.2% test accuracy against 81.6% for a grid-search-tuned linear warmup; the gain appeared only at large batch sizes.",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Learning-rate warmup is usually a fixed number of steps found by grid search, which multiplies the cost of every other search.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "The largest Hessian eigenvalue is large at initialisation, falls quickly and then changes slowly, which suggests ending the warmup when it settles.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "heading": "Method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Every 50 steps CGW estimates the largest Hessian eigenvalue by power iteration; when its relative decrease stays below 2% on two consecutive checks, the learning rate jumps to its peak and cosine decay begins.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "TerraTiles-40 is a synthetic land-cover benchmark of 140,000 tiles in 40 classes; the model is a 22 M-parameter vision transformer trained with AdamW for 90 epochs.",
+          "facts": [
+            "F13"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "The baseline is a linear warmup with its length tuned by grid search over 500, 1000, 2000 and 4000 steps; the peak learning rate was tuned for the baseline and reused for CGW.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-1",
+      "heading": "Accuracy at batch size 1024",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Test top-1 accuracy on TerraTiles-40 at batch size 1024: bars are means over five seeds, circles are single seeds.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "At batch size 1024, CGW reached a mean test accuracy of 82.2% over five seeds (single seeds 81.7% to 82.6%).",
+          "facts": [
+            "F1",
+            "F8"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "The tuned linear warmup, with its length chosen by grid search, reached 81.6%; the paired difference was 0.6 percentage points (95% CI 0.31 to 0.89, p = 0.005).",
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Without warmup the mean was 76.1%, with seeds ranging from 68.9% to 80.0%.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "The CGW gate closed after a median of 1450 steps (range 1300 to 1700), against 2000 steps chosen by the grid search.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-2",
+      "heading": "The gain depends on batch size",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S11",
+          "text": "Mean test accuracy against batch size for CGW and the tuned linear warmup; three seeds per point, five at batch size 1024.",
+          "facts": [
+            "F12"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "The advantage grew with batch size: it was 1.4 points at batch size 2048 and absent at batch sizes 128 and 256, where the methods were within 0.1 points.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "These cells have three seeds each and were not tested for significance, so the trend is descriptive.",
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-3",
+      "heading": "Accuracy by batch size",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Batch size",
+          "Linear warmup, tuned (%)",
+          "CGW (%)",
+          "Difference (points)"
+        ],
+        "rows": [
+          [
+            "128",
+            "82.4",
+            "82.5",
+            "+0.1"
+          ],
+          [
+            "256",
+            "82.3",
+            "82.3",
+            "0.0"
+          ],
+          [
+            "512",
+            "82.0",
+            "82.3",
+            "+0.3"
+          ],
+          [
+            "1024",
+            "81.6",
+            "82.2",
+            "+0.6"
+          ],
+          [
+            "2048",
+            "80.1",
+            "81.5",
+            "+1.4"
+          ]
+        ],
+        "caption": {
+          "sid": "S14",
+          "text": "Mean test top-1 accuracy by batch size; three seeds per cell except batch size 1024 (five seeds).",
+          "facts": []
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "results-4",
+      "heading": "Language model",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S15",
+          "text": "Final validation loss of the 38 M-parameter language model on LabNotes-LM, five seeds per method.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "On the 38 M-parameter language model the validation loss was 2.413 with CGW against 2.417 with a tuned linear warmup, a difference that is not statistically significant (p = 0.42; 95% CI -0.018 to 0.009).",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "heading": "Cost",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "The curvature estimates added 3.1% to the wall-clock time of the warmup phase, which is about 0.4% of the total training time.",
+          "facts": [
+            "F10",
+            "F11"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "The grid search that CGW replaces costs three additional full training runs.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S19",
+          "text": "Both datasets are synthetic; models above 38 M parameters were not tested and optimisers other than AdamW were not evaluated.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S20",
+          "text": "CGW removes one grid search; it does not improve accuracy at small batch sizes, and a finer grid for the baseline might close part of the gap.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "R. Adeyemi and K. Solberg. Gradual learning-rate ramps for large-batch training. Journal of Synthetic Optimisation Studies, 2019.",
+    "L. Moreau, D. Achterberg and S. Qureshi. Sharpness in the first thousand steps. Proceedings of the Symposium on Fictional Learning Theory, 2021."
+  ]
+}

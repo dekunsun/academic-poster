@@ -1,0 +1,13 @@
+{
+  "case_id": "tst-01",
+  "title": "Passive dew harvesting with a ridged polymer film: a synthetic test abstract",
+  "domain": "harness test",
+  "slot": 3,
+  "source_types": ["abstract-only", "markdown"],
+  "languages": ["en"],
+  "features": ["range", "confidence-interval", "non-significant", "correlation", "not-evaluated", "sample-size"],
+  "family": "tst-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": ["input/abstract.md"]
+}

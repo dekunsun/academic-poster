@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460" font-family="Helvetica, Arial, sans-serif" role="img">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. -->
+<!-- y scale: value 2.38 at y=390px, value 2.44 at y=60px, linear (5500.0000 px per unit) -->
+<!-- categories: 2 equal bands of 265.0px from x=80px -->
+<title>Dot plot of language-model validation loss for two warmup methods</title>
+<rect x="0" y="0" width="640" height="460" fill="#ffffff"/>
+<text x="320.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Validation loss of the 38 M-parameter language model</text>
+<line x1="80" y1="390.0" x2="610" y2="390.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="394.0" text-anchor="end" font-size="13">2.38</text>
+<line x1="80" y1="335.0" x2="610" y2="335.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="339.0" text-anchor="end" font-size="13">2.39</text>
+<line x1="80" y1="280.0" x2="610" y2="280.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="284.0" text-anchor="end" font-size="13">2.40</text>
+<line x1="80" y1="225.0" x2="610" y2="225.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="229.0" text-anchor="end" font-size="13">2.41</text>
+<line x1="80" y1="170.0" x2="610" y2="170.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="174.0" text-anchor="end" font-size="13">2.42</text>
+<line x1="80" y1="115.0" x2="610" y2="115.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="119.0" text-anchor="end" font-size="13">2.43</text>
+<line x1="80" y1="60.0" x2="610" y2="60.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="64.0" text-anchor="end" font-size="13">2.44</text>
+<text x="20" y="225.0" text-anchor="middle" font-size="14" transform="rotate(-90 20 225.0)">Validation loss (nats per token)</text>
+<text x="212.5" y="410" text-anchor="middle" font-size="13">Linear warmup (tuned)</text>
+<text x="477.5" y="410" text-anchor="middle" font-size="13">CGW (ours)</text>
+<text x="345.0" y="442" text-anchor="middle" font-size="14">Warmup method</text>
+<circle cx="172.5" cy="230.5" r="5" fill="#ffffff" stroke="#d98c1f" stroke-width="1.5"/>
+<circle cx="192.5" cy="186.5" r="5" fill="#ffffff" stroke="#d98c1f" stroke-width="1.5"/>
+<circle cx="212.5" cy="159.0" r="5" fill="#ffffff" stroke="#d98c1f" stroke-width="1.5"/>
+<circle cx="232.5" cy="219.5" r="5" fill="#ffffff" stroke="#d98c1f" stroke-width="1.5"/>
+<circle cx="252.5" cy="126.0" r="5" fill="#ffffff" stroke="#d98c1f" stroke-width="1.5"/>
+<line x1="142.5" y1="184.3" x2="282.5" y2="184.3" stroke="#d98c1f" stroke-width="3"/>
+<text x="288.5" y="188.3" text-anchor="start" font-size="12" fill="#000000">mean 2.417</text>
+<circle cx="437.5" cy="214.0" r="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<circle cx="457.5" cy="291.0" r="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<circle cx="477.5" cy="109.5" r="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<circle cx="497.5" cy="252.5" r="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<circle cx="517.5" cy="175.5" r="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+<line x1="407.5" y1="208.5" x2="547.5" y2="208.5" stroke="#1f4e79" stroke-width="3"/>
+<text x="553.5" y="212.5" text-anchor="start" font-size="12" fill="#000000">mean 2.413</text>
+<circle cx="98" cy="34" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="114" y="38" font-size="13">one seed</text>
+<line x1="187.2" y1="34" x2="207.2" y2="34" stroke="#000000" stroke-width="2.5"/>
+<text x="213.2" y="38" font-size="13">mean of five seeds</text>
+<line x1="80" y1="390" x2="610" y2="390" stroke="#333333" stroke-width="1.5"/><line x1="80" y1="390" x2="80" y2="60" stroke="#333333" stroke-width="1.5"/>
+</svg>

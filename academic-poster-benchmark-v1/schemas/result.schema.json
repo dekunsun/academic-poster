@@ -93,7 +93,8 @@
         "fidelity": { "type": ["object", "null"] },
         "artifact": { "type": ["object", "null"] },
         "geometry": { "type": ["object", "null"] },
-        "render": { "type": ["object", "null"] }
+        "render": { "type": ["object", "null"] },
+        "task": { "type": ["object", "null"] }
       }
     },
     "artifact_paths": {

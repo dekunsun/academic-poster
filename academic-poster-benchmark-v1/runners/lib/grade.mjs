@@ -95,13 +95,27 @@ export function fidelitySignals(out) {
   };
 }
 
+/** present / absent: patterns over the whole text. headings_in_order: headings found, each after the one before. */
+export function checkExpectations(text, expect, html) {
+  const all = text.htmlToBlocks(html).blocks.map((b) => b.text).join("\n"), norm = (t) => text.normalizeText(t);
+  const failed = [];
+  for (const p of expect.present || []) if (!new RegExp(p, "i").test(all)) failed.push(`not found: ${p}`);
+  for (const p of expect.absent || []) if (new RegExp(p, "i").test(all)) failed.push(`still there: ${p}`);
+  let at = -1;
+  for (const h of expect.headings_in_order || []) {
+    const i = all.indexOf(norm(h), at + 1);
+    if (i < 0) failed.push(`heading missing or out of order: ${h}`); else at = i;
+  }
+  return { met: failed.length === 0, failed };
+}
+
 /**
  * Grades one workspace.
  * Returns { metrics: {fidelity, artifact}, signals: {fidelity, artifact}, limitations: [], crashed: boolean }.
  */
 export async function gradeWorkspace({ gradersDir, pkg, workspace, task }) {
   const limitations = [];
-  const metrics = { fidelity: null, artifact: null, geometry: null };
+  const metrics = { fidelity: null, artifact: null, geometry: null, task: null };
   let crashed = false;
   const outDir = path.join(workspace, "out");
   const htmlPath = path.join(outDir, "poster.html");
@@ -146,7 +160,8 @@ export async function gradeWorkspace({ gradersDir, pkg, workspace, task }) {
         // Source texts are read from the workspace's own input/ (what the agent saw), as [{ file, text }].
         const inputDir = path.join(workspace, "input");
         const sourceTexts = listFiles(inputDir)
-          .filter((f) => TEXT_EXT.has(path.extname(f).toLowerCase()))
+          // An existing poster handed over for revision is not evidence: its numbers do not vouch for themselves.
+          .filter((f) => TEXT_EXT.has(path.extname(f).toLowerCase()) && !f.replace(/\\/g, "/").startsWith("existing/"))
           .map((f) => ({ file: `input/${f}`, text: fs.readFileSync(path.join(inputDir, f), "utf8") }));
         const args = { posterHtml: fs.readFileSync(htmlPath, "utf8"), truth, sourceTexts, anonymized: task.anonymized === true };
         // A claims ledger the agent left in out/ feeds only the separate citation_coverage metric.
@@ -169,8 +184,17 @@ export async function gradeWorkspace({ gradersDir, pkg, workspace, task }) {
     }
   }
 
+  // A task's own acceptance conditions (task.json "expect"), read from the poster's normalized text.
+  if (task.expect && fs.existsSync(htmlPath)) {
+    try {
+      const mod = await load(path.join(gradersDir, "lib", "text.mjs"));
+      if (mod) metrics.task = checkExpectations(mod, task.expect, fs.readFileSync(htmlPath, "utf8"));
+      else limitations.push("graders/lib/text.mjs absent: the task's expectations were not checked");
+    } catch (e) { limitations.push(`expectation check threw: ${String(e && e.message || e).slice(0, 200)}`); }
+  }
+
   // Graders may return anything JSON-serializable; the result schema wants an object or null.
-  for (const k of ["fidelity", "artifact", "geometry"]) {
+  for (const k of ["fidelity", "artifact", "geometry", "task"]) {
     if (metrics[k] !== null && (typeof metrics[k] !== "object" || Array.isArray(metrics[k]))) metrics[k] = { value: metrics[k] };
     if (metrics[k] !== null) metrics[k] = JSON.parse(JSON.stringify(metrics[k]));
   }
