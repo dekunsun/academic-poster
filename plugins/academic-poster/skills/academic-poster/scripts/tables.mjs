@@ -63,13 +63,13 @@ function cellsOf(row, x0, x1) {
 const NUM = /(?<![\w.])[-−+]?\d[\d,]*(?:\.\d+)?%?(?![\w])/g;
 const CAP = /^Table\s+(\d+)\s*[:.|]/i, ANYCAP = /^(?:Table|Figure|Fig\.?)\s*\d+\s*[:.|]/i;
 
-const tables = [], seen = new Set();
+const tables = [], seen = new Set(), found = [], mixed = [];
 for (const p of pages) {
   const bodyH = (() => { const hs = p.rows.filter((r) => r.words.length >= 6).map((r) => r.h).sort((a, b) => a - b); return hs[Math.floor(hs.length / 2)] || 10; })();
   const left = Math.min(...p.rows.map((r) => r.x0)), right = Math.max(...p.rows.map((r) => r.x1));
   for (let i = 0; i < p.rows.length; i++) {
     const cap = p.rows[i]; const m = cap.text.match(CAP);
-    if (!m || seen.has(m[1])) continue;
+    if (!m) continue;
     // The caption runs on while the rows stay close and start at the same left edge or are centred under it.
     let capEnd = i;
     while (p.rows[capEnd + 1] && p.rows[capEnd + 1].y0 - p.rows[capEnd].y1 < bodyH * 0.9 && p.rows[capEnd + 1].x0 >= cap.x0 - 30 && p.rows[capEnd + 1].x1 <= Math.max(cap.x1, right) + 2 && !ANYCAP.test(p.rows[capEnd + 1].text) && cellsOf(p.rows[capEnd + 1], left, right).length <= 2) capEnd++;
@@ -98,10 +98,21 @@ for (const p of pages) {
       const all = [...head, ...out];
       return { rows: (dir > 0 ? all : all.reverse()).sort((a, b) => a.c - b.c), x0, x1 };
     };
-    const below = take(1), above = take(-1);
     const score = (t) => t.rows.filter((r) => tabular(r, t.x0, t.x1)).length;
-    const best = score(below) >= score(above) ? below : above;
-    if (score(best) < 2) continue;
+    const below = take(1), above = take(-1);
+    found.push({ p, number: m[1], caption, tabular, below, above, sBelow: score(below), sAbove: score(above) });
+  }
+}
+// A paper puts every caption on the same side of its table. Deciding table by table would hand a caption the
+// larger table next to it, which between two tables is the wrong one: the side is settled once, from the
+// captions that have rows on one side only, and a caption with no table on that side is left out, not guessed.
+const votes = found.reduce((v, f) => v + (f.sBelow >= 2 && f.sAbove < 2 ? 1 : f.sAbove >= 2 && f.sBelow < 2 ? -1 : 0), 0);
+const side = votes < 0 ? "above" : "below";
+for (const f of found) {
+  if (seen.has(f.number)) continue;
+  const best = f[side], { p, tabular } = f, caption = f.caption, m = [null, f.number];
+  if ((side === "below" ? f.sBelow : f.sAbove) < 2) continue;
+  {
     // Trailing lines that are not table rows (a note under the table) are dropped.
     while (best.rows.length && !tabular(best.rows[best.rows.length - 1], best.x0, best.x1) && best.rows[best.rows.length - 1].words.length >= 6) best.rows.pop();
     // Columns: taken from the rows with the usual number of cells, so that a row with a cell missing (a header
@@ -125,20 +136,24 @@ for (const p of pages) {
       // An empty cell is written as a dash, so that a value's position in its row is its column.
       return out.map((c) => c || "–");
     });
+    // Running text on the same lines (a table set beside a paragraph) comes out as a long cell at a row's edge.
+    // Such rows cannot be trusted cell by cell, so the table is named as not taken out.
+    const wordy = (c) => c && c.split(/\s+/).length >= 4 && !/\d/.test(c) && c.split(/\s+/).filter((x) => /^[a-z][a-z,.;:-]*$/.test(x)).length >= 3;
+    if (rows.filter((r) => wordy(r[0]) || wordy(r[r.length - 1])).length >= Math.max(2, rows.length * 0.25)) { mixed.push(+m[1]); seen.add(m[1]); continue; }
     seen.add(m[1]);
     tables.push({ number: +m[1], page: p.n, caption: caption.slice(0, 300), bbox_pt: [best.x0, Math.min(...best.rows.map((r) => r.y0)), best.x1, Math.max(...best.rows.map((r) => r.y1))].map((v) => +v.toFixed(1)), rows });
   }
 }
 tables.sort((a, b) => a.number - b.number);
 const mentioned = new Set(); for (const p of pages) for (const r of p.rows) for (const m of r.text.matchAll(/\bTable\s+(\d+)/g)) mentioned.add(+m[1]);
-const missing = [...mentioned].filter((n) => !tables.some((t) => t.number === n)).sort((a, b) => a - b);
+const missing = [...new Set([...mentioned, ...found.map((f) => +f.number)])].filter((n) => !tables.some((t) => t.number === n)).sort((a, b) => a - b);
 const text = tables.map((t) => `## ${t.caption.replace(/\s+/g, " ")} (page ${t.page})\n${t.rows.map((r) => r.join(" | ")).join("\n")}\n`).join("\n");
 const outPath = args.get("out") ? resolve(args.get("out")) : null;
 if (outPath && tables.length) writeFileSync(outPath, `Tables of ${basename(pdf)}, one row a line, cells separated by " | ". Compare each with the paper before citing it.\n\n${text}`);
-if (args.has("json")) printJson({ file: basename(pdf), out: outPath, tables, missing });
+if (args.has("json")) printJson({ file: basename(pdf), out: outPath, captionSide: side === "below" ? "above the table" : "below the table", tables, missing, besideText: mixed });
 else {
   for (const t of tables) console.log(`✓ Table ${t.number} ← page ${t.page} · ${t.rows.length} rows · ${t.caption.slice(0, 70)}`);
-  if (missing.length) console.log(`! Table ${missing.join(", ")} mentioned in the text but not taken out (an image of a table, or a caption in an odd place): copy its rows by hand.`);
+  if (missing.length) console.log(`! Table ${missing.join(", ")} not taken out (${mixed.length ? `Table ${mixed.join(", ")} shares its lines with running text; ` : ""}otherwise an image of a table, two tables side by side, or a caption in an odd place): copy the rows you need by hand.`);
   if (outPath && tables.length) console.log(`→ ${outPath}. Compare each table with the paper before citing a row.`);
   else if (!outPath) console.log(text);
 }

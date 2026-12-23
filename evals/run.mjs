@@ -737,6 +737,30 @@ test("tables: a table comes out row by row, with a dash where a cell is empty", 
   eq(rows[0][0], "–", "the header's empty corner"); eq(rows.length, 3, "no running text taken as a row");
   ok(readFileSync(join(d, "tables.txt"), "utf8").includes("Modern OCR | 0.96 | – | 0.95"), "the text file");
 }, ["browser", "poppler"]);
+test("tables: between two tables a caption keeps its own rows; a table beside running text is left out", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-tab2-")); temps.push(d);
+  const pw = lib.loadPlaywright([ROOT, HERE]), b = await pw.chromium.launch();
+  const para = "This paragraph of running text describes the evaluation of entity extraction from historical pages in some detail. ".repeat(3);
+  const row = (name, a, c) => `<tr><td>${name}</td><td>${a}</td><td>${c}</td></tr>`;
+  try {
+    const page = await b.newPage();
+    await page.setContent(`<body style="font:10pt/1.4 serif;margin:1in"><p>${para}</p>
+      <p>Table 1: A long table of baselines on the locked test pages.</p>
+      <table style="width:100%">${row("", "Precision", "Recall")}${["Alpha", "Beta", "Gamma", "Delta", "Epsilon"].map((n, i) => row(n, `0.1${i}`, `0.2${i}`)).join("")}</table>
+      <p>Table 2: A short table with the two systems that matter.</p>
+      <table style="width:100%">${row("", "Precision", "Recall")}${row("Ours", "0.91", "0.92")}${row("Theirs", "0.71", "0.72")}</table>
+      <p>${para}</p>
+      <div style="display:flex;gap:16pt"><p style="flex:1">${para}</p><div style="flex:1"><p>Table 3: A table set beside a paragraph.</p>
+      <table style="width:100%">${row("", "Precision", "Recall")}${["One", "Two", "Three", "Four"].map((n, i) => row(n, `0.3${i}`, `0.4${i}`)).join("")}</table></div></div></body>`);
+    await page.pdf({ path: join(d, "paper.pdf"), format: "A4" });
+  } finally { await b.close(); }
+  const r = run("tables.mjs", [join(d, "paper.pdf"), "--json"]);
+  const t = (n) => r.json.tables.find((x) => x.number === n);
+  ok(t(1) && t(2), `tables found: ${r.json.tables.map((x) => x.number).join(", ")}`);
+  ok(t(2).rows.some((x) => x[0] === "Ours" && x[1] === "0.91") && !t(2).rows.some((x) => x[0] === "Alpha"), `Table 2 holds ${JSON.stringify(t(2).rows)}`);
+  ok(t(1).rows.some((x) => x[0] === "Alpha") && !t(1).rows.some((x) => x[0] === "Ours"), `Table 1 holds ${JSON.stringify(t(1).rows)}`);
+  ok(!t(3) && r.json.missing.includes(3), "the table beside running text was taken out, or not named as left out");
+}, ["browser", "poppler"]);
 test("figures: a folder scan does not follow links or read hidden files", () => {
   const d = workdir(), ws = join(d, "ws"), outside = join(d, "outside");
   cpSync(join(d, "fig"), join(ws, "figures"), { recursive: true }); cpSync(join(d, "fig"), outside, { recursive: true });
