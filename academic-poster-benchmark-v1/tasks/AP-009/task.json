@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-009",
+  "name": "Evidence preservation",
+  "case_id": "bio-01",
+  "board": "A0",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}

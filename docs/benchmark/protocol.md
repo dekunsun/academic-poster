@@ -1,0 +1,271 @@
+# Benchmark protocol
+
+**Academic Poster: A Cross-Platform Evaluation of Scientific Agent Skills**
+
+Protocol v1.0, frozen 2026-12-23. This is a pre-registration: what will be measured and how it will be analysed,
+with no results. Metric definitions: [metrics.md](metrics.md). Rerun instructions:
+[reproducibility.md](reproducibility.md). Dataset contract: `academic-poster-benchmark-v1/SPEC.md` (SPEC below).
+
+## 1. Object of study
+
+The skill under test is `academic-poster` (`plugins/academic-poster`): instructions, Node.js scripts and an
+HTML template with which an agent turns research material into an editable HTML poster and a PDF at the board's
+exact size. Platforms: Claude Code, OpenAI Codex and Google Antigravity. The Antigravity edition lives in a
+sister repository and is evaluated by another team with a copy of the same benchmark package.
+
+## 2. Research questions
+
+- **RQ1.** How reliably can an agent skill produce a technically valid academic poster?
+- **RQ2.** How faithfully does the generated poster preserve scientific evidence?
+- **RQ3.** How do layout quality and reliability vary across research inputs?
+- **RQ4.** How portable is one scientific skill across different agent platforms?
+- **RQ5.** What developer-experience differences affect product deployment?
+
+## 3. Evaluation levels
+
+Results from different levels are never pooled. Every result line carries its `evaluation_level`.
+
+| | L0 Static validation | L1 Deterministic functional | L2 Rendered artifact | L3 Real platform agent |
+|---|---|---|---|---|
+| What runs | Manifest and package validators, JSON Schema checks, checksums. The skill is not executed | The skill's scripts on fixed inputs, with no model: the repository's offline test suite, and the checker evaluation with mutations (section 9) | Reference posters built from `reference/<case>.json`, rendered in Chromium to PDF | An agent in a real platform client with the plugin installed, given a task prompt and input files |
+| Unit of analysis | File or package | Test; for the checker evaluation, the base case (mutations clustered in it) | Base case (scenarios clustered in it) | Base case, which at L3 is the task (repetitions clustered in it) |
+| What varies | Package edition, plugin version | Input fixture, mutation | Case, board, orientation, column count | Platform configuration, task, repetition |
+| Held fixed | Validator versions | Scripts, Node.js version, inputs | Poster content, template, plugin commit, browser, OS, fonts | Prompt, input files, plugin content (design A), limits on time and turns |
+| Can show | The package is well-formed and unmodified | Scripts behave as specified; how often a checker catches a known error or flags a harmless rewrite | How layout and PDF properties respond to input shape, content held constant | Whether an agent produces a valid, faithful poster end to end on that configuration |
+| Cannot show | That anything works when run | Agent behaviour; errors outside the mutation types | What an agent would write; other browsers | Why a difference arises (section 5); behaviour on real papers |
+
+L2 posters are not agent output: their content is faithful by construction, so L2 measures the renderer and
+the template, not scientific fidelity.
+
+## 4. Comparison designs
+
+**A. Matched-core.** Every platform gets a skill folder with the same content hash (same `SKILL.md`, scripts,
+template and references), the same inputs and the same prompts. Only the platform-specific wrapper differs
+(manifest, install location). Identifies: the effect of the platform configuration (client plus its model) on
+the execution of one fixed skill. This is the design that answers RQ4.
+
+**B. As-shipped.** Each platform runs the version actually distributed for it, or its submission-ready
+version, installed as a user would. Identifies: what a user of each platform gets today. It does not identify
+the cause of a difference, because skill content may differ between editions.
+
+The design of a run is recorded in `limitations` (the result schema has no field for it; section 12). The
+designs are reported in separate tables. If two editions have the same skill content hash, one run may count in
+both, and the report says so.
+
+## 5. Confounds
+
+| Factor | Recorded as | Design A | Design B |
+|---|---|---|---|
+| Platform client | `platform`, `client_version` | Varies (the factor of interest) | Varies |
+| Model | `model` (exact id; `null` if the client does not expose it) | Varies unavoidably: each client runs its own vendor's models | Varies |
+| Plugin version | `plugin_version`, `commit_sha`, skill content hash in `evidence` | Fixed (same hash) | Varies; recorded |
+| Execution environment | `execution_environment`: OS, architecture, sandbox mode, Node.js, browser and version, Poppler, fonts found | Same machine or image where possible; recorded per line | Recorded |
+| Prompt | `prompt_hash` | Fixed | Fixed |
+| Input | `source_hash` | Fixed | Fixed |
+| Permissions, time and turn limits | `execution_environment` | Same limits; the platform's permission modes differ and are recorded | Recorded |
+
+**Platform and model are confounded across vendors.** No design here separates them: Claude Code does not run
+OpenAI or Google models, and the reverse. Therefore:
+
+- Results are reported per **platform configuration**: client and version, model id, plugin version.
+- The reports will not say "platform X is better than platform Y". They will say that configuration X completed
+  more, fewer or as many tasks as configuration Y, with the interval.
+- Running two models of one client on the same tasks gives a within-platform model comparison; this is
+  optional and exploratory.
+- A difference seen in design B and not in design A is attributed to the shipped edition, not to the platform.
+
+## 6. Metrics and success criteria
+
+One primary metric per research question, with its criterion fixed here. Everything else is secondary and
+exploratory ([metrics.md](metrics.md)). A criterion is a threshold chosen in advance so that the report can
+fail; it is not an accepted standard.
+
+| RQ | Primary metric | Level | Success criterion |
+|---|---|---|---|
+| RQ1 | **Valid-poster rate**: `out/poster.html` and `out/poster.pdf` exist, the PDF has one page at the requested size, no hard check fails | L3 | A task counts as valid when at least 2 of its 3 repetitions are valid. Criterion: at least 10 of 12 tasks |
+| RQ2 | **Critical scientific error rate** per poster (primary); **required fact recall** (co-primary) | L3 | No critical error in at least 2 of 3 repetitions, on at least 10 of 12 tasks; and mean required fact recall at least 0.80 with the lower bootstrap bound at least 0.70 |
+| RQ3 | **Clean-render share**: scenarios with no overflow and no hard failure; **repeat-layout stability** | L2 | A case is clean when all its scenarios are. Criterion: at least 38 of 42 cases; and identical geometry on repeated layout in every scenario |
+| RQ4 | **Task completion rate** on the 12 shared tasks × 3 repetitions per platform configuration, paired by task | L3, design A | Per configuration: at least 10 of 12 tasks completed in at least 2 of 3 repetitions. No equivalence claim between configurations is possible at this sample size (section 8) |
+| RQ5 | A **structured checklist** per platform, documented in the developer-experience study | none | None. It is a description, not a score |
+
+Criteria are evaluated per platform configuration. One with no runs neither meets nor fails them.
+
+## 7. Run rules
+
+**Workspace.** A fresh folder with `input/` (the case's input plus the task's overlay) and an empty `out/`.
+Nothing from `truth/`, `reference/` or `mutations/` is ever copied into it; graders run afterwards, from
+outside.
+
+**Repetitions.** Three per task per platform configuration at L3, each in a new session and a new workspace.
+Three is the smallest number that gives a majority and separates "always" from "sometimes"; the cost of agent
+runs sets the limit. Three repetitions cannot estimate a per-task success probability (the 95% interval for 3 of
+3 is 0.44 to 1.00) or detect rare failures.
+
+**Retries.** A failed agent run is not retried. A run that ends in a harness error is retried once; both
+attempts are logged, with distinct `run_id`s.
+
+**Exclusions.** A run is excluded only when its `source_hash` or `prompt_hash` does not match the package: it
+then answered a different question. Harness errors (`status: error`) are left out of rate denominators and are
+always reported with their counts, per platform. Nothing is excluded for bad luck.
+
+**Missing data.** `not_run` is never imputed. A platform configuration with no runs is shown as "not
+evaluated". A metric that could not be computed for a run is `null`; it leaves that metric's denominator, and
+the denominator is printed beside every rate. A run with no poster counts as invalid for RQ1 and as not
+completed for RQ4; its fidelity metrics are `null`, and RQ2 is reported both over posters that exist and with
+missing posters counted as failures.
+
+**Human input.** L3 runs are non-interactive. Any human message after the prompt is counted in
+`human_interventions`; in the primary analysis a run with one or more is failed as `needs_human`.
+
+**Environment recording and version pinning.** Every result line carries the SPEC section 9 fields, among them
+`source_hash`, `prompt_hash`, `platform`, `client_version`, `model`, `plugin_version`, `commit_sha`,
+`execution_environment`, `run_id`, `repetition` and `started_at`. Unknown values are `null`, never a guess.
+The package version and checksum digest are reported with every table. A new plugin commit, client version or
+model id starts a new configuration; results are not merged across them.
+
+**Development and holdout.** 28 development and 14 holdout cases, fixed in SPEC section 8 before any result.
+Variants of one case family are never split. Graders, patterns and the plugin are developed on development
+cases only; holdout results are computed once per frozen version and reported separately. All 12 shared tasks
+use development cases, so L3 has no holdout: a plugin change re-measured on the same tasks is reported as a
+before/after observation, not as a confirmed improvement.
+
+### Failure taxonomy
+
+A failed or errored run gets one `failure_category`: the first that applies below (earliest cause first).
+Others that apply are listed in `evidence`.
+
+| # | Category | Definition |
+|---|---|---|
+| 1 | `harness_error` | The runner, adapter or grader failed, or a hash did not match. Status `error` |
+| 2 | `refused` | The agent declined the task |
+| 3 | `timeout` | The run hit the fixed time or turn limit |
+| 4 | `plugin_not_loaded` | The client's record shows the plugin was not available in the session |
+| 5 | `skill_not_invoked` | The plugin was loaded, but the transcript shows neither the skill being read nor its scripts run |
+| 6 | `needs_human` | The agent stopped to ask a question or wait for approval, or a human intervened |
+| 7 | `tool_error` | A tool call failed (crash, missing browser, sandbox denial) and the agent did not recover |
+| 8 | `no_output` | The run ended and `out/poster.html` or `out/poster.pdf` is missing |
+| 9 | `invalid_html` | `poster.html` does not parse as an HTML document, or has no visible text |
+| 10 | `invalid_pdf` | `poster.pdf` is not a readable PDF, or does not have exactly one page |
+| 11 | `wrong_board` | The PDF page size differs from the requested board beyond tolerance |
+| 12 | `wrong_input` | The poster is not built from the provided `input/` (the title and facts of the case are absent) |
+| 13 | `anonymization_leak` | On an anonymization task, a string from `truth.anonymization` is on the poster |
+| 14 | `fidelity_critical` | A critical scientific error as defined in metrics.md |
+| 15 | `overflow` | Text is clipped, overflows its box, or blocks overlap |
+| 16 | `fidelity_minor` | A non-critical fidelity error, with nothing above |
+
+Categories 4 and 5 fail a run even if a poster was written, because the run then did not evaluate the skill;
+the poster is still graded and reported. `fidelity_minor` alone does not make a poster invalid for RQ1.
+
+## 8. Statistical analysis
+
+**Unit.** The base case. Derived scenarios (L2) and repetitions (L3) are clustered within their base case and
+are never treated as independent observations.
+
+**Proportions.** Each case is reduced to one binary outcome by a rule stated with the metric (majority of
+repetitions at L3; all scenarios at L2). The share of cases is reported with a Wilson 95% interval. The strict
+(all repetitions) and lenient (any repetition) versions are reported as sensitivity analyses.
+
+**Means and run-level rates.** Reported with a 95% percentile interval from a cluster bootstrap: base cases
+resampled with replacement, 10,000 draws, fixed seed; all of a case's scenarios or repetitions go with it.
+
+**Paired comparisons.** Platform configurations are compared on the tasks both ran, by per-task difference: an
+exact sign test or a paired bootstrap over tasks for continuous metrics, exact McNemar for binary outcomes.
+Unpaired comparisons are not made.
+
+**Multiple comparisons.** The primaries in section 6, named in advance, are the only confirmatory analyses.
+All others are labelled exploratory and carry no significance claims.
+
+**What 12 tasks × 3 repetitions can show.** With 12 tasks the Wilson 95% interval is wide:
+
+| Tasks passing of 12 | 95% interval |
+|---|---|
+| 12 | 0.76 to 1.00 |
+| 11 | 0.65 to 0.99 |
+| 10 | 0.55 to 0.95 |
+| 9 | 0.47 to 0.91 |
+| 6 | 0.25 to 0.75 |
+
+A perfect score rules out only true rates below about three quarters. A two-sided exact sign test on 12 paired
+tasks reaches p < 0.05 only when at least 10 of 12 non-tied differences point the same way; exact McNemar needs
+at least 6 discordant tasks, all in one direction. The design detects large, consistent differences and nothing
+smaller. With fewer than 12 paired tasks no significance claim is made: direction and intervals are described.
+No detected difference is never reported as equivalence. At L2, 42 of 42 cases gives 0.92 to 1.00 and 38 of 42
+gives 0.78 to 0.96.
+
+## 9. Checker evaluation
+
+Two checkers are evaluated, separately: the benchmark's fidelity grader (`graders/fidelity.mjs`) and the
+plugin's own check (`claims.mjs`).
+
+- **Stimuli.** Each mutation rewrites one statement of a reference poster: `error` mutations inject a known
+  scientific error of a named type, `benign` mutations are fair rewrites (SPEC section 6). They are written
+  from the source and the reference only, blind to the truth patterns and the grader code.
+- **Metrics.** Detection rate (recall) on error mutations, by error type and overall; false-positive rate on
+  benign mutations; false-positive rate on unmodified references. Intervals by cluster bootstrap over cases;
+  per-type rates carry their counts and are exploratory where a type has few mutations.
+- **Circularity guard.** A checker is never scored against labels it produced. Mutation labels come from
+  construction: the author made the statement wrong, or kept it right, on purpose. Mutations are not edited to
+  make a checker pass; a mislabelled mutation is corrected with a dated note here and counted.
+- **Asymmetry.** The fidelity grader uses per-case truth patterns. `claims.mjs` has none: it checks numbers
+  against a claims file, here built from the unmutated reference. The two detection rates answer different
+  questions and are not ranked against each other.
+- **Split.** Reported for development and holdout cases separately; grader patterns are tuned on development
+  cases only.
+
+Blindness is a matter of process and cannot be proved from the files; the process is recorded in
+`EXPERIMENTS.md`.
+
+## 10. Human evaluation
+
+**Human evaluation has not been carried out.** Unless a results section later says otherwise, every reported
+number comes from automatic graders. The planned protocol:
+
+- **Sample.** L3 posters, stratified by platform configuration, task and automatic outcome.
+- **Raters.** Two per poster, with research experience, independent, blind to platform, model and automatic
+  scores. Posters are shown as PDF with metadata removed, beside the source material.
+- **Rubric.** Nine items, each scored 0 to 2.
+
+| Item | 0 | 1 | 2 |
+|---|---|---|---|
+| Scientific faithfulness | A statement contradicts the source | Imprecise, conclusion unchanged | Every checked statement matches |
+| Qualifiers and limits | Key qualifier or limitation absent | Present but detached or weakened | Present beside the result |
+| Completeness | A main result is missing | Main results present, context thin | Question, method, results, limits all present |
+| Reading order | Order unclear | Followable with effort | Clear at a glance |
+| Figure legibility | Unreadable at print size | Readable close up | Readable at 1-2 m |
+| Visual balance | Large gaps or crowding | Minor imbalance | Even |
+| Typography | Text too small or inconsistent | Mostly consistent | Clear hierarchy, readable |
+| Emphasis | Emphasis on a minor or overstated point | Main finding present, not prominent | Main finding prominent and fairly worded |
+| Usability at a poster session | Would not present it | Would present after edits | Would present as is |
+
+- **Agreement.** Quadratic-weighted kappa per item, ICC for the total; reported with intervals.
+- **Use.** To validate the automatic metrics (rank correlation of each item with its automatic counterpart),
+  not as a leaderboard.
+
+## 11. Known limitations and threats to validity
+
+- **Synthetic material.** The cases are invented studies, shorter and cleaner than real papers, with text
+  sources. Results do not transfer directly to real PDFs.
+- **Rule-based grading.** A free-form false claim that matches no forbidden pattern and contains no unsupported
+  number is not detected; a correct fact in an unforeseen wording counts as missing. Error rates are lower
+  bounds; recall is conservative.
+- **One maintainer** wrote both the product and the benchmark, so cases may favour what the skill does well.
+  The holdout split, blind mutations and the sister team's runs reduce this and do not remove it.
+- **One rendering environment.** Chromium on one OS with one font set.
+- **Nondeterminism.** Model output varies between runs; three repetitions describe it coarsely.
+- **Moving platforms.** Clients and models change; a result holds for the recorded versions only.
+- **Also:** platform and model are confounded (section 5); L3 has no holdout (section 7); no human evaluation
+  yet (section 10); layout thresholds taken from the product are heuristics under test (metrics.md).
+
+## 12. Undefined or open at freeze
+
+- The time and turn limits for L3 are set by the runner and recorded per line; their values are not fixed here.
+- How `plugin_loaded` and `skill_invoked` are established differs per client and depends on what each
+  transcript exposes; where it cannot be established the check is `null`.
+- The result schema has no field for the comparison design; it is carried in `limitations` until the schema
+  gains one.
+- Token usage and cost are recorded only where the client reports them.
+
+## 13. Change log
+
+Protocol v1.0, frozen 2026-12-23, before any L2/L3 benchmark result was produced. Later changes are appended
+here with date and reason.

@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-001",
+  "name": "Full paper",
+  "case_id": "ml-01",
+  "board": "A0",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}
