@@ -90,7 +90,8 @@ wrap it in `<span data-noclaim>`. Use that sparingly: a result is never a non-fi
   `claims.mjs --accept-edits`: the mark is cleared only if the new value passes its source check.
 - **Table rows.** A row holds several numbers, so a value from the wrong column would still be "in the
   quote". Give `"cell": n`, the 1-based position of the value among the row's non-empty cells (split by `|`
-  or by two or more spaces). The check then requires the value in that cell.
+  or by two or more spaces). The check then requires the value in that cell. Rows from `tables.mjs` are
+  written for this: one row a line, ` | ` between cells, a dash in an empty cell.
 
 ## Statuses
 

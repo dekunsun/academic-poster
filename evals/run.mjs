@@ -716,6 +716,27 @@ test("figures: a one-page PDF in a workspace becomes SVG and PNG; a longer PDF i
   ok(!files.some((f) => /doc/.test(f)) && !files.some((f) => /\.pdf$/.test(f)), `a PDF was copied as a figure: ${files.join(", ")}`);
   ok(JSON.stringify(r.json).includes("2-page PDF"), "the longer PDF is not explained");
 }, ["browser", "poppler"]);
+test("tables: a table comes out row by row, with a dash where a cell is empty", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-tab-")); temps.push(d);
+  const pw = lib.loadPlaywright([ROOT, HERE]), b = await pw.chromium.launch();
+  const para = "This paragraph of running text describes the evaluation of entity extraction from historical pages in some detail. ".repeat(3);
+  try {
+    const page = await b.newPage();
+    await page.setContent(`<body style="font:10pt/1.4 serif;margin:1in"><p>${para}</p>
+      <p>Table 1: Value F1 by input text on the locked test pages.</p>
+      <table style="border-collapse:collapse;width:100%"><tr><td></td><td>Precision</td><td>Recall</td><td>F1</td></tr>
+      <tr><td>Library OCR</td><td>0.61</td><td>0.58</td><td>0.60</td></tr><tr><td>Modern OCR</td><td>0.96</td><td></td><td>0.95</td></tr></table>
+      <p>${para}</p></body>`);
+    await page.pdf({ path: join(d, "paper.pdf"), format: "A4" });
+  } finally { await b.close(); }
+  const r = run("tables.mjs", [join(d, "paper.pdf"), "--out", join(d, "tables.txt"), "--json"]);
+  eq(r.code, 0, "exit code"); eq(r.json.tables.length, 1, "tables found"); if (verbose) console.log(JSON.stringify(r.json.tables[0].rows));
+  const rows = r.json.tables[0].rows;
+  eq(JSON.stringify(rows[1]), JSON.stringify(["Library OCR", "0.61", "0.58", "0.60"]), "a full row");
+  eq(JSON.stringify(rows[2]), JSON.stringify(["Modern OCR", "0.96", "–", "0.95"]), "a row with an empty cell");
+  eq(rows[0][0], "–", "the header's empty corner"); eq(rows.length, 3, "no running text taken as a row");
+  ok(readFileSync(join(d, "tables.txt"), "utf8").includes("Modern OCR | 0.96 | – | 0.95"), "the text file");
+}, ["browser", "poppler"]);
 test("figures: a folder scan does not follow links or read hidden files", () => {
   const d = workdir(), ws = join(d, "ws"), outside = join(d, "outside");
   cpSync(join(d, "fig"), join(ws, "figures"), { recursive: true }); cpSync(join(d, "fig"), outside, { recursive: true });

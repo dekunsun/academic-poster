@@ -70,6 +70,7 @@ External programs are started with argument lists, never through a shell.
 | `health.mjs` | Poster, evidence and figure records, the last render report (beside the poster, or named with `--report`) and the exported PDF | Prints a report. Writes nothing. |
 | `drafts.mjs` | Draft posters | Updates draft layouts and previews through the renderer. Creates a gallery. |
 | `variants.mjs` | Poster and `variants.json`, its own list of files | Regenerates looks and the gallery, removing only files on that list. Stops if a file it needs to write exists and is not its own. Selecting a look with `pick` replaces the poster and saves the previous version as `<name>.before-<letter>.html`. |
+| `tables.mjs` | A paper PDF, through Poppler's `pdftotext` | With `--out`, writes one text file of the paper's tables. |
 | `style.mjs` | Reference PDF or image | Uses temporary files and prints a style suggestion. |
 | `settings.mjs` | Saved preferences | Saves or removes the settings file on request. |
 

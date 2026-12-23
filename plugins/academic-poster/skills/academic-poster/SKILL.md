@@ -174,7 +174,8 @@ node "$SKILL_DIR/scripts/health.mjs" poster.html
 
 `claims.mjs` opens each source file and checks that the quote is there and that the number is in the quote.
 It reads text files only. For a paper PDF, save `pdftotext -layout paper.pdf paper.txt` beside `claims.json`
-and cite `paper.txt`; for a repository, pass its folder with `--sources` to both commands.
+and cite `paper.txt`; for numbers in tables, `tables.mjs paper.pdf --out tables.txt` gives rows a claim can
+pin to a column; for a repository, pass its folder with `--sources` to both commands.
 A source that cannot be opened is **NOT VERIFIED**, never a pass.
 
 `render.mjs` must have exported the PDF first: `health.mjs` verifies that exported file, and withdraws
