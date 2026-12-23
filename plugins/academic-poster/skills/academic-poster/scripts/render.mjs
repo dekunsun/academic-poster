@@ -109,7 +109,7 @@ const sheetIn = bleedMm
 
 const checks = [];
 const add = (id, state, detail, extra = {}) => checks.push({ id, state, detail, ...extra });
-let facts = null, layoutResult = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
+let facts = null, layoutResult = null, reorder = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
 
 // The layout code and the checks always come from this skill's template, never from the poster file: an old
 // or hand-edited copy of the script inside a poster must not decide whether that poster passes.
@@ -147,6 +147,7 @@ async function withPlaywright(pw) {
     if (errors.length) throw new Error(`the poster's script failed: ${errors[0]}`);
 
     const changed = { layout: false };
+    const orderBefore = await page.evaluate(() => window.poster.check().panels.map((p) => p.title));
     // A named style first, then any single part given on its own.
     if (styleName) { await page.evaluate((n) => window.poster.applyStyle(n), styleName); changed.layout = true; }
     if (namesOf(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
@@ -161,6 +162,8 @@ async function withPlaywright(pw) {
     }
     if (boardName !== boardFromHtml(source) || scriptChanged) changed.layout = true;
     facts = await page.evaluate(() => window.poster.check());
+    const orderAfter = facts.panels.map((p) => p.title);
+    if (orderAfter.join("\n") !== orderBefore.join("\n")) reorder = { before: orderBefore, after: orderAfter };
 
     // Write the layout back, so the HTML, the PDF and the preview agree.
     if (changed.layout && !dryRun) {
@@ -268,7 +271,9 @@ if (noBrowser) {
       : mathOk === false ? "MathML on a machine with no maths font: equations will print in mixed fonts (apt install fonts-stix)"
         : `every character has a font (${f.glyphs.checked} non-ASCII characters checked)`);
   // Advice.
-  add("whitespace", f.wastePct > 12 ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)`);
+  // One panel left part empty shows, even when the page as a whole is well filled.
+  const holes = (f.panels || []).map((p) => ({ title: p.title, pct: +((p.unusedPct || 0) + (p.sideEmptyPct || 0)).toFixed(2) })).filter((p) => p.pct > 4);
+  add("whitespace", f.wastePct > 12 || holes.length ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${holes.length ? `; part empty: ${holes.map((h) => `"${h.title}" leaves ${h.pct}% of the page blank`).join(", ")} (narrow the panel, add to it, or merge it with a neighbour)` : ""}`);
   add("alignment", f.bandSpreadPct > 1 ? "ADVICE" : "PASS", `column bottoms within a row differ by ${f.bandSpreadPct}% of the page height`);
   add("density", f.wordsPerM2 > 600 ? "ADVICE" : "PASS", `${f.words} words on ${f.areaM2} m² = ${f.wordsPerM2} per m² (aim for 400 to 600)`);
   const bodyFloor = +(24 * Math.sqrt((board.mm[0] * board.mm[1]) / (841 * 1189))).toFixed(1);
@@ -374,6 +379,7 @@ const report = {
   browserSandbox: sandboxed,
   board: { name: boardName, mm: board.mm.map((v) => +v.toFixed(2)), bleedMm: bleedMm || 0, sheetIn: bleedMm ? sheetIn : null },
   round,
+  reordered: reorder,
   layout: layoutResult ? { mode: args.get("preset") ? `preset:${args.get("preset")}` : layoutMode, chosen: layoutResult.preset ?? null, tried: layoutResult.tried ?? undefined, fits: layoutResult.fits, scale: layoutResult.scale, rows: layoutResult.rows, cols: layoutResult.cols, wastePct: { before: layoutResult.before?.wastePct, after: layoutResult.after?.wastePct } } : { mode: layoutMode },
   wroteLayout: wrote,
   dryRun,
@@ -403,6 +409,7 @@ if (args.has("json")) console.log(JSON.stringify(report, null, 2));
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
   if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
+  if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or use --layout keep.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);
   for (const b of backups) console.log(`kept the file that was there as ${b}`);

@@ -842,13 +842,38 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
       return vals.length > 1 ? Math.max(...vals) - Math.min(...vals) : 0;
     });
     const zoom = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
+    // A panel whose text stops well short of its right edge is part empty, although nothing is left below it:
+    // short bullets in a full-width panel. Measured once here, on the text's own line boxes.
+    const pageArea = poster.offsetWidth * poster.offsetHeight;
+    let sideWaste = 0;
+    const range = document.createRange();
+    for (const p of panels()) {
+      const pb = p.querySelector(":scope > .panel-body") || p;
+      const box = pb.getBoundingClientRect(), cs = getComputedStyle(pb);
+      const inner = box.right - (parseFloat(cs.paddingRight) || 0), innerLeft = box.left + (parseFloat(cs.paddingLeft) || 0);
+      let right = -Infinity;
+      for (const k of pb.children) {
+        if (getComputedStyle(k).display === "none") continue;
+        if (!/^(P|UL|OL|H3|H4|BLOCKQUOTE)$/.test(k.tagName)) { right = Infinity; break; } // a figure, table, flow or split uses its width
+        const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) { if (!w.currentNode.nodeValue.trim()) continue; range.selectNodeContents(w.currentNode); for (const q of range.getClientRects()) if (q.width > 0) right = Math.max(right, q.right); }
+      }
+      if (!isFinite(right)) continue;
+      const empty = inner - right, width = inner - innerLeft;
+      if (width > 0 && empty > 0.3 * width) {
+        const used = contentBottom(pb) - box.top;
+        const pct = 100 * (empty / zoom) * (used / zoom) / pageArea;
+        sideWaste += pct;
+        const rec = m.panels.find((x) => x.title === titleOf(p)); if (rec) rec.sideEmptyPct = +pct.toFixed(2);
+      }
+    }
     const lead = poster.querySelector(".lead");
     const leadText = lead ? lead.textContent.replace(/^\s*\w+ finding:\s*/i, "").trim() : "";
     return {
       board: { name: board.name, mm: pageMm, px: [poster.offsetWidth, poster.offsetHeight] },
       layout: getLayout(),
       overflow, gridOverflowPx: Math.round(gridOver),
-      wastePct: m.wastePct, figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
+      wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
       images,
       claims, untraced,
       words: Math.round(words), areaM2: +areaM2.toFixed(3), wordsPerM2: Math.round(words / areaM2),

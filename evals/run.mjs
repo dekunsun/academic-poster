@@ -631,7 +631,9 @@ test("variants: no look is shown with a panel left part empty when fuller looks 
   // Four of the sixteen candidates: there are always enough full ones to choose from, whatever the fonts.
   const r = run("variants.mjs", [join(d, "poster.html"), "--count", "4", "--json"]);
   eq(r.code, 0, "exit code"); eq(r.json.looks.length, 4, "looks");
-  for (const k of r.json.looks) ok(typeof k.hole === "number" && k.hole <= 2, `look ${k.letter} (${k.style}, ${k.preset}) leaves ${k.hole}% of the page blank inside one panel`);
+  // Short text in a wide panel leaves the same gap in every look; none may leave clearly more than the fullest.
+  const least = Math.min(...r.json.looks.map((k) => k.hole));
+  for (const k of r.json.looks) ok(typeof k.hole === "number" && k.hole <= Math.max(2, least + 0.5), `look ${k.letter} (${k.style}, ${k.preset}) leaves ${k.hole}% of the page blank inside one panel; the fullest leaves ${least}%`);
 }, ["browser"]);
 test("toolbar: the Check dialog shows text as written and never parses it as HTML", async () => {
   const d = workdir();

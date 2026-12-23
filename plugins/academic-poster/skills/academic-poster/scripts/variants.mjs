@@ -136,7 +136,7 @@ results.forEach((r, i) => {
   const advice = r.rep.checks.filter((c) => c.state === "ADVICE").map((c) => c.id);
   // The largest blank left inside any one panel, as a share of the page. A look can pass the whole-page
   // whitespace check and still have one panel that is visibly half empty.
-  const hole = Math.max(0, ...(r.rep.facts?.panels || []).map((p) => p.unusedPct || 0));
+  const hole = Math.max(0, ...(r.rep.facts?.panels || []).map((p) => (p.unusedPct || 0) + (p.sideEmptyPct || 0)));
   ok.push({ i, r, advice, hole, score: scoreOf(r.rep, advice, hole), reordered: !!base && orderOf(r.rep) !== orderOf(base) });
 });
 ok.sort((a, b) => a.score - b.score);
@@ -147,7 +147,10 @@ const gridOf = (o) => (o.r.rep.skeleton || "").split("|")[0];
 const gridsSeen = new Map();
 // Only a clean look (no small figures, no empty space, no part-empty panel) earns its place by being a new
 // grid. Clean looks from every style are used up first; the rest fill in only if there are too few.
-const clean = (o) => !o.advice.includes("figure-size") && !o.advice.includes("whitespace") && o.hole <= HOLE_MAX;
+// Short text in a wide panel leaves the same gap in every look, so a look is part empty only when it leaves
+// clearly more than the fullest one does.
+const holeFloor = ok.length ? Math.min(...ok.map((o) => o.hole)) : 0;
+const clean = (o) => !o.advice.includes("figure-size") && o.hole <= Math.max(HOLE_MAX, holeFloor + 0.5) && (!o.advice.includes("whitespace") || holeFloor > 4);
 for (const stage of ["clean", "rest"]) {
   const left = (l) => l.filter((o) => (stage === "clean" ? clean(o) : true));
   while (chosen.length < count && [...byStyle.values()].some((l) => left(l).length)) for (const l of byStyle.values()) {
@@ -208,7 +211,7 @@ if (pw && kept.length) {
 }
 
 const baseAdvice = base ? base.checks.filter((c) => c.state === "ADVICE").map((c) => c.id) : [];
-const current = base ? { score: scoreOf(base, baseAdvice, Math.max(0, ...(base.facts?.panels || []).map((p) => p.unusedPct || 0))), advice: baseAdvice } : null;
+const current = base ? { score: scoreOf(base, baseAdvice, Math.max(0, ...(base.facts?.panels || []).map((p) => (p.unusedPct || 0) + (p.sideEmptyPct || 0)))), advice: baseAdvice } : null;
 writeFileSync(manifestFile, JSON.stringify({ current, looks: kept.map((k) => ({ letter: k.letter, style: k.style, palette: k.palette, preset: k.preset, score: k.score, advice: k.advice, reordered: k.reordered })), files: ["variants.json", "index.html", ...(existsSync(indexPng) ? ["index.png"] : []), ...kept.flatMap((k) => [`${k.letter}.html`, ...(k.preview ? [`${k.letter}.png`] : [])])] }, null, 2));
 const result = { gallery: indexHtml, image: existsSync(indexPng) ? indexPng : null, current, looks: kept.map(({ file, preview, ...k }) => ({ ...k, file: relative(dirname(poster), file), preview: preview && relative(dirname(poster), preview) })), dropped };
 if (args.has("json")) console.log(JSON.stringify(result, null, 2));

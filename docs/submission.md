@@ -70,3 +70,19 @@ one. What it flagged, and what 1.2.1 does about each:
 The scan itself cannot be run outside the portal, so whether 1.2.1 clears it is not known until Validate is
 run there. A finding that is wrong can be appealed under Help and appeals; that is separate from a Verified
 request, which is for registered businesses.
+
+## Data handling: answers to draw on
+
+The portal's data-handling step asks its own questions; these are the facts to answer them with. Each is stated
+in [PRIVACY.md](../PRIVACY.md) or [SECURITY.md](../SECURITY.md).
+
+| Question | Answer |
+|---|---|
+| What does the plugin read? | Files the person points the agent at: a paper, a LaTeX folder, a repository's README, results and figures |
+| Does the plugin send data anywhere? | No. Its scripts make no network requests, and the browser they drive refuses every web request while rendering |
+| Does it collect or store personal data? | No analytics, telemetry or logs. One optional settings file on the person's own computer (colour, board size, logo path), removed with `settings.mjs forget` |
+| Accounts, keys, credentials? | None. No sign-in, no API key, no environment variable is read |
+| Server or third-party service? | None operated by the developer. What the person shares in a session is processed by their agent and its model provider under those terms |
+| What does it write? | The poster HTML, PDF, preview, reports and figure crops, in the folder the person works in. A file it did not write is backed up before it is replaced |
+| What does it run? | Node.js scripts shipped in the plugin, started by the agent; Playwright's Chromium with its sandbox on; Poppler for PDF inputs. It installs nothing |
+| Support contact | https://github.com/dekunsun/academic-poster/issues |
