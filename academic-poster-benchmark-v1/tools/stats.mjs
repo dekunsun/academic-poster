@@ -58,7 +58,7 @@ const group = (rows, by) => { const m = new Map(); for (const r of rows) { const
 // import-results.mjs records a mismatch as a "hash_mismatch: …" entry in limitations.
 const mismatch = (r) => (r.limitations || []).some((l) => l.startsWith("hash_mismatch"));
 const counted = (r) => (r.status === "completed" || r.status === "failed") && !mismatch(r);
-export const configOf = (r) => [r.platform, r.model || "model not recorded", r.plugin_version || "plugin version not recorded", r.evaluation_level].join(" | ");
+export const configOf = (r) => [r.platform, r.model || "model not recorded", r.evidence?.arm === "no-plugin" ? "no plugin" : r.plugin_version || "plugin version not recorded", r.evaluation_level].join(" | ");
 
 /** Reduce a case's repetitions to one outcome three ways. Unknown (null) outcomes are dropped and counted. */
 function caseShare(rows, outcome) {

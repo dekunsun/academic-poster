@@ -14,6 +14,7 @@ const cases = [
   ["text cut off by its box", `<div style="left:10px;top:10px;width:200px;height:30px;overflow:hidden">Several lines of text that cannot all be seen here because the box is short</div>`, "clipped"],
   ["text running out of a filled box", `<div style="left:10px;top:10px;width:200px;height:30px;background:#eee">Several lines of text that run out below the grey box they belong to</div>`, "escaped"],
   ["two texts printed over each other", `<div style="left:10px;top:10px">First sentence here</div><div style="left:14px;top:14px">Second sentence here</div>`, "overlaps"],
+  ["a label for screen readers only", `<div style="left:10px;top:10px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap">Subtitle: </span>Visible words</div>`, null],
   ["中文 text cut off", `<div style="left:10px;top:10px;width:200px;height:30px;overflow:hidden">这一段中文文字很长，盒子太矮，所以后面的几行看不到，应当被检查出来</div>`, "clipped"],
 ];
 for (const [name, body, kind] of cases) test(name, async (t) => {

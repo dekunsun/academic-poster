@@ -60,8 +60,8 @@ export function environment({ skillDir, allowUnsandboxed }) {
     commit_sha: /^[0-9a-f]{40}$/.test(commit || "") ? commit : null,
     plugin_version: pluginVersion(skillDir),
     execution_environment: {
-      os: `${platform()} ${release()} ${arch()}`, node: process.version, playwright, poppler,
-      browser_sandbox: allowUnsandboxed ? "off (--allow-unsandboxed)" : "on", skill_dir: relative(REPO, skillDir).split("\\").join("/") || ".",
+      os: `${platform()} ${release()}`, arch: arch(), node: process.version, harness_version: "render-bench 1", note: "script run: reference poster built by build-reference.mjs and rendered by the plugin's render.mjs; no agent, no model", note_hash: null,
+      playwright, poppler, browser_sandbox: allowUnsandboxed ? "off (--allow-unsandboxed)" : "on", skill_dir: relative(REPO, skillDir).split("\\").join("/") || ".",
     },
   };
 }
@@ -299,14 +299,26 @@ export function renderMetrics({ report, probe = null, posterDir }) {
 }
 
 /* ---------- Result lines (SPEC section 9) ---------- */
+const NO_AGENT_CHECKS = { plugin_loaded: null, skill_invoked: null, input_read: null, task_completed: null, output_valid: null, human_intervention: null, tool_errors: null };
 export function resultLine(fields) {
   return {
     schema_version: "1.0", case_id: null, task_id: null, scenario_id: null, source_hash: null, prompt_hash: null, platform: "script", client_version: null, model: null,
     plugin_version: null, commit_sha: null, evaluation_level: "L2", run_id: null, repetition: 1, execution_environment: null, status: "not_run", failure_category: null,
-    duration_ms: null, token_usage: null, cost_usd: null, human_interventions: 0, checks: {}, metrics: {}, artifact_paths: [], evidence: {}, limitations: [], started_at: null,
+    duration_ms: null, token_usage: null, cost_usd: null, human_interventions: null, checks: { ...NO_AGENT_CHECKS }, metrics: { fidelity: null, artifact: null }, artifact_paths: { workspace: null, poster_html: null, poster_pdf: null, transcript: null, other: [] },
+    evidence: {}, limitations: [], started_at: null,
     ...fields,
   };
 }
+// The flat measurements of renderMetrics, split the way the result schema groups them: what render.mjs decided
+// (render) and what was measured on the page (geometry).
+const RENDER_KEYS = new Set(["verdict", "hard_fail_ids", "advice_ids", "not_verified_ids", "browser_sandbox", "grid_before", "grid", "grid_changed_by_render", "type_scale", "rows", "cols", "layout_mode", "preset_chosen", "panels_reordered", "render_ms", "render_exit_code", "stability", "checks"]);
+export function splitMetrics(flat) {
+  const render = {}, geometry = {};
+  for (const [k, v] of Object.entries(flat || {})) (RENDER_KEYS.has(k) ? render : geometry)[k] = v;
+  return { render, geometry };
+}
+// All groups of a result line's metrics as one object, for tables.
+export const flatMetrics = (line) => ({ ...(line.metrics?.task || {}), ...(line.metrics?.render || {}), ...(line.metrics?.geometry || {}), artifact: line.metrics?.artifact ?? null });
 // Status and failure category of one render, from render.mjs's report and the artifact checks.
 export function classify({ run, artifact }) {
   if (!run.report || !run.report.facts) {
@@ -406,12 +418,12 @@ export async function stress({ name, argv, scenarios, make, row, columns, note }
       const paths = [];
       if (keep && existsSync(join(posterDir, "poster.pdf"))) { const png = join(keep, name, `${sc.id}.png`); mkdirSync(dirname(png), { recursive: true }); if (pngPreview(join(posterDir, "poster.pdf"), png, 700)) paths.push(png); }
       line = resultLine({ ...base, status: cls.status, failure_category: cls.failure_category, duration_ms: Date.now() - started.getTime(),
-        checks: { render: Object.fromEntries((run.report?.checks || []).map((c) => [c.id, c.state])) },
-        metrics: { experiment: name, ...params, render_args: renderArgs, ...own, render: metrics, render_ms: run.duration_ms }, artifact_paths: paths,
+        metrics: { fidelity: null, artifact: null, task: { experiment: name, ...params, render_args: renderArgs }, geometry: own, render: { ...metrics, checks: Object.fromEntries((run.report?.checks || []).map((c) => [c.id, c.state])), render_ms: run.duration_ms } },
+        artifact_paths: { workspace: null, poster_html: null, poster_pdf: null, transcript: null, other: paths },
         evidence: { command: run.command, why: cls.why, render_details: Object.fromEntries((run.report?.checks || []).filter((c) => c.state === "FAIL" || c.state === "ADVICE").map((c) => [c.id, c.detail.slice(0, 300)])), stderr: run.stderr || null },
-        limitations: ["synthetic poster with filler text; one render per cell", ...(note ? [note] : [])] });
+        limitations: ["synthetic poster with filler text; one render per cell; not a benchmark case (case_id is null)", ...(note ? [note] : [])] });
     } catch (e) {
-      line = resultLine({ ...base, status: "error", failure_category: "harness_error", duration_ms: Date.now() - started.getTime(), metrics: { experiment: name, ...params }, evidence: { why: String(e.stack || e.message).slice(0, 600) } });
+      line = resultLine({ ...base, status: "error", failure_category: "harness_error", duration_ms: Date.now() - started.getTime(), metrics: { fidelity: null, artifact: null, task: { experiment: name, ...params } }, evidence: { why: String(e.stack || e.message).slice(0, 600) } });
     }
     write(line);
     rmSync(dir, { recursive: true, force: true });
@@ -420,7 +432,7 @@ export async function stress({ name, argv, scenarios, make, row, columns, note }
   if (probe) await probe.close();
   rmSync(work, { recursive: true, force: true });
   const errors = rows.filter((r) => r.status === "error");
-  console.log(table(rows.filter((r) => r.status !== "error").map((r) => r.metrics), columns));
+  console.log(table(rows.filter((r) => r.status !== "error").map((r) => ({ ...r.metrics.task, ...r.metrics.geometry })), columns));
   console.log(`\n${rows.length} render(s), ${errors.length} harness error(s)${errors.length ? `: ${errors[0].evidence.why.split("\n")[0]}` : ""}. Results: ${outFile}`);
   process.exit(errors.length ? 1 : 0);
 }

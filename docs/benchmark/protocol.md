@@ -269,3 +269,28 @@ number comes from automatic graders. The planned protocol:
 
 Protocol v1.0, frozen 2026-12-23, before any L2/L3 benchmark result was produced. Later changes are appended
 here with date and reason.
+
+**v1.1, 2026-12-23, after the pilot's first runs and before any run of the main L3 experiment.**
+
+1. *Audit of L3 posters.* The pilot showed that the rule-based grader marks sound posters as faulty when the wording or
+   the layout is not what its patterns expect (a condition given in a panel's heading, a value given as a bar's
+   label). RQ2 is therefore reported twice: the rule-based result as first defined, and an audited result.
+   Two language models of different sizes each read the source and the whole poster and list unsupported statements
+   with a severity, and which required facts are given (`evals/benchmark/audit-posters.mjs`). A critical error counts
+   as *audited* when both name the same statement, or when one names it and the maintainer's agent confirms it
+   against the source; every such decision is recorded with its reason. This is a review by models, not by people.
+   How often the reviewing models find known errors, and how often they object to fair wording, is measured on the
+   mutations (section 9) and reported next to the audited result.
+2. *A third checker.* Section 9 is extended from two checkers to three: the grader, the plugin's own checks, and a
+   language model reading the source.
+3. *Fidelity grader 1.1* replaces 1.0 for all results; the mutation results of both versions are reported.
+4. *Pilot.* The pilot runs are used to find grader faults and are not pooled with the main experiment.
+5. *Trigger suite* (20 prompts): exploratory.
+
+**v1.2, 2026-12-23, after the pilot (5 tasks × 3 runs, all 15 completed) and before the main L3 experiment.**
+
+1. *Graders frozen for the main experiment*: fidelity 1.2, artifact and geometry as committed with this entry. Changes since 1.1, all
+   prompted by the pilot: a forbidden statement asked as a question is not an assertion; the comparison of HTML text with the PDF's
+   text goes by words, not by whole blocks (reading order differs); text for screen readers only is not "clipped".
+2. *Comparison arm without the plugin* (exploratory): the same 12 tasks × 3 runs, the same model, client and environment note, with
+   no plugin loaded. It shows what the skill adds over the bare agent. In this arm `plugin_loaded` and `skill_invoked` are null.

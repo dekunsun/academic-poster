@@ -90,6 +90,10 @@ export const normalize = (s) => String(s).normalize("NFKC")
 // For comparing text that went through a PDF: letters and digits only, so line breaks, hyphenation at line
 // ends, ligatures and spacing do not matter.
 const squash = (s) => normalize(s).replace(/[^\p{L}\p{N}]+/gu, "");
+const CJK_RUN = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]+/g;
+// The runs of a text in one script: each word, cut where CJK and other characters meet. pdftotext can read a
+// line that mixes CJK and Latin type as separate pieces in another order, so such text is compared run by run.
+const scriptRuns = (s) => normalize(s).split(/\s+/).flatMap((w) => [...(w.match(CJK_RUN) || []), ...w.split(CJK_RUN)]).map(squash).filter((w) => w.length > 1);
 
 const BLOCK = new Set(["p", "li", "td", "th", "figcaption", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "blockquote", "div", "section", "caption"]);
 // The text blocks of a poster: one per leaf block-level element; a block element that holds other blocks and
@@ -262,19 +266,20 @@ export function gradeArtifact({ outDir, board = null, html = "poster.html", pdf 
       if (!title) set("pdf_title_text", "NOT_VERIFIED", "the HTML gave no title to look for");
       else {
         const whole = pdfText.includes(squash(title));
-        const words = title.split(/\s+/).map(squash).filter((w) => w.length > 1);
+        const words = scriptRuns(title);
         const found = words.filter((w) => pdfText.includes(w)).length;
         metrics.pdf_title_word_share = words.length ? +(found / words.length).toFixed(3) : null;
-        set("pdf_title_text", whole || (words.length && found / words.length >= 0.9) ? "PASS" : "FAIL", whole ? "the PDF's text holds the title" : `${found} of ${words.length} title words are in the PDF's text`);
+        set("pdf_title_text", whole || (words.length && found / words.length >= 0.9) ? "PASS" : "FAIL", whole ? "the PDF's text holds the title" : `${found} of ${words.length} title words (or runs of CJK characters) are in the PDF's text; the title is not there as one run`);
       }
       const long = blocks.filter((x) => x.text.length >= 20);
       if (!long.length) set("text_pdf_consistency", "NOT_VERIFIED", "the HTML has no text block of 20 characters or more");
       else {
-        // A block counts when its text is in the PDF's text as one run. A table cell that wraps is read by
-        // pdftotext line by line together with its neighbours, so a cell also counts when every word of it is
-        // in the PDF's text; text_pdf_share_strict leaves that allowance out.
+        // A block counts when its text is in the PDF's text as one run (text_pdf_share_strict counts only these), or
+        // when nine tenths of its words are: pdftotext reads wrapped cells, cards and formulas in another order.
+        // Words are cut where digits, scripts or punctuation change; soft hyphens are dropped.
+        const words = (t) => scriptRuns(t.replace(/&shy;|\u00ad/g, "")).flatMap((w) => w.match(/\p{N}+|\p{L}+/gu) || []).filter((w) => w.length > 1);
         const strict = (x) => pdfText.includes(squash(x.text));
-        const byWord = (x) => (x.tag === "td" || x.tag === "th") && x.text.split(/\s+/).map(squash).filter((w) => w.length > 1).every((w) => pdfText.includes(w));
+        const byWord = (x) => { const w = words(x.text); return w.length > 0 && w.filter((t) => pdfText.includes(t)).length >= 0.9 * w.length; };
         const hit = long.filter((x) => strict(x) || byWord(x)), lost = long.filter((x) => !strict(x) && !byWord(x));
         metrics.text_pdf_blocks = long.length; metrics.text_pdf_share = +(hit.length / long.length).toFixed(3);
         metrics.text_pdf_share_strict = +(long.filter(strict).length / long.length).toFixed(3);

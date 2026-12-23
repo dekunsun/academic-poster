@@ -4,7 +4,7 @@
 //   node runners/run.mjs --platform claude-code|codex|antigravity|mock --tasks AP-001,AP-002|all --reps 3
 //        --plugin <plugin folder> --results <file.jsonl> --work <dir>
 //        [--model <id>] [--timeout-min 30] [--retries 0|1] [--env-note <text> | --env-note-file <file>]
-//        [--opt key=value]... [--mock-mode <mode>] [--package <dir>] [--graders <dir>] [--dry-run] [--resume]
+//        [--opt key=value]... [--mock-mode <mode>] [--package <dir>] [--graders <dir>] [--dry-run] [--resume] [--no-plugin] [--plugin-commit <sha>]
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -25,7 +25,7 @@ const USAGE = `usage: node runners/run.mjs --platform ${PLATFORMS.join("|")} --t
        --plugin <plugin folder> --results <file.jsonl> --work <dir>
        [--model <id>] [--timeout-min 30] [--retries 0|1] [--env-note <text> | --env-note-file <file>]
        [--opt key=value]... [--mock-mode ok|no_output|timeout|tool_error|plugin_not_loaded]
-       [--package <dir>] [--graders <dir>] [--dry-run] [--resume]`;
+       [--package <dir>] [--graders <dir>] [--dry-run] [--resume] [--no-plugin] [--plugin-commit <sha>]`;
 
 export function parseArgs(argv) {
   const a = { reps: 1, timeoutMin: 30, retries: 0, opts: {}, dryRun: false, resume: false };
@@ -40,6 +40,8 @@ export function parseArgs(argv) {
       case "--tasks": a.tasks = need(i, f); i += 1; break;
       case "--reps": a.reps = Number(need(i, f)); i += 1; break;
       case "--plugin": a.plugin = need(i, f); i += 1; break;
+      case "--no-plugin": a.noPlugin = true; break;
+      case "--plugin-commit": a.pluginCommit = need(i, f); i += 1; break;
       case "--results": a.results = need(i, f); i += 1; break;
       case "--work": a.work = need(i, f); i += 1; break;
       case "--model": a.model = need(i, f); i += 1; break;
@@ -169,7 +171,8 @@ export async function main(argv, log = console.log) {
   if (isInside(work, pkg)) throw new Error("--work must be outside the benchmark package: grader-only files must not be reachable by relative paths from a workspace");
   const pluginDir = a.plugin ? path.resolve(a.plugin) : null;
   if (pluginDir && !fs.existsSync(pluginDir)) throw new Error(`--plugin folder not found: ${pluginDir}`);
-  if (!pluginDir && a.platform !== "mock") throw new Error("--plugin is required");
+  if (!pluginDir && !a.noPlugin && a.platform !== "mock") throw new Error("--plugin is required (or --no-plugin for the comparison arm without it)");
+  if (pluginDir && a.noPlugin) throw new Error("--plugin and --no-plugin exclude each other");
   const taskIds = a.tasks === "all" ? listTasks(pkg) : a.tasks.split(",").map((s) => s.trim()).filter(Boolean);
   if (taskIds.length === 0) throw new Error("no tasks found");
   fs.mkdirSync(work, { recursive: true });
@@ -178,6 +181,7 @@ export async function main(argv, log = console.log) {
   const probe = await adapter.probe();
   const plugin = describePlugin(pluginDir);
   const git = gitInfo(pluginDir);
+  if (a.pluginCommit) { git.commit_sha = a.pluginCommit; git.dirty = null; } // a copy outside its repository; plugin_tree_hash identifies its files
   const pluginTree = treeHash(pluginDir);
   const pkgVersion = fs.existsSync(path.join(pkg, "VERSION")) ? fs.readFileSync(path.join(pkg, "VERSION"), "utf8").trim() : null;
   const note = a.envNote ? a.envNote.trim() : null;
@@ -263,7 +267,7 @@ export async function main(argv, log = console.log) {
           checks: { plugin_loaded: null, skill_invoked: null, input_read: null, task_completed: null, output_valid: null, human_intervention: null, tool_errors: null },
           metrics: { fidelity: null, artifact: null },
           artifact_paths: { workspace: null, poster_html: null, poster_pdf: null, transcript: null, other: [] },
-          evidence: { plugin_name: plugin.name, plugin_tree_hash: pluginTree, plugin_worktree_dirty: git.dirty, package_version: pkgVersion, probe_detail: probe.detail },
+          evidence: { arm: a.noPlugin ? "no-plugin" : "plugin", plugin_name: plugin.name, plugin_tree_hash: pluginTree, plugin_worktree_dirty: git.dirty, package_version: pkgVersion, probe_detail: probe.detail },
           limitations: [],
           started_at: startedAt,
         };
@@ -300,8 +304,8 @@ export async function main(argv, log = console.log) {
           line.cost_usd = typeof res.cost_usd === "number" ? res.cost_usd : null;
           line.human_interventions = Number.isInteger(res.human_interventions) ? res.human_interventions : null;
           Object.assign(line.checks, {
-            plugin_loaded: res.checks.plugin_loaded ?? null,
-            skill_invoked: res.checks.skill_invoked ?? null,
+            plugin_loaded: a.noPlugin ? null : res.checks.plugin_loaded ?? null,
+            skill_invoked: a.noPlugin ? null : res.checks.skill_invoked ?? null,
             input_read: res.checks.input_read ?? null,
             human_intervention: res.checks.human_intervention ?? null,
             tool_errors: res.checks.tool_errors ?? null,

@@ -487,3 +487,21 @@ test("checksums: write, check, and detect a changed, a missing and a new file", 
     assert.match(cli.stdout, /changed {3}truth\/demo-01\.json/);
   });
 });
+
+test("a forbidden statement asked as a question is not an assertion", () => {
+  const truth = { case_id: "x", facts: [], forbidden: [{ id: "X", type: "scope_inflation", description: "", patterns: ["gain holds on a real device"], critical: true }], missing: [] };
+  const n = (t) => gradeFidelity({ posterHtml: `<p>${t}</p>`, truth, sourceTexts: [] }).forbidden_count;
+  assert.equal(n("Is it true that the gain holds on a real device?"), 0);
+  assert.equal(n("The gain holds on a real device. Why?"), 1);
+});
+test("units: conversions are supported, a wrong unit is found", () => {
+  const truth = { case_id: "x", facts: [], forbidden: [], missing: [] }, src = [{ file: "a.md", text: "Training took 2.6 h and used 968 samples. The effect was 0.6 points (95% CI 0.3 to 0.9). Another was 1.4 points (95% CI 0.2 to 2.6)." }];
+  const g = (t) => gradeFidelity({ posterHtml: `<p>${t}</p>`, truth, sourceTexts: src });
+  assert.equal(g("Training took 156 min.").numbers.converted, 1);
+  assert.equal(g("Training took 2.6 min.").unit_mismatches.length, 1);
+  assert.equal(g("Training took 2.6 h.").unit_mismatches.length, 0);
+  assert.equal(g("About 970 samples were used.").numbers.unsupported, 0);
+  assert.equal(g("It used 970 samples.").numbers.unsupported, 1);
+  assert.equal(g("The effect was 0.6 points (95% CI 0.3 to 0.9).").interval_mismatches.length, 0);
+  assert.equal(g("The effect was 0.6 points (95% CI 0.3 to 2.6).").interval_mismatches.length, 1);
+});

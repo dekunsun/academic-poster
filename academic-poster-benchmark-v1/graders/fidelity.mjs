@@ -23,7 +23,7 @@ import {
 } from "./lib/text.mjs";
 import { sameQuantity, toNumber, unitAfter } from "./lib/units.mjs";
 
-export const GRADER_VERSION = "1.1.0";
+export const GRADER_VERSION = "1.2.0";
 export const QUALIFIER_WINDOW = 240;
 const TEXT_EXT = new Set([".md", ".markdown", ".txt", ".tex", ".bib", ".csv", ".tsv", ".svg", ".json", ".yaml", ".yml", ".html", ".htm"]);
 const short = (s, n = 240) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -35,6 +35,9 @@ const isDeclaredRounding = (n, s) => APPROX.test(n.before || "") && n.mant >= 10
 
 // Facts are also looked for in a copy of the text in which the common ways of saying "not" read "not".
 const sayNot = (t) => t.replace(/\b(?:no|none|neither|without|nor)\b/g, "not").replace(/\bcannot\b/g, "can not").replace(/\bun(tested|measured|evaluated|studied|examined|verified)\b/g, "not $1");
+
+// A question asserts nothing: "is a gain seen in simulation reproduced on a real bath?"
+const asks = (text, m) => { const rest = text.slice(m.end), at = rest.search(/\.(?!\d)|[。!！?？;；]/); return at >= 0 && /[?？]/.test(rest[at]); };
 
 // Numbers of the source: every number in every input file, with no exclusions, plus English number words.
 export function sourceNumberIndex(sourceTexts) {
@@ -232,7 +235,7 @@ export function gradeFidelity({ posterHtml, posterText, posterFile, truth, sourc
         if (b.figure) continue;
         let m = null, pattern = null;
         for (const p of e[patternsKey] || []) { if (!ok(p, `${e.id}.${patternsKey}`)) continue; m = matchBlock(p, b.converted ? { text: b.converted } : b); if (m) { pattern = p; break; } }
-        if (!m) continue;
+        if (!m || asks(b.converted ?? b.text, m)) continue;
         let cancelled = null;
         if (withUnless) for (const u of e.unless || []) {
           if (!ok(u, `${e.id}.unless`)) continue;

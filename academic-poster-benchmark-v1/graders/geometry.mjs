@@ -12,12 +12,15 @@ import { writeFileSync } from "node:fs";
 function measure([W, H]) {
   const lines = [], small = [], images = [];
   const block = (e) => { while (e.parentElement && getComputedStyle(e).display.startsWith("inline")) e = e.parentElement; return e; };
+  // Text for screen readers only: a box of a pixel or two that hides what is in it.
+  const hiddenForSight = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const r = a.getBoundingClientRect(); if (r.width <= 2 && r.height <= 2 && getComputedStyle(a).overflow !== "visible") return true; } return false; };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const el = n.parentElement;
     if (!n.data.trim() || !el || el.closest("svg,script,style,template,noscript,[aria-hidden=true]")) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility !== "visible" || Number(cs.opacity) === 0) continue;
+    if (hiddenForSight(el)) continue;
     const size = parseFloat(cs.fontSize), range = document.createRange();
     range.selectNodeContents(n);
     for (const r of range.getClientRects()) {
