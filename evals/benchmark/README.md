@@ -167,8 +167,9 @@ From `graders/artifact.mjs`: `pdf_mediabox` (state), `pdf_page_mm`, `pdf_size_er
 PDF's text, because `pdftotext` reads wrapped cells line by line across the row. A block with CJK characters
 also counts when each of its single-script runs is there, because `pdftotext` can read a line that mixes CJK
 and Latin type as separate pieces in another order. `text_pdf_share_strict` is the share without those two
-allowances. A share under 1 for a block that is not a table cell usually means two
-blocks were printed over each other.
+allowances. A share under 1 for a block that is not a table cell can mean two blocks
+were printed over each other, but overlapping text is not always read out of order: the check does not
+replace a look at the page.
 
 ## Stress experiments
 
