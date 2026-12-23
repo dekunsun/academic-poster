@@ -1,0 +1,20 @@
+name: benchmark package
+
+# No browser, no model, no secrets: package checks and the graders' unit tests.
+on:
+  pull_request:
+    paths: ["academic-poster-benchmark-v1/**", "evals/bench.mjs", "evals/benchmark/**", ".github/workflows/benchmark-quick.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evals/bench.mjs quick

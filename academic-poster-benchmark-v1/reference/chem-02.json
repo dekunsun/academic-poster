@@ -113,7 +113,7 @@
         },
         {
           "sid": "S4",
-          "text": "Validated in three laboratories: recovery at 50, 500 and 1500 ng/mL (n = 6 per level), intra-day (n = 6) and inter-day (n = 18) precision, matrix effects by post-extraction addition at 500 ng/mL.",
+          "text": "Validation covered recovery at 50, 500 and 1500 ng/mL (n = 6 per level), intra-day (n = 6) and inter-day (n = 18) precision, matrix effects by post-extraction addition at 500 ng/mL; bias was then compared in three laboratories.",
           "facts": [
             "F13"
           ]

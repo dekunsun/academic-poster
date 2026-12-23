@@ -4,7 +4,7 @@
 //   node tools/checksums.mjs --write [--root <package root>]   create CHECKSUMS.sha256
 //   node tools/checksums.mjs --check [--root <package root>]   verify it; exit 1 on any difference
 //
-// CHECKSUMS.sha256 lists every file of the package except itself, sorted by path (code-unit order), one
+// CHECKSUMS.sha256 lists every file of the package except itself, results/ and report/, sorted by path (code-unit order), one
 // "<sha256>  <path>" line each, paths with forward slashes. Not listed: the file itself, results/ (run
 // output, not part of the package), node_modules/, .git/ and .DS_Store files.
 // The package digest is the sha256 of the CHECKSUMS.sha256 file; both commands print it.
@@ -15,7 +15,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const CHECKSUM_FILE = "CHECKSUMS.sha256";
-const SKIP_DIRS = new Set(["results", "node_modules", ".git"]);
+const SKIP_DIRS = new Set(["results", "report", "node_modules", ".git"]);
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
 export function packageFiles(root) {

@@ -56,7 +56,7 @@
   ],
   "main_finding": {
     "sid": "S0",
-    "text": "A load-adaptive scrubber detected 99.8% of checksum-detectable faults within 24 hours at a throughput overhead of 1.8% to 6.3% relative to no verification (C0), depending on the workload; no page-checksum policy detected lost writes.",
+    "text": "A load-adaptive scrubber detected 99.8% of checksum-detectable faults within 24 hours at a throughput overhead of 1.8% to 6.3% relative to no verification (C0), depending on the workload; it detected none of the lost writes.",
     "facts": [
       "F1",
       "F3",
