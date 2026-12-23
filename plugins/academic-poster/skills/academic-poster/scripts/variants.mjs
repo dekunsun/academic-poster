@@ -11,7 +11,7 @@
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser } from "./lib.mjs";
+import { ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = `usage:
   node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--keep-colour] [--colour "#hex"] [--chrome <path>] [--allow-unsandboxed] [--json]
@@ -214,7 +214,7 @@ const baseAdvice = base ? base.checks.filter((c) => c.state === "ADVICE").map((c
 const current = base ? { score: scoreOf(base, baseAdvice, Math.max(0, ...(base.facts?.panels || []).map((p) => (p.unusedPct || 0) + (p.sideEmptyPct || 0)))), advice: baseAdvice } : null;
 writeFileSync(manifestFile, JSON.stringify({ current, looks: kept.map((k) => ({ letter: k.letter, style: k.style, palette: k.palette, preset: k.preset, score: k.score, advice: k.advice, reordered: k.reordered })), files: ["variants.json", "index.html", ...(existsSync(indexPng) ? ["index.png"] : []), ...kept.flatMap((k) => [`${k.letter}.html`, ...(k.preview ? [`${k.letter}.png`] : [])])] }, null, 2));
 const result = { gallery: indexHtml, image: existsSync(indexPng) ? indexPng : null, current, looks: kept.map(({ file, preview, ...k }) => ({ ...k, file: relative(dirname(poster), file), preview: preview && relative(dirname(poster), preview) })), dropped };
-if (args.has("json")) console.log(JSON.stringify(result, null, 2));
+if (args.has("json")) printJson(result);
 else {
   for (const k of kept) console.log(`${k.letter}  ${k.style.padEnd(9)} ${String(k.palette || "own").padEnd(8)} ${(k.preset || "current grid").padEnd(14)} score ${k.score}${k.reordered ? "   panels reordered" : ""}${k.advice.length ? `   advice: ${k.advice.join(", ")}` : ""}`);
   if (current) console.log(`The poster as it is now scores ${current.score}${current.advice.length ? ` (advice: ${current.advice.join(", ")})` : ""}. Lower is better; a look that does not beat it is not an improvement.`);

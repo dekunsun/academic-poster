@@ -12,7 +12,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { parseArgs } from "./lib.mjs";
+import { parseArgs, printJson } from "./lib.mjs";
 
 const USAGE = `usage:
   node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out <dir> [--dpi 600] [--json]
@@ -84,7 +84,7 @@ if (args.has("check")) {
   const state = !items.length ? "PASS" : !manifest ? "NOT_VERIFIED" : failed.length ? "FAIL" : "PASS";
   const detail = !items.length ? "no figures on the poster" : !manifest ? `no ${relative(dir, manifestPath)}: run figures.mjs on the source first` : failed.length ? `${failed.length} of ${items.length} figures fail: ${failed.map((f) => `${f.src} (${f.detail})`).join("; ")}` : `all ${items.length} figures match figures.json`;
   const out = { check: "figure-provenance", state, detail, manifest: manifest ? manifestPath : null, items };
-  if (args.has("json")) console.log(JSON.stringify(out, null, 2));
+  if (args.has("json")) printJson(out);
   else { console.log(`${state === "PASS" ? "✓" : state === "FAIL" ? "✗" : "?"} figure-provenance: ${detail}`); }
   process.exit(state === "FAIL" ? 1 : state === "NOT_VERIFIED" ? 3 : 0);
 }
@@ -420,7 +420,7 @@ const allFigures = [...kept, ...figures].map((f, i) => ({ ...f, id: `F${i + 1}` 
 const newInputs = inputs.map((i) => ({ path: relative(outDir, resolve(i)).split("\\").join("/"), sha256: statSync(i).isFile() ? sha256(i) : null }));
 const manifest = { version: 1, created: new Date().toISOString(), inputs: [...(earlier?.inputs || []).filter((x) => !newInputs.some((n) => n.path === x.path)), ...newInputs], dpi, figures: allFigures, warnings };
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-if (args.has("json")) console.log(JSON.stringify(manifest, null, 2));
+if (args.has("json")) printJson(manifest);
 else {
   for (const f of figures) {
     if (f.missing) { console.log(`✗ ${f.origin.file}:${f.origin.line} ${f.origin.include}: ${f.origin.note || "file not found"}`); continue; }

@@ -8,7 +8,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
-import { loadPlaywright, parseArgs, offline, launchBrowser } from "./lib.mjs";
+import { loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node style.mjs <old-poster.pdf|png|jpg> [--page 1] [--chrome <path>] [--allow-unsandboxed] [--json]";
 const args = parseArgs(process.argv.slice(2), ["page", "chrome"]);
@@ -144,7 +144,7 @@ const result = {
   file: input, ...found, suggestion: { style, palette, masthead: found.masthead, preset, renderOptions: options },
   note: "Style only. Nothing from the old poster's text, figures or numbers goes on the new one.",
 };
-if (args.has("json")) console.log(JSON.stringify(result, null, 2));
+if (args.has("json")) printJson(result);
 else {
   console.log(`${found.orientation}, background ${found.background}`);
   console.log(`main colour ${found.main ? `${found.main.hex} (${found.main.sharePct}% of the page)` : "none (mostly neutral)"}${found.accent ? `, accent ${found.accent.hex} (${found.accent.sharePct}%)` : ""}`);

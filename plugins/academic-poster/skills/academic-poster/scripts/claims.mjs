@@ -8,7 +8,7 @@
 // Exit: 0 pass · 1 a check failed · 2 usage error · 3 nothing failed but something could not be verified.
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
-import { parseArgs, namesOf } from "./lib.mjs";
+import { parseArgs, namesOf, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node claims.mjs <poster.html> [--claims claims.json] [--sources <folder>] [--accept-edits] [--json]";
 const args = parseArgs(process.argv.slice(2), ["claims", "sources"]);
@@ -347,7 +347,7 @@ const qualifiers = {
 // What no script can judge: whether each number's unit, baseline and conditions are the ones the poster states.
 const humanReview = (ledger?.claims || []).filter((c) => c.id && (c.conditions || c.unit)).map((c) => ({ id: c.id, value: c.value, unit: c.unit || "", conditions: c.conditions || "" }));
 const out = { humanReview, claimsFile: existsSync(claimsPath) ? claimsPath : null, checks: [evidence, qualifiers], counts, bound: bound.length, acceptedEdits: [...new Set(accepted)], items };
-if (args.has("json")) console.log(JSON.stringify(out, null, 2));
+if (args.has("json")) printJson(out);
 else {
   for (const c of out.checks) console.log(`${c.state === "PASS" ? "✓" : c.state === "FAIL" ? "✗" : "?"} ${c.id}: ${c.detail}`);
   for (const i of items.filter((i) => i.state !== "PASS")) console.log(`   ${i.state === "FAIL" ? "✗" : "?"} [${i.code}] ${i.message}`);

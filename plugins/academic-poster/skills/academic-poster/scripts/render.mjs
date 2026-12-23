@@ -6,7 +6,7 @@ import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   TEMPLATE, parseArgs, parseBoard, boardFromHtml, boardNames, parseLength, pdfPages, mmToPt, ptToMm,
-  loadPlaywright, withPolicy, activeContent, sha256File, mathFontAvailable, printChecks, offline, launchBrowser, namesOf } from "./lib.mjs";
+  loadPlaywright, withPolicy, activeContent, sha256File, mathFontAvailable, printChecks, offline, launchBrowser, namesOf, printJson } from "./lib.mjs";
 
 const USAGE = `usage:
   node render.mjs new <poster.html> [--size <board>] [--force]
@@ -74,7 +74,7 @@ const round = args.get("round") ? parseInt(args.get("round"), 10) : null;
 if (round !== null && !(round >= 1)) fail("--round takes 1, 2 or 3");
 if (round > 3) {
   const out = { verdict: "STOP_AFTER_3_ROUNDS", round, message: "Three repair rounds are done. Stop patching: report the remaining failures and suggest another preset, a larger board, or less content." };
-  args.has("json") ? console.log(JSON.stringify(out, null, 2)) : console.log(`STOP_AFTER_3_ROUNDS: ${out.message}`);
+  args.has("json") ? printJson(out) : console.log(`STOP_AFTER_3_ROUNDS: ${out.message}`);
   process.exit(1);
 }
 // Named palettes: plain, deep colours with no institution behind them.
@@ -405,7 +405,7 @@ if (!dryRun && facts) {
   writeFileSync(writtenReportPath, JSON.stringify(onDisk, null, 2));
 }
 
-if (args.has("json")) console.log(JSON.stringify(report, null, 2));
+if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
   if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
