@@ -260,10 +260,24 @@ if (noBrowser) {
   // Small by height, or small on the page whatever its shape: under 2.5% of the page area a paper figure's
   // lettering is rarely readable from a poster's distance.
   const gone = figs.filter((x) => x.hPct < 3), tiny = figs.filter((x) => x.hPct >= 3 && (x.hPct < 8 || (x.areaPct !== undefined && x.areaPct < 2.5)));
-  add("figure-size", gone.length ? "FAIL" : tiny.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
+  // A figure cropped from a paper carries the paper's lettering, about 7 pt there. How large it prints follows
+  // from the crop's resolution and the resolution it is printed at; under 12 pt it is hard to read on a poster.
+  const lettering = [];
+  for (const dir of [dirname(htmlPath), dirname(dirname(htmlPath))]) {
+    let man = null; try { man = JSON.parse(readFileSync(join(dir, "fig", "figures.json"), "utf8")); } catch { continue; }
+    const recs = new Map((man.figures || []).map((x) => [x.file, x]));
+    for (const x of figs) {
+      const rec = recs.get(String(x.src).replace(/^fig\//, "")), ppi = f.images.find((i) => i.src === x.src)?.ppi;
+      const cropDpi = rec?.origin?.page != null ? rec.origin.dpi ?? man.dpi : null; // only a crop from a PDF page has a paper size
+      if (cropDpi && ppi && 7 * cropDpi / ppi < 12) lettering.push(`${x.src} ≈${(7 * cropDpi / ppi).toFixed(0)} pt`);
+    }
+    break;
+  }
+  const letteringNote = lettering.length ? `figure lettering likely under 12 pt in print: ${lettering.join(", ")} (paper figures use about 7 pt; print them larger, crop to the part that matters, or redraw from the numbers)` : "";
+  add("figure-size", gone.length ? "FAIL" : tiny.length || lettering.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
     gone.length ? `figure(s) squeezed to almost nothing: ${gone.map((x) => `${x.src} ${x.hPct}% of the page height`).join(", ")} (cut words, change preset, or drop a figure)`
       : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct < 8 ? `${x.hPct}% of the page height (aim for 8% or more)` : `${x.areaPct}% of the page area (aim for 2.5% or more)`}`).join("; ")}: give the panel more room, or crop the figure to the part that matters`
-        : figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures");
+        : letteringNote || (figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures"));
   const broken = f.images.filter((i) => !i.loaded).map((i) => i.src);
   add("images", broken.length ? "FAIL" : "PASS", broken.length ? `images not loading: ${broken.join(", ")}` : `all ${f.images.length} images load`);
   const mathOk = f.glyphs.hasMath ? mathFontAvailable() : true;

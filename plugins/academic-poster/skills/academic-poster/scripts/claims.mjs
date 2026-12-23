@@ -276,6 +276,9 @@ if (ledger) {
   }
 }
 
+// An untagged number that passes only because some claim has the same value: nothing ties it to that claim,
+// so a person should look. Reported, not failed.
+const sameValue = [];
 // Every other number in the poster's visible text must be the value of some claim. Exempt: panel numbers,
 // figure and table labels ("Fig. 3", "Table 2"), names with digits (GPT-4, L2, 3D), maths, and anything inside
 // an element marked data-noclaim (use it only for numbers that are not findings: dates, section numbers).
@@ -302,7 +305,7 @@ if (ledger) {
         if (/[A-Za-z]\/$/.test(lead) && /^\d{1,3}$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue;
         if (/^(1[89]|20)\d\d$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue; // a year
         const v = t.value.replace(/^-/, "");
-        if (claimValues.has(t.value) || claimValues.has(v)) continue;
+        if (claimValues.has(t.value) || claimValues.has(v)) { sameValue.push({ value: t.value, context: text.slice(Math.max(0, t.index - 30), t.index + t.length + 20).trim() }); continue; }
         untraced.push({ value: t.value, context: text.slice(Math.max(0, t.index - 30), t.index + t.length + 20).trim() });
       }
       return;
@@ -346,11 +349,12 @@ const qualifiers = {
 };
 // What no script can judge: whether each number's unit, baseline and conditions are the ones the poster states.
 const humanReview = (ledger?.claims || []).filter((c) => c.id && (c.conditions || c.unit)).map((c) => ({ id: c.id, value: c.value, unit: c.unit || "", conditions: c.conditions || "" }));
-const out = { humanReview, claimsFile: existsSync(claimsPath) ? claimsPath : null, checks: [evidence, qualifiers], counts, bound: bound.length, acceptedEdits: [...new Set(accepted)], items };
+const out = { humanReview, untaggedMatches: sameValue, claimsFile: existsSync(claimsPath) ? claimsPath : null, checks: [evidence, qualifiers], counts, bound: bound.length, acceptedEdits: [...new Set(accepted)], items };
 if (args.has("json")) printJson(out);
 else {
   for (const c of out.checks) console.log(`${c.state === "PASS" ? "✓" : c.state === "FAIL" ? "✗" : "?"} ${c.id}: ${c.detail}`);
   for (const i of items.filter((i) => i.state !== "PASS")) console.log(`   ${i.state === "FAIL" ? "✗" : "?"} [${i.code}] ${i.message}`);
+  if (sameValue.length) console.log(`   ! ${sameValue.length} number(s) carry no data-claim and pass only because a claim has the same value: ${sameValue.slice(0, 6).map((s) => `"${s.value}" in …${s.context}…`).join("; ")}${sameValue.length > 6 ? "; …" : ""}. Check each is that claim's number, and tag it.`);
   console.log(`claims: ${counts.verified} verified · ${counts.derived} derived · ${counts.unverified} unverified · ${counts.conflicting} conflicting · ${counts.userModified} user-modified · ${counts.notVerified} source not checked${counts.untraced ? ` · ${counts.untraced} untraced number(s)` : ""}`);
 }
 process.exit(fails.length ? 1 : unsettled.length ? 3 : 0);

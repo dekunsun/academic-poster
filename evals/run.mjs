@@ -133,6 +133,15 @@ test("claims: label lists, names with a slash and affiliation marks are not find
   r = run("claims.mjs", [p, "--json"]);
   ok(codes(r).includes("UNTRACED_NUMBER"), "bare numbers after a word that is not a label must still be flagged");
 });
+test("claims: an untagged number that only matches a claim's value is listed for a person", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const before = run("claims.mjs", [p, "--json"]).json.untaggedMatches.length;
+  const value = JSON.parse(readFileSync(join(d, "claims.json"), "utf8")).claims.find((c) => /^0\.\d+$/.test(String(c.value))).value;
+  edit(p, "Where does reliability break down?", `Where does reliability break down? A stray ${value} with no tag.`);
+  const r = run("claims.mjs", [p, "--json"]);
+  ok(!codes(r).includes("UNTRACED_NUMBER"), "a number equal to a claim's value is still let through");
+  eq(r.json.untaggedMatches.length, before + 1, "untaggedMatches"); ok(r.json.untaggedMatches.some((u) => u.value === String(value) && /stray/.test(u.context)), "the stray number is not listed");
+});
 test("claims: model names with digits are not numbers", () => {
   const d = workdir();
   edit(join(d, "poster.html"), "Where does reliability break down?", "Where does reliability break down? Unlike GPT-4, Llama-3 70B or hit@50 lookups.");

@@ -140,6 +140,7 @@ else {
   if (counts) console.log(`claims: ${counts.verified} verified · ${counts.derived} derived · ${counts.unverified} unverified · ${counts.conflicting} conflicting · ${counts.userModified} user-modified · ${counts.notVerified} source not checked`);
   console.log(`stages: ${Object.entries(stages).map(([k, v]) => `${v ? "✓" : "·"} ${k}`).join("  ")}${report.deliverable ? `\n   final PDF: ${report.deliverable.pdf}` : ""}`);
   if (claims.out?.humanReview?.length) console.log(`confirm by hand: the unit, baseline and conditions of ${claims.out.humanReview.length} claim(s) (listed in claims.mjs --json, humanReview)`);
+  if (claims.out?.untaggedMatches?.length) console.log(`confirm by hand: ${claims.out.untaggedMatches.length} untagged number(s) pass only because a claim has the same value (listed in claims.mjs --json, untaggedMatches)`);
   console.log(`→ ${why}`);
 }
 process.exit(verdict === "PRINT_READY" ? 0 : verdict === "NEEDS_REPAIR" ? 1 : 3);
