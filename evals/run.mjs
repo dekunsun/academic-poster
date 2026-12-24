@@ -650,12 +650,6 @@ test("figures: a LaTeX figure outside the named folder is listed, not copied", (
   run("figures.mjs", [d, "--out", join(d, "out2")]);
   ok(readdirSync(join(d, "out2")).includes("other.png"), "naming the folder above does not include it");
 });
-test("claims: a number in a QR code's caption is checked", () => {
-  const d = workdir();
-  edit(join(d, "poster.html"), "</main>", '<div class="qr"><img src="fig/link-recall.png" alt="x"><p>Recall is 97.31% in the full paper</p></div></main>');
-  const r = run("claims.mjs", [join(d, "poster.html"), "--claims", join(d, "claims.json"), "--json"]);
-  eq(r.code, 1, "exit code"); ok(codes(r).includes("UNTRACED_NUMBER") && /97\.31/.test(r.out), "the caption's number was not reported");
-});
 test("policy: a rendered poster carries a policy under which only the plugin's script runs and nothing loads from the web", async () => {
   const d = workdir();
   run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--no-png", "--json"]);

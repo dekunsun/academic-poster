@@ -116,7 +116,7 @@ No additional API keys, accounts or developer-operated services.
 | `academic-poster-benchmark-v1/` | A benchmark for this and other poster skills: invented studies with ground truth, graders, runner, results |
 | `scripts/package-openai.py` | Builds and checks the ZIP for the OpenAI plugin directory |
 
-**Status:** version 1.5.0. It started from the Antigravity edition's 1.0.2 and differs from it as
+**Status:** version 1.5.1. It started from the Antigravity edition's 1.0.2 and differs from it as
 [docs/platforms.md](docs/platforms.md) lists. The test suite runs on Ubuntu with Node.js 22, Chromium and
 Poppler. Changes: [CHANGELOG.md](CHANGELOG.md). Agent runs are documented for Claude Code with 1.4.0
 ([benchmark report](docs/benchmark/REPORT.md)); installs from a marketplace, agent runs at 1.5.0, anything in Codex,

@@ -7,7 +7,7 @@ submitted; the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.5.0 |
+| Version | 1.5.1 (not submitted, not released) |
 | Description | Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources. |
 | Short description (OpenAI, at most 30 characters) | Research to print-ready poster |
 | Long description (OpenAI) | in `plugins/academic-poster/plugin.json`, `extensions."com.openai".interface.longDescription` |

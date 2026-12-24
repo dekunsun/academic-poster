@@ -2,16 +2,15 @@
 
 The version is the same in both manifests, `plugins/academic-poster/.claude-plugin/plugin.json` and `plugins/academic-poster/plugin.json`.
 
-## Unreleased
+## 1.5.1 - not released yet
+
+Security fixes to 1.5.0 only. The evidence check (`claims.mjs`) is unchanged.
 
 **Security**
 - The check that refuses posters with active content reads the file the way a browser does, comments and styles included, and the security policy is always first in the head. A poster must start with doctype, `<html>` and `<head>`.
 - Playwright, `jsqr` and `pngjs` are no longer loaded from the current folder, the poster's folder or a project the plugin is installed in. **If you installed them there, install them again:** `npm install --prefix ~/.academic-poster playwright jsqr pngjs`.
 - A browser that starts with its sandbox off is refused, or reported as `browserSandbox: false` with `--allow-unsandboxed`.
 - `--portable` embeds only image files from the poster's folder. LaTeX figures outside the named folder are listed, not copied: name the folder that holds both. `file:` addresses on another computer are not opened.
-
-**Evidence check**
-- Numbers in a QR code's caption are checked.
 
 ## 1.5.0 - 2026-12-24
 
