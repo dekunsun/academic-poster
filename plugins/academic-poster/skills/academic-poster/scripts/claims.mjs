@@ -42,48 +42,108 @@ function parseHtml(src) {
   return root;
 }
 const decode = (s) => s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
-const textOf = (n) => (n.text !== undefined ? decode(n.text) : (n.tag === "sup" ? "^" : "") + n.children.map(textOf).join(n.tag === "li" || n.tag === "p" || n.tag === "br" ? " " : ""));
+// The text as a reader sees it: a block or a line break separates words, an inline tag such as <span> does not,
+// so "(p = <span>0.41</span>)" reads "(p = 0.41)".
+const BLOCK = new Set(["p", "li", "ul", "ol", "br", "div", "section", "article", "header", "footer", "figure", "figcaption", "blockquote", "table", "caption", "thead", "tbody", "tr", "td", "th", "dl", "dt", "dd", "h1", "h2", "h3", "h4"]);
+const textOf = (n) => {
+  if (n.text !== undefined) return decode(n.text);
+  const inner = (n.tag === "sup" ? "^" : "") + n.children.map(textOf).join("");
+  return BLOCK.has(n.tag) ? ` ${inner} ` : inner;
+};
 const hasClass = (n, c) => (n.attrs?.class || "").split(/\s+/).includes(c);
 function* walk(n) { yield n; for (const c of n.children || []) if (c.tag) yield* walk(c); }
 const closest = (n, pred) => { for (let p = n; p; p = p.parent) if (p.tag && pred(p)) return p; return null; };
 
 /* ---------- Normalising text and numbers ---------- */
 // Same text for matching: no Markdown emphasis, no table pipes or bullets, one kind of dash and minus, single spaces.
-const plain = (s) => String(s)
+// Full-width digits, letters and signs (99％, ～) are read as their usual forms; the full-width comma is not,
+// because it separates numbers and never groups thousands.
+const plainCased = (s) => String(s)
+  .replace(/[０-９Ａ-Ｚａ-ｚ％＋－＜＞＝～]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/〜/g, "~").replace(/≦/g, "<=").replace(/≧/g, ">=").replace(/(?<=\d)．(?=\d)/g, ".")
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, (m) => "^" + [...m].map((ch) => "0123456789+-"["⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻".indexOf(ch)]).join(""))
   .replace(/[\u2212\u2012\u2013\u2014]/g, "-").replace(/[\u00a0\u2009\u202f\u2007]/g, " ").replace(/≤/g, "<=").replace(/≥/g, ">=")
   .replace(/[*_`]/g, "").replace(/\|/g, " ").replace(/^\s*[-+>#]+\s+/gm, " ")
   .replace(/\$([^$]*)\$/g, "$1").replace(/\\(?:rightarrow|to)\b/g, "→")
-  .replace(/\s+/g, " ").trim().toLowerCase();
+  .replace(/\s+/g, " ").trim();
+const plain = (s) => plainCased(s).toLowerCase();
 // Numbers as written. 1,234 is 1234 (commas or thin spaces only, so table cells "1.76 312.0" stay apart).
 // A minus counts only when it is not a hyphen inside a name: "GPT-4" and "rank-256" are 4 and 256.
 // Number words (one … twenty, thirty … ninety, hundred) count as numbers, so "nine" never matches "eight".
 const WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, twice: 2, thrice: 3, half: 0.5, single: 1, double: 2, triple: 3 };
 const WORD_RE = new RegExp(`\\b(${namesOf(WORDS).join("|")})\\b`, "g");
+// Names are written in scripts with capitals (GPT-4, H2O, β2). A number beside a letter of any other script
+// (Chinese, Japanese, Korean, …) is running text: those languages put no space around it.
+const IN_NAME = /[\p{LC}@#_]/u;
+// LaTeX as it is in a source file: 45\%, 8{,}000, 1\,234, 3.5\times10^{-9}, \num{1.2e3}, $0.37$--$0.45$. Only the
+// reading of numbers uses this; a quote must still be in the source as it is written there.
+const TEX_SIGN = { le: "<=", leq: "<=", leqslant: "<=", lesssim: "<=", ge: ">=", geq: ">=", geqslant: ">=", gtrsim: ">=", lt: "<", gt: ">", sim: "≈", simeq: "≈", approx: "≈", times: "×", cdot: "·", pm: "±", mu: "µ", textmu: "µ", percent: "%" };
+const TEX_SIGN_RE = new RegExp(`\\\\(${namesOf(TEX_SIGN).join("|")})(?![A-Za-z])\\s?`, "g");
+const TEX_FONT = /\\(?:text(?:bf|it|rm|sf|tt|normal)?|math(?:bf|it|rm|sf)|emph|bm|boldsymbol|num)\s*(?:\[[^\]]*\])?\{([^{}]*)\}/g;
+const readTex = (s) => s
+  .replace(/(?<=\d)\{,\}(?=\d{3}(?!\d))/g, ",").replace(/\^\{\s*([-+−]?\d+)\s*\}/g, "^$1").replace(/\{([-+−])\}/g, "$1")
+  .replace(TEX_FONT, "$1").replace(TEX_FONT, "$1").replace(/\\(?:SI|qty)\s*(?:\[[^\]]*\])?\{([^{}]*)\}\s*\{([^{}]*)\}/g, "$1 $2")
+  .replace(/\\%/g, "%").replace(/\\[,;:]/g, "\u2009").replace(/\\!/g, "").replace(TEX_SIGN_RE, (_, name) => TEX_SIGN[name])
+  .replace(/(?<=\d)\s?·\s?(?=10[\^⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻])/g, "×")
+  // "--" between two numbers is a dash, unless the first is negative: "-0.5--0.2" may end at -0.2.
+  .replace(/\$--\$(?=[-−\d.])/g, "$ - $").replace(/(?<![-−\d.])(\d[\d.,]*(?:\s?%)?\$?)--(?=\$?\d)/g, "$1 - ");
+// Does the text end with a number that a range can start from: "35", "35%", "5 ms", "10^-3"? Not when that number
+// is part of a name (claude-3-5, ViT-L/14-336) or of an identifier (0000-0002).
+const ONE = "\\d+(?:\\.\\d+)?(?:e[+-]?\\d+|\\s?[x×]\\s?10\\^[+-]?\\d+|\\^[+-]?\\d+)?";
+const RANGE_UNIT = "%|x|×|ns|µs|μs|us|ms|s|sec|min|h|hr|ng|µg|μg|ug|mg|g|kg|nm|µm|μm|um|mm|cm|km|µl|μl|ml|l|°c|°|k|m|bn|hz|khz|mhz|ghz|mev|kev|ev|mw|kw|w|mv|kv|v|pa|kpa|mpa|gpa|db|pp|px|kb|mb|gb|tb";
+const RANGE_START = new RegExp(`(?<![\\p{LC}\\d._@#/^]|[\\p{LC}\\d._@#/]-)-?(?:${ONE}[-/])*${ONE}(?:\\s?(?:${RANGE_UNIT}))?$`, "u");
+function rangeEndsAt(s, dash) {
+  const left = s.slice(Math.max(0, dash - 60), dash), right = s.slice(dash + 1, dash + 12);
+  if (!RANGE_START.test(left)) return false;
+  if (/(?:^|\D)(?:1[89]|20)\d\d(?:-\d{1,2})?$/.test(left) && /^\d{1,2}(?!\d|\.\d|\s?%)/.test(right)) return false; // 2024-05-12, 2019-21
+  if (/^0\d/.test(right) || /(?:^|[^\d.])0\d+$/.test(left) || /\b(?:isbn|issn|orcid|tel|phone)[\s:.\d-]*$/.test(left)) return false;
+  return true;
+}
+// A unit written straight after the digits: 500ms, 3.2GHz, 40mAh. Case counts (mM is not mm). Left out because they
+// are also names: G, T, A, B, M, D, F, S, L, C, N, J (5G, 3T, 2A, 7B, 3D, 16S), k, d, m, pm and in. For K see isKelvin.
+const UNIT_AFTER = new RegExp("^(?:" + [
+  "[fpnµμum]?s|secs?|mins?|hrs?|h|yrs?", "[fnµμumck]m", "[pnµμumk]?g", "[pnµμumk]?mol", "[pnµμum]M", "[nµμumd][Ll]", "[kM]?Da",
+  "[kMGT]?Hz", "[mkMG]?eV", "[mkMGh]?Pa", "[nµμumk]?V", "[nµμumkMG]?W", "[mkMGT]?Wh", "[nµμumk]A", "m?Ah", "[mkM]J", "k?cal", "[mkM]N", "[mµμun]T", "[mµμ]K", "[mkM]?[ΩΩ]",
+  "[kKMGTP]i?B", "[kMG]bp?", "bp|bps|[kMGT]bps", "dB[mi]?", "pp[mbt]?", "rpm|fps|mph|dpi|ppi|px", "wt%|at%|vol%", "lbs?|oz|ft",
+].join("|") + ")(?![\\p{L}\\d]|[_@#])", "u");
+// 300K is a temperature, 4K a screen and "ImageNet 21K" a name. A joined K counts beside a word for temperature, and
+// otherwise from two digits (or a decimal) on, unless a capitalised name stands before it.
+const KELVIN_NEAR = /[温溫]度|[低高室常][温溫]|退火|冷却|冷卻|temperature|cryogenic|cooled|heated|annealed|kelvin/i;
+const START_WORD = /(?:^|[^\p{L}])(?:At|From|To|In|Near|Below|Above|Between|Around|About|Only|Over|Under)\s$/u;
+const isKelvin = (t) => /^K(?![\p{LC}\d_@#])/u.test(t.tail)
+  && (KELVIN_NEAR.test(t.lead + " " + t.tail) || (/^-?(?:\d{2,}|\d+\.\d+)$/.test(t.value) && (!/\p{Lu}[\p{LC}\d-]*\s$/u.test(t.lead) || START_WORD.test(t.lead))));
+// The same before Chinese, Japanese or Korean text, where the unit ends at the script change.
+const hasUnit = (tail) => UNIT_AFTER.test(tail.replace(/[^\P{L}\p{LC}]/gu, " "));
 function numberParts(raw) {
-  const s = plain(String(raw).replace(/(\d)[\u2009\u202f](?=\d{3}\b)/g, "$1")).replace(/(?<![\d.])(\d{1,3})((?:,\d{3})+)(?![\d])/g, (_, a, b) => a + b.replace(/,/g, ""));
+  // An em dash after a letter, or a double one, is punctuation: "准确率——95%" is not -95%.
+  const cased = plainCased(readTex(String(raw)).replace(/(?<=\p{L})[—―]+(?=\d)|[—―]{2,}(?=\d)/gu, "— ").replace(/(\d)[\u2009\u202f](?=\d{3}\b)/g, "$1")).replace(/(?<![\d.])(\d{1,3})((?:,\d{3})+)(?![\d])/g, (_, a, b) => a + b.replace(/,/g, ""));
+  const s = cased.toLowerCase();
   const out = [];
   // A number, with an exponent if it has one: 1e-3, 2 × 10^-3, 10^-3 (superscripts were turned into ^).
   for (const m of s.matchAll(/(-?)(\d+(?:\.\d+)?)(?:e(?=[+-]?\d)([+-]?\d+)|\s?[x×]\s?10\^([+-]?\d+)|\^([+-]?\d+))?/g)) {
     const before = s[m.index - 1] || " ", after = s[m.index + m[0].length] || " ";
-    if (/[\d.^]/.test(before)) continue; // the tail of something else: a version 1.2.3, an exponent
-    const minus = m[1] && !/[\p{L}\d)\]]/u.test(before);
+    const range = !!m[1] && rangeEndsAt(s, m.index); // the upper end of 35-99%
+    if (!range && /[\d.^]/.test(before)) continue; // the tail of something else: a version 1.2.3, an exponent, a date
+    const minus = m[1] && !range && !/[\p{LC}\d)\]]/u.test(before);
     let num = m[2].replace(/^0+(?=\d)/, "");
     const exp = m[3] ?? m[4];
     if (exp !== undefined) num += "e" + String(+exp); else if (m[5] !== undefined) num += "^" + String(+m[5]);
-    const named = /[\p{L}@#_]/u.test(before); // GPT-4, L2, x86, rank-256, hit@50
+    const named = !range && IN_NAME.test(before); // GPT-4, L2, x86, rank-256, hit@50
     // What qualifies the number: a comparison sign before it, a percent sign or a unit word after it.
     const lead = s.slice(Math.max(0, m.index - 3), m.index + (m[1] && !minus ? 0 : 0));
     // The signs a source may write differently are read as one: ∼ and ≃ as ≈, ≤ as <=, ≥ as >=.
-    const cmp = ({ "∼": "≈", "~": "≈", "≃": "≈", "≤": "<=", "≥": ">=", "≲": "<=", "≳": ">=" })[(lead.match(/(<=|>=|≤|≥|≲|≳|<|>|≈|≃|∼|~)\s?$/) || [])[1]] ?? ((lead.match(/(<=|>=|<|>|≈)\s?$/) || [])[1] || "");
+    // A tilde between two numbers (35~99%) is a range, not "about".
+    const tilde = lead.match(/[~∼](\s?)$/), beforeTilde = tilde && s.slice(Math.max(0, m.index - 60), m.index - tilde[0].length);
+    const cmp = tilde && beforeTilde.endsWith(tilde[1]) && RANGE_START.test(beforeTilde.slice(0, beforeTilde.length - tilde[1].length)) ? "" : ({ "∼": "≈", "~": "≈", "≃": "≈", "≤": "<=", "≥": ">=", "≲": "<=", "≳": ">=" })[(lead.match(/(<=|>=|≤|≥|≲|≳|<|>|≈|≃|∼|~)\s?$/) || [])[1]] ?? ((lead.match(/(<=|>=|<|>|≈)\s?$/) || [])[1] || "");
     const tail = s.slice(m.index + m[0].length, m.index + m[0].length + 14);
     const pct = /^\s?%/.test(tail);
-    const unit = pct ? "%" : (tail.match(/^\s?([\p{L}µ°][\p{L}µ°/]{0,11})/u) || [])[1] || "";
-    out.push({ value: (minus ? "-" : "") + num, index: m.index, length: m[0].length, named: !!named, unitAfter: after, cmp, pct, unit });
+    const unit = pct ? "%" : (tail.match(/^\s?([\p{LC}µ°][\p{LC}µ°/]{0,11}|\p{L}{1,12})/u) || [])[1] || ""; // "5 mg的" is in mg
+    out.push({ value: (minus ? "-" : "") + num, index: m.index + (range ? 1 : 0), length: m[0].length - (range ? 1 : 0), named, range, unitAfter: after, lead: cased.slice(Math.max(0, m.index - 24), m.index + (range ? 1 : 0)), tail: cased.slice(m.index + m[0].length, m.index + m[0].length + 24), cmp, pct, unit });
   }
   for (const m of s.matchAll(WORD_RE)) out.push({ value: String(WORDS[m[1]]), index: m.index, length: m[0].length, named: false, word: true, cmp: "", pct: false, unit: "" });
   return { text: s, parts: out };
 }
+// How to file a number the source has in another form.
+const CONVERTED = "If it is the source's number in another unit, or rounded to tens, record that number as its own claim and this one as Derived (formula \"C1 * 60\", or \"C1\" with \"decimals\": -1)";
 const numbers = (s) => numberParts(s).parts.map((t) => t.value);
 
 /* ---------- Load ---------- */
@@ -91,6 +151,23 @@ const html = readFileSync(posterPath, "utf8");
 const doc = parseHtml(html);
 const bodyNode = [...walk(doc)].find((n) => n.tag === "body") || doc;
 const bound = [...walk(bodyNode)].filter((n) => n.attrs && "data-claim" in n.attrs);
+// Does the reader see this claim's number as a percentage although its tag holds the digits only? Everywhere it is
+// shown: a % right after it (or after the other end of its range, or its ±), or in the head of its table column or row.
+const PERCENT_NEXT = /^\s?(?:(?:[-–—~～±]|to\b|and\b|[至到和])\s?[-+−]?\d+(?:\.\d+)?\s?)?[%％]/;
+const textAfter = (n) => {
+  let out = "";
+  for (let p = n; p.parent && !BLOCK.has(p.tag) && out.length < 40; p = p.parent) out += p.parent.children.slice(p.parent.children.indexOf(p) + 1).map(textOf).join("");
+  return out;
+};
+const cellHeads = (n) => {
+  const cell = closest(n, (p) => p.tag === "td"), row = cell && closest(cell, (p) => p.tag === "tr"), table = row && closest(row, (p) => p.tag === "table");
+  const cells = (tr) => tr.children.filter((x) => x.tag === "td" || x.tag === "th"), first = table && [...walk(table)].find((x) => x.tag === "tr");
+  const plainRows = first && ![...cells(first), ...cells(row)].some((x) => x.attrs.colspan); // merged cells: the column is not known
+  const head = plainRows && first !== row ? cells(first)[cells(row).indexOf(cell)] : null;
+  const rowHead = row ? cells(row)[0] : null;
+  return `${head ? textOf(head) : ""} ${rowHead && rowHead !== cell ? textOf(rowHead) : ""}`;
+};
+const percentShown = (id) => { const at = bound.filter((n) => n.attrs["data-claim"] === id); return at.length > 0 && at.every((n) => PERCENT_NEXT.test(textAfter(n)) || /[%％]/.test(cellHeads(n))); };
 const statValues = [...walk(bodyNode)].filter((n) => hasClass(n, "stat-value"));
 
 const items = [];   // one row per claim or problem
@@ -182,11 +259,11 @@ if (ledger) {
             if (!same.length) {
               const flipped = parts.some((q) => q.value.replace(/^-/, "") === w.value.replace(/^-/, ""));
               const near = parts.some((q) => !/[e^]/.test(q.value + w.value) && dec(q.value) > dec(w.value) && Math.abs(+(+q.value).toFixed(dec(w.value)) - +w.value) < 1e-9);
-              problems.push(["VALUE_NOT_IN_QUOTE", `${w.value} is not in its quote from ${src.file}${flipped ? " (the quote has it with the other sign)" : near ? ' (the quote has a longer number: record "rounded": true in source if rounding is intended)' : ""}`]);
+              problems.push(["VALUE_NOT_IN_QUOTE", `${w.value} is not in its quote from ${src.file}${flipped ? " (the quote has it with the other sign)" : near ? ' (the quote has a longer number: record "rounded": true in source if rounding is intended)' : `. ${CONVERTED}`}`]);
               continue;
             }
             if (!same.some((q) => q.cmp === w.cmp)) problems.push(["COMPARATOR_DIFFERS", `${w.cmp || "no sign"} before ${w.value}, but the quote has ${[...new Set(same.map((q) => q.cmp || "no sign"))].join(" or ")}`]);
-            else if (!same.some((q) => q.cmp === w.cmp && q.pct === w.pct)) problems.push(["UNIT_DIFFERS", `${w.value}${w.pct ? "%" : ""} is ${w.pct ? "a percentage" : "not a percentage"} here, but ${w.pct ? "not " : ""}in the quote`]);
+            else if (!same.some((q) => q.cmp === w.cmp && q.pct === w.pct) && !(!w.pct && percentShown(c.id))) problems.push(["UNIT_DIFFERS", `${w.value}${w.pct ? "%" : ""} is ${w.pct ? "a percentage" : "not a percentage"} here, but ${w.pct ? "not " : ""}in the quote`]);
             else if (w.unit && w.unit !== "%" && !same.some((q) => q.unit === w.unit)) problems.push(["UNIT_DIFFERS", `"${w.value} ${w.unit}" is not in the quote (the quote has ${[...new Set(same.map((q) => `"${q.value} ${q.unit}"`))].join(" or ")})`]);
           }
         };
@@ -229,10 +306,12 @@ if (ledger) {
       for (const id of [...from].sort((a, b) => b.length - a.length)) expr = expr.split(id).join(`(${numOf(byId.get(id))})`);
       if (!/^[\d\s.+\-*/()eE]+$/.test(expr)) { add("FAIL", "DERIVED_FORMULA", `${label}: formula may use + - * / ( ), numbers and claim ids only`, { id: c.id }); counts.conflicting++; continue; }
       let got; try { got = Function(`"use strict"; return (${expr});`)(); } catch { got = NaN; }
+      // "decimals": -1 rounds to tens, -2 to hundreds.
+      const roundTo = (v, n) => (n < 0 ? Math.round(v / 10 ** -n) * 10 ** -n : +v.toFixed(Math.min(n, 20)));
       const decimals = Number.isInteger(d.decimals) ? d.decimals : (String(numbers(c.value)[0] || "").split(".")[1] || "").length;
       const want = numOf(c);
-      if (!Number.isFinite(got) || !Number.isFinite(want) || Math.abs(+got.toFixed(decimals) - want) > 10 ** -decimals / 2 + 1e-9) {
-        add("FAIL", "DERIVED_MISMATCH", `${label}: ${d.formula} gives ${Number.isFinite(got) ? +got.toFixed(decimals + 2) : "nothing"}, not ${c.value}`, { id: c.id }); counts.conflicting++; continue;
+      if (!Number.isFinite(got) || !Number.isFinite(want) || Math.abs(roundTo(got, decimals) - want) > (decimals < 0 ? 1e-9 : 10 ** -decimals / 2 + 1e-9)) {
+        add("FAIL", "DERIVED_MISMATCH", `${label}: ${d.formula} gives ${Number.isFinite(got) ? roundTo(got, Math.max(decimals, 0) + 2) : "nothing"}, not ${c.value}`, { id: c.id }); counts.conflicting++; continue;
       }
       settled.set(c.id, "Derived"); counts.derived++;
       add("PASS", "DERIVED", `${label} = ${d.formula}`, { id: c.id });
@@ -288,22 +367,44 @@ if (ledger) {
   const skip = (n) => (n.tag && SKIP_TAGS.has(n.tag)) || n.tag === "sub" || (n.tag === "sup" && /^\^?[\d\s,;*†‡§¶]{1,12}$/.test(textOf(n).trim()) && closest(n, (p) => hasClass(p, "masthead") || hasClass(p, "authors") || hasClass(p, "byline") || p.tag === "header")) || (n.attrs && ("data-claim" in n.attrs || "data-noclaim" in n.attrs || hasClass(n, "num") || hasClass(n, "toolbar") || hasClass(n, "qr") || (n.attrs["aria-hidden"] === "true")));
   const LABEL = /(?:§|\b(?:arxiv|doi|isbn)\s*:?|\b(?:fig(?:ure)?s?|tab(?:le)?s?|eq(?:uation)?s?|sec(?:tion)?s?|§|app(?:endix)?|alg(?:orithm)?|thm|theorem|lemma|corollary|corollaries|prop(?:osition)?s?|def(?:inition)?s?|theorems|lemmas|steps|stages|panels|rows|columns|lines|stage|level|track|panel|phase|part|round|ref|chapter|line|row|col(?:umn)?|version|label|seed|fold|layer|class|subject|config)\.?)\s*$/;
   const LABEL_LIST = /\b(?:figs?|figures?|tabs?|tables?|eqs?|equations?|secs?|sections?|appendix|appendices|algs?|algorithms?|theorems?|lemmas?|corollar(?:y|ies)|propositions?|definitions?|steps?|stages?|panels?|rows?|cols?|columns?|lines?)\.?\s*\d+(?:\.\d+)*[a-z]?(?:\s*(?:,|and|&|or|to|–|-)\s*\d+(?:\.\d+)*[a-z]?)*\s*(?:,|and|&|or|to|–|-|,\s*and)\s*$/i;
+  // The same in Chinese, Japanese and Korean: 图2, 表1, 第3节, 图2、3和4, 2024年5月, 2.0版. One-character words count
+  // only where they stand alone, so 代表5类 and 发表12篇 stay findings; so does a label word before a count (图5张).
+  const CJK_LABEL = /(?:(?:^|[^\p{L}]|[见見如由在和与與及从從据據附对對看于於上下、\p{Script=Hiragana}])[图圖図表]|公式|方程|方程式|定理|引理|推论|推論|命题|命題|定义|定義|算法|演算法|アルゴリズム|附录|附錄|付録|步骤|步驟|阶段|階段|段階|ステップ|版本|バージョン|(?<!\p{L})(?:그림|표|식|부록|정리|단계|알고리즘))\s?$/u;
+  const CJK_LIST = /^(.*?)(\d+(?:\.\d+)?\s?(?:[-~、和与與及至到と]|와|과)\s?)+$/u;
+  const COUNTED = /^\s?(?:%|[例名个個张張篇幅条條次位人种種只隻株份件枚项項倍万萬亿億点點분명개장건]|[年月日小时時分秒度]|\p{LC})/u;
+  const ORDINAL = /^\s?(?:[节節章页頁步轮輪行列层層类類组組折届屆卷期版条條款项項回절장행열층회]|阶段|階段|段階|部分|단계)/u;
+  const isCjkLabel = (text, t) => {
+    const before = text.slice(Math.max(0, t.index - 48), t.index), after = text.slice(t.index + t.length, t.index + t.length + 16);
+    if (/^\s?版/.test(after)) return true; // 2.0版
+    if (/^\s?[节節]/.test(after) && t.value.includes(".")) return true; // 见3.2节
+    if (+t.value <= 12 && /^\s?月(?!间|間)/.test(after) || +t.value <= 31 && /月\s?$/.test(before) && /^\s?[日号號]/.test(after)) return true; // 5月12日
+    if (+t.value <= 12 && /^\s?월/.test(after) || +t.value <= 31 && /월\s?$/.test(before) && /^\s?일/.test(after)) return true;
+    if (!/^[1-9]\d?(?:\.\d{1,2})?$/.test(t.value) || t.cmp) return false;
+    const list = before.match(CJK_LIST), head = list ? list[1] : before;
+    if (/[第제]\s?$/.test(head)) return ORDINAL.test(after.replace(/^(?:\s?[-~、和与與及至到と]\s?\d{1,2})+/, ""));
+    return CJK_LABEL.test(head) && !COUNTED.test(after);
+  };
   const untraced = [];
   const visit = (n) => {
     if (n.text !== undefined) {
       const { text, parts } = numberParts(decode(n.text));
+      let labelEnd = -1; // where the last label number ended: in "layer 3-5" the 5 is one too
       for (const t of parts) {
         if (t.named || t.word) continue;
-        if (/^\p{L}/u.test(t.unitAfter) && !/^[x×]\b/i.test(t.unitAfter + text.slice(t.index + t.length + 1, t.index + t.length + 2))) continue; // 3D, 27B, 4o are names; 2x counts
+        if (/^x (?:genomics|visium|chromium|multiome|xenium)\b/i.test(t.tail) && t.value === "10") continue; // the company 10x Genomics
+        if (/^[35]$/.test(t.value) && /^['’′][\s-]?(?:end|utr|cap|terminus|untranslated|overhang)/i.test(t.tail)) continue; // 5' end
+        if (/^s\b/.test(t.tail) && /^[1-9]0$/.test(t.value) && /\b(?:the|their|his|her|early|late)\s$/.test(text.slice(0, t.index))) continue; // in their 70s
+        if (/^\p{LC}/u.test(t.unitAfter) && !hasUnit(t.tail) && !isKelvin(t) && !/^[x×]\b/i.test(t.unitAfter + text.slice(t.index + t.length + 1, t.index + t.length + 2))) continue; // 3D, 27B, 4o are names; 2x and 500ms count
         const lead = text.slice(Math.max(0, t.index - 14), t.index);
-        if (LABEL.test(lead)) continue;
+        if (LABEL.test(lead) || isCjkLabel(text, t)) { labelEnd = t.index + t.length; continue; }
+        if (t.range && t.index === labelEnd + 1 && /^\d+$/.test(t.value) && !t.pct) continue;
         // "Tables 1 and 2", "Figs. 3, 4 and 5", "Sections 2–4": the later numbers of a label list.
         if (LABEL_LIST.test(text.slice(Math.max(0, t.index - 48), t.index))) continue;
         // A confidence level is a convention, not a finding: "95% CI", "95% confidence interval".
-        if (/^\s?%\s*(CI\b|confidence|credible)/i.test(text.slice(t.index + t.length, t.index + t.length + 16))) continue;
+        if (/^\s?%\s*(CI\b|confidence|credible|(?:置信|可信|信赖|信賴|信頼|信用)(?:区间|區間|区間|水平|水準|度|上限|下限)|신뢰)/i.test(text.slice(t.index + t.length, t.index + t.length + 16))) continue;
         // A name written with a slash, such as ViT-B/16 or DiT-XL/2.
         if (/[A-Za-z]\/$/.test(lead) && /^\d{1,3}$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue;
-        if (/^(1[89]|20)\d\d$/.test(t.value) && !/[%x×]/.test(t.unitAfter)) continue; // a year
+        if (/^(1[89]|20)\d\d$/.test(t.value) && !/[%x×例名个個张張篇条條次位人种種只隻株份件枚组組倍万萬명개장건]/.test(t.unitAfter)) continue; // a year
         const v = t.value.replace(/^-/, "");
         if (claimValues.has(t.value) || claimValues.has(v)) { sameValue.push({ value: t.value, context: text.slice(Math.max(0, t.index - 30), t.index + t.length + 20).trim() }); continue; }
         untraced.push({ value: t.value, context: text.slice(Math.max(0, t.index - 30), t.index + t.length + 20).trim() });
@@ -314,7 +415,7 @@ if (ledger) {
     for (const c of n.children || []) visit(c);
   };
   visit(bodyNode);
-  for (const u of untraced) add("FAIL", "UNTRACED_NUMBER", `"${u.value}" has no claim: …${u.context}… (add it to claims.json and wrap it in data-claim; if it is part of a name, a version or a label, not a finding, mark it data-noclaim)`);
+  for (const [i, u] of untraced.entries()) add("FAIL", "UNTRACED_NUMBER", `"${u.value}" has no claim: …${u.context}… (add it to claims.json and wrap it in data-claim; if it is part of a name, a version or a label, not a finding, mark it data-noclaim)${i === 0 ? `. ${CONVERTED}` : ""}`);
   if (untraced.length) counts.untraced = untraced.length;
 }
 

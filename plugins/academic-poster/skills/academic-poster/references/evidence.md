@@ -5,9 +5,17 @@ number to its record with `data-claim="<id>"`.
 
 `claims.mjs` reads **all** visible text, not just the tagged numbers. Any other number must equal the value of
 some claim, or it fails as UNTRACED_NUMBER. Not counted:
-- panel numbers, and labels such as "Fig. 3", "Table 2", "§5.6" or "arXiv:2603.12612";
+- panel numbers, and labels such as "Fig. 3", "Table 2", "§5.6" or "arXiv:2603.12612", also in Chinese,
+  Japanese and Korean (图2, 表1, 第3节, 그림 2);
 - names with digits: GPT-4, Llama-3 70B, L2, 3D, hit@50;
-- years, subscripts, affiliation marks in the masthead, and maths in `<math>`.
+- years, dates such as 2024-05-12, subscripts, affiliation marks in the masthead, and maths in `<math>`.
+
+Both ends of a range count: "35–99%" needs a claim for 35 and for 99%, or one claim with the value `35–99%`.
+
+A unit may touch its number: `500ms`, `3.2GHz` and `2x` are checked like `500 ms`. Where the unit is also a
+common name, the joined form is **not** checked: G, T, A, B, M, D, F, S, L, C, N, J, `k`, `d`, `m`, `pm` and `in`
+(5G, 3T, 2A, 16S; model sizes such as 7B). A joined K is checked (`300K`) unless it reads as a name (`4K`, `ImageNet 21K`).
+Put a space before such a unit (`7 T`, `10 m`), and tag the number.
 
 A number with no `data-claim` whose value equals some claim's value is let through, since a finding is often
 repeated in a sentence. Nothing ties it to that claim, though: `claims.mjs` lists these as `untaggedMatches`
@@ -75,12 +83,18 @@ wrap it in `<span data-noclaim>`. Use that sparingly: a result is never a non-fi
 - A word broken across lines with a hyphen (`evalu-` / `ation`) matches either way.
 - Numbers are read as numbers: `1,234` is 1234, but `1.76 312.0` stays two numbers. Number words count:
   `nine` never matches a quote that says `eight`.
+- LaTeX numbers are read as printed: a quote with `45\%`, `8{,}000` or `$3.5\times10^{-9}$` supports `45%`,
+  `8,000` and `3.5×10⁻⁹`. Copy the quote as the `.tex` file has it.
 - **Exact match.** Every number in `value` must be in the quote as written: same digits, same sign, same
   exponent (`10⁻³`, `10^-3` and `1e-3` each match only themselves), the same comparison sign (`<`, `>`, `≤`,
   `≥`, `≈`) and the same `%` or unit word right after it (`5 mg` is not `5 g`; `95%` is not `95`). The poster
-  must then show `value` itself, character for character.
+  must then show `value` itself, character for character. A `%` may stand outside the tag, or in the head of the
+  table column or row: a bare `95` then supports a quoted `95%`.
 - **Rounding only when declared.** To show `0.95` for a quoted `0.9512`, add `"rounded": true` to `source`.
   Without it the check fails. Rounding never changes a sign, and any other change is Derived.
+- **Other units, round tens.** File the source's number as its own claim, and the poster's number as Derived
+  from it: 6.8 h shown as `408 min` is `"formula": "C1 * 60"`; 968 ns shown as `about 970 ns` is
+  `"formula": "C1", "decimals": -1` (tens; -2 is hundreds).
 - **What no script can judge.** Whether the unit, baseline and conditions stated on the poster are the ones
   the source means. `claims.mjs --json` lists every claim's `unit` and `conditions` under `humanReview`; tell
   the person to confirm them.

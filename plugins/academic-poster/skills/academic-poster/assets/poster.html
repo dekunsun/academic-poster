@@ -430,7 +430,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     const zoom = poster.getBoundingClientRect().width / poster.offsetWidth || 1;
     const pageArea = poster.offsetWidth * poster.offsetHeight;
     const pageH = poster.offsetHeight;
-    let waste = 0, over = 0, figArea = 0, small = 0, rootSum = 0, nFig = 0, collapsed = 0, overlapPx = 0;
+    let waste = 0, over = 0, figArea = 0, small = 0, rootSum = 0, nFig = 0, collapsed = 0, overlapPx = 0, spills = 0;
     const per = [], figList = [];
     over += Math.max(0, grid.scrollHeight - grid.clientHeight) * grid.clientWidth;
     for (const p of panels()) {
@@ -445,15 +445,24 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
         const dx = el.scrollWidth - el.clientWidth, dy = el.scrollHeight - el.clientHeight;
         if (dx > 2) inner += dx; if (dy > 2) inner += dy;
       }
-      const o = Math.max(0, pb.scrollHeight - pb.clientHeight, p.scrollHeight - p.clientHeight) + Math.max(0, pb.scrollWidth - pb.clientWidth) + ov + inner / zoom;
+      // A figure box with less height than its caption lets the caption run over whatever comes next, although
+      // the panel itself still fits.
+      let capOver = 0;
+      for (const cap of pb.querySelectorAll(".fig > figcaption")) {
+        const fig = cap.parentElement, dy = cap.offsetHeight + (fig.children.length > 1 ? parseFloat(getComputedStyle(fig).rowGap) || 0 : 0) - fig.clientHeight;
+        if (dy > 1) capOver += dy;
+      }
+      // The panel's own width counts too: a long word in the title is cut at the panel's edge.
+      const o = Math.max(0, pb.scrollHeight - pb.clientHeight, p.scrollHeight - p.clientHeight) + Math.max(0, pb.scrollWidth - pb.clientWidth, p.scrollWidth - p.clientWidth) + ov + inner / zoom + capOver;
       over += o * pb.clientWidth;
-      let unused = 0, letterbox = 0, figs = 0;
+      if (Math.round(o) > 1) spills++;
+      let unused = 0, letterbox = 0, figs = 0, gone = 0;
       const imgs = [...pb.querySelectorAll(".fig img, .fig svg")];
       if (imgs.length) {
         for (const img of imgs) {
           const d = drawnSize(img);
           figList.push({ src: img.getAttribute("src") || "(inline svg)", panel: titleOf(p), hPct: +(100 * d.h / pageH).toFixed(2), wPct: +(100 * d.w / poster.offsetWidth).toFixed(2), areaPct: +(100 * d.w * d.h / pageArea).toFixed(2), boxPct: d.fw && d.fh ? +(100 * d.w * d.h / (d.fw * d.fh)).toFixed(0) : 0 });
-          if (!d.w || d.h < 0.03 * pageH) collapsed++;
+          if (!d.w || d.h < 0.03 * pageH) { collapsed++; gone++; }
           if (!d.w || d.h < 2) { small += 0.12 * pageH * Math.max(d.fw || pb.clientWidth, 0.25 * poster.offsetWidth); continue; }
           letterbox += d.fw * d.fh - d.w * d.h;
           // Space a capped image leaves inside its figure box is empty too.
@@ -474,12 +483,14 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
         if (gap > 0.02 * pageH) unused += gap * k.clientWidth;
       }
       waste += unused + letterbox;
-      per.push({ title: titleOf(p), overflowPx: Math.round(o), unusedPct: +(100 * unused / pageArea).toFixed(2), letterboxPct: +(100 * letterbox / pageArea).toFixed(2), figures: figs });
+      per.push({ title: titleOf(p), overflowPx: Math.round(o), unusedPct: +(100 * unused / pageArea).toFixed(2), letterboxPct: +(100 * letterbox / pageArea).toFixed(2), figures: figs, ...(gone ? { collapsed: gone } : {}) });
     }
     const evenFig = nFig ? (rootSum * rootSum) / nFig : 0;
     // A figure squeezed below 12% of the page height costs more than the blank space it would fill.
     const cost = waste + 40 * over + 4 * small - 0.25 * evenFig;
-    return { cost, over: Math.round(over / Math.max(1, grid.clientWidth)), wastePct: +(100 * waste / pageArea).toFixed(2), figurePct: +(100 * figArea / pageArea).toFixed(2), collapsed, overlapPx: Math.round(overlapPx), figures: figList, panels: per };
+    // Overflow in one narrow panel can round to nothing over the whole grid's width; the overflow gate still
+    // fails on it, so the layout must not call that a fit.
+    return { cost, over: Math.max(spills ? 1 : 0, Math.round(over / Math.max(1, grid.clientWidth))), wastePct: +(100 * waste / pageArea).toFixed(2), figurePct: +(100 * figArea / pageArea).toFixed(2), collapsed, overlapPx: Math.round(overlapPx), figures: figList, panels: per };
   }
 
   // Overlap between sibling blocks in a panel body, its .split halves and .fig-row items, in px of height.
@@ -548,55 +559,113 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
       else p.style.removeProperty("--fig-max");
     }
   }
-  function autoLayout({ fitType = true, minScale = 0.7, maxScale = 1.6 } = {}) {
-    capSupporting();
-    const before = measure();
-    const start = { scale: body.style.getPropertyValue("--scale"), rows: grid.style.getPropertyValue("--rows"), cols: bands().map((b) => b.style.getPropertyValue("--cols")) };
-    let m = searchGrid();
-    if (fitType) {
-      // Start from normal type (never from a scale an earlier run grew to), shrink until it fits, then grow
-      // only while it still fits and the figures keep their room.
-      let s = Math.min(1, scaleNow());
-      body.style.setProperty("--scale", String(s));
-      m = searchGrid();
-      while (m.over > 0 && s > minScale) { s = Math.max(minScale, +(s * 0.95).toFixed(3)); body.style.setProperty("--scale", String(s)); m = searchGrid(6); }
-      // A collapsed figure is worse than smaller type: shrink further until every figure is back.
-      while (m.over === 0 && m.collapsed > 0 && s > minScale) { s = Math.max(minScale, +(s * 0.95).toFixed(3)); body.style.setProperty("--scale", String(s)); m = searchGrid(6); }
-      // Type grows only while figures keep their room: none collapses, total figure area stays within 8%.
-      const base = m;
-      let lo = s, hi = Math.min(maxScale, s * 1.5);
-      if (m.over === 0) {
-        for (let i = 0; i < 6; i++) {
-          const mid = +((lo + hi) / 2).toFixed(3);
-          body.style.setProperty("--scale", String(mid));
-          const t = searchGrid(4);
-          // Figures keep their room: total area within 8%, unless every main figure is already tall (over 26%
-          // of the page height, as on wide boards), where larger type serves the page better.
-          const main = t.figures.filter((f) => f.hPct > 9.5);
-          const tallEnough = main.length > 0 && main.every((f) => f.hPct >= 26);
-          if (t.over === 0 && t.wastePct <= before.wastePct + 25 && t.collapsed <= base.collapsed && (t.figurePct >= 0.92 * base.figurePct || tallEnough)) lo = mid; else hi = mid;
-        }
-        body.style.setProperty("--scale", String(lo));
-        m = searchGrid();
+  // Where the search starts: panels with a figure get half as much again as text panels. It depends on the
+  // panels only, never on the present rows, columns or type scale, so the same content always ends in the same layout.
+  const startCols = (g) => toFr(g.map((p) => (hasFigure(p) ? 1.5 : 1)));
+  const startRows = (gs) => toFr(gs.map((g) => (g.some(hasFigure) ? 1.5 : 1)));
+  const groupsNow = () => bands().map((b) => [...b.querySelectorAll(":scope > .panel")]);
+  function resetGrid() {
+    const gs = groupsNow();
+    grid.style.setProperty("--rows", startRows(gs));
+    bands().forEach((b, i) => b.style.setProperty("--cols", startCols(gs[i])));
+  }
+  // Put the panels into these bands. cols: the column weights of each band.
+  function regrid(groups, cols = startCols) {
+    bands().forEach((b) => b.remove());
+    for (const g of groups) {
+      const b = doc.createElement("div"); b.className = "band";
+      g.forEach((p) => b.appendChild(p));
+      b.style.setProperty("--cols", cols(g));
+      grid.appendChild(b);
+    }
+    grid.style.setProperty("--rows", startRows(groups));
+    renumber();
+  }
+  const tracks = () => ({ scale: body.style.getPropertyValue("--scale"), rows: grid.style.getPropertyValue("--rows"), cols: bands().map((b) => b.style.getPropertyValue("--cols")) });
+  function setTracks(t) {
+    const put = (el, name, v) => (v ? el.style.setProperty(name, v) : el.style.removeProperty(name));
+    put(body, "--scale", t.scale); put(grid, "--rows", t.rows);
+    bands().forEach((b, i) => put(b, "--cols", t.cols[i]));
+  }
+  const chunk = (a, n) => a.reduce((o, x, i) => (i % n ? o[o.length - 1].push(x) : o.push([x]), o), []);
+  const sound = (m) => m.over === 0 && m.collapsed === 0;
+  // Overflow is the worst fault, then a figure with no room.
+  const worse = (a, b) => (a.over !== b.over ? a.over > b.over : a.collapsed > b.collapsed);
+
+  // The best rows, columns and type scale for the bands as they are, from the tracks they have now. Always ends
+  // on the best layout it has seen, not on the last one tried.
+  function solve(minScale, maxScale) {
+    const setScale = (v) => body.style.setProperty("--scale", String(v));
+    // Start from normal type, shrink until everything fits and every figure has its room, then grow.
+    let s = 1; setScale(s);
+    let m = searchGrid(), best = { m, s, at: tracks() };
+    while (!sound(m) && s > minScale) {
+      s = Math.max(minScale, +(s * 0.95).toFixed(3)); setScale(s); m = searchGrid(6);
+      if (worse(best.m, m)) best = { m, s, at: tracks() };
+    }
+    // Type grows only while figures keep their room: none collapses, total figure area stays within 8%.
+    const base = best.m;
+    if (base.over === 0) {
+      let lo = best.s, hi = Math.min(maxScale, best.s * 1.5);
+      for (let i = 0; i < 6; i++) {
+        const mid = +((lo + hi) / 2).toFixed(3);
+        setTracks(best.at); setScale(mid);
+        const t = searchGrid(4);
+        // Figures keep their room: total area within 8%, unless every main figure is already tall (over 26%
+        // of the page height, as on wide boards), where larger type serves the page better.
+        const main = t.figures.filter((f) => f.hPct > 9.5);
+        const tallEnough = main.length > 0 && main.every((f) => f.hPct >= 26);
+        if (t.over === 0 && t.wastePct <= base.wastePct + 25 && t.collapsed <= base.collapsed && (t.figurePct >= 0.92 * base.figurePct || tallEnough)) { lo = mid; best = { m: t, s: mid, at: tracks() }; } else hi = mid;
       }
     }
-    // The search starts from wherever the page is, so a second run can land somewhere else that is no better.
+    setTracks(best.at);
+    m = searchGrid();
+    if (worse(m, best.m)) { setTracks(best.at); m = measure(); }
+    return m;
+  }
+
+  // Other ways to put the same panels, in the same order, into bands: each panel in trouble in a band of its
+  // own, or two, three or four panels a band.
+  function otherGrids(m) {
+    const now = groupsNow(), ps = panels(), bad = new Set(m.panels.filter((p) => p.overflowPx > 1 || p.collapsed).map((p) => p.title));
+    const alone = now.flatMap((g) => g.reduce((o, p) => { const solo = bad.has(titleOf(p)); if (solo || !o.length || o[o.length - 1].solo) o.push(Object.assign([], { solo })); o[o.length - 1].push(p); return o; }, []));
+    const shape = (gs) => gs.map((g) => g.length).join("-"), seen = new Set([shape(now)]);
+    return [alone, chunk(ps, 2), chunk(ps, 3), chunk(ps, 4)].filter((gs) => !seen.has(shape(gs)) && seen.add(shape(gs)));
+  }
+
+  // keepGrid: never move a panel to another band. preset: the grid was just made by a preset, with its own
+  // starting widths, so there is no earlier layout to keep.
+  function autoLayout({ fitType = true, minScale = 0.7, maxScale = 1.6, keepGrid = false, preset = false } = {}) {
+    capSupporting();
+    const before = measure(), start = tracks();
+    if (!preset) resetGrid();
+    let m = fitType ? solve(minScale, maxScale) : searchGrid();
     // When the layout that was there fits, with every figure in place, and the new one does not carry clearly
     // more (under 1% of the page), the page stays as it was: laying a poster out twice gives the same poster.
-    let kept = false;
-    if (before.over === 0 && before.collapsed === 0 && (before.cost - m.cost) / (poster.offsetWidth * poster.offsetHeight) * 100 < 1) {
-      const put = (el, name, v) => (v ? el.style.setProperty(name, v) : el.style.removeProperty(name));
-      put(body, "--scale", start.scale); put(grid, "--rows", start.rows);
-      bands().forEach((b, i) => put(b, "--cols", start.cols[i]));
-      m = measure(); kept = true;
+    let kept = false, regridded = null;
+    if (!preset && sound(before) && (!sound(m) || (before.cost - m.cost) / (poster.offsetWidth * poster.offsetHeight) * 100 < 1)) {
+      setTracks(start); m = measure(); kept = true;
+    }
+    // Last resort: no rows, columns or type scale of this grid work, so try the same panels in other bands and
+    // take the best of those that do.
+    if (!sound(m) && fitType && !keepGrid && !preset) {
+      const was = groupsNow(), at = tracks(), shape = () => groupsNow().map((g) => g.length).join("-"), from = shape();
+      let best = null;
+      for (const gs of otherGrids(m)) {
+        regrid(gs);
+        const t = solve(minScale, maxScale);
+        if (sound(t) && (!best || t.cost < best.m.cost)) best = { m: t, gs, at: tracks() };
+      }
+      regrid(best ? best.gs : was); setTracks(best ? best.at : at);
+      m = measure();
+      if (best) regridded = { from, to: shape() };
     }
     renumber(); placeGrips();
     snug();
-    return { ...getLayout(), kept, fits: m.over === 0, collapsed: m.collapsed, before: { wastePct: before.wastePct, figurePct: before.figurePct }, after: { wastePct: m.wastePct, figurePct: m.figurePct }, panels: m.panels };
+    return { ...getLayout(), kept, regridded, fits: m.over === 0, collapsed: m.collapsed, before: { wastePct: before.wastePct, figurePct: before.figurePct }, after: { wastePct: m.wastePct, figurePct: m.figurePct }, panels: m.panels };
   }
 
   /* ---------- Presets ---------- */
-  const chunk = (a, n) => a.reduce((o, x, i) => (i % n ? o[o.length - 1].push(x) : o.push([x]), o), []);
   function resultsIndex(ps) {
     let best = 0, bestW = -1;
     ps.forEach((p, i) => {
@@ -655,7 +724,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     const score = (r) => (r.fits ? 0 : 1000) + 200 * (r.collapsed || 0) + r.after.wastePct - Math.min(3, 0.1 * r.bal.res) + Math.min(6, 3 * r.bal.over) + 8 * r.moved;
     const tried = [];
     const oneColumn = bands().length > 2 && bands().every((b) => b.querySelectorAll(":scope > .panel").length === 1);
-    if (!(oneColumn && poster.querySelector(".fig"))) { const cur = autoLayout(); cur.bal = balance(); cur.moved = reordered(); tried.push({ name: null, r: cur, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } }); }
+    if (!(oneColumn && poster.querySelector(".fig"))) { const cur = autoLayout({ keepGrid: true }); cur.bal = balance(); cur.moved = reordered(); tried.push({ name: null, r: cur, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } }); }
     // "rows" (one panel per row) is left out: it suits text-only posters and is chosen by name.
     for (const name of Object.entries(PRESETS).map(([k]) => k).filter((k) => k !== "rows" || !poster.querySelector(".fig"))) {
       restore(start);
@@ -675,16 +744,8 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     const land = poster.offsetWidth > poster.offsetHeight;
     const resIdx = resultsIndex(ps);
     const groups = (opts.keepOrder && pr.ordered ? pr.ordered : pr.groups)(ps, land, resIdx).filter((g) => g.length);
-    bands().forEach((b) => b.remove());
-    for (const g of groups) {
-      const b = doc.createElement("div"); b.className = "band";
-      g.forEach((p) => b.appendChild(p));
-      b.style.setProperty("--cols", toFr(pr.weights ? pr.weights(g, ps, resIdx) : g.map((p) => (hasFigure(p) ? 1.5 : 1))));
-      grid.appendChild(b);
-    }
-    grid.style.setProperty("--rows", toFr(groups.map((g) => (g.some(hasFigure) ? 1.5 : 1))));
-    renumber();
-    const r = autoLayout();
+    regrid(groups, pr.weights ? (g) => toFr(pr.weights(g, ps, resIdx)) : startCols);
+    const r = autoLayout({ preset: true });
     return { preset: name, label: pr.label, ...r };
   }
   function skeleton() {
@@ -803,6 +864,59 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     return Math.round(((h * 60 + 360) % 360) / 40) % 9;
   };
 
+  // Text printed over other text, wherever it comes from: line boxes of two separate blocks that share more than
+  // a sliver of height. Measured on the laid-out page, once per check.
+  function textOverText() {
+    const range = doc.createRange(), rs = [];
+    const blockOf = (el) => { while (el !== poster && /^(inline|contents|ruby)/.test(getComputedStyle(el).display)) el = el.parentElement; return el; };
+    for (const el of textElements()) {
+      if (el.closest("math") || getComputedStyle(el).visibility === "hidden") continue;
+      const block = blockOf(el);
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+        range.selectNodeContents(n);
+        // A line box is taller than its letters: compare the middle 60%, about the height of the letters.
+        for (const q of range.getClientRects()) if (q.width > 2 && q.height > 2) rs.push({ block, l: q.left, r: q.right, t: q.top + 0.2 * q.height, b: q.bottom - 0.2 * q.height });
+      }
+    }
+    const zoom = poster.getBoundingClientRect().width / poster.offsetWidth || 1, found = new Map();
+    rs.sort((a, b) => a.t - b.t);
+    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length && rs[j].t < rs[i].b; j++) {
+      const a = rs[i], b = rs[j];
+      if (a.block === b.block) continue;
+      const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - b.t;
+      if (w < 2 || h < 0.15 * Math.min(a.b - a.t, b.b - b.t)) continue;
+      const panel = titleOf(b.block.closest(".panel") || a.block.closest(".panel") || poster) || "masthead", cut = (x) => x.block.textContent.replace(/\s+/g, " ").trim().slice(0, 40);
+      const px = Math.max(2, Math.round(h / zoom)), was = found.get(panel);
+      if (!was || px > was.px) found.set(panel, { panel, px, over: [cut(a), cut(b)] });
+    }
+    return [...found.values()];
+  }
+
+  // Two Chinese characters count as one word.
+  const countWords = (t) => (t.match(/[A-Za-z0-9\u00C0-\u024F]+(?:['’.-][A-Za-z0-9]+)*/g) || []).length + (t.match(/[\u3400-\u9FFF\uF900-\uFAFF]/g) || []).length / 2;
+
+  // The header's share of the page height, and how much of it the title, main finding and byline take.
+  function headerFacts() {
+    const mast = poster.querySelector(".masthead"); if (!mast) return null;
+    const pct = (q) => +(100 * [...mast.querySelectorAll(q)].reduce((t, el) => t + el.offsetHeight, 0) / poster.offsetHeight).toFixed(1);
+    return { pct: +(100 * mast.offsetHeight / poster.offsetHeight).toFixed(1), titlePct: pct("h1"), leadPct: pct(".lead"), bylinePct: pct(".byline"), titleWords: Math.round(countWords(mast.querySelector("h1")?.textContent || "")) };
+  }
+
+  // Smallest lettering of an SVG in points on the page, or null when it holds no text (letters drawn as paths).
+  // Each text counts with its largest part, so indices, small by design, are left out.
+  function svgTextPt(svg) {
+    let min = Infinity;
+    for (const t of svg.querySelectorAll("text")) {
+      const cs = getComputedStyle(t);
+      if (!t.textContent.trim() || cs.display === "none" || cs.visibility === "hidden") continue;
+      const px = Math.max(...[t, ...t.querySelectorAll("tspan, textPath")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize)));
+      const c = t.getScreenCTM();
+      if (c && px > 0) min = Math.min(min, px * Math.sqrt(Math.abs(c.a * c.d - c.b * c.c)));
+    }
+    return isFinite(min) ? (min * 72) / 96 : null;
+  }
+
   function check() {
     const pageMm = board.mm, areaM2 = (pageMm[0] * pageMm[1]) / 1e6;
     const pxToPt = 72 / 96;
@@ -810,6 +924,8 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     // Panels
     const overflow = m.panels.filter((p) => p.overflowPx > 1).map((p) => ({ panel: p.title, px: p.overflowPx }));
     const gridOver = Math.max(0, grid.scrollHeight - grid.clientHeight);
+    const textOverlaps = textOverText();
+    for (const t of textOverlaps) if (!overflow.some((o) => o.panel === t.panel)) overflow.push(t);
     // Images
     const images = [...poster.querySelectorAll("img")].map((img) => {
       const d = drawnSize(img);
@@ -825,7 +941,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     const sizes = [];
     for (const el of els) {
       const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ");
-      const w = (own.match(/[A-Za-z0-9\u00C0-\u024F]+(?:['’.-][A-Za-z0-9]+)*/g) || []).length + (own.match(/[\u3400-\u9FFF\uF900-\uFAFF]/g) || []).length / 2;
+      const w = countWords(own);
       if (!own.trim()) continue;
       words += w;
       const px = parseFloat(getComputedStyle(el).fontSize);
@@ -955,9 +1071,10 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     return {
       board: { name: board.name, mm: pageMm, px: [poster.offsetWidth, poster.offsetHeight] },
       layout: getLayout(),
-      overflow, gridOverflowPx: Math.round(gridOver),
+      overflow, textOverlaps, header: headerFacts(), gridOverflowPx: Math.round(gridOver),
       wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), holes, holesPct, figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
       images,
+      inlineSvg: [...poster.querySelectorAll(".fig svg")].map((v) => ({ panel: titleOf(v.closest(".panel") || poster), textPt: svgTextPt(v) })).filter((v) => v.textPt).map((v) => ({ ...v, textPt: +(v.textPt / (poster.getBoundingClientRect().width / poster.offsetWidth || 1)).toFixed(1) })),
       claims, untraced,
       words: Math.round(words), areaM2: +areaM2.toFixed(3), wordsPerM2: Math.round(words / areaM2),
       bodyPt: +(bodyPx * pxToPt).toFixed(1), minPt: +((isFinite(minPx) ? minPx : bodyPx) * pxToPt).toFixed(1), notePt: +(notePx * pxToPt).toFixed(1),
@@ -1170,7 +1287,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     get board() { return board; }, parseBoard, applyBoard,
     panels, bands, renumber, getLayout, setLayout,
     measure, autoLayout, presets: Object.fromEntries(Object.entries(PRESETS).map(([k, v]) => [k, v.label])), applyPreset, skeleton,
-    setPalette, check, missingGlyphs, undo, fit, savedHtml,
+    setPalette, check, svgTextPt, missingGlyphs, undo, fit, savedHtml,
     styles: Object.fromEntries(Object.entries(STYLES).map(([k, v]) => [k, v.label])), applyStyle, styleName,
   };
 })();

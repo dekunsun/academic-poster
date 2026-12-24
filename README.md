@@ -113,12 +113,14 @@ No additional API keys, accounts or developer-operated services.
 | `evals/` | The offline test suite and its fixtures; run on every push by [CI](.github/workflows/ci.yml) |
 | `docs/images/` | The pictures on this page |
 | `docs/` | How the plugin packages for [Claude Code and Codex](docs/platforms.md), the [submission sheet](docs/submission.md) and the [product requirements](docs/prd.md) |
+| `academic-poster-benchmark-v1/` | A benchmark for this and other poster skills: invented studies with ground truth, graders, runner, results |
 | `scripts/package-openai.py` | Builds and checks the ZIP for the OpenAI plugin directory |
 
-**Status:** version 1.4.0. It started from the Antigravity edition's 1.0.2 and differs from it as
+**Status:** version 1.5.0. It started from the Antigravity edition's 1.0.2 and differs from it as
 [docs/platforms.md](docs/platforms.md) lists. The test suite runs on Ubuntu with Node.js 22, Chromium and
-Poppler. Installs and agent runs in Claude Code and Codex at this version, and macOS and Windows test results,
-are not yet documented.
+Poppler. Changes: [CHANGELOG.md](CHANGELOG.md). Agent runs are documented for Claude Code with 1.4.0
+([benchmark report](docs/benchmark/REPORT.md)); installs from a marketplace, agent runs at 1.5.0, anything in Codex,
+and macOS and Windows test results are not yet documented.
 
 ## Known limits
 
@@ -128,7 +130,7 @@ ended with a usable poster; these needed a person's or the agent's hand.
 - **Figures from a PDF.** Automatic crops are right for most figures and wrong for some: a figure that text
   wraps around can be missed, and a crop can keep the rule of a table above it. Open each crop before using it.
 - **Automatic layout.** A layout that already fits is kept unless a new one gains at least 1% of the page, so
-  laying a poster out again seldom changes it. A very wide figure can still be given a narrow column. When a
+  laying a poster out again does not change it. A wide figure can still be given a narrow column. When a
   figure comes out small, set the rows and columns and render with `--layout keep`.
 - **Presets move panels.** `story`, `results-first`, `hero` and `side-by-side` change the panel order unless
   `--keep-order` is given; with it, panels keep their order but can still be regrouped into different bands, and
@@ -142,7 +144,8 @@ ended with a usable poster; these needed a person's or the agent's hand.
 - **Changing orientation.** Re-laying a portrait poster out on a landscape board, or the reverse, often leaves
   more than 12% of the page empty; regrid by hand.
 - **Numbers.** Checks compare what is written. They do not catch a paper that disagrees with itself, a number
-  spelled as a word, or a value read from the wrong row. An untagged number that passes only because a claim
+  spelled as a word, a value read from the wrong row, or a number joined to a unit that is also a name (`7T`,
+  `10m`): write `7 T`. Tracing a number does not check the statement around it. An untagged number that passes only because a claim
   has the same value is listed for a person to check, not failed.
 - **`PRINT_READY`** means the checks passed on the exported PDF. It is not a judgement that the poster reads
   well: look at the preview.

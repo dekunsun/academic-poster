@@ -155,7 +155,11 @@ render with `--layout keep` and run `health.mjs` again.
 ## Figures
 
 - `render.mjs` fails a poster on which a figure is squeezed under 3% of the page height (`figure-size`), and
-  advises when one is under 8%, or when lettering cropped from the paper would print under about 12 pt.
+  advises when one is under 8%, or when lettering cropped from the paper, or the smallest text of an SVG
+  figure, would print under about 12 pt.
+- Automatic layout keeps the bands as they are. Only when no rows, columns or type size of that grid give every
+  figure its room does it put the same panels, in the same order, into other bands; the output says so.
+  `--layout keep` and a named `--preset` never do this.
 - Layout grows the type only while no figure shrinks: when figures are small, cut words before anything else.
 
 - Measure each figure's aspect ratio first.
