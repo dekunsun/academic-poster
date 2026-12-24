@@ -776,6 +776,7 @@ test("render: nothing outside the poster's folder is written or deleted", () => 
 test("render: a window opened from a poster's page is kept offline too", async () => {
   let where = ""; await lib.offline({ route: async () => { where = "page"; }, context: () => ({ route: async () => { where = "context"; } }) });
   eq(where, "context", "requests are stopped for");
+  let sockets = ""; await lib.offline({ route() {}, context: () => ({ route() {}, routeWebSocket: async (_, h) => h({ close: () => { sockets = "closed"; } }) }) }); eq(sockets, "closed", "web sockets");
   let handler; await lib.offline({ route: async (_, h) => { handler = h; } });
   const go = (url) => { let got = null; handler({ request: () => ({ url: () => url, isNavigationRequest: () => true, frame: () => ({ url: () => "about:blank" }) }), continue: () => { got = "open"; }, abort: () => { got = "blocked"; } }); return got; };
   eq(go("file:///home/a/poster.html"), "open", "the poster"); eq(go("file://host.invalid/s/a.html"), "blocked", "a page on another computer after it"); eq(go("https://host.invalid/"), "blocked", "a web page");
