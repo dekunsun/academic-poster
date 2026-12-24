@@ -84,7 +84,8 @@ export const ptToMm = (pt) => (pt / 72) * 25.4;
 // Packages the person installed (Playwright, the QR decoder) are looked for where the plugin is installed, in
 // Node's own global places, and in ~/.academic-poster. Never in the current folder or beside the poster: a
 // package is code, and a poster's folder often comes from someone else.
-export const MODULE_HOME = join(homedir(), ".academic-poster");
+export const HOME = homedir();
+export const MODULE_HOME = join(HOME, ".academic-poster");
 export const INSTALL_HINT = "npm install --prefix ~/.academic-poster playwright && npm exec --prefix ~/.academic-poster -- playwright install chromium";
 export function loadPackage(name, extraDirs = []) {
   for (const base of [SCRIPT_DIR, MODULE_HOME, ...extraDirs]) { try { return createRequire(join(base, "noop.js"))(name); } catch {} }

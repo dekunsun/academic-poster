@@ -9,9 +9,8 @@
 //
 // Exit: 0 ok · 2 usage error
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { parseArgs, parseBoard, namesOf } from "./lib.mjs";
+import { parseArgs, parseBoard, namesOf, HOME } from "./lib.mjs";
 
 const USAGE = "usage: node settings.mjs show|save|forget|path [--size --style --colour --accent --masthead --logo --reference --author --affiliation] [--field f] [--file path] [--json]";
 const FIELDS = ["size", "style", "colour", "accent", "masthead", "logo", "reference", "author", "affiliation"];
@@ -20,7 +19,7 @@ const cmd = args.positional[0];
 
 export function settingsPath() {
   if (args.get("file")) return resolve(args.get("file"));
-  const base = process.platform === "win32" ? join(homedir(), "AppData", "Roaming") : join(homedir(), ".config");
+  const base = process.platform === "win32" ? join(HOME, "AppData", "Roaming") : join(HOME, ".config");
   return join(base, "academic-poster", "style.json");
 }
 const file = settingsPath();

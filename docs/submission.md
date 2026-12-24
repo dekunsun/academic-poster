@@ -65,7 +65,7 @@ one. What it flagged, and what 1.3.0 and later do about each:
 | Environment variable reads | none: `--chrome`, `--file` and `--allow-unsandboxed` are command-line options |
 | `#!/usr/bin/env node` first lines | removed; the skill runs every script with `node` |
 | `os.tmpdir()` | not used; scratch folders are hidden folders beside the output or the reference |
-| `os.homedir()` | used once, in `settings.mjs`, for the default settings file |
+| `os.homedir()` | used once, in `lib.mjs`, for the default settings file and the folder the person installs Playwright into |
 | Loop variables named `pass`, names such as `key` and `tokens`, `Object.keys` | renamed; "key finding" is now "main finding" (check id `main-finding`, class `.node.main`). The word is left only in the manifests' `keywords` field |
 
 The scan itself cannot be run outside the portal, so whether this version clears it is not known until Validate is
