@@ -7,7 +7,7 @@ submitted; the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.4.0 |
+| Version | 1.5.0 |
 | Description | Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources. |
 | Short description (OpenAI, at most 30 characters) | Research to print-ready poster |
 | Long description (OpenAI) | in `plugins/academic-poster/plugin.json`, `extensions."com.openai".interface.longDescription` |
@@ -47,11 +47,11 @@ submitted; the author submits.
 
 | Check | Result |
 |---|---|
-| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-23, 1.4.0, CLI 2.1.355) |
-| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 or 1.4.0; only the portal can run it |
+| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-24, 1.5.0, CLI 2.1.357) |
+| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 to 1.5.0; only the portal can run it |
 | `plugins/academic-poster/plugin.json` against the Agent Plugins 1.0.0 schema | valid (2026-12-19) |
 | Offline test suite (`node evals/run.mjs`) | see [workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) |
-| Install in Claude Code and Codex, and an agent run in each, at 1.3.0 or 1.4.0 | not yet done |
+| Install in Claude Code and Codex, and an agent run in each, at 1.3.0 to 1.5.0 | not yet done |
 | `requires_local_executor` | kept from 1.1.0; OpenAI's submission pages read on 2026-12-17 do not list it, so check it against the upload's findings |
 
 ## The Claude directory's safety scan

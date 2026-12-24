@@ -220,6 +220,97 @@ test("numbers: declared rounding passes, and only in the stated direction", () =
   ok(numericCase({ source: "The score was 0.9512 on held-out pages", value: "0.96", extra: { rounded: true } }).code !== 0, "0.9512 → 0.96 must fail");
   ok(numericCase({ source: "The change was −0.9512 overall", value: "0.95", extra: { rounded: true } }).code !== 0, "rounding must not drop a sign");
 });
+// The untraced numbers claims.mjs finds in one sentence added to the fixture poster.
+function untracedIn(html) {
+  const d = workdir();
+  edit(join(d, "poster.html"), "Where does reliability break down?", `Where does reliability break down? ${html}`);
+  const r = run("claims.mjs", [join(d, "poster.html"), "--json"]);
+  return (r.json.items || []).filter((i) => i.code === "UNTRACED_NUMBER").map((i) => (i.message.match(/^"([^"]*)"/) || [])[1]).join(" ");
+}
+const UNTRACED = [
+  // [what, sentence on the poster, the numbers that must be reported, in order]
+  ["Chinese text", "准确率达到88%，样本量为517例", "88 517"],
+  ["Japanese text", "精度は88%で、対象は517人です。テスト97%", "88 517 97"],
+  ["Korean text", "정확도는88%이며 표본은517명이다", "88 517"],
+  ["full-width digits and signs", "准确率达到８８．５％，样本５１７例，ｐ＜０．０４３", "88.5 517 0.043"],
+  ["a minus or a dash after Chinese text", "变化为−77.7%，准确率——88%", "-77.7 88"],
+  ["Latin units and counts in Chinese text", "提升77倍，约517万人，77×更快", "77 517 77"],
+  ["Chinese words that only end like a label", "代表77类，发表77篇，图77张，图2和77例患者，表88%，排名第77名", "77 77 77 77 88 77"],
+  ["a round count that looks like a year", "共2000例，1850张图像", "2000 1850"],
+  ["Chinese labels, ordinals, dates, versions and names", "见图2、表1、图2.1、第3节、第2章和第 4 组，2024年，GPT-4模型、R²、H2O、CO2排放、F1值、3D模型、Top-5准确率、ViT-B/16模型，2024年5月12日，2.0版，算法1，公式3，附录2，95%置信区间", ""],
+  ["Chinese label lists and ranges", "图2、3和4所示，第3-5节，第2、3章，表1和表2，图2-4", ""],
+  ["Japanese and Korean labels", "図2に示す。表1の結果。第3節。2024年。그림 2와 표 1, 제3절", ""],
+  ["both ends of a range", "in 35-88% of runs, 35–98%, 35%-97%, 36~96%, 35至94%, 35到93%, 35～92%", "35 88 35 98 35 97 36 96 35 94 35 93 35 92"],
+  ["both ends of a range with units", "took 71 ms-73 ms, 71x–74x, 71-72-73 splits, 10⁻⁷-10⁻⁸", "71 73 71 74 71 72 73 10^-7 10^-8"],
+  ["a unit written straight after the number", "in 517ms at 77.2GHz, 77kg, 77nm, 517mAh, 77kDa, 77µm, 77mM, 77W, 77g, 77h, 77s, 517MB", "517 77.2 77 77 517 77 77 77 77 77 77 77 517"],
+  ["a unit written straight after the number, in Chinese and in ranges", "延迟为517ms的模型，71-73nm，71ms–73ms，77mg/kg，77mm²", "517 71 73 71 73 77 77"],
+  ["multipliers", "77x faster, 78× faster, 79x更快", "77 78 79"],
+  ["names that look like a number and a unit", "H2O, 3D, 2D, 4K, 5G, 3T, 7B, 13B, Llama-3, B16, R2, 1st, 2nd, 16S rRNA, the 5' end, 3′-UTR, 18F, p53, 3T3, 2A, 10x Genomics, 10x Visium, 3x3 kernels, the 1990s, their 70s, 7pm, E484K, SW77mm, GPT-77ms, 77msec2vec, 77nmX", ""],
+  ["dates, year ranges, names and identifiers with hyphens", "on 2024-05-12, in 2024-05, 2019-21, 2019–2021, claude-3-5-sonnet, gpt-4-0613, ViT-L/14-336, COVID-19-2, layer 3-5, Sections 2–4, doi:10.1038", ""],
+];
+for (const [what, sentence, want] of UNTRACED) test(`untraced numbers: ${what}`, () => eq(untracedIn(sentence), want, sentence));
+test("untraced numbers: a tagged range with a wrong upper bound fails, the right one passes", () => {
+  eq(numericCase({ source: "between 0.37-0.45 on all runs", value: "0.37-0.45" }).code, 0, "0.37-0.45");
+  ok(numericCase({ source: "between 0.37-0.45 on all runs", value: "0.37-0.54" }).codes.includes("VALUE_NOT_IN_QUOTE"), "0.37-0.54 passed");
+});
+const QUOTED = [
+  // [what, source text (the quote is the whole line), a value that passes, near misses with their codes]
+  ["upper bound, hyphen", "The interval was 0.37-0.45.", "0.45", [["0.54", "VALUE_NOT_IN_QUOTE"], ["-0.45", "VALUE_NOT_IN_QUOTE"]]],
+  ["upper bound, en dash and percent signs", "between 35%–99% of runs", "99%", [["99", "UNIT_DIFFERS"], ["-99%", "VALUE_NOT_IN_QUOTE"]]],
+  ["upper bound, tilde", "between 35~99% of runs", "99%", [["≈99%", "COMPARATOR_DIFFERS"], ["98%", "VALUE_NOT_IN_QUOTE"]]],
+  ["upper bound, Chinese", "比例为35至99%的样本", "99%", [["98%", "VALUE_NOT_IN_QUOTE"]]],
+  ["upper bound, LaTeX dash", "$0.37$--$0.45$ and 35--99 runs", "0.45", [["-0.45", "VALUE_NOT_IN_QUOTE"]]],
+  ["a negative upper bound keeps its sign", "from −0.52–−0.27 eV", "−0.27", [["0.27", "VALUE_NOT_IN_QUOTE"]]],
+  ["a date is not a range", "measured on 2024-05-12", "2024", [["12", "VALUE_NOT_IN_QUOTE"]]],
+  ["a sign after Chinese text", "变化为−0.5%左右", "−0.5%", [["0.5%", "VALUE_NOT_IN_QUOTE"]]],
+  ["a unit before Chinese text", "剂量为5 mg的药物", "5 mg", [["5 g", "UNIT_DIFFERS"], ["6 mg", "VALUE_NOT_IN_QUOTE"]]],
+  ["full-width digits", "准确率为９９．５％。", "99.5%", [["99.5", "UNIT_DIFFERS"], ["95.5%", "VALUE_NOT_IN_QUOTE"]]],
+  ["LaTeX percent", "Humidity was 45\\% at noon", "45%", [["45", "UNIT_DIFFERS"], ["54%", "VALUE_NOT_IN_QUOTE"]]],
+  ["LaTeX thousands", "at 8{,}000 pages/s", "8,000", [["8", "VALUE_NOT_IN_QUOTE"], ["9,000", "VALUE_NOT_IN_QUOTE"], ["80,000", "VALUE_NOT_IN_QUOTE"]]],
+  ["LaTeX thousands with a thin space and unit", "took 1{,}234\\,ms here", "1,234 ms", [["1,234 s", "UNIT_DIFFERS"], ["1,243 ms", "VALUE_NOT_IN_QUOTE"]]],
+  ["LaTeX power of ten", "a rate of $3.5\\times10^{-9}$ per step", "3.5×10⁻⁹", [["3.5×10⁹", "VALUE_NOT_IN_QUOTE"], ["3.5", "VALUE_NOT_IN_QUOTE"], ["3.5×10⁻⁸", "VALUE_NOT_IN_QUOTE"]]],
+  ["LaTeX negative number", "a change of $-0.31$ points", "−0.31", [["0.31", "VALUE_NOT_IN_QUOTE"]]],
+  ["LaTeX \\num and \\SI", "with \\num{1.2e3} steps of \\SI{7}{ms}", "1.2×10³", [["1.2", "VALUE_NOT_IN_QUOTE"], ["1.2×10⁴", "VALUE_NOT_IN_QUOTE"], ["7 s", "UNIT_DIFFERS"]]],
+  ["LaTeX comparison", "at $p \\leq 0.05$ throughout", "≤ 0.05", [["0.05", "COMPARATOR_DIFFERS"], ["≥ 0.05", "COMPARATOR_DIFFERS"]]],
+];
+for (const [what, source, value, misses] of QUOTED) {
+  test(`quoted numbers: ${what}`, () => {
+    eq(numericCase({ source, value }).codes.join(), "", `${value} from "${source}"`);
+    for (const [bad, code] of misses) { const r = numericCase({ source, value: bad }); ok(r.codes.includes(code), `${bad} from "${source}": expected ${code}, got ${r.codes.join(", ") || "a pass"}`); }
+  });
+}
+test("claims: a qualifier with its own tagged number inside is found; a wrong number in it is not", () => {
+  const at = (inner) => {
+    const d = workdir();
+    writeFileSync(join(d, "source", "extra.md"), "The gain was not significant (p = 0.41).\n");
+    editClaims(d, (x) => { x.claims.push({ id: "T", value: "0.41", unit: "p", status: "Verified", source: { file: "extra.md", locator: "l1", quote: "not significant (p = 0.41)" }, conditions: "", qualifiers: ["not significant (p = 0.41)"] }); });
+    edit(join(d, "poster.html"), "Where does reliability break down?", `Where does reliability break down?</p><p>${inner}</p><p>`);
+    return codes(run("claims.mjs", [join(d, "poster.html"), "--json"]));
+  };
+  eq(at('It was not <b>significant</b> (<i>p</i> = <span data-claim="T">0.41</span>).').join(), "", "the qualifier as written");
+  eq(at('It was not<br>significant (p = <span data-claim="T">0.41</span>).').join(), "", "a line break counts as a space");
+  ok(at('It was not significant (p = <span data-claim="T">0.14</span>).').includes("QUALIFIER_DROPPED"), "a wrong number in the qualifier passed");
+  ok(at('It was significant (p = <span data-claim="T">0.41</span>).').includes("QUALIFIER_DROPPED"), "a dropped word passed");
+});
+test("claims: a unit conversion or a rounding to tens is filed as Derived, and the messages say so", () => {
+  const at = (value, derived, source = "a latency of 968 ns and a run of 6.8 h") => {
+    const d = workdir();
+    writeFileSync(join(d, "source", "extra.md"), source + "\n");
+    const src = (quote) => ({ status: "Verified", source: { file: "extra.md", locator: "l1", quote }, conditions: "", qualifiers: [] });
+    editClaims(d, (x) => { x.claims.push({ id: "Q1", value: "968 ns", unit: "ns", ...src(source) }, { id: "Q2", value: "6.8 h", unit: "h", ...src(source) }, derived ? { id: "T", value, unit: "test", status: "Derived", derived, conditions: "" } : { id: "T", value, unit: "test", ...src(source) }); });
+    edit(join(d, "poster.html"), "Where does reliability break down?", `Where does reliability break down? <span data-claim="T">${value}</span>`);
+    return run("claims.mjs", [join(d, "poster.html"), "--json"]).json?.items.filter((i) => i.state !== "PASS").map((i) => `${i.code} ${i.message}`).join("\n") ?? "no report";
+  };
+  eq(at("408 min", { from: ["Q2"], formula: "Q2 * 60" }), "", "6.8 h as 408 min");
+  eq(at("about 970 ns", { from: ["Q1"], formula: "Q1", decimals: -1 }), "", "968 as about 970");
+  ok(at("480 min", { from: ["Q2"], formula: "Q2 * 60" }).includes("DERIVED_MISMATCH"), "480 min passed");
+  for (const wrong of ["960 ns", "965 ns", "974 ns", "980 ns"]) ok(at(wrong, { from: ["Q1"], formula: "Q1", decimals: -1 }).includes("DERIVED_MISMATCH"), `${wrong} passed as 968 rounded to tens`);
+  ok(at("970 ns", { from: ["Q1"], formula: "Q1" }).includes("DERIVED_MISMATCH"), "a rounding to tens passed without being declared");
+  ok(/VALUE_NOT_IN_QUOTE.*Derived/.test(at("408 min", null)), "VALUE_NOT_IN_QUOTE does not say how to file a conversion");
+  const d = workdir();
+  edit(join(d, "poster.html"), "Where does reliability break down?", "Where does reliability break down? It took 408.5 min.");
+  ok(run("claims.mjs", [join(d, "poster.html"), "--json"]).json.items.some((i) => i.code === "UNTRACED_NUMBER" && /Derived/.test(i.message)), "UNTRACED_NUMBER does not say how to file a conversion");
+});
 test("claims: a sources root outside the claims.json folder needs --sources", () => {
   const d = workdir();
   const outside = mkdtempSync(join(tmpdir(), "ap-eval-src-")); temps.push(outside);
@@ -817,6 +908,85 @@ test("settings: save, show, forget, and refuse bad values", () => {
   run("settings.mjs", ["forget", ...at]);
   ok(!existsSync(join(d, "style.json")), "forget removes the file");
 });
+
+/* ---------- Layout: figures keep their room, and a second render changes nothing ---------- */
+// Posters built without an agent from the benchmark package (development cases only) or from synthetic text.
+const buildRef = await import(join(ROOT, "academic-poster-benchmark-v1", "tools", "build-reference.mjs"));
+function casePoster(caseId, board, columns) {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
+  buildRef.buildCase({ caseId, skillDir: SKILL, outDir: d, board, columns });
+  return join(d, caseId, "poster.html");
+}
+const render = (p, ...a) => run("render.mjs", [p, "--no-pdf", "--no-png", "--draft", "--json", ...a]);
+test("render: auto layout never leaves a figure collapsed or text overflowing when the content fits", () => {
+  for (const [id, board, size, cols] of [["bio-01", "A0-landscape", "A0-landscape", 3], ["cs-05", "A0-portrait", "A0-portrait", 2], ["bio-02", "A1-landscape", "A1-landscape", 3]]) {
+    const r = render(casePoster(id, board, cols), "--size", size);
+    eq(check(r, "figure-size").state === "FAIL", false, `${id} figure-size: ${check(r, "figure-size").detail}`);
+    eq(check(r, "overflow").state, "PASS", `${id} overflow: ${check(r, "overflow").detail}`);
+  }
+}, ["browser"]);
+test("render: rendering an unchanged poster again writes the same file", () => {
+  for (const [id, board, cols] of [["ml-04", "A0-landscape", 4], ["cs-04", "A1-landscape", 4], ["xd-05", "A1-portrait", 2]]) {
+    const p = casePoster(id, board, cols), first = render(p, "--size", board), html = readFileSync(p, "utf8"), second = render(p, "--size", board);
+    eq(JSON.stringify([second.json.layout.scale, second.json.layout.rows, second.json.layout.cols]), JSON.stringify([first.json.layout.scale, first.json.layout.rows, first.json.layout.cols]), `${id}: layout of the second render`);
+    ok(readFileSync(p, "utf8") === html, `${id}: the second render changed the file`);
+  }
+}, ["browser"]);
+test("render: a very wide figure in a narrow column gets a band of its own; a named preset keeps its grid", async () => {
+  const L = await import(join(HERE, "benchmark", "lib.mjs"));
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
+  mkdirSync(join(d, "case", "input", "fig"), { recursive: true });
+  writeFileSync(join(d, "case", "input", "fig", "wide.svg"), L.chartSvg(1600, 200));
+  const text = (id, heading, k) => ({ id, heading, kind: "text", statements: L.statements(id, 68, k) });
+  const ref = L.basePoster({ title: "A synthetic poster with one figure of aspect 8 to one", sections: [
+    text("background", "Background", 1), text("method", "Method", 2),
+    { id: "results", heading: "Results", kind: "figure", figure: { file: "input/fig/wide.svg", caption: { sid: "cap", text: "A synthetic trace drawn for this layout test.", facts: [] } }, statements: L.statements("results", 58, 3) },
+    text("analysis", "Analysis", 4), text("limits", "Limitations", 5), text("conclusions", "Conclusions", 6),
+  ] });
+  buildRef.buildReference({ ref, caseDir: join(d, "case"), skillDir: SKILL, outDir: join(d, "out"), board: "A0-portrait", columns: 3 });
+  const p = join(d, "out", "poster.html"), start = readFileSync(p, "utf8");
+  const r = render(p), html = readFileSync(p, "utf8");
+  ok(check(r, "figure-size").state !== "FAIL", `figure-size: ${check(r, "figure-size").detail}`);
+  eq(r.json.reordered, null, "the panels moved out of order");
+  ok(r.json.layout.regridded?.from === "3-3" && r.json.grid.after !== "3-3", `the report does not say the grid changed: ${JSON.stringify(r.json.layout.regridded)}`);
+  render(p); ok(readFileSync(p, "utf8") === html, "the second render changed the file");
+  writeFileSync(p, start);
+  eq(render(p, "--preset", "columns-3").json.grid.after, "3-3", "grid of --preset columns-3");
+}, ["browser"]);
+test("render: a caption printed over the text below, and any text over other text, is overflow", () => {
+  const d = workdir(), p = join(d, "poster.html"), keep = ["--layout", "keep", "--dry-run", "--no-png", "--json"];
+  const addCss = (css) => writeFileSync(p, readFileSync(join(FIX, "poster.html"), "utf8").replace("</head>", `<style>${css}</style></head>`));
+  addCss(".fig { flex: 0 0 0 !important; overflow: visible; }");
+  eq(check(run("render.mjs", [p, ...keep]), "overflow").state, "FAIL", "overflow with figure boxes of no height");
+  addCss(".byline { margin-top: -2em; }");
+  const r = run("render.mjs", [p, ...keep]);
+  eq(check(r, "overflow").state, "FAIL", "overflow with the byline over the main finding"); ok(/text over text in masthead/.test(check(r, "overflow").detail), check(r, "overflow").detail);
+}, ["browser"]);
+test("render: a panel title cut at the panel's edge is overflow, and auto layout widens the column", () => {
+  const p = casePoster("mat-03", "700x1000mm-portrait", 3);
+  writeFileSync(p, readFileSync(p, "utf8").replace(/--cols:[^;"]*/, "--cols: 0.12fr 1fr 1fr"));
+  eq(check(run("render.mjs", [p, "--size", "70x100cm", "--layout", "keep", "--dry-run", "--no-png", "--json"]), "overflow").state, "FAIL", "overflow with a title wider than its panel");
+  const r = render(p, "--size", "70x100cm"), w = r.json.facts;
+  eq(check(r, "overflow").state, "PASS", "overflow after auto layout"); ok(w.layout.cols[0] !== "0.353fr 1.000fr 0.877fr", "the column that cuts the title was chosen again");
+}, ["browser"]);
+test("render: a header over a quarter of the page is advised, with what to shorten", () => {
+  const d = workdir(), p = join(d, "poster.html"), keep = ["--layout", "keep", "--dry-run", "--no-png", "--json"];
+  const plain = check(run("render.mjs", [p, ...keep]), "density");
+  ok(!/header takes/.test(plain.detail), `the fixture's header is reported: ${plain.detail}`);
+  writeFileSync(p, readFileSync(p, "utf8").replace(/(<h1\b[^>]*>)[\s\S]*?<\/h1>/, (_, open) => `${open}${"placeholder words of a very long title ".repeat(14)}</h1>`));
+  const c = check(run("render.mjs", [p, ...keep]), "density");
+  eq(c.state, "ADVICE", "density"); ok(/header takes \d/.test(c.detail) && /shorten the title/.test(c.detail), c.detail);
+}, ["browser"]);
+test("render: small lettering in an SVG figure is advised at its printed size, never failed", () => {
+  const d = workdir(), p = join(d, "poster.html"), keep = ["--layout", "keep", "--dry-run", "--no-png", "--json"];
+  writeFileSync(p, readFileSync(p, "utf8").replace(/fig\/f1-by-text\.png/g, "fig/drawn.svg"));
+  // The size sits in a style sheet and the group is scaled by a half; the index is small by design.
+  const svg = (px) => writeFileSync(join(d, "fig", "drawn.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900"><style>.t { font-size: ${px}px }</style><rect width="900" height="900" fill="#eee"/><g transform="scale(0.5)"><text class="t" x="100" y="800">axis<tspan font-size="2">i</tspan></text></g></svg>`);
+  svg(12); const small = check(run("render.mjs", [p, ...keep]), "figure-size");
+  eq(small.state, "ADVICE", "figure-size with small lettering"); ok(/drawn\.svg [\d.]+ pt/.test(small.detail), small.detail);
+  svg(200); const large = check(run("render.mjs", [p, ...keep]), "figure-size");
+  ok(!/drawn\.svg [\d.]+ pt/.test(large.detail), `large lettering is reported: ${large.detail}`);
+}, ["browser"]);
 
 /* ---------- a small PDF made here, from the author's own figures ---------- */
 async function makePdf(out, dir) {

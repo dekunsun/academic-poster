@@ -15,9 +15,9 @@ Every check ends in one of four states:
 |---|---|---|
 | `evidence` | `claims.mjs` | A Verified quote is not in its source (in order, for `...` quotes), or does not contain the value, or the value is not in its `cell`; a Derived formula does not reproduce its value; a displayed number differs from its record; any number in the poster's text has no claim; an id is unknown |
 | `qualifiers` | `claims.mjs` | A claim's qualifier is not beside its number (same sentence, item, card or row; or the sentence framing the table or cards; or the panel's lead) |
-| `overflow` | `render.mjs` | Text is clipped, overflows its panel, blocks in a panel overlap, or the grid overflows the page |
+| `overflow` | `render.mjs` | Text is clipped, overflows its panel, or is printed over other text; blocks in a panel overlap; or the grid overflows the page |
 | `images` | `render.mjs` | An image fails to load |
-| `figure-size` | `render.mjs` | A figure is drawn under 3% of the page height (advice under 8%, or when paper lettering would print under about 12 pt) |
+| `figure-size` | `render.mjs` | A figure is drawn under 3% of the page height (advice under 8%, or when lettering cropped from a paper, or the smallest text of an SVG figure, would print under about 12 pt) |
 | `figure-provenance` | `figures.mjs --check` | An image's SHA-256 differs from `figures.json`, or a paper-derived image is not listed |
 | `print-size` | `render.mjs`, `health.mjs` | The PDF page differs from the board (plus bleed) beyond tolerance. In `health.mjs` it passes only for the PDF that `render.mjs` exported, matched by SHA-256, while the poster is unchanged since; otherwise `NOT_VERIFIED` |
 | `active-content` | `render.mjs` | The poster holds a script other than the plugin's own, an inline event handler, a `javascript:` link, a frame, an embedded object, a form, a page refresh or a web link in its head. Nothing is rendered |
@@ -31,7 +31,7 @@ Every check ends in one of four states:
 | `colours` | More than two main hue families besides neutrals |
 | `alignment` | Column bottoms in a band differ by more than 1% of the page height (text and figure panels alike) |
 | `whitespace` | More than 12% of the page carries nothing; or blank blocks inside the panels (the largest empty rectangles, measured on the laid-out page) take 6% of the page in all, or one takes 3% |
-| `density` | More than 600 words per square metre (aim for 400–600) |
+| `density` | More than 600 words per square metre (aim for 400–600). Or the header takes more than a quarter of the page height; the advice says which part to shorten |
 | `type` | Body text under 24 pt × √(board area ÷ A0 area) printed: 24 pt on A0, 17 pt on A1. Or any text under the note size, except maths, subscripts and superscripts |
 | `resolution` | An image under 150 ppi at print size |
 | `main-finding` | The main finding is missing, or longer than 35 words |

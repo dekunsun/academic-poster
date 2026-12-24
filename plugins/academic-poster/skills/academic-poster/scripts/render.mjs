@@ -110,7 +110,7 @@ const sheetIn = bleedMm
 
 const checks = [];
 const add = (id, state, detail, extra = {}) => checks.push({ id, state, detail, ...extra });
-let facts = null, layoutResult = null, reorder = null, gridBefore = null, gridAfter = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
+let facts = null, layoutResult = null, reorder = null, gridBefore = null, gridAfter = null, wrote = false, engine = null, qr = [], svgPt = new Map(), sandboxed = null, newHtml = null;
 
 // The layout code and the checks always come from this skill's template, never from the poster file: an old
 // or hand-edited copy of the script inside a poster must not decide whether that poster passes.
@@ -173,6 +173,8 @@ async function withPlaywright(pw) {
       newHtml = withPolicy(await page.evaluate(() => window.poster.savedHtml()));
     }
 
+    svgPt = await svgLettering(page, browser);
+
     // QR codes, decoded from the rendered page when jsqr and pngjs are available.
     qr = await decodeQr(page);
 
@@ -212,6 +214,36 @@ async function withPlaywright(pw) {
       } finally { rmSync(temp, { force: true }); }
     }
   } finally { await browser.close(); }
+}
+
+// The smallest lettering of each SVG figure, in points as printed. Each file is opened on an empty page under a
+// policy that runs and loads nothing, so that nested scales and style sheets are resolved by the browser.
+// Figures whose letters are drawn as paths have no known size and are left out.
+async function svgLettering(page, browser) {
+  const out = new Map();
+  const drawn = (facts.figures || []).filter((x) => /\.svg([?#].*)?$/i.test(x.src) && !/^[a-z]+:/i.test(x.src));
+  if (!drawn.length) return out;
+  const measure = await page.evaluate(() => window.poster.svgTextPt.toString());
+  const lab = await offline(await browser.newPage({ viewport: { width: 1000, height: 1000 } }));
+  try {
+    await lab.setContent(`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><body style="margin:0"></body>`);
+    await lab.evaluate(`window.svgTextPt = ${measure}; null`);
+    for (const x of drawn) {
+      let text; try { text = readFileSync(resolve(dirname(htmlPath), decodeURIComponent(x.src.replace(/[?#].*$/, ""))), "utf8"); } catch { continue; }
+      const m = await lab.evaluate((t) => {
+        const d = new DOMParser().parseFromString(t, "image/svg+xml"), svg = d.documentElement;
+        if (svg.localName !== "svg") return null;
+        svg.querySelectorAll("script, foreignObject").forEach((e) => e.remove());
+        document.body.replaceChildren(document.importNode(svg, true));
+        const el = document.body.firstElementChild, w = el.getBoundingClientRect().width;
+        const pt = window.svgTextPt(el);
+        return pt && w ? { pt, w } : null;
+      }, text).catch(() => null);
+      // The figure's width on the page over its width here is how much it was scaled.
+      if (m) out.set(x, +(m.pt * ((x.wPct / 100) * facts.board.px[0]) / m.w).toFixed(1));
+    }
+  } finally { await lab.close(); }
+  return out;
 }
 
 async function decodeQr(page) {
@@ -255,7 +287,7 @@ if (noBrowser) {
 } else {
   const f = facts;
   // Hard gates owned by the renderer.
-  const over = [...f.overflow.map((o) => `${o.panel} +${o.px}px`), ...(f.gridOverflowPx > 1 ? [`grid +${f.gridOverflowPx}px`] : [])];
+  const over = [...f.overflow.map((o) => (o.over ? `text over text in ${o.panel} ("${o.over[0]}" and "${o.over[1]}")` : `${o.panel} +${o.px}px`)), ...(f.gridOverflowPx > 1 ? [`grid +${f.gridOverflowPx}px`] : [])];
   add("overflow", over.length ? "FAIL" : "PASS", over.length ? `content overflows or overlaps: ${over.join("; ")}` : "no text is clipped, overflows or overlaps");
   // A figure squeezed to a sliver is as broken as a missing one.
   const figs = f.figures || [];
@@ -275,10 +307,15 @@ if (noBrowser) {
     }
     break;
   }
-  const letteringNote = lettering.length ? `figure lettering likely under 12 pt in print: ${lettering.join(", ")} (paper figures use about 7 pt; print them larger, crop to the part that matters, or redraw from the numbers)` : "";
-  add("figure-size", gone.length ? "FAIL" : tiny.length || lettering.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
+  // An SVG carries its own text sizes, so there the size in print is measured, not estimated.
+  const svgSmall = [...[...svgPt].map(([x, pt]) => [x.src, pt]), ...(f.inlineSvg || []).map((v) => [`the drawing in "${v.panel}"`, v.textPt])].filter(([, pt]) => pt < 12).map(([what, pt]) => `${what} ${pt} pt`);
+  const letteringNote = [
+    lettering.length ? `figure lettering likely under 12 pt in print: ${lettering.join(", ")} (paper figures use about 7 pt; print them larger, crop to the part that matters, or redraw from the numbers)` : "",
+    svgSmall.length ? `smallest text in SVG figures under 12 pt in print: ${svgSmall.join(", ")} (give the figure a wider panel, or redraw it with larger text)` : "",
+  ].filter(Boolean).join("; ");
+  add("figure-size", gone.length ? "FAIL" : tiny.length || letteringNote ? "ADVICE" : figs.length ? "PASS" : "PASS",
     gone.length ? `figure(s) squeezed to almost nothing: ${gone.map((x) => `${x.src} ${x.hPct}% of the page height`).join(", ")} (cut words, change preset, or drop a figure)`
-      : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct < 8 ? `${x.hPct}% of the page height (aim for 8% or more)` : `${x.areaPct}% of the page area (aim for 2.5% or more)`}`).join("; ")}: give the panel more room, or crop the figure to the part that matters`
+      : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct < 8 ? `${x.hPct}% of the page height (aim for 8% or more)` : `${x.areaPct}% of the page area (aim for 2.5% or more)`}`).join("; ")}: give the panel more room, or crop the figure to the part that matters${letteringNote ? `; ${letteringNote}` : ""}`
         : letteringNote || (figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures"));
   const broken = f.images.filter((i) => !i.loaded).map((i) => i.src);
   add("images", broken.length ? "FAIL" : "PASS", broken.length ? `images not loading: ${broken.join(", ")}` : `all ${f.images.length} images load`);
@@ -297,7 +334,12 @@ if (noBrowser) {
     : "";
   add("whitespace", f.wastePct > 12 || blankNote ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${blankNote}`);
   add("alignment", f.bandSpreadPct > 1 ? "ADVICE" : "PASS", `column bottoms within a row differ by ${f.bandSpreadPct}% of the page height`);
-  add("density", f.wordsPerM2 > 600 ? "ADVICE" : "PASS", `${f.words} words on ${f.areaM2} m² = ${f.wordsPerM2} per m² (aim for 400 to 600)`);
+  // The header's limit is a quarter of the page. Measured with evals/benchmark/stress-title.mjs: a title of up to
+  // 24 words stays under it even with 24 authors; 48 words pass it on a landscape board with any author list.
+  const h = f.header, tall = h && h.pct > 25;
+  const cuts = tall ? [...(h.titleWords > 15 ? [[h.titlePct, "shorten the title to about 15 words"]] : []), [h.leadPct, "shorten the main finding"], [h.bylinePct, "give each affiliation as its institute only"]].sort((x, y) => y[0] - x[0]) : [];
+  const headerNote = tall ? `; the header takes ${h.pct}% of the page height (aim for 25% or less): title ${h.titlePct}% (${h.titleWords} words), main finding ${h.leadPct}%, authors and affiliations ${h.bylinePct}%. First ${cuts[0][1]}, then ${cuts[1][1]}` : "";
+  add("density", f.wordsPerM2 > 600 || tall ? "ADVICE" : "PASS", `${f.words} words on ${f.areaM2} m² = ${f.wordsPerM2} per m² (aim for 400 to 600)${headerNote}`);
   const bodyFloor = +(24 * Math.sqrt((board.mm[0] * board.mm[1]) / (841 * 1189))).toFixed(1);
   const typeBad = f.bodyPt < bodyFloor || f.minPt < f.notePt - 0.2;
   add("type", typeBad ? "ADVICE" : "PASS", `body ${f.bodyPt} pt (aim for ${bodyFloor} pt or more on this board); smallest ${f.minPt} pt (note size ${f.notePt} pt)`);
@@ -404,7 +446,7 @@ const report = {
   round,
   reordered: reorder,
   grid: gridBefore && gridAfter ? { before: gridBefore, after: gridAfter } : null,
-  layout: layoutResult ? { mode: args.get("preset") ? `preset:${args.get("preset")}` : layoutMode, chosen: layoutResult.preset ?? null, tried: layoutResult.tried ?? undefined, fits: layoutResult.fits, scale: layoutResult.scale, rows: layoutResult.rows, cols: layoutResult.cols, wastePct: { before: layoutResult.before?.wastePct, after: layoutResult.after?.wastePct } } : { mode: layoutMode },
+  layout: layoutResult ? { mode: args.get("preset") ? `preset:${args.get("preset")}` : layoutMode, chosen: layoutResult.preset ?? null, tried: layoutResult.tried ?? undefined, regridded: layoutResult.regridded ?? undefined, fits: layoutResult.fits, scale: layoutResult.scale, rows: layoutResult.rows, cols: layoutResult.cols, wastePct: { before: layoutResult.before?.wastePct, after: layoutResult.after?.wastePct } } : { mode: layoutMode },
   wroteLayout: wrote,
   dryRun,
   // True when a hard gate failed: the files that were there were left alone and this version has "-draft" names.
@@ -433,7 +475,7 @@ if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
   if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${facts?.wastePct ?? layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
-  if (gridBefore && gridAfter && gridBefore !== gridAfter) console.log(`note: the grid changed from ${gridBefore} to ${gridAfter} panels a band${reorder ? "" : "; the panels kept their order"}.`);
+  if (gridBefore && gridAfter && gridBefore !== gridAfter) console.log(`note: the grid changed from ${gridBefore} to ${gridAfter} panels a band${reorder ? "" : "; the panels kept their order"}${layoutResult?.regridded ? ": in the old grid some text overflowed or a figure had no room" : ""}.`);
   if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or add --keep-order.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);
