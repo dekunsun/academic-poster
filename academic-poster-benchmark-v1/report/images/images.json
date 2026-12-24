@@ -1,0 +1,34 @@
+[
+ {
+  "file": "ap-001-opus-plugin-r2.jpg",
+  "caption": "Agent run: AP-001 full paper, Claude Code, claude-opus-5-6, plugin 1.4.0, repetition 2. Valid; no confirmed error."
+ },
+ {
+  "file": "ap-001-opus-no-plugin-r2.jpg",
+  "caption": "The same task and model without the plugin, repetition 2. Also valid; no confirmed error."
+ },
+ {
+  "file": "ap-007-opus-plugin-r2.jpg",
+  "caption": "Agent run: AP-007 bilingual, claude-opus-5-6, plugin 1.4.0, repetition 2."
+ },
+ {
+  "file": "ap-001-haiku-no-plugin-r1.jpg",
+  "caption": "Failure: AP-001, claude-haiku-5-5, no plugin, repetition 1. The correspondence line is cut off at the lower edge of the header."
+ },
+ {
+  "file": "bio-01-1.4.0.jpg",
+  "caption": "Before: bio-01 on A0 landscape, script render, plugin 1.4.0. A figure has collapsed and its caption prints over the text."
+ },
+ {
+  "file": "bio-01-1.5.0.jpg",
+  "caption": "After: the same content, plugin 1.5.0."
+ },
+ {
+  "file": "xd-05-1.4.0.jpg",
+  "caption": "Before: xd-05 on A1 portrait, script render, plugin 1.4.0. A figure has collapsed and its caption prints over the text."
+ },
+ {
+  "file": "xd-05-1.5.0.jpg",
+  "caption": "After: the same content, plugin 1.5.0."
+ }
+]

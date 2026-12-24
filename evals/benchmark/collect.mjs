@@ -1,7 +1,7 @@
 // Puts raw experiment output into academic-poster-benchmark-v1/results/: small, committed, machine-readable. Long lists
 // (every number of a poster, every pattern) are dropped; machine paths are cut to what lies under the work folder.
 // usage: node evals/benchmark/collect.mjs [--agents a.jsonl,b.jsonl] [--renders a.jsonl,…] [--audits a.jsonl,…]
-//        [--checker <name>=<file>]… [--plugin-check <file>] [--stress <name>=<file>]…
+//        [--decisions f] [--ratings f] [--checker <name>=<file>]… [--plugin-check <file>] [--stress <name>=<file>]…
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,13 +20,17 @@ if (args("agents").length) write("agents.jsonl", args("agents").flatMap(read).ma
   if (g) delete g.images;
   return noPaths(r);
 }));
-if (args("renders").length) write("renders.jsonl", args("renders").flatMap(read).map((r) => {
+// A file may be given as path@version@commit: renders made just before the version number in the manifest was raised.
+const readAs = (a) => { const [f, v, sha] = a.split("@"); return read(f).map((r) => (v ? { ...r, plugin_version: v, commit_sha: sha || null, provenance: { recorded_version: r.plugin_version, recorded_commit: r.commit_sha, note: "rendered from the working tree that was committed afterwards as the commit named here" } } : r)); };
+if (args("renders").length) write("renders.jsonl", args("renders").flatMap(readAs).map((r) => {
   const m = r.metrics, g = m.geometry || {};
   if (m.render?.stability) { const st = m.render.stability; m.render.stability = { runs: st.runs.length, grid_changed: st.grid_changed, type_scale_changed: st.type_scale_changed, text_changed: st.runs.some((x) => x.pdf_text_chars_sha256 !== st.runs[0].pdf_text_chars_sha256) }; }
   const keep = ["overflow_count", "clipped_or_overflowing", "overlap_px", "min_font_pt", "body_font_pt", "words", "area_m2", "words_per_m2", "waste_pct", "holes_pct", "largest_hole_pct", "figure_count", "collapsed_figures"];
-  return noPaths({ schema_version: r.schema_version, case_id: r.case_id, split: split(r.case_id), scenario_id: r.scenario_id, run_id: r.run_id, platform: r.platform, plugin_version: r.plugin_version, commit_sha: r.commit_sha, evaluation_level: r.evaluation_level, status: r.status, failure_category: r.failure_category, duration_ms: r.duration_ms, task: m.task, render: m.render && { hard_fail_ids: m.render.hard_fail_ids, advice_ids: m.render.advice_ids, grid: m.render.grid, stability: m.render.stability ?? null }, artifact_fails: Object.entries(m.artifact?.checks || {}).filter(([, v]) => (v.state || v) === "FAIL").map(([k]) => k), geometry: Object.fromEntries(keep.map((k) => [k, g[k] ?? null])), figures: (g.figures || []).map((x) => ({ area_pct: x.area_pct, height_pct: x.height_pct, width_pct: x.width_pct, aspect: x.aspect_natural, aspect_ratio_kept: x.aspect_drawn_over_natural, lettering_pt: x.lettering_pt_est })) });
+  return noPaths({ schema_version: r.schema_version, case_id: r.case_id, split: split(r.case_id), scenario_id: r.scenario_id, run_id: r.run_id, platform: r.platform, plugin_version: r.plugin_version, commit_sha: r.commit_sha, provenance: r.provenance, evaluation_level: r.evaluation_level, status: r.status, failure_category: r.failure_category, duration_ms: r.duration_ms, task: m.task, render: m.render && { hard_fail_ids: m.render.hard_fail_ids, advice_ids: m.render.advice_ids, grid: m.render.grid, stability: m.render.stability ?? null }, artifact_fails: Object.entries(m.artifact?.checks || {}).filter(([, v]) => (v.state || v) === "FAIL").map(([k]) => k), geometry: Object.fromEntries(keep.map((k) => [k, g[k] ?? null])), figures: (g.figures || []).map((x) => ({ area_pct: x.area_pct, height_pct: x.height_pct, width_pct: x.width_pct, aspect: x.aspect_natural, aspect_ratio_kept: x.aspect_drawn_over_natural, lettering_pt: x.lettering_pt_est })) });
 }));
 if (args("audits").length) write("audits.jsonl", args("audits").flatMap(read));
+if (args("decisions").length) write("audit-decisions.jsonl", args("decisions").flatMap(read));
+if (args("ratings").length) write("ratings.jsonl", args("ratings").flatMap(read));
 const checks = [];
 for (const a of args("checker")) { const [name, file] = a.split("="); for (const r of read(file)) if (r.id && !r.error) checks.push({ checker: name, id: r.id, case_id: r.case_id, split: split(r.case_id), label: r.label, type: r.type, critical: !!r.critical, detected: !!r.detected, by: r.detected_by ?? (r.detected ? [r.why] : []) }); }
 for (const f of args("plugin-check")) for (const r of read(f)) for (const k of ["authored", "edited"]) if (r[k]) checks.push({ checker: `plugin-${k}`, id: r.id, case_id: r.case_id, split: split(r.case_id), label: r.label, type: r.type, critical: r.critical, detected: r[k].detected, advice: r[k].advice > 0 });

@@ -294,3 +294,38 @@ here with date and reason.
    text goes by words, not by whole blocks (reading order differs); text for screen readers only is not "clipped".
 2. *Comparison arm without the plugin* (exploratory): the same 12 tasks × 3 runs, the same model, client and environment note, with
    no plugin loaded. It shows what the skill adds over the bare agent. In this arm `plugin_loaded` and `skill_invoked` are null.
+
+**v1.3, 2026-12-24, main L3 experiment restarted.** The first start was stopped after 16 finished runs (8 per arm; four more were cut off): runs side by side
+shared the machine's `/tmp`, and one agent found another run's build folder under the name it had chosen itself. Those 16 runs are set aside, not counted, and their
+number is reported. Every run now has an empty `/tmp` of its own and cannot see the repository with the answers
+(`--opt isolate`). The decision was made from the transcripts, not from the scores. Also corrected: `input_read` did not recognise
+`cd input` followed by relative names. Graders, prompts, inputs, model and plugin are the same.
+
+**v1.4, 2026-12-24, during the main L3 experiment (10 of 72 runs finished).** Two measurement faults, corrected for both arms by grading every kept workspace
+again at the end: (a) a command refused by the client's permission system counted as "needs a person" even when the agent worked
+around it and finished; by section 7 only a run that stopped or asked needs a person (refused commands are still counted). (b) The
+comparison of HTML text with PDF text took axis numbers of inline drawings for text blocks. Verdicts before and after are
+kept in each line (`evidence.regraded.previous`).
+
+**v1.5, 2026-12-24, after the main L3 runs and before their audit was read.**
+
+1. *One run replaced.* In the comparison arm a run wrote its poster with the pattern `/root/apb/work/*/out` and so overwrote `poster.html`
+   of the plugin arm's AP-001 repetition 1, five minutes after that run had ended and been graded. It noticed and stopped. No other file changed after its run had ended
+   (all 72 checked by time stamp). The damaged run was repeated once and replaced, because it can no longer be audited; its first grading had no critical error either.
+   Isolation now hides the workspaces of other runs as well.
+2. *Blind decision on findings.* Every critical flag of the rules and every finding of either reviewing model goes, shuffled and without the arm, to a separate agent
+   that decides from poster and source. This replaces "the maintainer's agent confirms" in v1.1, because that agent knew the arms.
+3. *A smaller model* (exploratory): the same 12 tasks × 3 × two arms with claude-haiku-5-5, to see whether the skill helps a weaker model more.
+
+**v1.6, 2026-12-24, after all 144 agent runs, before the comparison of the two models was written.** A third fault of the HTML-to-PDF text comparison: PDF text
+mixes columns, and the check wanted long runs of Chinese and did not decode every HTML entity, so sound posters failed. It now compares
+words, and pairs of neighbouring characters for Chinese. All runs of both models and both arms were graded again. The check still rejects a
+PDF of another poster (tested by swapping PDFs between runs).
+
+**v1.7, 2026-12-24, after the first round of decisions had been seen.** The four judges confirmed very different shares of the findings (3 of 125 to 45 of 137), and the two models' posters had gone to different judges. A fifth judge, not
+told of arms or models, decided a mixed sample: every item anyone had confirmed (54) and 70 others. Its decision is final for those; the rest stay unconfirmed. Without this step the comparison of the two models would
+measure the judges. Both rounds are in `results/audit-decisions.jsonl`. The comparison of required facts given in full, as judged by the auditors, was not planned and is exploratory.
+
+**v1.8, 2026-12-24, after an independent methodological review of the finished report.** (a) The judges' instructions asked whether an error "changes a scientific conclusion", a looser test than the definition in metrics.md. The frozen definition was applied to all 18 confirmed
+problems: two are critical. Both severities are in `results/audit-decisions.jsonl`. (b) Intervals of the checker table resample cases, as section 8 demands; they had been Wilson intervals over pooled statements. (c) Renders of 1.5.0 keep the commit they
+recorded next to the one that later held the same files. (d) The replaced comparison of 1.6 is reported with its effect: five posters became valid, all without the plugin.

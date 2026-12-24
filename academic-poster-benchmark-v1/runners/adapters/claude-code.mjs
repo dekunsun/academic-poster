@@ -20,6 +20,8 @@ export async function probe() {
   return { available: true, client_version: v.replace(/\s*\(.*\)\s*$/, ""), detail: v };
 }
 
+export const neededHuman = ({ questions, denials, ok }) => questions > 0 || (denials > 0 && !ok);
+
 /** Parses a stream-json transcript into checks and evidence. Exported for tests. */
 export function parseTranscript(events, { workspace, pluginDir }) {
   const plugin = describePlugin(pluginDir);
@@ -70,7 +72,7 @@ export function parseTranscript(events, { workspace, pluginDir }) {
   let bashInputRefs = 0;
   let pluginScriptCalls = 0;
   const graderOnly = [];
-  const mentionsInput = (s) => typeof s === "string" && (s.includes(inputAbs) || /(^|[\s"'=(./])input\//.test(s));
+  const mentionsInput = (s) => typeof s === "string" && (s.includes(inputAbs) || /(^|[\s"'=(./;&])input(\/|[\s;"'&|)]|$)/.test(s));
   for (const t of toolUses) {
     const inp = t.input || {};
     const text = JSON.stringify(inp);
@@ -118,7 +120,9 @@ export function parseTranscript(events, { workspace, pluginDir }) {
       skill_invoked: skillInvoked,
       input_read: inputRead,
       tool_errors: init ? errorResults.length > 0 : null,
-      human_intervention: result ? denials.length + questions > 0 : null,
+      // A refused command the agent worked around is counted (human_interventions: a person at the screen would have
+      // been asked) but is not a run that needed a person. Asking a question, or stopping after a refusal, is.
+      human_intervention: result ? neededHuman({ questions, denials: denials.length, ok: result.subtype === "success" && result.is_error !== true }) : null,
     },
     human_interventions: result ? denials.length + questions : null,
     evidence: {
@@ -167,7 +171,18 @@ export async function run({ workspace, prompt, pluginDir, model, timeoutMs, logP
   if (pluginDir) args.push("--plugin-dir", path.resolve(pluginDir));
   if (model) args.push("--model", model);
   if (options.max_turns) args.push("--max-turns", String(options.max_turns));
-  const r = await runToFile({ bin: BIN, args, cwd: workspace, stdoutPath: transcript, stderrPath, timeoutMs });
+  // --opt isolate=/dir1:/dir2 (Linux, root): the client runs in its own mount namespace with an empty /tmp of its own
+  // and the named folders and all other runs' workspaces hidden, so that runs side by side cannot see or change each
+  // other's files, nor find the answers.
+  let bin = BIN, argv = args;
+  if (options.isolate) {
+    const tmp = `${path.resolve(workspace)}.tmp`;
+    if (path.resolve(workspace).startsWith("/tmp/")) throw new Error("--opt isolate needs a --work folder outside /tmp");
+    fs.mkdirSync(tmp, { recursive: true, mode: 0o1777 });
+    bin = "unshare";
+    argv = ["-m", "bash", "-c", 'set -e; t="$1"; h="$2"; w="$3"; shift 3; mount --bind "$t" /tmp; mount --bind "$w" /mnt; mount -t tmpfs none "$(dirname "$w")"; mkdir "$w"; mount --bind /mnt "$w"; umount /mnt; IFS=:; for d in $h; do mount -t tmpfs none "$d"; done; unset IFS; cd "$w"; exec "$@"', "bash", tmp, String(options.isolate), path.resolve(workspace), BIN, ...args];
+  }
+  const r = await runToFile({ bin, args: argv, cwd: workspace, stdoutPath: transcript, stderrPath, timeoutMs });
   if (r.spawn_error) throw new Error(`could not start ${BIN}: ${r.spawn_error}`);
   const { events, bad } = readJsonl(transcript);
   const parsed = parseTranscript(events, { workspace, pluginDir });
@@ -189,7 +204,7 @@ export async function run({ workspace, prompt, pluginDir, model, timeoutMs, logP
     cost_usd: parsed.cost_usd,
     human_interventions: parsed.human_interventions,
     checks: parsed.checks,
-    evidence: { ...parsed.evidence, signal: r.signal, allowed_tools: allowed, command: `${BIN} -p <prompt> ${args.slice(2).join(" ")}` },
+    evidence: { ...parsed.evidence, signal: r.signal, isolated: Boolean(options.isolate), allowed_tools: allowed, command: `${BIN} -p <prompt> ${args.slice(2).join(" ")}` },
     transcript_path: transcript,
     limitations,
   };

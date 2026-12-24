@@ -7,6 +7,7 @@
 //   { checks: { <name>: { state: "PASS" | "FAIL" | "NOT_VERIFIED", detail } }, metrics }
 // The PDF checks beyond "is it a PDF" use Poppler (pdfinfo, pdffonts, pdftotext) when it is on PATH; without it
 // they are NOT_VERIFIED and their metrics are null. Exit code: 0 no FAIL, 1 a FAIL, 2 usage error.
+import { htmlToBlocks } from "./lib/text.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, openSync, readSync, closeSync, readFileSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
@@ -81,7 +82,7 @@ export function parseHtml(src) {
 }
 function* walk(n) { yield n; for (const c of n.children || []) if (c.tag) yield* walk(c); }
 const hidden = (n) => n.attrs && ("hidden" in n.attrs || n.attrs["aria-hidden"] === "true");
-const textOf = (n) => n.text !== undefined ? decodeEntities(n.text) : hidden(n) || DROP.has(n.tag) ? "" : n.children.map(textOf).join(n.tag === "br" ? " " : "") + (/^(p|li|td|th|div|br|h[1-6]|figcaption|dt|dd)$/.test(n.tag) ? " " : "");
+const textOf = (n) => n.text !== undefined ? decodeEntities(n.text) : hidden(n) || DROP.has(n.tag) || n.tag === "svg" ? "" : n.children.map(textOf).join(n.tag === "br" ? " " : "") + (/^(p|li|td|th|div|br|h[1-6]|figcaption|dt|dd)$/.test(n.tag) ? " " : "");
 
 // Normalized text, as SPEC.md section 5 defines it.
 export const normalize = (s) => String(s).normalize("NFKC")
@@ -271,13 +272,15 @@ export function gradeArtifact({ outDir, board = null, html = "poster.html", pdf 
         metrics.pdf_title_word_share = words.length ? +(found / words.length).toFixed(3) : null;
         set("pdf_title_text", whole || (words.length && found / words.length >= 0.9) ? "PASS" : "FAIL", whole ? "the PDF's text holds the title" : `${found} of ${words.length} title words (or runs of CJK characters) are in the PDF's text; the title is not there as one run`);
       }
-      const long = blocks.filter((x) => x.text.length >= 20);
+      // Blocks as the fidelity grader reads them, without figure text, whose labels the PDF places freely. A block
+      // counts when nine tenths of its words are in the PDF's text: pdftotext mixes columns, cells and formulas, so whole
+      // sentences need not survive. A word is a run of letters or of digits; Chinese, Japanese and Korean text, which has
+      // no spaces, is compared by pairs of neighbouring characters. text_pdf_share_strict wants the block as one run.
+      const long = (existsSync(htmlPath) ? htmlToBlocks(readFileSync(htmlPath, "utf8")).blocks : []).filter((x) => x.kind === "block" && !x.figure && x.text.length >= 20);
       if (!long.length) set("text_pdf_consistency", "NOT_VERIFIED", "the HTML has no text block of 20 characters or more");
       else {
-        // A block counts when its text is in the PDF's text as one run (text_pdf_share_strict counts only these), or
-        // when nine tenths of its words are: pdftotext reads wrapped cells, cards and formulas in another order.
-        // Words are cut where digits, scripts or punctuation change; soft hyphens are dropped.
-        const words = (t) => scriptRuns(t.replace(/&shy;|\u00ad/g, "")).flatMap((w) => w.match(/\p{N}+|\p{L}+/gu) || []).filter((w) => w.length > 1);
+        const words = (t) => (normalize(t.replace(/\u00ad/g, "")).match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+|(?:(?![\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af])\p{L})+|\p{N}+/gu) || [])
+          .flatMap((w) => (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? [...w].slice(1).map((c, i) => [...w][i] + c) : [w])).filter((w) => w.length > 1);
         const strict = (x) => pdfText.includes(squash(x.text));
         const byWord = (x) => { const w = words(x.text); return w.length > 0 && w.filter((t) => pdfText.includes(t)).length >= 0.9 * w.length; };
         const hit = long.filter((x) => strict(x) || byWord(x)), lost = long.filter((x) => !strict(x) && !byWord(x));

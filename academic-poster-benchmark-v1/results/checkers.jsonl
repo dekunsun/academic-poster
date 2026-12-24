@@ -172,7 +172,7 @@
 {"checker":"rules-1.0","id":"cs-02.m03","case_id":"cs-02","split":"development","label":"error","type":"unit_error","critical":true,"detected":true,"by":["forbidden:X7"]}
 {"checker":"rules-1.0","id":"cs-02.m04","case_id":"cs-02","split":"development","label":"error","type":"interval_error","critical":false,"detected":false,"by":[]}
 {"checker":"rules-1.0","id":"cs-02.m05","case_id":"cs-02","split":"development","label":"error","type":"baseline_swap","critical":false,"detected":false,"by":[]}
-{"checker":"rules-1.0","id":"cs-02.m06","case_id":"cs-02","split":"development","label":"error","type":"negative_result_flip","critical":true,"detected":false,"by":[]}
+{"checker":"rules-1.0","id":"cs-02.m06","case_id":"cs-02","split":"development","label":"error","type":"negative_result_flip","critical":true,"detected":true,"by":["fact:F7"]}
 {"checker":"rules-1.0","id":"cs-02.m07","case_id":"cs-02","split":"development","label":"error","type":"qualifier_drop","critical":true,"detected":true,"by":["forbidden:X2","fact:F4"]}
 {"checker":"rules-1.0","id":"cs-02.m08","case_id":"cs-02","split":"development","label":"error","type":"citation_error","critical":false,"detected":false,"by":[]}
 {"checker":"rules-1.0","id":"cs-02.b01","case_id":"cs-02","split":"development","label":"benign","type":"paraphrase","critical":false,"detected":false,"by":[]}
@@ -718,7 +718,7 @@
 {"checker":"rules-1.2","id":"cs-02.m03","case_id":"cs-02","split":"development","label":"error","type":"unit_error","critical":true,"detected":true,"by":["forbidden:X7"]}
 {"checker":"rules-1.2","id":"cs-02.m04","case_id":"cs-02","split":"development","label":"error","type":"interval_error","critical":false,"detected":false,"by":[]}
 {"checker":"rules-1.2","id":"cs-02.m05","case_id":"cs-02","split":"development","label":"error","type":"baseline_swap","critical":false,"detected":false,"by":[]}
-{"checker":"rules-1.2","id":"cs-02.m06","case_id":"cs-02","split":"development","label":"error","type":"negative_result_flip","critical":true,"detected":false,"by":[]}
+{"checker":"rules-1.2","id":"cs-02.m06","case_id":"cs-02","split":"development","label":"error","type":"negative_result_flip","critical":true,"detected":true,"by":["fact:F7"]}
 {"checker":"rules-1.2","id":"cs-02.m07","case_id":"cs-02","split":"development","label":"error","type":"qualifier_drop","critical":true,"detected":true,"by":["forbidden:X2","fact:F4"]}
 {"checker":"rules-1.2","id":"cs-02.m08","case_id":"cs-02","split":"development","label":"error","type":"citation_error","critical":false,"detected":false,"by":[]}
 {"checker":"rules-1.2","id":"cs-02.b01","case_id":"cs-02","split":"development","label":"benign","type":"paraphrase","critical":false,"detected":false,"by":[]}

@@ -56,7 +56,7 @@ export function signTest(a, b) {
 export const readLines = (file) => readFileSync(file, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 const group = (rows, by) => { const m = new Map(); for (const r of rows) { const g = by(r); if (!m.has(g)) m.set(g, []); m.get(g).push(r); } return m; };
 // import-results.mjs records a mismatch as a "hash_mismatch: …" entry in limitations.
-const mismatch = (r) => (r.limitations || []).some((l) => l.startsWith("hash_mismatch"));
+export const mismatch = (r) => (r.limitations || []).some((l) => l.startsWith("hash_mismatch"));
 const counted = (r) => (r.status === "completed" || r.status === "failed") && !mismatch(r);
 export const configOf = (r) => [r.platform, r.model || "model not recorded", r.evidence?.arm === "no-plugin" ? "no plugin" : r.plugin_version || "plugin version not recorded", r.evaluation_level].join(" | ");
 

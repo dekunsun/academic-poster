@@ -54,23 +54,10 @@ unless it is given `--allow-unsandboxed`. Whether a run used that flag is record
 harness without an agent and cost nothing; their lines are never reported as platform results. An L3 run on a
 real platform uses the owner's account with that vendor and may be billed; it is never started by ordinary CI.
 
-**Status at the time this document was frozen (2026-12-23).** Checked against the working tree:
-
-| File | Present |
-|---|---|
-| `evals/run.mjs` | yes |
-| `academic-poster-benchmark-v1/tools/validate.mjs` | not yet |
-| `academic-poster-benchmark-v1/tools/checksums.mjs` | not yet |
-| `academic-poster-benchmark-v1/tools/mutate.mjs` | not yet |
-| `academic-poster-benchmark-v1/tools/import-results.mjs` | not yet |
-| `academic-poster-benchmark-v1/tools/stats.mjs` | not yet |
-| `academic-poster-benchmark-v1/tools/report.mjs` | not yet |
-| `academic-poster-benchmark-v1/runners/run.mjs` | not yet |
-| `evals/benchmark/render-bench.mjs` | not yet |
-| `academic-poster-benchmark-v1/CHECKSUMS.sha256`, `VERSION` | not yet |
-
-A command whose file is marked "not yet" is specified by SPEC and was still being written; its options may
-differ from what is shown here until this table is updated. Each tool prints its usage with `--help`.
+All of these exist since 2026-12-24. `node evals/bench.mjs` runs them under short names (`quick`, `regression`, `full`, `fidelity`, `render`, `agent --yes`,
+`import`, `report`, `compare <old> <new>`). `mutate.mjs` scores the benchmark's rules; the plugin's own checks are scored by
+`evals/benchmark/plugin-check.mjs`, and a language model by `evals/benchmark/review-check.mjs` (uses quota). Agent runs on one machine side by side
+need `--opt isolate=<folder>`, see `runners/README.md`.
 
 ## 4. What is deterministic and what is not
 
@@ -110,8 +97,8 @@ copy of it:
 2. Run `runners/run.mjs` with that platform's adapter and `--plugin` pointing at the edition under test.
 3. Send back the resulting `.jsonl` file. Nothing else is needed; artifacts stay with the team that ran them.
 4. Here, `tools/import-results.mjs` validates every line against the result schema, checks `source_hash` and
-   `prompt_hash` against this package, and refuses lines produced with a different package digest unless told
-   which version they belong to.
+   `prompt_hash` against this package. Lines made with other inputs or prompts are kept, marked `hash_mismatch`,
+   and left out of every rate. The package digest is not in the lines: send it along, so that a difference in graders is noticed.
 
 Imported lines keep their own `platform`, `client_version`, `model`, `commit_sha` and `execution_environment`.
 A platform with no imported or local lines is shown as "not evaluated".

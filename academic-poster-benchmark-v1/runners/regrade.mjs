@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { neededHuman } from "./adapters/claude-code.mjs";
 import { gradeAndClassify } from "./run.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -30,6 +31,9 @@ export async function regrade({ results, work, out, pkg = path.join(HERE, ".."),
       line.status !== "not_run" && !line.evidence.harness_error;
     if (!can) { summary.unchanged += 1; written.push(line); continue; }
     const before = { status: line.status, failure_category: line.failure_category };
+    // Lines written before the definition was corrected counted every refused command as a needed person.
+    const e = line.evidence;
+    if (line.platform === "claude-code" && Array.isArray(e.permission_denials)) line.checks.human_intervention = neededHuman({ questions: e.questions_asked || 0, denials: e.permission_denials.length, ok: e.result_subtype === "success" && e.result_is_error !== true });
     await gradeAndClassify(line, { work, workspace, pkg: path.resolve(pkg), gradersDir, task: JSON.parse(fs.readFileSync(taskFile, "utf8")), ran: true });
     line.evidence.regraded = { at: new Date().toISOString(), previous: before };
     summary.regraded += 1;
