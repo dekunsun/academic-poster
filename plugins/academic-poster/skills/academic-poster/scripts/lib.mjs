@@ -249,7 +249,7 @@ const WS = "[\\t\\n\\f\\r ]";
 const ATTRS = `(?:${WS}+[a-zA-Z][\\w:-]*(?:${WS}*=${WS}*(?:"[^"<>]*"|'[^'<>]*'|[^\\s"'<>=\`]+))?)*${WS}*`;
 const DOC_START = new RegExp(`^\\uFEFF?${WS}*<!doctype html>${WS}*<html${ATTRS}>${WS}*<head${ATTRS}>`, "i");
 export function withPolicy(html) {
-  const cleaned = lf(html).replace(/\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
+  const cleaned = lf(html).replace(/(?<!\s)\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
   const start = cleaned.match(DOC_START)?.[0];
   if (!start) return cleaned; // no safe place for the policy: activeContent reports it, and the poster is refused
   const hash = OWN_SCRIPT[0] && cleaned.includes(OWN_SCRIPT[0]) ? OWN_HASH : null;
@@ -277,7 +277,7 @@ function* startTags(html) {
       if (html[i] === "=") {
         i = spaces(i + 1);
         const q = html[i];
-        if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); if (e < 0) { attrs.push([name, html.slice(i + 1, i + 1000)]); break; } value = html.slice(i + 1, e); i = e + 1; }
+        if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); if (e < 0) { attrs.push([name, html.slice(i + 1)]); break; } value = html.slice(i + 1, e); i = e + 1; }
         else { const e = until(i, ">"); value = html.slice(i, e); i = e; }
       }
       attrs.push([name, value]);

@@ -752,7 +752,7 @@ test("policy: only the template's own script is allowed, whatever calls itself t
 });
 test("render: a tag left open just before the plugin's script is reported; Windows line ends and a byte-order mark are plain content", () => {
   const t = readFileSync(lib.TEMPLATE, "utf8"), scan = (h) => lib.activeContent(lib.withPolicy(h)).join("; ");
-  for (const tag of ['<iframe title="', "<iframe title='", '<p onclick=1 title="']) ok(scan(t.replace('<script id="poster-script">', (m) => tag + m)), `not reported: ${tag}`);
+  for (const tag of ['<iframe title="', "<iframe title='", '<p onclick=1 title="', `<a href="${" ".repeat(2000)}javascript:x`]) ok(scan(t.replace('<script id="poster-script">', (m) => tag + m)), `not reported: ${tag}`);
   for (const h of [t, t.replace(/\r?\n/g, "\r\n"), "\uFEFF" + t]) eq(scan(h), "", "the template itself");
 });
 test("figures: a named image that is a link to a file somewhere else is not copied", () => {
@@ -778,7 +778,7 @@ test("render: an open poster cannot lead to another page or open a web socket", 
   const d = workdir(), first = join(d, "a.html"), other = join(d, "b.html"), seen = [];
   writeFileSync(first, "<!doctype html><title>first</title>"); writeFileSync(other, "<!doctype html><title>other</title>");
   const server = createServer(() => {}); server.on("connection", () => seen.push(1)); await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const b = await lib.loadPlaywright().chromium.launch({ chromiumSandbox: false });
+  const b = await lib.loadPlaywright([ROOT, HERE]).chromium.launch({ chromiumSandbox: false });
   try {
     const page = await lib.offline(await b.newPage()); await page.goto(pathToFileURL(first).href);
     await page.evaluate((u) => { location.href = u; }, pathToFileURL(other).href).catch(() => {}); await page.waitForTimeout(400);
