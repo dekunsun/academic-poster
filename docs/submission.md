@@ -51,8 +51,10 @@ submitted; the author submits.
 | The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 to 1.5.0; only the portal can run it |
 | `plugins/academic-poster/plugin.json` against the Agent Plugins 1.0.0 schema | valid (2026-12-19) |
 | Offline test suite (`node evals/run.mjs`) | see [workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) |
-| Agent runs in Claude Code | 72 runs with 1.4.0 loaded from a folder ([report](benchmark/REPORT.md)); none yet with 1.5.0 |
-| Install from the marketplace in Claude Code and Codex, and an agent run in Codex | not yet done |
+| Agent runs in Claude Code | 72 runs with 1.4.0 loaded from a folder ([report](benchmark/REPORT.md)); 3 runs with 1.5.0 loaded from a folder (2026-12-24, one each of three tasks) |
+| Install from the marketplace in Claude Code | done (2026-12-24, CLI 2.1.357): 1.5.0, files identical to `main` at `d8a0184` |
+| Install from the marketplace in Codex | done with the CLI (2026-12-24, codex-cli 0.180.0, not signed in): 1.5.0, files identical to `main` at `d8a0184`, skill offered to the model; the desktop app is not tested |
+| Agent run in Codex | not yet done |
 | `requires_local_executor` | kept from 1.1.0; OpenAI's submission pages read on 2026-12-17 do not list it, so check it against the upload's findings |
 
 ## The Claude directory's safety scan
