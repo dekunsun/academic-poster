@@ -67,3 +67,28 @@ with each other on 79% of the blank-area ratings.
 - The present advice (a block of 3% or 6% in total) fires on 53 of the 75 and on none of the 9. It also fires on 36 of the 66 that do not look unfinished.
 - A total of 12 to 15% is where "looks unfinished" starts: at 15%, 16 of 18 against 7 of 66.
 - Reading: keep 3%/6% as a hint and add a stronger message from about 12%. These are ratings by models of one vendor, not by people, on posters built by a script.
+
+(E5: "untouched" grader 1.0 in E2 existed only in the working tree; the repository's history starts with 1.1.)
+
+## E7. Main agent experiment, claude-opus-5-6 (L3), 2026-12-24
+
+12 tasks × 3, with plugin 1.4.0 and without; Claude Code 2.1.357. `runners/run.mjs … --opt isolate=…`. 72 runs, one of them replaced (protocol 1.5). An earlier start was stopped after 16 finished runs and set aside (protocol 1.3).
+All 72 valid. Data: `results/agents.jsonl`.
+
+## E8. The same with claude-haiku-5-5 (L3, exploratory), 2026-12-24
+
+72 runs. Valid: 36 of 36 with the plugin, 31 of 36 without. Data: `results/agents.jsonl`.
+
+## E9. Audit of the 144 posters, 2026-12-24
+
+Two reviewing models (`evals/benchmark/audit-posters.mjs`; 8 of the 144 audits labelled sonnet-5-6 also used sonnet-5-5), 440 findings with the rules' flags, four judges, then a fifth on 124 items. 31 findings confirmed, 18 different problems, two critical by the
+frozen definition. Data: `results/audits.jsonl`, `results/audit-decisions.jsonl`; instructions: [judge-brief.md](judge-brief.md).
+
+## E10. Rendering, plugin 1.5.0 (L2), 2026-12-24
+
+The two sets of E3 again: 0 of 672 and 0 of 126 failed; 126 of 126 identical over three layouts. A first full matrix, holdout cases included, had also shown no failure before one last change (a panel title cut at the edge, from a development case); the published numbers are from the
+rerun after it. The methodological reviewer repeated the matrix from a clean copy: 672 completed. Render time and the independent geometry check: `results/side-checks.json`.
+
+## E11. Pictures of agent posters rated by two models (L3, exploratory), 2026-12-24
+
+72 posters by the larger model under anonymous names. No visible advantage of either arm: balance 1.81 and 1.83 of 2 (larger rater), blank area 0.31 with the plugin and 0.19 without (0 is best). Data: `results/ratings.jsonl`.

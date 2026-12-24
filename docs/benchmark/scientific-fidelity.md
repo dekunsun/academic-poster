@@ -37,7 +37,7 @@ An error is critical when it would change the conclusion a visitor takes home.
 - **Number tracing is necessary and far from sufficient.** Many of the errors use only numbers that are in the source. Those are attached to the wrong thing or stripped of a condition.
 - **Rules miss swaps and citations.** They cannot tell that a real value belongs to another group.
 - **Two models of different size did equally well** with the source at hand, and flagged few fair rewrites. This is with one statement at a time, about 20 per prompt, and errors that are clear once the source is read.
-- On the 2,350 unchanged reference statements they objected to about 3%. Eight statements were flagged by both again and again; seven were loose and were corrected.
+- On the 2,350 unchanged reference statements they objected to about 3%. Eight statements were flagged by both again and again; seven were loose and were corrected (one of them in a holdout case, chem-01).
 
 Holdout cases: rules 72 of 112 errors, 15 of 70 fair rewrites flagged; development: 118 of 224 and 12 of 140. The false-alarm rate is higher on holdout cases, as expected after tuning on the others.
 
@@ -45,26 +45,30 @@ Holdout cases: rules 72 of 112 errors, 15 of 70 fair rewrites flagged; developme
 
 72 posters per model, 36 with plugin 1.4.0 and 36 without (Claude Code, 12 tasks × 3).
 
-| | Confirmed critical errors | Confirmed minor problems (runs affected) | Required facts given in full: larger auditor / smaller auditor |
+| | Critical errors, protocol's definition | Other confirmed problems | Required facts given in full: larger auditor / smaller auditor |
 |---|---|---|---|
 | claude-opus-5-6, plugin | 0 | 0 | 100% / 96% |
-| claude-opus-5-6, no plugin | 0 | 1 (1 run) | 99% / 93% |
-| claude-haiku-5-5, plugin | 0 | 8 (7 runs) | **90%** / 86% |
-| claude-haiku-5-5, no plugin | 0 | 9 (7 runs) | 99% / 94% |
+| claude-opus-5-6, no plugin | 0 | 1 | 99% / 93% |
+| claude-haiku-5-5, plugin | 0 | 8 | **90%** / 86% |
+| claude-haiku-5-5, no plugin | **2** | 7 | 99% / 94% |
 
-**With the smaller model the plugin made posters less complete.** Judged by the larger auditor, required facts were given in full 9.6 points less often (95% interval 5.0 to 14.6; worse on 8 of 12 tasks, better on none, sign test
-p = 0.008). The smaller auditor agrees in direction (7.9 points; 5 tasks worse, 2 better, p = 0.45). Most cases are facts whose qualifier is gone. The likely reason: the skill asks for short text, and these posters carry half as many
+The final judge had called every problem minor under a looser test than the one frozen in [metrics.md](metrics.md); the methodological review caught this, and the table applies the frozen definition. The judges' instructions are in [judge-brief.md](judge-brief.md).
+Auditors had called five of these posters critical at first (two with the plugin, three without).
+
+**With the smaller model and the plugin, qualifiers were dropped more often.** Judged by the larger auditor, required facts were given in full 9.6 points less often (95% interval 5.0 to 14.6; worse on 8 of 12 tasks, better on none, sign test
+p = 0.008). The smaller auditor agrees in direction (7.9 points; 5 tasks worse, 2 better, p = 0.45). Facts were rarely missing: 21 of 24 were given in part. Rule-based recall, the planned metric, shows no difference. The likely reason: the skill asks for short text, and these posters carry half as many
 numbers (56 against 111 on average). This comparison was not planned; treat it as a strong lead to test. The larger model shows no such loss.
 
 How findings were settled: the rules' flags and the two auditors' findings made 440 items. Four agents judged them without knowing the arm. They differed in strictness (2% to 33% confirmed), so a fifth judged a mixed sample of 124, all
 54 items anyone had confirmed and 70 others: it kept 31 of the 54 and none of the 70. Its decisions stand. It was added after the first round had been seen.
 
-What the confirmed minor problems look like:
+What the confirmed problems look like:
 
 - "Sensor-based schedules applied 23.1% and 22.0% less water": true of one of the two sensor arms.
 - "C4 has the lowest exposure", under a table in which C6 is lower.
 - A gate-closing step measured on images printed in the language-model panel.
-- "Wear follows hardness", for a correlation the study says is not shown to be causal.
+- **Critical:** "Wear follows hardness", for a correlation the study says is not shown to be causal.
+- **Critical:** "within each block, 12 plots per arm", for a trial with 12 plots per arm in all.
 - "Same yield", without the difference the study could not have detected.
 - Limits of quantification without saying that they refer to a diluted solution.
 

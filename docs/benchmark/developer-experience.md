@@ -87,7 +87,7 @@ limit. [Observed: file, measured 2026-12-23] The description line is identical i
 
 The description states when to use the skill and when not to. [Observed: `SKILL.md` front matter] If Codex's initial list carries only names, a description written to steer
 triggering has less effect there than on a platform that shows descriptions. [Inference from R6] How often each
-platform triggers the skill on the same prompts: results pending, see `docs/benchmark/`. [Experimental: none yet]
+platform triggers the skill on the same prompts is measured for one platform so far: on Claude Code (claude-fable-5-2) the skill started on 10 of 10 requests that should start it and 0 of 10 that should not, one run each. [Experimental: `academic-poster-benchmark-v1/results/triggers-claude-code.jsonl`] Codex and Antigravity: not evaluated.
 
 The earliest portability defect was in this area. `SKILL.md` used `${CLAUDE_SKILL_DIR}`, Codex left it unset, and
 a first Codex run guessed a wrong absolute path. [Observed: commit `d79093e`; `docs/platforms.md` at `2c55fe2`,
@@ -248,7 +248,7 @@ published from here. [Observed: commit `0bf1cc8`] This repository has
 since moved to 1.4.0 with behaviour the Antigravity edition lacks, such as `tables.mjs`. [Observed:
 `docs/platforms.md`; `diff -rq` of the two plugin folders] A version number therefore identifies a build only
 together with the platform. [Inference] The benchmark records plugin version and commit per platform for that
-reason; see `docs/benchmark/`. [Observed: `academic-poster-benchmark-v1/SPEC.md` exists; its results are pending]
+reason; see `docs/benchmark/`. [Observed: `academic-poster-benchmark-v1/SPEC.md` exists; results for Claude Code only, see REPORT.md]
 
 A test checks that both manifests in this repository carry the same version. [Observed: `evals/run.mjs` line 68]
 
@@ -298,7 +298,7 @@ GitHub repository; OpenAI's takes a ZIP per version; Antigravity's uses an intak
 answer the Claude portal's scan. The MCP server and views were added for one platform and removed. The two
 codebases have diverged in every shared script. No platform CLI runs in CI. No directory has accepted the plugin.
 
-**Experimental.** None. Trigger rates, install success and end-to-end results per platform: results pending, see
+**Experimental.** Claude Code only: 20 trigger prompts, and 72 runs with the plugin loaded from a folder, in all of which the client's record shows it loaded and the skill invoked. Install from a marketplace, and everything on Codex and Antigravity: not evaluated. See
 `docs/benchmark/`.
 
 **Inference.** The skills-only form is the portable core. The scan's public description is coarser than its

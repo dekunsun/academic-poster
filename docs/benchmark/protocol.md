@@ -325,3 +325,7 @@ PDF of another poster (tested by swapping PDFs between runs).
 **v1.7, 2026-12-24, after the first round of decisions had been seen.** The four judges confirmed very different shares of the findings (3 of 125 to 45 of 137), and the two models' posters had gone to different judges. A fifth judge, not
 told of arms or models, decided a mixed sample: every item anyone had confirmed (54) and 70 others. Its decision is final for those; the rest stay unconfirmed. Without this step the comparison of the two models would
 measure the judges. Both rounds are in `results/audit-decisions.jsonl`. The comparison of required facts given in full, as judged by the auditors, was not planned and is exploratory.
+
+**v1.8, 2026-12-24, after an independent methodological review of the finished report.** (a) The judges' instructions asked whether an error "changes a scientific conclusion", a looser test than the definition in metrics.md. The frozen definition was applied to all 18 confirmed
+problems: two are critical. Both severities are in `results/audit-decisions.jsonl`. (b) Intervals of the checker table resample cases, as section 8 demands; they had been Wilson intervals over pooled statements. (c) Renders of 1.5.0 keep the commit they
+recorded next to the one that later held the same files. (d) The replaced comparison of 1.6 is reported with its effect: five posters became valid, all without the plugin.

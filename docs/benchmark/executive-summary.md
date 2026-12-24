@@ -23,11 +23,11 @@ It runs offline with Node.js; only agent runs use a model. The protocol was fixe
 
 ## What we learned
 
-1. **A strong model no longer needs the skill to make a sound poster on these tasks.** All 72 posters by the larger model were valid, and a blind review confirmed no critical scientific error in either arm, nor in the smaller model's 72. The skill's distinct value is traceability: each number tied
+1. **A strong model no longer needs the skill to make a sound poster on these tasks.** All 72 posters by the larger model were valid, and a blind review found no critical scientific error in either arm. The skill's distinct value is traceability: each number tied
    to its source.
-2. **For a smaller model the skill cuts both ways.** Valid posters: 36 of 36 with it, 31 of 36 without (two tasks out of twelve, too few to conclude). But the posters became shorter and lost qualifiers: required facts in full 90% against 99%. The skill's advice on brevity needs work.
+2. **For a smaller model the skill cuts both ways.** Valid posters: 36 of 36 with it, 31 of 36 without (two tasks out of twelve, too few to conclude). Its two posters with a critical error were both made without the skill. But with the skill the texts became shorter and dropped qualifiers: required facts in full 90% against 99% (unplanned comparison). The advice on brevity needs work.
 3. **Number checking is not fact checking.** Number tracing found 16% of planted scientific errors, pattern rules 57%, a model reading the source over 99%. Most errors change no number.
-4. **Automatic graders accuse sound work.** Our own rules reported a critical error in 22 of 144 runs; a blind review confirmed none. Leaderboards built on unaudited rules would have ranked noise.
+4. **Automatic graders accuse sound work.** Our own rules reported a critical error in 22 of 144 runs; a blind review confirmed none of those flags. Leaderboards built on unaudited rules would have ranked noise.
 5. **Benchmarks find product bugs that tests do not.** 99 passing tests had missed that numbers beside Chinese text were never checked, that a figure could collapse to nothing, and that laying a poster out twice gave two results. All are fixed in 1.5.0, with 45 new tests:
    failed layouts went from 18 of 672 to none, on held-out cases as well.
 6. **Running agents side by side needs isolation.** Agents found and overwrote each other's files. We restarted the experiment.
