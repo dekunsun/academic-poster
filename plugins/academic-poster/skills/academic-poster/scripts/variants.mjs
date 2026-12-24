@@ -11,7 +11,7 @@
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { INSTALL_HINT, ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser, printJson } from "./lib.mjs";
+import { INSTALL_HINT, ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser, printJson, noLink } from "./lib.mjs";
 
 const USAGE = `usage:
   node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--keep-colour] [--keep-order] [--colour "#hex"] [--chrome <path>] [--allow-unsandboxed] [--json]
@@ -32,9 +32,9 @@ if (args.positional[0] === "pick") {
   if (!existsSync(src)) { console.error(`no look ${letter} in ${relative(process.cwd(), outDir) || "."}/`); process.exit(2); }
   const stem = basename(poster, extname(poster));
   const backup = join(dirname(poster), `${stem}.before-${letter}.html`);
-  copyFileSync(poster, backup);
+  copyFileSync(poster, noLink(backup));
   // The look's file points its images one folder up; the poster sits there, so the pointer goes.
-  writeFileSync(poster, readFileSync(src, "utf8").replace(/\s*<base\b[^>]*\bdata-variant-base\b[^>]*>/gi, ""));
+  writeFileSync(noLink(poster), readFileSync(src, "utf8").replace(/\s*<base\b[^>]*\bdata-variant-base\b[^>]*>/gi, ""));
   console.log(`Look ${letter} applied to ${basename(poster)} (the previous file is ${basename(backup)}).`);
   console.log(`Next: node render.mjs ${basename(poster)} --layout keep, then health.mjs.`);
   process.exit(0);
@@ -101,7 +101,7 @@ const runRender = (file, look) => new Promise((done) => {
 
 // Four at a time: each render runs its own browser.
 const tmpNames = plan.map((_, i) => join(outDir, `look-${process.pid}-${i + 1}.html`));
-plan.forEach((_, i) => writeFileSync(tmpNames[i], withBase));
+plan.forEach((_, i) => writeFileSync(noLink(tmpNames[i]), withBase));
 const results = new Array(plan.length);
 let next = 0;
 await Promise.all(Array.from({ length: Math.min(4, plan.length) }, async () => {
@@ -111,7 +111,7 @@ if (results.every((r) => r.code === 3 || r.rep?.engine === "none")) { console.er
 
 // The poster as it is now, measured the same way: its panel order, and a score to compare the looks with.
 const baseFile = join(outDir, `look-${process.pid}-base.html`);
-writeFileSync(baseFile, withBase);
+writeFileSync(noLink(baseFile), withBase);
 const base = await new Promise((done) => {
   const a = [join(SCRIPT_DIR, "render.mjs"), baseFile, "--layout", "keep", "--dry-run", "--no-png", "--json"];
   if (args.get("chrome")) a.push("--chrome", args.get("chrome"));
@@ -170,9 +170,9 @@ for (const o of unused) { rmSync(tmpNames[o.i], { force: true }); rmSync(join(ou
 for (const { i, r, advice, hole, score, reordered } of chosen) {
   const letter = LETTERS[kept.length];
   const file = join(outDir, `${letter}.html`);
-  copyFileSync(tmpNames[i], file); rmSync(tmpNames[i], { force: true });
+  copyFileSync(tmpNames[i], noLink(file)); rmSync(tmpNames[i], { force: true });
   const prevSrc = r.rep.files.preview, prev = join(outDir, `${letter}.png`);
-  if (prevSrc && existsSync(prevSrc)) { copyFileSync(prevSrc, prev); rmSync(prevSrc, { force: true }); }
+  if (prevSrc && existsSync(prevSrc)) { copyFileSync(prevSrc, noLink(prev)); rmSync(prevSrc, { force: true }); }
   rmSync(join(outDir, `look-${process.pid}-${i + 1}-report.json`), { force: true });
   kept.push({ letter, ...plan[i], file, preview: existsSync(prev) ? prev : null, emptyPct: r.rep.layout?.wastePct?.after ?? null, advice, hole, score, reordered });
 }
@@ -200,21 +200,21 @@ const html = galleryHtml({
   })),
 });
 const indexHtml = join(outDir, "index.html"), indexPng = join(outDir, "index.png");
-writeFileSync(indexHtml, html);
+writeFileSync(noLink(indexHtml), html);
 const pw = loadPlaywright();
 if (pw && kept.length) {
   try {
     const browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed"));
     const page = await offline(await browser.newPage({ viewport: { width: cols * 480 + 60, height: 900 }, deviceScaleFactor: 1 }));
     await page.goto("file://" + indexHtml, { waitUntil: "load" });
-    await page.screenshot({ path: indexPng, fullPage: true });
+    await page.screenshot({ path: noLink(indexPng), fullPage: true });
     await browser.close();
   } catch (e) { if (!e.launch) throw e; console.error(e.message); }
 }
 
 const baseAdvice = base ? base.checks.filter((c) => c.state === "ADVICE").map((c) => c.id) : [];
 const current = base ? { score: scoreOf(base, baseAdvice, Math.max(0, ...(base.facts?.panels || []).map((p) => (p.unusedPct || 0) + (p.sideEmptyPct || 0)))), advice: baseAdvice } : null;
-writeFileSync(manifestFile, JSON.stringify({ current, looks: kept.map((k) => ({ letter: k.letter, style: k.style, palette: k.palette, preset: k.preset, score: k.score, advice: k.advice, reordered: k.reordered })), files: ["variants.json", "index.html", ...(existsSync(indexPng) ? ["index.png"] : []), ...kept.flatMap((k) => [`${k.letter}.html`, ...(k.preview ? [`${k.letter}.png`] : [])])] }, null, 2));
+writeFileSync(noLink(manifestFile), JSON.stringify({ current, looks: kept.map((k) => ({ letter: k.letter, style: k.style, palette: k.palette, preset: k.preset, score: k.score, advice: k.advice, reordered: k.reordered })), files: ["variants.json", "index.html", ...(existsSync(indexPng) ? ["index.png"] : []), ...kept.flatMap((k) => [`${k.letter}.html`, ...(k.preview ? [`${k.letter}.png`] : [])])] }, null, 2));
 const result = { gallery: indexHtml, image: existsSync(indexPng) ? indexPng : null, current, looks: kept.map(({ file, preview, ...k }) => ({ ...k, file: relative(dirname(poster), file), preview: preview && relative(dirname(poster), preview) })), dropped };
 if (args.has("json")) printJson(result);
 else {

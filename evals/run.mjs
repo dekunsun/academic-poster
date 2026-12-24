@@ -773,6 +773,16 @@ test("render: nothing outside the poster's folder is written or deleted", () => 
   for (const n of names) eq(existsSync(join(away, n)) && readFileSync(join(away, n), "utf8"), "kept", n);
   for (const n of names.slice(0, 4)) ok(existsSync(join(d, n)) && !lstatSync(join(d, n)).isSymbolicLink(), `${n} was not written in the poster's folder`);
 }, ["browser"]);
+test("looks, drafts and tables: a link under the name of a result is replaced, not followed", () => {
+  const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "poster"), away = join(top, "away"); temps.push(top);
+  cpSync(FIX, d, { recursive: true }); mkdirSync(away); mkdirSync(join(d, "variants")); cpSync(join(d, "poster.html"), join(d, "b.html"));
+  const link = (at) => { const n = at.replace(/\W/g, "-"); symlinkSync(join(away, n), join(d, at)); }; // nothing is there yet: anything that appears was written through a link
+  for (const at of ["variants/index.html", "variants/index.png", "variants/A.html", "variants/A.png", "variants/variants.json", "poster.before-A.html", "index.html", "index.png"]) link(at);
+  eq(run("variants.mjs", [join(d, "poster.html"), "--count", "1"]).code, 0, "looks"); eq(run("variants.mjs", ["pick", join(d, "poster.html"), "A"]).code, 0, "pick");
+  run("drafts.mjs", [join(d, "poster.html"), join(d, "b.html"), "--layout", "keep"]);
+  eq(readdirSync(away).join(), "", "written outside the folder"); ok(existsSync(join(d, "index.html")) && existsSync(join(d, "variants", "A.html")), "the results are missing");
+  const linked = readdirSync(d, { recursive: true }).filter((n) => lstatSync(join(d, n)).isSymbolicLink()); eq(linked.join(), "", "links left");
+}, ["browser"]);
 test("render: a window opened from a poster's page is kept offline too", async () => {
   let where = ""; await lib.offline({ route: async () => { where = "page"; }, context: () => ({ route: async () => { where = "context"; } }) });
   eq(where, "context", "requests are stopped for");
