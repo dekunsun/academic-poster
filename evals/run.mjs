@@ -10,8 +10,9 @@ import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { createServer } from "node:http";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
@@ -772,6 +773,19 @@ test("render: nothing outside the poster's folder is written or deleted", () => 
   eq(r.code, 0, "exit code");
   for (const n of names) eq(existsSync(join(away, n)) && readFileSync(join(away, n), "utf8"), "kept", n);
   for (const n of names.slice(0, 4)) ok(existsSync(join(d, n)) && !lstatSync(join(d, n)).isSymbolicLink(), `${n} was not written in the poster's folder`);
+}, ["browser"]);
+test("render: an open poster cannot lead to another page or open a web socket", async () => {
+  const d = workdir(), first = join(d, "a.html"), other = join(d, "b.html"), seen = [];
+  writeFileSync(first, "<!doctype html><title>first</title>"); writeFileSync(other, "<!doctype html><title>other</title>");
+  const server = createServer(() => {}); server.on("connection", () => seen.push(1)); await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const b = await lib.loadPlaywright().chromium.launch({ chromiumSandbox: false });
+  try {
+    const page = await lib.offline(await b.newPage()); await page.goto(pathToFileURL(first).href);
+    await page.evaluate((u) => { location.href = u; }, pathToFileURL(other).href).catch(() => {}); await page.waitForTimeout(400);
+    ok(!page.url().endsWith("b.html"), "the poster led to another page");
+    await page.evaluate((u) => { new WebSocket(u); }, `ws://127.0.0.1:${server.address().port}/`).catch(() => {}); await page.waitForTimeout(400);
+    eq(seen.length, 0, "a web socket reached the server");
+  } finally { await b.close(); server.close(); }
 }, ["browser"]);
 test("looks, drafts and tables: a link under the name of a result is replaced, not followed", () => {
   const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "poster"), away = join(top, "away"); temps.push(top);

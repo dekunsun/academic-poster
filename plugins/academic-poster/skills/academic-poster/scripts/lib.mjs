@@ -179,17 +179,19 @@ export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "smal
 // Every browser page the scripts open may load local files and inline data only. A poster that points at a
 // web address gets nothing back, so rendering never makes a network request.
 export async function offline(page) {
-  let home = null; // where the first page, the poster, is: only it may be on another computer
+  let home = null; // where the poster is ("" for this computer); null until it has been opened
   // Set for the page's whole context, so that a window opened from it is covered too.
   await (page.context?.() ?? page).route("**/*", (route) => {
     const q = route.request(), u = q.url();
     let ok = /^(file|data|blob|about):/i.test(u);
     // A file: address can name another computer (file://host/share). Only the poster itself may be on one, with
     // its own figures: anything else on another host stays unopened.
-    if (/^file:/i.test(u) && q.isNavigationRequest()) { home ??= fileHost(u); ok = fileHost(u) === "" || fileHost(u) === home; }
+    // Once the poster is open, nothing may lead to another page: that one was never checked.
+    if (q.isNavigationRequest()) { ok = ok && home === null; if (ok) home = fileHost(u); }
     else if (/^file:/i.test(u)) ok = fileHost(u) === "" || fileHost(u) === fileHost(q.frame().url());
     return ok ? route.continue() : route.abort("blockedbyclient");
   });
+  // Playwright before 1.48 cannot do this; there the poster's own policy still forbids every connection.
   await page.context?.().routeWebSocket?.(/.*/, (ws) => ws.close());
   return page;
 }
