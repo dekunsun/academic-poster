@@ -306,3 +306,13 @@ again at the end: (a) a command refused by the client's permission system counte
 around it and finished; by section 7 only a run that stopped or asked needs a person (refused commands are still counted). (b) The
 comparison of HTML text with PDF text took axis numbers of inline drawings for text blocks. Verdicts before and after are
 kept in each line (`evidence.regraded.previous`).
+
+**v1.5, 2026-12-24, after the main L3 runs and before their audit was read.**
+
+1. *One run replaced.* In the comparison arm a run wrote its poster with the pattern `/root/apb/work/*/out` and so overwrote `poster.html`
+   of the plugin arm's AP-001 repetition 1, five minutes after that run had ended and been graded. It noticed and stopped. No other file changed after its run had ended
+   (all 72 checked by time stamp). The damaged run was repeated once and replaced, because it can no longer be audited; its first grading had no critical error either.
+   Isolation now hides the workspaces of other runs as well.
+2. *Blind decision on findings.* Every critical flag of the rules and every finding of either reviewing model goes, shuffled and without the arm, to a separate agent
+   that decides from poster and source. This replaces "the maintainer's agent confirms" in v1.1, because that agent knew the arms.
+3. *A smaller model* (exploratory): the same 12 tasks × 3 × two arms with claude-haiku-5-5, to see whether the skill helps a weaker model more.

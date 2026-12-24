@@ -172,14 +172,15 @@ export async function run({ workspace, prompt, pluginDir, model, timeoutMs, logP
   if (model) args.push("--model", model);
   if (options.max_turns) args.push("--max-turns", String(options.max_turns));
   // --opt isolate=/dir1:/dir2 (Linux, root): the client runs in its own mount namespace with an empty /tmp of its own
-  // and the named folders hidden, so that runs side by side cannot see each other's scratch files, nor the answers.
+  // and the named folders and all other runs' workspaces hidden, so that runs side by side cannot see or change each
+  // other's files, nor find the answers.
   let bin = BIN, argv = args;
   if (options.isolate) {
     const tmp = `${path.resolve(workspace)}.tmp`;
     if (path.resolve(workspace).startsWith("/tmp/")) throw new Error("--opt isolate needs a --work folder outside /tmp");
     fs.mkdirSync(tmp, { recursive: true, mode: 0o1777 });
     bin = "unshare";
-    argv = ["-m", "bash", "-c", 'set -e; t="$1"; h="$2"; w="$3"; shift 3; mount --bind "$t" /tmp; IFS=:; for d in $h; do mount -t tmpfs none "$d"; done; unset IFS; cd "$w"; exec "$@"', "bash", tmp, String(options.isolate), path.resolve(workspace), BIN, ...args];
+    argv = ["-m", "bash", "-c", 'set -e; t="$1"; h="$2"; w="$3"; shift 3; mount --bind "$t" /tmp; mount --bind "$w" /mnt; mount -t tmpfs none "$(dirname "$w")"; mkdir "$w"; mount --bind /mnt "$w"; umount /mnt; IFS=:; for d in $h; do mount -t tmpfs none "$d"; done; unset IFS; cd "$w"; exec "$@"', "bash", tmp, String(options.isolate), path.resolve(workspace), BIN, ...args];
   }
   const r = await runToFile({ bin, args: argv, cwd: workspace, stdoutPath: transcript, stderrPath, timeoutMs });
   if (r.spawn_error) throw new Error(`could not start ${BIN}: ${r.spawn_error}`);
