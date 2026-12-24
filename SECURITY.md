@@ -48,8 +48,8 @@ and evidence files intact.
 
 The [helper scripts](plugins/academic-poster/skills/academic-poster/scripts/) use Node.js 18 or later and its
 built-in modules. Three packages the person installs are loaded when present: Playwright, and `jsqr` with `pngjs`
-to read QR codes. They are looked for where the plugin is installed, in Node's global places (`NODE_PATH`
-included) and in `~/.academic-poster`, never in the current folder or the poster's folder. The scripts do not
+to read QR codes. They are taken only from the skill's own folder, Node's global places (`NODE_PATH`
+included) and `~/.academic-poster`, never from the current folder, the poster's folder or a folder above the skill. The scripts do not
 install software. The agent may suggest installing a missing dependency.
 Review any installation separately.
 

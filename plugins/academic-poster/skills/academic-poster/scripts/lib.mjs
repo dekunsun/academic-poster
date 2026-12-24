@@ -1,7 +1,7 @@
 // Shared helpers for the academic-poster scripts. No network access, no dependencies beyond Node.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, realpathSync, writeSync } from "node:fs";
-import { createRequire } from "node:module";
+import Module, { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -81,14 +81,16 @@ export const mmToPt = (mm) => (mm / 25.4) * 72;
 export const ptToMm = (pt) => (pt / 72) * 25.4;
 
 /* ---------- Browsers ---------- */
-// Packages the person installed (Playwright, the QR decoder) are looked for where the plugin is installed, in
-// Node's own global places, and in ~/.academic-poster. Never in the current folder or beside the poster: a
-// package is code, and a poster's folder often comes from someone else.
+// Packages the person installed (Playwright, the QR decoder) are taken from fixed places only: the skill's own
+// folder, ~/.academic-poster, and Node's global places (NODE_PATH included). Never from the current folder, beside
+// the poster, or a folder above the skill: a package is code, and a project's folder often comes from someone else.
 export const HOME = homedir();
 export const MODULE_HOME = join(HOME, ".academic-poster");
 export const INSTALL_HINT = "npm install --prefix ~/.academic-poster playwright && npm exec --prefix ~/.academic-poster -- playwright install chromium";
 export function loadPackage(name, extraDirs = []) {
-  for (const base of [SCRIPT_DIR, MODULE_HOME, ...extraDirs]) { try { return createRequire(join(base, "noop.js"))(name); } catch {} }
+  const load = createRequire(import.meta.url);
+  const folders = [...[SCRIPT_DIR, SKILL_DIR, MODULE_HOME, ...extraDirs].map((d) => join(d, "node_modules")), ...(Module.globalPaths ?? []).filter((d) => isAbsolute(d))];
+  for (const at of folders.map((d) => join(d, name))) if (existsSync(at)) { try { return load(at); } catch { /* broken: try the next place */ } }
   return null;
 }
 export function loadPlaywright(extraDirs = []) {

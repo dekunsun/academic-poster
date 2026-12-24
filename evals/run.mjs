@@ -614,6 +614,9 @@ test("packages: nothing is loaded from the poster's folder or the current folder
   mkdirSync(join(d, "sub"));
   for (const cwd of [d, join(d, "sub"), ROOT]) run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--json"], { cwd });
   run("style.mjs", [join(d, "fig", "link-recall.png")], { cwd: d });
+  // The plugin installed inside that same project does not take the project's packages either.
+  cpSync(PLUGIN, join(d, ".agents", "academic-poster"), { recursive: true });
+  spawnSync(process.execPath, [join(d, ".agents", "academic-poster", "skills", "academic-poster", "scripts", "render.mjs"), join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--json"], { cwd: d, encoding: "utf8" });
   ok(!existsSync(mark), `loaded from the poster's folder: ${existsSync(mark) && readFileSync(mark, "utf8")}`);
 });
 test("sandbox: a browser that starts with its sandbox off is not reported as sandboxed", async () => {
