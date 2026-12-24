@@ -102,6 +102,15 @@ Only `plugins/academic-poster/` is installed; the rest of this repository is not
 | Playwright with Chromium | Layout checks, the PDF and the preview, with Chromium's sandbox on. Without a browser, or when the sandbox cannot start, the poster HTML is kept, the layout checks do not run, and the result is reported as `NOT_VERIFIED`. |
 | Poppler (`pdftotext`, `pdftoppm`, `pdftocairo`) | Reading PDF inputs: text, page images and figure crops. Not needed when the input is LaTeX, text or image files. |
 
+Install Playwright once, in the folder the plugin looks in. `jsqr` and `pngjs` are optional and read QR codes:
+
+```bash
+npm install --prefix ~/.academic-poster playwright jsqr pngjs
+npm exec --prefix ~/.academic-poster -- playwright install chromium
+```
+
+Since 1.5.1 a copy of Playwright in your project or beside the poster is not used.
+
 No additional API keys, accounts or developer-operated services.
 
 ## Repository

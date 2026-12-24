@@ -93,6 +93,10 @@ only: Poppler and the Node.js scripts run with the permissions of the person's a
 - **The plugin replaces only its own outputs silently.** The render report records the SHA-256 of each file it
   wrote. A file at the output path that does not match that record is copied to `<name>.bak` (then `.bak-2`,
   and so on) before it is replaced, and the report lists the backups.
+- **A link under the name of a result is replaced, not followed**, by rendering, looks, drafts, tables and figures.
+  Two cases are not covered: an output folder that is itself a link, and `claims.mjs --accept-edits` on a
+  `poster.html` that is a link. Both write to the place the link points to. `variants.mjs pick` also reads a look
+  through a link. In a folder you received from someone else, check for links first.
 - **`--dry-run` writes and deletes nothing.**
 - **Reports hold paths relative to the poster**, so an output folder can be shared without machine paths.
 
