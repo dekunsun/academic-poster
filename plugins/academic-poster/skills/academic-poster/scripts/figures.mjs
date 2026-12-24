@@ -12,7 +12,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { parseArgs, printJson, pdfPages } from "./lib.mjs";
+import { parseArgs, printJson, pdfPages, isInside } from "./lib.mjs";
 
 const USAGE = `usage:
   node figures.mjs <paper.pdf | latex-folder | workspace-folder | image...> --out <dir> [--dpi 600] [--json]
@@ -359,6 +359,8 @@ function fromLatex(dir) {
       if (!file) { figures.push({ id: `F${figures.length + 1}`, file: null, missing: true, origin }); continue; }
       if (done.has(file)) continue;
       done.set(file, true);
+      // As in a workspace scan, a file outside the folder the person named is not copied.
+      if (!isInside(dir, file)) { figures.push({ id: `F${figures.length + 1}`, file: null, missing: true, origin: { ...origin, note: "outside the LaTeX folder; run again on the folder that holds both" } }); continue; }
       origin.source = relative(dir, file);
       const ext = extname(file).toLowerCase(), base = slug(basename(file, ext));
       if (ext === ".pdf") {

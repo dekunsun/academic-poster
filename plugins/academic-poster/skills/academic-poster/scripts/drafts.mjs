@@ -67,7 +67,7 @@ writeFileSync(outHtml, html);
 
 // One image of the whole page, for chats that show images but not HTML.
 let png = null;
-const pw = loadPlaywright([dirname(drafts[0])]);
+const pw = loadPlaywright();
 if (pw) {
   try {
     const browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed"));

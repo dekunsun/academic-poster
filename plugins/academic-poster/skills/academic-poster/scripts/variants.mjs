@@ -201,7 +201,7 @@ const html = galleryHtml({
 });
 const indexHtml = join(outDir, "index.html"), indexPng = join(outDir, "index.png");
 writeFileSync(indexHtml, html);
-const pw = loadPlaywright([dirname(poster)]);
+const pw = loadPlaywright();
 if (pw && kept.length) {
   try {
     const browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed"));

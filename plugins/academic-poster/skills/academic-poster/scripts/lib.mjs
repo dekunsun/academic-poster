@@ -1,11 +1,11 @@
 // Shared helpers for the academic-poster scripts. No network access, no dependencies beyond Node.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, writeSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { platform } from "node:os";
+import { homedir, platform } from "node:os";
 
 export const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 export const SKILL_DIR = resolve(SCRIPT_DIR, "..");
@@ -81,17 +81,22 @@ export const mmToPt = (mm) => (mm / 25.4) * 72;
 export const ptToMm = (pt) => (pt / 72) * 25.4;
 
 /* ---------- Browsers ---------- */
-export function loadPlaywright(extraDirs = []) {
-  const bases = [process.cwd(), ...extraDirs, SCRIPT_DIR];
-  for (const base of bases) {
-    for (const mod of ["playwright", "playwright-core", "@playwright/test"]) {
-      try {
-        const m = createRequire(join(base, "noop.js"))(mod);
-        if (m?.chromium) return m;
-      } catch {}
-    }
-  }
+// Packages the person installed (Playwright, the QR decoder) are looked for where the plugin is installed, in
+// Node's own global places, and in ~/.academic-poster. Never in the current folder or beside the poster: a
+// package is code, and a poster's folder often comes from someone else.
+export const MODULE_HOME = join(homedir(), ".academic-poster");
+export const INSTALL_HINT = "npm install --prefix ~/.academic-poster playwright && npm exec --prefix ~/.academic-poster -- playwright install chromium";
+export function loadPackage(name, extraDirs = []) {
+  for (const base of [SCRIPT_DIR, MODULE_HOME, ...extraDirs]) { try { return createRequire(join(base, "noop.js"))(name); } catch {} }
   return null;
+}
+export function loadPlaywright(extraDirs = []) {
+  for (const mod of ["playwright", "playwright-core", "@playwright/test"]) { const m = loadPackage(mod, extraDirs); if (m?.chromium) return m; }
+  return null;
+}
+// Whether a file really lies inside a folder, with symbolic links followed.
+export function isInside(dir, file) {
+  try { const rel = relative(realpathSync(dir), realpathSync(file)); return rel !== "" && rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel); } catch { return false; }
 }
 
 /* ---------- Fonts ---------- */
@@ -158,11 +163,17 @@ export const ADVICE_CHIPS = { resolution: "low-dpi images", "figure-size": "smal
 // web address gets nothing back, so rendering never makes a network request.
 export async function offline(page) {
   await page.route("**/*", (route) => {
-    const u = route.request().url();
-    return /^(file|data|blob|about):/i.test(u) ? route.continue() : route.abort("blockedbyclient");
+    const q = route.request(), u = q.url();
+    let ok = /^(file|data|blob|about):/i.test(u);
+    // A file: address can name another computer (file://host/share). Only the poster itself may be on one, with
+    // its own figures: anything else on another host stays unopened.
+    if (/^file:/i.test(u) && !q.isNavigationRequest()) ok = fileHost(u) === "" || fileHost(u) === fileHost(q.frame().url());
+    return ok ? route.continue() : route.abort("blockedbyclient");
   });
   return page;
 }
+
+const fileHost = (u) => { try { const x = new URL(u); return x.host || x.pathname.match(/^\/\/+([^/]*)/)?.[1] || ""; } catch { return "?"; } };
 
 /* ---------- Launching the browser ---------- */
 // Chromium's own sandbox is required. Playwright leaves it off by default, so it is asked for here; when it
@@ -170,10 +181,25 @@ export async function offline(page) {
 // the person to say so themselves: --allow-unsandboxed, for an environment that is already
 // isolated, such as a disposable container. The report records which way the browser ran.
 export const SANDBOX_HELP = "Chromium's sandbox could not start, so nothing was rendered. Run as a normal user (not root) on a system that lets Chromium use its sandbox. In an environment that is already isolated, such as a disposable container, add --allow-unsandboxed to render without it; the report will say so.";
+// Asking for the sandbox is not proof of getting it: a wrapper around the browser can turn it off. So the running
+// browser is asked for its real command line, and counts as sandboxed only if that can be read and leaves it on.
+async function reallySandboxed(browser) {
+  try {
+    const cdp = await browser.newBrowserCDPSession();
+    const { arguments: line } = await cdp.send("Browser.getBrowserCommandLine");
+    await cdp.detach().catch(() => {});
+    return Array.isArray(line) && !line.some((a) => /^--(no|disable)-(setuid-|namespace-)?sandbox\b/.test(a));
+  } catch { return false; }
+}
 export async function launchBrowser(pw, executablePath, allowUnsandboxed = false) {
-  const opts = executablePath ? { executablePath } : {};
+  // --enable-automation lets the browser report its own command line.
+  const opts = { ...(executablePath ? { executablePath } : {}), args: ["--enable-automation"] };
   let first;
-  try { const b = await pw.chromium.launch({ ...opts, chromiumSandbox: true }); b.sandboxed = true; return b; } catch (e) { first = e; }
+  try {
+    const b = await pw.chromium.launch({ ...opts, chromiumSandbox: true });
+    if (await reallySandboxed(b)) { b.sandboxed = true; return b; }
+    await b.close().catch(() => {}); first = new Error("the browser started with its sandbox off");
+  } catch (e) { first = e; }
   if (!allowUnsandboxed) {
     // Tell a missing or broken browser apart from a refused sandbox: only the second is worth the advice above.
     const text = String(first?.message || "");
@@ -188,27 +214,77 @@ export async function launchBrowser(pw, executablePath, allowUnsandboxed = false
 // that also forbids loading anything from the web. The policy travels with the file, so it also applies when a
 // person opens the poster in their own browser.
 const POSTER_SCRIPT = /<script id="poster-script">([\s\S]*?)<\/script>/;
+// HTML's own white space. JavaScript's \s holds more (a no-break space), and would cut attributes in other places.
+const WS = "[\\t\\n\\f\\r ]";
+// The start of the file, as every poster this plugin writes has it: doctype, <html>, <head>, with nothing between
+// them. The policy goes right after that <head>, so it comes before anything the poster holds.
+const ATTRS = `(?:${WS}+[a-zA-Z][\\w:-]*(?:${WS}*=${WS}*(?:"[^"<>]*"|'[^'<>]*'|[^\\s"'<>=\`]+))?)*${WS}*`;
+const DOC_START = new RegExp(`^\\uFEFF?${WS}*<!doctype html>${WS}*<html${ATTRS}>${WS}*<head${ATTRS}>`, "i");
 export function withPolicy(html) {
-  const m = html.match(POSTER_SCRIPT);
+  const cleaned = html.replace(/\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
+  const start = cleaned.match(DOC_START)?.[0];
+  if (!start) return cleaned; // no safe place for the policy: activeContent reports it, and the poster is refused
+  const m = cleaned.match(POSTER_SCRIPT);
   const hash = m ? createHash("sha256").update(m[1], "utf8").digest("base64") : null;
   const policy = `default-src 'none'; script-src ${hash ? `'sha256-${hash}'` : "'none'"}; style-src 'unsafe-inline'; img-src file: data: blob:; font-src file: data:; base-uri file:; form-action 'none'`;
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
-  const cleaned = html.replace(/\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
-  return /<meta charset=[^>]*>/i.test(cleaned) ? cleaned.replace(/<meta charset=[^>]*>/i, (c) => `${c}\n${meta}`) : cleaned.replace(/<head[^>]*>/i, (h) => `${h}\n${meta}`);
+  const rest = cleaned.slice(start.length).replace(/^\s*<meta charset=["']?utf-8["']?\s*\/?>/i, "");
+  return `${start}\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${policy}">${rest}`;
 }
+// Every start tag the text could hold, however a browser reads the parts around it: a tag is read from each "<"
+// that a letter follows, by HTML's rules for attributes. Comments, styles and attribute values are not skipped,
+// because where they end is for the browser to say. So markup in a comment counts too.
+const SPACE = new Set(["\t", "\n", "\f", "\r", " "]);
+function* startTags(html) {
+  const open = /<([a-zA-Z][^\t\n\f\r />]*)/g;
+  for (let m; (m = open.exec(html));) {
+    const attrs = []; let i = open.lastIndex, closed = false;
+    const until = (from, stop) => { let j = from; while (j < html.length && !SPACE.has(html[j]) && !stop.includes(html[j])) j++; return j; };
+    const spaces = (from, also = "") => { let j = from; while (j < html.length && (SPACE.has(html[j]) || (also && html[j] === also))) j++; return j; };
+    while ((i = spaces(i, "/")) < html.length) {
+      if (html[i] === ">") { closed = true; break; }
+      const end = until(i + 1, "/>="), name = html.slice(i, end).toLowerCase(); let value = "";
+      i = spaces(end);
+      if (html[i] === "=") {
+        i = spaces(i + 1);
+        const q = html[i];
+        if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); if (e < 0) break; value = html.slice(i + 1, e); i = e + 1; }
+        else { const e = until(i, ">"); value = html.slice(i, e); i = e; }
+      }
+      attrs.push([name, value]);
+    }
+    if (closed) yield { tag: m[1].toLowerCase(), attrs };
+  }
+}
+// A link as the browser reads it: character references decoded, spaces and control characters dropped.
+const NAMED = { colon: ":", tab: "", newline: "", sol: "/", bsol: "\\" };
+const linkText = (v) => v
+  .replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, h, d) => { const n = parseInt(h ?? d, h ? 16 : 10); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ""; })
+  .replace(/&(colon|tab|newline|sol|bsol);/gi, (_, n) => NAMED[n.toLowerCase()])
+  .replace(/[\u0000-\u0020]/g, "").toLowerCase();
+const LINK_ATTRS = new Set(["href", "src", "action", "formaction", "xlink:href", "data", "to", "from", "by", "values", "background", "poster"]);
+const FRAMES = new Set(["iframe", "frame", "frameset", "object", "embed", "applet", "portal", "fencedframe"]);
 // Anything else that could run or load: other scripts, inline event handlers, javascript: links, frames,
 // plug-ins, refreshes, forms. Returns a list of findings; an empty list means the file is plain content.
 export function activeContent(html) {
-  const body = html.replace(POSTER_SCRIPT, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
-  const found = [];
-  const count = (re, what) => { const n = (body.match(re) || []).length; if (n) found.push(`${n} ${what}`); };
-  count(/<script\b/gi, "script(s) that are not the plugin's own");
-  count(/<[a-zA-Z][^>]*\son[a-z]+\s*=/g, "inline event handler(s)");
-  count(/(?:href|src|action|xlink:href)\s*=\s*["']?\s*javascript:/gi, "javascript: link(s)");
-  count(/<(?:iframe|frame|object|embed|applet|portal)\b/gi, "frame(s) or plug-in(s)");
-  count(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh/gi, "page refresh(es)");
-  count(/<form\b/gi, "form(s)");
-  count(/<(?:link|base)\b[^>]*href\s*=\s*["']?\s*(?:https?:)?\/\//gi, "link(s) to the web in the page head");
+  const n = {};
+  const hit = (what) => { n[what] = (n[what] || 0) + 1; };
+  for (const { tag, attrs } of startTags(html.replace(POSTER_SCRIPT, " "))) {
+    const get = (k) => linkText(attrs.find(([a]) => a === k)?.[1] ?? "");
+    if (tag === "script" || tag.endsWith(":script")) hit("script(s) that are not the plugin's own");
+    if (attrs.some(([a]) => /^on[a-z]/.test(a))) hit("inline event handler(s)");
+    if (attrs.some(([a, v]) => LINK_ATTRS.has(a) && /(?:^|;)(?:javascript|vbscript):/.test(linkText(v)))) hit("javascript: link(s)");
+    if (FRAMES.has(tag)) hit("frame(s) or plug-in(s)");
+    if (tag === "noscript") hit("noscript block(s)");
+    if (tag === "form") hit("form(s)");
+    if (tag === "meta") {
+      const equiv = get("http-equiv");
+      if (equiv === "refresh") hit("page refresh(es)");
+      if ((attrs.some(([a]) => a === "charset") && get("charset") !== "utf-8") || (equiv === "content-type" && !/charset=utf-8$/.test(get("content")))) hit("character set(s) other than UTF-8");
+    }
+    if ((tag === "link" || tag === "base") && /^(?:https?:)?[\\/]{2}/.test(get("href"))) hit("link(s) to the web in the page head");
+  }
+  const found = Object.entries(n).map(([what, k]) => `${k} ${what}`);
+  if (!DOC_START.test(html)) found.push("a start other than <!doctype html>, <html>, <head>, which leaves the security policy no safe place");
   return found;
 }
 export const sha256File = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");

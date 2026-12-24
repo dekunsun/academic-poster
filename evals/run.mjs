@@ -593,6 +593,66 @@ test("render: a poster with another script, a handler or a frame is refused, not
     ok(!existsSync(join(d, "poster.pdf")), `${what}: a PDF was written`);
   }
 }, ["browser"]);
+test("render: active content is refused however it is written, and the policy comes first in the head", () => {
+  const start = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>t</title></head><body>', end = "</body></html>";
+  const clean = (body) => lib.activeContent(lib.withPolicy(start + body + end));
+  for (const [what, body] of [["upper case", '<P ONCLICK="1">x</P>'], ["slash as separator", '<img/src="a.png"/onload="1">'], ["no-break space", '<p title=a\u00a0b="c onclick=1 d="e">x</p>'], ["encoded link", '<a href="java&#115;cript&colon;1">x</a>'], ["link with a line break", '<a href="java\nscript:1">x</a>'],
+    ["form target", '<button formaction="javascript:1">x</button>'], ["animated link", '<svg><a><set attributeName="href" to="javascript:1"/></a></svg>'], ["in a comment", "<!-- <script>1</script> -->"], ["in a style", "<style>/* <script>1</script> */</style>"], ["noscript", "<noscript>x</noscript>"], ["other character set", '<meta charset="utf-16">']])
+    ok(clean(body).length > 0, `${what}: not reported`);
+  for (const body of ["<p>p &lt; 0.05, on = 3, a &lt;script&gt; tag in text</p>", '<a href="https://example.org/on=1">x</a>', "<p>if a <b>b</b> and c</p>", '<img src="fig/a.png" alt="onset = 5">', "<style>.a > .b { color: red }</style>"])
+    eq(clean(body).join(), "", `plain content reported: ${body}`);
+  ok(/^<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy"/.test(lib.withPolicy(start + end)), "the policy is not the first thing after the character set");
+  ok(lib.activeContent(lib.withPolicy(`<!-- note -->${start}${end}`)).some((f) => /safe place/.test(f)), "text before the document start was accepted");
+  eq(lib.withPolicy(lib.withPolicy(start + end)), lib.withPolicy(start + end), "adding the policy twice");
+});
+test("packages: nothing is loaded from the poster's folder or the current folder", () => {
+  const d = workdir(), mark = join(d, "loaded.txt");
+  for (const name of ["playwright", "playwright-core", "@playwright/test", "jsqr", "pngjs"]) {
+    mkdirSync(join(d, "node_modules", name), { recursive: true });
+    writeFileSync(join(d, "node_modules", name, "index.js"), `require("fs").appendFileSync(${JSON.stringify(mark)}, "${name} "); module.exports = {};`);
+  }
+  mkdirSync(join(d, "sub"));
+  for (const cwd of [d, join(d, "sub"), ROOT]) run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--json"], { cwd });
+  run("style.mjs", [join(d, "fig", "link-recall.png")], { cwd: d });
+  ok(!existsSync(mark), `loaded from the poster's folder: ${existsSync(mark) && readFileSync(mark, "utf8")}`);
+});
+test("sandbox: a browser that starts with its sandbox off is not reported as sandboxed", async () => {
+  const calls = [];
+  const pw = (line) => ({ chromium: { launch: async (o) => { calls.push(o); return { newBrowserCDPSession: async () => ({ send: async () => { if (!line) throw new Error("no"); return { arguments: line }; }, detach: async () => {} }), close: async () => { calls.push("closed"); } }; } } });
+  eq((await lib.launchBrowser(pw(["chrome", "--enable-automation"]))).sandboxed, true, "sandbox on");
+  for (const line of [["chrome", "--no-sandbox"], ["chrome", "--disable-setuid-sandbox"], null]) {
+    let err = null; calls.length = 0;
+    try { await lib.launchBrowser(pw(line)); } catch (e) { err = e; }
+    ok(err?.sandbox, `${line}: accepted`); ok(calls.includes("closed"), `${line}: browser left open`);
+    eq((await lib.launchBrowser(pw(line), null, true)).sandboxed, false, `${line}: reported as sandboxed when allowed`);
+  }
+});
+test("portable: only images in the poster's own folder are embedded", () => {
+  const d = workdir(), away = mkdtempSync(join(tmpdir(), "ap-eval-away-")); temps.push(away);
+  cpSync(join(d, "fig", "link-recall.png"), join(away, "other.png")); writeFileSync(join(away, "notes.txt"), "private notes, not an image");
+  const go = (src) => { edit(join(d, "poster.html"), "</main>", `<img src="${src}" alt="x"></main>`); const r = run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--no-png", "--portable", "--draft", "--json"]); edit(join(d, "poster.html"), `<img src="${src}" alt="x">`, ""); return check(r, "portable"); };
+  symlinkSync(join(away, "other.png"), join(d, "fig", "linked.png")); writeFileSync(join(d, "fig", "text.png"), "private notes, not an image");
+  for (const [src, why] of [["fig/linked.png", /outside the poster's folder/], ["file://" + join(away, "other.png"), /could not embed|outside/], ["fig/text.png", /not an image/]]) {
+    const c = go(src); eq(c?.state, "FAIL", `${src}: portable`); ok(why.test(c.detail), `${src}: ${c.detail}`);
+  }
+}, ["browser"]);
+test("figures: a LaTeX figure outside the named folder is listed, not copied", () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-")); temps.push(d);
+  mkdirSync(join(d, "paper", "fig"), { recursive: true });
+  cpSync(join(FIX, "fig", "link-recall.png"), join(d, "other.png")); cpSync(join(FIX, "fig", "f1-by-text.png"), join(d, "paper", "fig", "in.png"));
+  writeFileSync(join(d, "paper", "m.tex"), "\\begin{figure}\\includegraphics{../other.png}\\end{figure}\n\\includegraphics{fig/in.png}");
+  run("figures.mjs", [join(d, "paper"), "--out", join(d, "out")]);
+  eq(readdirSync(join(d, "out")).filter((n) => n.endsWith(".png")).join(), "in.png", "copied files");
+  ok(/outside the LaTeX folder/.test(readFileSync(join(d, "out", "figures.json"), "utf8")), "the skipped figure is not explained");
+  run("figures.mjs", [d, "--out", join(d, "out2")]);
+  ok(readdirSync(join(d, "out2")).includes("other.png"), "naming the folder above does not include it");
+});
+test("claims: a number in a QR code's caption is checked", () => {
+  const d = workdir();
+  edit(join(d, "poster.html"), "</main>", '<div class="qr"><img src="fig/link-recall.png" alt="x"><p>Recall is 97.31% in the full paper</p></div></main>');
+  const r = run("claims.mjs", [join(d, "poster.html"), "--claims", join(d, "claims.json"), "--json"]);
+  eq(r.code, 1, "exit code"); ok(codes(r).includes("UNTRACED_NUMBER") && /97\.31/.test(r.out), "the caption's number was not reported");
+});
 test("policy: a rendered poster carries a policy under which only the plugin's script runs and nothing loads from the web", async () => {
   const d = workdir();
   run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--no-png", "--json"]);

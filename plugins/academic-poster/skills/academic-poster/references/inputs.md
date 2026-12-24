@@ -59,5 +59,5 @@ one.
 ## Logos and QR codes
 - **Logos:** only files the person supplies and may use. Never fetch or draw a university or conference logo.
 - **QR codes:** generate them offline (for example with the `qrcode` npm package), never through a web
-  service. `render.mjs` decodes them from the preview when `jsqr` and `pngjs` are installed. Otherwise it
+  service. `render.mjs` decodes them from the preview when `jsqr` and `pngjs` are installed (see [checks](checks.md)). Otherwise it
   reports them as NOT VERIFIED.
