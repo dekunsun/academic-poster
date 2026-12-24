@@ -190,6 +190,7 @@ export async function offline(page) {
     else if (/^file:/i.test(u)) ok = fileHost(u) === "" || fileHost(u) === fileHost(q.frame().url());
     return ok ? route.continue() : route.abort("blockedbyclient");
   });
+  await page.context?.().routeWebSocket?.(/.*/, (ws) => ws.close());
   return page;
 }
 
@@ -235,7 +236,9 @@ export async function launchBrowser(pw, executablePath, allowUnsandboxed = false
 // person opens the poster in their own browser.
 // "Its own" means the template's script, character for character: the policy's hash and the one script the check
 // allows both come from the template, never from the poster.
-const OWN_SCRIPT = readFileSync(TEMPLATE, "utf8").match(/<script id="poster-script">([\s\S]*?)<\/script>/) || ["", ""];
+// Line ends are compared as a browser reads them.
+const lf = (t) => t.replace(/\r\n?/g, "\n");
+const OWN_SCRIPT = lf(readFileSync(TEMPLATE, "utf8")).match(/<script id="poster-script">([\s\S]*?)<\/script>/) || ["", ""];
 const OWN_HASH = createHash("sha256").update(OWN_SCRIPT[1], "utf8").digest("base64");
 // HTML's own white space. JavaScript's \s holds more (a no-break space), and would cut attributes in other places.
 const WS = "[\\t\\n\\f\\r ]";
@@ -244,7 +247,7 @@ const WS = "[\\t\\n\\f\\r ]";
 const ATTRS = `(?:${WS}+[a-zA-Z][\\w:-]*(?:${WS}*=${WS}*(?:"[^"<>]*"|'[^'<>]*'|[^\\s"'<>=\`]+))?)*${WS}*`;
 const DOC_START = new RegExp(`^\\uFEFF?${WS}*<!doctype html>${WS}*<html${ATTRS}>${WS}*<head${ATTRS}>`, "i");
 export function withPolicy(html) {
-  const cleaned = html.replace(/\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
+  const cleaned = lf(html).replace(/\s*<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi, "");
   const start = cleaned.match(DOC_START)?.[0];
   if (!start) return cleaned; // no safe place for the policy: activeContent reports it, and the poster is refused
   const hash = OWN_SCRIPT[0] && cleaned.includes(OWN_SCRIPT[0]) ? OWN_HASH : null;
@@ -262,23 +265,24 @@ function* startTags(html) {
   // their number. No real poster needs this much reading; one that does is refused instead of read.
   let spent = 0; const most = 20 * html.length + 2e7;
   for (let m; (m = open.exec(html));) {
-    const attrs = []; let i = open.lastIndex, closed = false;
+    const attrs = []; let i = open.lastIndex;
     const until = (from, stop) => { let j = from; while (j < html.length && !SPACE.has(html[j]) && !stop.includes(html[j])) j++; return j; };
     const spaces = (from, also = "") => { let j = from; while (j < html.length && (SPACE.has(html[j]) || (also && html[j] === also))) j++; return j; };
     while ((i = spaces(i, "/")) < html.length) {
-      if (html[i] === ">") { closed = true; break; }
+      if (html[i] === ">") break;
       const end = until(i + 1, "/>="), name = html.slice(i, end).toLowerCase(); let value = "";
       i = spaces(end);
       if (html[i] === "=") {
         i = spaces(i + 1);
         const q = html[i];
-        if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); if (e < 0) break; value = html.slice(i + 1, e); i = e + 1; }
+        if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); if (e < 0) { attrs.push([name, html.slice(i + 1, i + 1000)]); break; } value = html.slice(i + 1, e); i = e + 1; }
         else { const e = until(i, ">"); value = html.slice(i, e); i = e; }
       }
       attrs.push([name, value]);
     }
     if ((spent += i - open.lastIndex) > most) { yield { tag: "", attrs: [], tangled: true }; return; }
-    if (closed) yield { tag: m[1].toLowerCase(), attrs };
+    // A tag with no end is reported as well: what ends it in a browser may be the plugin's own script, left out here.
+    yield { tag: m[1].toLowerCase(), attrs };
   }
 }
 // A link as the browser reads it: character references decoded, spaces and control characters dropped.
@@ -294,7 +298,7 @@ const FRAMES = new Set(["iframe", "frame", "frameset", "object", "embed", "apple
 export function activeContent(html) {
   const n = {};
   const hit = (what) => { n[what] = (n[what] || 0) + 1; };
-  for (const { tag, attrs, tangled } of startTags(OWN_SCRIPT[0] ? html.replace(OWN_SCRIPT[0], () => " ") : html)) {
+  for (const { tag, attrs, tangled } of startTags(OWN_SCRIPT[0] ? lf(html).replace(OWN_SCRIPT[0], () => " ") : html)) {
     if (tangled) hit("run(s) of unclosed markup too long to read");
     const get = (k) => linkText(attrs.find(([a]) => a === k)?.[1] ?? "");
     if (tag === "script" || tag.endsWith(":script")) hit("script(s) that are not the plugin's own");

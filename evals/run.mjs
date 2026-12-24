@@ -94,7 +94,7 @@ test("scripts: all parse; none imports a network module or calls fetch", () => {
     const r = spawnSync(process.execPath, ["--check", join(SCRIPTS, f)], { encoding: "utf8" });
     eq(r.status, 0, `${f} parses`);
     const s = readFileSync(join(SCRIPTS, f), "utf8");
-    ok(!/node:(https?|net|tls|dgram)["']|require\(["'](https?|net|tls|dgram)["']\)|\bfetch\(|XMLHttpRequest|WebSocket/.test(s), `${f} uses the network`);
+    ok(!/node:(https?|net|tls|dgram)["']|require\(["'](https?|net|tls|dgram)["']\)|\bfetch\(|XMLHttpRequest|\bWebSocket\b/.test(s), `${f} uses the network`);
     ok(!/shell:\s*true|\bexecSync\(|\beval\(/.test(s), `${f} uses a shell or eval`);
   }
 });
@@ -748,6 +748,17 @@ test("policy: only the template's own script is allowed, whatever calls itself t
     const h = lib.withPolicy(`${start}${other}</body></html>`);
     ok(lib.activeContent(h).length, `accepted: ${other.slice(0, 60)}`); eq(policy(h), "'none'", "allowed by the policy");
   }
+});
+test("render: a tag left open just before the plugin's script is reported; Windows line ends and a byte-order mark are plain content", () => {
+  const t = readFileSync(lib.TEMPLATE, "utf8"), scan = (h) => lib.activeContent(lib.withPolicy(h)).join("; ");
+  for (const tag of ['<iframe title="', "<iframe title='", '<p onclick=1 title="']) ok(scan(t.replace('<script id="poster-script">', (m) => tag + m)), `not reported: ${tag}`);
+  for (const h of [t, t.replace(/\r?\n/g, "\r\n"), "\uFEFF" + t]) eq(scan(h), "", "the template itself");
+});
+test("figures: a named image that is a link to a file somewhere else is not copied", () => {
+  const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "in"); temps.push(top); mkdirSync(d);
+  writeFileSync(join(top, "private.txt"), "private"); symlinkSync(join(top, "private.txt"), join(d, "a.png")); cpSync(join(FIX, "fig", "link-recall.png"), join(d, "b.png")); symlinkSync("b.png", join(d, "c.png"));
+  ok(run("figures.mjs", [join(d, "a.png"), "--out", join(top, "out")]).code !== 0, "exit code"); ok(!existsSync(join(top, "out", "a.png")), "it was copied");
+  eq(run("figures.mjs", [join(d, "b.png"), join(d, "c.png"), "--out", join(top, "out")]).code, 0, "a file, and a link beside it");
 });
 test("render: nothing outside the poster's folder is written or deleted", () => {
   const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "poster"), away = join(top, "away"); temps.push(top);

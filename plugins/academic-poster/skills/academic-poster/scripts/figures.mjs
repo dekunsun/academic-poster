@@ -427,6 +427,7 @@ if (args.get("crop")) {
   const abs = resolve(input);
   if (statSync(abs).isDirectory()) (texFiles(abs).length ? fromLatex : fromWorkspace)(abs);
   else if (/\.pdf$/i.test(abs)) fromPdf(abs);
+  else if (IMAGE_EXT.has(extname(abs).toLowerCase()) && !isInside(dirname(abs), abs)) bad(`${input} is a link to a file outside its folder: name that file itself if it is the figure`);
   else if (IMAGE_EXT.has(extname(abs).toLowerCase())) { const name = uniqueName(slug(basename(abs, extname(abs))), extname(abs).toLowerCase()); copyFileSync(abs, join(outDir, name)); record(name, "file", { file: basename(abs) }); }
   else bad(`not a PDF, folder or image: ${input}`);
 }

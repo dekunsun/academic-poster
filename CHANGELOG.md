@@ -10,7 +10,7 @@ Security fixes to 1.5.0 only. 1.5.0 and earlier are affected: update before you 
 - The check that refuses posters with active content reads the file the way a browser does, comments and styles included, and the security policy is always first in the head. A poster must start with doctype, `<html>` and `<head>`.
 - Playwright, `jsqr` and `pngjs` are no longer loaded from the current folder, the poster's folder or a project the plugin is installed in. **If you installed them there, install them again:** `npm install --prefix ~/.academic-poster playwright jsqr pngjs`. A `NODE_PATH` with a relative entry is refused.
 - A browser that starts with its sandbox off is refused, or reported as `browserSandbox: false` with `--allow-unsandboxed`.
-- `--portable` embeds only image files from the poster's folder. LaTeX figures outside the named folder are listed, not copied: name the folder that holds both. `file:` addresses on another computer are not opened.
+- `--portable` embeds only image files from the poster's folder. LaTeX figures outside the named folder are listed, not copied: name the folder that holds both. An image named on the command line that is a link to a file outside its folder is refused. `file:` addresses on another computer are not opened.
 - Results are written only in the output folder: a link there under the name of a result is replaced, not followed, and only draft files of the same poster are cleared.
 - A file with very many unclosed tags is refused instead of read for minutes.
 
