@@ -49,7 +49,9 @@ and evidence files intact.
 The [helper scripts](plugins/academic-poster/skills/academic-poster/scripts/) use Node.js 18 or later and its
 built-in modules. Three packages the person installs are loaded when present: Playwright, and `jsqr` with `pngjs`
 to read QR codes. They are taken only from the skill's own folder, Node's global places (`NODE_PATH`
-included) and `~/.academic-poster`, never from the current folder, the poster's folder or a folder above the skill. The scripts do not
+included) and `~/.academic-poster`, never from the current folder, the poster's folder or a folder above the skill. A relative entry in `NODE_PATH` means the current
+folder, so with one set no package is loaded. Do not put a poster you received straight into your home folder: Node lets an
+incomplete Playwright installation look for its missing parts there. The scripts do not
 install software. The agent may suggest installing a missing dependency.
 Review any installation separately.
 
@@ -123,7 +125,7 @@ A poster is HTML, and HTML can carry code. The renderer applies three controls b
    finds any, or the file does not start with doctype, `<html>` and `<head>`, it does not render and reports
    `active-content` as failed, naming what it found.
 2. **Content Security Policy.** Every poster the plugin writes carries, first in its head, a policy that allows one script only,
-   identified by its SHA-256, and allows images and fonts only from local files and inline data. An automated
+   the plugin's own template script, identified by its SHA-256, and allows images and fonts only from local files and inline data. An automated
    test injects a second script and confirms that it does not run.
 3. **Request blocking.** [The routing helper](plugins/academic-poster/skills/academic-poster/scripts/lib.mjs)
    permits `file:`, `data:`, `blob:` and `about:` URLs and aborts all others, `file:` addresses on another computer
@@ -132,7 +134,7 @@ A poster is HTML, and HTML can carry code. The renderer applies three controls b
 
 | Topic | Controls and limitations |
 | --- | --- |
-| **Chromium sandbox** | Required. The helper asks for Chromium's own sandbox, and when it cannot start (the process is root, or the system refuses it) nothing is rendered: the poster HTML is kept and the checks are `NOT_VERIFIED`. The running browser's command line is read back, and a browser whose sandbox turns out to be off counts as refused. There is no automatic fallback. A person can choose to render without it by passing `--allow-unsandboxed`, meant for an environment that is already isolated, such as a disposable container; the skill tells the agent not to add it. Every report records how the browser ran (`browserSandbox`), and the full report prints it. An automated test uses a stand-in browser that refuses its sandbox and confirms that nothing is written. |
+| **Chromium sandbox** | Required. The helper asks for Chromium's own sandbox, and when it cannot start (the process is root, or the system refuses it) nothing is rendered: the poster HTML is kept and the checks are `NOT_VERIFIED`. The running browser's command line is read back, and a browser started with a switch that turns its sandbox off counts as refused. This reads the browser's own list of switches; it cannot vouch for a modified browser. There is no automatic fallback. A person can choose to render without it by passing `--allow-unsandboxed`, meant for an environment that is already isolated, such as a disposable container; the skill tells the agent not to add it. Every report records how the browser ran (`browserSandbox`), and the full report prints it. An automated test uses a stand-in browser that refuses its sandbox and confirms that nothing is written. |
 | **Systems that restrict the sandbox** | Some Linux systems (Ubuntu 23.10 and later) stop unpackaged browsers from creating the namespaces the sandbox needs. The plugin does not ask users to lower a system-wide setting. Use a browser installed from the system's packages through `--chrome`, or grant that one browser binary the permission with an AppArmor profile, as the [CI workflow](.github/workflows/ci.yml) does. |
 | **No other rendering path** | The plugin does not start a browser any other way. `--chrome <path>` only tells Playwright which Chromium-family browser to drive. |
 | **Local files** | The policy and the request rules allow local files, because a poster's figures are local files. A hostile poster could therefore show a local image it names. Render only posters from sources you trust, and review externally modified HTML first. |
@@ -177,7 +179,7 @@ performance in Claude Code or Codex.
 
 | Check | Evidence and scope |
 | --- | --- |
-| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-24 at 1.5.0, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
+| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-24 at 1.5.1, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
 | **Automated regression** | [The suite](evals/run.mjs) runs on every pull request and every push to `main`, with the browser, Poppler and Chromium's sandbox required. See [this repository's workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) for the result, and the number of tests, at each commit. |
 | **Mutation checks** | For the main controls (untraced numbers, the source-folder boundary, displayed-value matching, request blocking, the Content Security Policy), the maintainer removed the control and confirmed that the matching test then fails. |
 | **Clean install** | A test copies only the plugin folder to an empty location, builds a poster there from material with no paper, and confirms that no output contains a path from the development machine. |

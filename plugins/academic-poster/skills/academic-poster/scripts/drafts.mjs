@@ -12,7 +12,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
+import { INSTALL_HINT, ADVICE_CHIPS, SCRIPT_DIR, galleryHtml, loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node drafts.mjs <draft.html> <draft.html> [...] [--out drafts/index.html] [--layout auto|keep] [--require-distinct] [--json]";
 const args = parseArgs(process.argv.slice(2), ["out", "layout", "chrome"]);
@@ -33,7 +33,7 @@ const rows = drafts.map((file, i) => {
   const r = spawnSync(process.execPath, [join(SCRIPT_DIR, "render.mjs"), file, "--layout", layout || (/--rows\s*:/.test(readFileSync(file, "utf8")) ? "keep" : "auto"), "--no-pdf", "--draft", "--json", ...(args.has("allow-unsandboxed") ? ["--allow-unsandboxed"] : []), ...(args.get("chrome") ? ["--chrome", args.get("chrome")] : [])], { encoding: "utf8", maxBuffer: 1 << 26 });
   let rep = null;
   try { rep = JSON.parse(r.stdout); } catch {}
-  if (r.status === 3 || (rep && rep.engine === "none")) { console.error("drafts.mjs needs a browser: install Playwright (npm i playwright) or Chrome."); process.exit(3); }
+  if (r.status === 3 || (rep && rep.engine === "none")) { console.error(`drafts.mjs needs a browser: ${INSTALL_HINT}`); process.exit(3); }
   if (!rep) return { letter: LETTERS[i], file, error: (r.stderr || "render failed").trim().split("\n").pop() };
   const failed = rep.checks.filter((c) => c.state === "FAIL");
   const advice = rep.checks.filter((c) => c.state === "ADVICE");

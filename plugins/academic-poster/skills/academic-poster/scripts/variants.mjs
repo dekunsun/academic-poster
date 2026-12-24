@@ -11,7 +11,7 @@
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser, printJson } from "./lib.mjs";
+import { INSTALL_HINT, ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = `usage:
   node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--keep-colour] [--keep-order] [--colour "#hex"] [--chrome <path>] [--allow-unsandboxed] [--json]
@@ -107,7 +107,7 @@ let next = 0;
 await Promise.all(Array.from({ length: Math.min(4, plan.length) }, async () => {
   while (next < plan.length) { const i = next++; results[i] = await runRender(tmpNames[i], plan[i]); }
 }));
-if (results.every((r) => r.code === 3 || r.rep?.engine === "none")) { console.error("variants.mjs needs a browser: install Playwright (npm i playwright) or Chrome."); process.exit(3); }
+if (results.every((r) => r.code === 3 || r.rep?.engine === "none")) { console.error(`variants.mjs needs a browser: ${INSTALL_HINT}`); process.exit(3); }
 
 // The poster as it is now, measured the same way: its panel order, and a score to compare the looks with.
 const baseFile = join(outDir, `look-${process.pid}-base.html`);

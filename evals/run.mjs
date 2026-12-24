@@ -7,7 +7,8 @@
 // Tests that need a browser or Poppler are skipped when those are missing, unless --require-* says otherwise.
 // Exit: 0 all ran tests passed · 1 a test failed, or a required tool is missing.
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, lstatSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -649,6 +650,124 @@ test("figures: a LaTeX figure outside the named folder is listed, not copied", (
   ok(/outside the LaTeX folder/.test(readFileSync(join(d, "out", "figures.json"), "utf8")), "the skipped figure is not explained");
   run("figures.mjs", [d, "--out", join(d, "out2")]);
   ok(readdirSync(join(d, "out2")).includes("other.png"), "naming the folder above does not include it");
+});
+// A folder with stand-in packages that only write their name to a file when something loads them.
+function plantPackages(dir, mark) {
+  for (const name of ["playwright", "playwright-core", "@playwright/test", "jsqr", "pngjs"]) {
+    mkdirSync(join(dir, "node_modules", name), { recursive: true });
+    writeFileSync(join(dir, "node_modules", name, "index.js"), `require("fs").appendFileSync(${JSON.stringify(mark)}, "${name} "); module.exports = {};`);
+  }
+}
+test("packages: no script loads from the folders above the poster, whichever script starts the renderer", () => {
+  const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "paper", "poster"), mark = join(top, "loaded.txt"); temps.push(top);
+  cpSync(FIX, d, { recursive: true }); cpSync(join(d, "poster.html"), join(d, "b.html")); plantPackages(join(top, "paper"), mark);
+  // No package is findable at all here, so each script must report a missing browser rather than go looking further.
+  const env = { NODE_PATH: "", HOME: join(top, "home") }, p = join(d, "poster.html");
+  for (const [script, a] of [["render.mjs", [p, "--dry-run", "--json"]], ["health.mjs", [p, "--json"]], ["drafts.mjs", [p, join(d, "b.html")]], ["variants.mjs", [p]], ["style.mjs", [join(d, "fig", "link-recall.png")]]])
+    for (const cwd of [d, top]) { run(script, a, { cwd, env }); ok(!existsSync(mark), `${script} from ${cwd === d ? "the poster's folder" : "above it"} loaded ${existsSync(mark) && readFileSync(mark, "utf8")}`); }
+});
+test("packages: the documented folder in the home directory is the one that is used", () => {
+  const d = workdir(), home = mkdtempSync(join(tmpdir(), "ap-eval-home-")), mark = join(home, "loaded.txt"); temps.push(home);
+  plantPackages(join(home, ".academic-poster"), mark);
+  run("render.mjs", [join(d, "poster.html"), "--dry-run", "--json"], { cwd: d, env: { NODE_PATH: "", HOME: home } });
+  ok(existsSync(mark) && /playwright/.test(readFileSync(mark, "utf8")), "~/.academic-poster was not searched");
+  const r = run("render.mjs", [join(d, "poster.html"), "--dry-run"], { cwd: d, env: { NODE_PATH: "", HOME: join(home, "none") } });
+  eq(r.code, 3, "exit code without Playwright"); ok(r.out.includes(lib.INSTALL_HINT), "the message does not give the working install command");
+});
+test("render: file addresses on another computer are not opened, local figures are", async () => {
+  let handler; await lib.offline({ route: async (_, h) => { handler = h; } });
+  const ask = (url, frame, navigation = false) => { let got = null; handler({ request: () => ({ url: () => url, isNavigationRequest: () => navigation, frame: () => ({ url: () => frame }) }), continue: () => { got = "open"; }, abort: () => { got = "blocked"; } }); return got; };
+  const local = "file:///home/a/poster.html";
+  for (const u of ["file://host.invalid/s/a.png", "file:////host.invalid/s/a.png", "file:\\\\host.invalid\\s\\a.png", "https://host.invalid/a.png", "ws://host.invalid/"]) eq(ask(u, local), "blocked", u);
+  for (const u of ["file:///home/a/fig/a.png", "file://localhost/home/a/fig/a.png", "data:image/png;base64,AA==", "blob:null/1"]) eq(ask(u, local), "open", u);
+  eq(ask("file://share.invalid/p/fig/a.png", "file://share.invalid/p/poster.html"), "open", "a poster on a share with its own figures");
+});
+test("render: broken-up markup is refused, and ordinary scientific text is not", () => {
+  const start = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>t</title></head><body>', found = (b) => lib.activeContent(lib.withPolicy(`${start}${b}</body></html>`));
+  for (const b of ["<!-- a --!><img src=x onerror=1>", "<!--><img src=x onerror=1>-->", "<![CDATA[><img src=x onerror=1>]]>", "<svg><title><style></title><img src=x onerror=1></style></title></svg>", "<svg><foreignObject><script>1</script></foreignObject></svg>", '<meta http-equiv="&#114;efresh" content="0">', '<iframe srcdoc="x"></iframe>', '<base href="//host.invalid/">', '<base href="\\\\host.invalid/">', '<template shadowrootmode="open"><p onclick=1></template>', "<svg:script>1</svg:script>", '<script id="poster-script">1</script><script id="poster-script">2</script>'])
+    ok(found(b).length, `not reported: ${b}`);
+  for (const b of ["<p>a < b, p<0.05, n<10, <3</p>", "<p>if x <n and y > 2</p>", "<pre><code>if (a &lt; b) { onload = f; } // &lt;script src=&quot;x&quot;&gt; javascript:</code></pre>", '<math><mi>x</mi><mo>&lt;</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></math>', '<svg viewBox="0 0 9 9"><defs><marker id="a"/></defs><style>.b > .c{fill:red}</style><use xlink:href="#a"/><text>on=5</text></svg>', '<img src="fig/a.png" alt="a > b, onset=5, <3">', '<div data-on="x" aria-label="on = 1">x</div>', "<!-- <figure><img src=a.png></figure> -->"])
+    eq(found(b).join(), "", `refused: ${b}`);
+});
+test("portable: no spelling of a path reaches outside the folder, and images inside still go in", () => {
+  const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "poster"); temps.push(top);
+  cpSync(FIX, d, { recursive: true }); mkdirSync(join(top, "poster-x")); mkdirSync(join(top, "away"));
+  const png = join(d, "fig", "link-recall.png");
+  for (const f of [join(top, "away", "o.png"), join(top, "poster-x", "o.png"), join(d, "fig", "a b.png")]) cpSync(png, f);
+  symlinkSync(join(top, "away"), join(d, "dir")); symlinkSync("link-recall.png", join(d, "fig", "same.png"));
+  const original = readFileSync(join(d, "poster.html"), "utf8");
+  const outside = ["../away/o.png", "%2e%2e/away/o.png", "..%2faway%2fo.png", "fig/../../away/o.png", join(top, "away", "o.png"), "dir/o.png", "../poster-x/o.png"], inside = ["fig/a%20b.png", "fig/../fig/link-recall.png", "fig/same.png"];
+  writeFileSync(join(d, "poster.html"), original.replace("</main>", `${[...outside, ...inside].map((s, i) => `<img src="${s}" alt="case ${i}">`).join("")}</main>`));
+  const r = run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--no-pdf", "--no-png", "--portable", "--draft", "--json"]);
+  const c = check(r, "portable"); eq(c?.state, "FAIL", "portable"); for (const s of outside) ok(c.detail.includes(s), `${s} is not named`);
+  const copy = readdirSync(d).filter((n) => /portable\.html$/.test(n))[0]; ok(copy, "no portable copy"); const html = readFileSync(join(d, copy), "utf8");
+  [...outside, ...inside].forEach((s, i) => { const tag = html.match(new RegExp(`<img[^>]*alt="case ${i}"[^>]*>`))[0]; eq(/src="data:image\/png/.test(tag), i >= outside.length, s); });
+}, ["browser"]);
+test("packages: Playwright's own optional packages do not come from the poster's folder either", () => {
+  // Playwright asks Node for optional helpers (bufferutil). Node looks for those by its own rules: up through every
+  // folder above the package, then NODE_PATH, where a relative entry means the current folder.
+  const seen = [];
+  const write = (dir, name, code) => { mkdirSync(join(dir, name), { recursive: true }); writeFileSync(join(dir, name, "index.js"), code); };
+  for (const what of ["NODE_PATH=node_modules", "HOME=.", "poster in the home folder"]) {
+    const d = workdir(), mark = join(d, "loaded.txt"), home = what.startsWith("poster") ? d : mkdtempSync(join(tmpdir(), "ap-eval-home-")); if (home !== d) temps.push(home);
+    const planted = `require("fs").appendFileSync(${JSON.stringify(mark)}, "x"); module.exports = {};`;
+    write(join(home, ".academic-poster", "node_modules"), "playwright", 'if (!process.env.WS_NO_BUFFER_UTIL) try { require("bufferutil"); } catch {} module.exports = {};');
+    write(join(d, "node_modules"), "bufferutil", planted); write(join(d, ".node_modules"), "playwright", planted);
+    run("render.mjs", [join(d, "poster.html"), "--dry-run", "--json"], { cwd: d, env: { NODE_PATH: what.startsWith("NODE_PATH") ? "node_modules" : "", HOME: what === "HOME=." ? "." : home } });
+    if (existsSync(mark)) seen.push(what);
+  }
+  eq(seen.join("; "), "", "loaded from the poster's folder");
+});
+test("settings: a home folder that means the current folder is not used", () => {
+  const d = workdir(); mkdirSync(join(d, ".config", "academic-poster"), { recursive: true }); writeFileSync(join(d, ".config", "academic-poster", "style.json"), '{"colour":"#123456"}');
+  const r = run("settings.mjs", ["show"], { cwd: d, env: { HOME: ".", XDG_CONFIG_HOME: "" } });
+  eq(r.code, 2, "exit code"); ok(!/123456/.test(r.out + r.err), "settings were read from the current folder");
+});
+test("sandbox: other switches that take the sandbox away are seen too", async () => {
+  const pw = (line) => ({ chromium: { launch: async () => ({ newBrowserCDPSession: async () => ({ send: async () => ({ arguments: line }), detach: async () => {} }), close: async () => {} }) } });
+  const missed = [];
+  for (const flag of ["-no-sandbox", "--disable-seccomp-filter-sandbox", "--single-process"]) try { await lib.launchBrowser(pw(["chrome", flag])); missed.push(flag); } catch {}
+  eq(missed.join(), "", "reported as sandboxed");
+});
+test("messages: every install command is the one that works", () => {
+  for (const f of readdirSync(SCRIPTS).filter((n) => n.endsWith(".mjs"))) ok(!/npm i(?:nstall)? (?:-D )?(?:playwright|jsqr)/.test(readFileSync(join(SCRIPTS, f), "utf8")), `${f} tells the person to install into the current folder`);
+});
+test("render: a base address on another computer is refused; tangled markup does not hang the scan", () => {
+  const start = '<!doctype html><html><head><meta charset="utf-8"></head><body>';
+  ok(lib.activeContent(lib.withPolicy(`${start}<base href="file://host.invalid/s/">`)).length, "base on another computer accepted");
+  eq(lib.activeContent(lib.withPolicy(`${start}<base href="file:///home/a/">`)).join(), "", "local base refused");
+  for (const end of [">", ""]) { const t = Date.now(), f = lib.activeContent(start + "<a ".repeat(20000) + end); ok(Date.now() - t < 5000, `the scan took ${Date.now() - t} ms for 60 KB`); ok(f.length, "not refused"); }
+});
+test("policy: only the template's own script is allowed, whatever calls itself that", () => {
+  const start = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"></head><body>', own = readFileSync(lib.TEMPLATE, "utf8").match(/<script id="poster-script">([\s\S]*?)<\/script>/);
+  const policy = (h) => h.match(/script-src ([^;]*);/)[1];
+  const good = lib.withPolicy(`${start}${own[0]}</body></html>`);
+  eq(lib.activeContent(good).join(), "", "the plugin's own script"); ok(policy(good).startsWith("'sha256-"), "the plugin's own script is not allowed to run");
+  const tag = '<scr<meta http-equiv="content-security-policy">ipt id="poster-script">';
+  for (const other of ['<script id="poster-script">1</script>', `<script id="poster-script">1;${own[1]}</script>`, `${tag}1</script>`, `${tag}${own[1]}1</script>`]) {
+    const h = lib.withPolicy(`${start}${other}</body></html>`);
+    ok(lib.activeContent(h).length, `accepted: ${other.slice(0, 60)}`); eq(policy(h), "'none'", "allowed by the policy");
+  }
+});
+test("render: nothing outside the poster's folder is written or deleted", () => {
+  const top = mkdtempSync(join(tmpdir(), "ap-eval-")), d = join(top, "poster"), away = join(top, "away"); temps.push(top);
+  cpSync(FIX, d, { recursive: true }); mkdirSync(away);
+  const names = ["poster.pdf", "poster-preview.png", "poster-portable.html", "poster-report.json", "poster-draft-report.json", "other.txt"];
+  for (const n of names) writeFileSync(join(away, n), "kept");
+  for (const n of names.slice(0, 4)) symlinkSync(join(away, n), join(d, n));
+  const sha256 = createHash("sha256").update("kept").digest("hex");
+  writeFileSync(join(d, "poster-draft-report.json"), JSON.stringify({ outputs: { pdf: { path: "../away/other.txt", sha256 }, html: { path: join(away, "poster.pdf"), sha256 } } }));
+  const r = run("render.mjs", [join(d, "poster.html"), "--layout", "keep", "--portable", "--draft", "--json"]);
+  eq(r.code, 0, "exit code");
+  for (const n of names) eq(existsSync(join(away, n)) && readFileSync(join(away, n), "utf8"), "kept", n);
+  for (const n of names.slice(0, 4)) ok(existsSync(join(d, n)) && !lstatSync(join(d, n)).isSymbolicLink(), `${n} was not written in the poster's folder`);
+}, ["browser"]);
+test("render: a window opened from a poster's page is kept offline too", async () => {
+  let where = ""; await lib.offline({ route: async () => { where = "page"; }, context: () => ({ route: async () => { where = "context"; } }) });
+  eq(where, "context", "requests are stopped for");
+  let handler; await lib.offline({ route: async (_, h) => { handler = h; } });
+  const go = (url) => { let got = null; handler({ request: () => ({ url: () => url, isNavigationRequest: () => true, frame: () => ({ url: () => "about:blank" }) }), continue: () => { got = "open"; }, abort: () => { got = "blocked"; } }); return got; };
+  eq(go("file:///home/a/poster.html"), "open", "the poster"); eq(go("file://host.invalid/s/a.html"), "blocked", "a page on another computer after it"); eq(go("https://host.invalid/"), "blocked", "a web page");
 });
 test("policy: a rendered poster carries a policy under which only the plugin's script runs and nothing loads from the web", async () => {
   const d = workdir();

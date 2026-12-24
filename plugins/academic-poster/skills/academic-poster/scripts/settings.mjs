@@ -19,6 +19,7 @@ const cmd = args.positional[0];
 
 export function settingsPath() {
   if (args.get("file")) return resolve(args.get("file"));
+  if (!HOME) { console.error("This account has no home folder, so there is no default settings file: name one with --file."); process.exit(2); }
   const base = process.platform === "win32" ? join(HOME, "AppData", "Roaming") : join(HOME, ".config");
   return join(base, "academic-poster", "style.json");
 }
