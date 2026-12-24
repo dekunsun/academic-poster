@@ -17,7 +17,7 @@ const tasks = Object.fromEntries(readdirSync(join(ROOT, "tasks")).sort().map((t)
 const scenarios = readFileSync(join(ROOT, "scenarios.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 
 // agent lines: agents.jsonl of this repository plus anything import-results.mjs put beside it
-const own = new Set(["renders.jsonl", "audits.jsonl", "audit-decisions.jsonl", "checkers.jsonl", "stress.jsonl"]);
+const own = new Set(["renders.jsonl", "audits.jsonl", "audit-decisions.jsonl", "checkers.jsonl", "stress.jsonl", "ratings.jsonl"]);
 const agentFiles = existsSync(RES) ? readdirSync(RES).filter((f) => f.endsWith(".jsonl") && !own.has(f) && !f.startsWith("triggers")) : [];
 const agents = agentFiles.flatMap((f) => rows(f)).filter((r) => r.schema_version === "1.0" && r.evaluation_level === "L3" && r.platform !== "mock");
 const renders = rows("renders.jsonl"), audits = rows("audits.jsonl"), decisions = rows("audit-decisions.jsonl"), checkers = rows("checkers.jsonl"), stress = rows("stress.jsonl");
