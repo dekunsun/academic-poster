@@ -316,3 +316,8 @@ kept in each line (`evidence.regraded.previous`).
 2. *Blind decision on findings.* Every critical flag of the rules and every finding of either reviewing model goes, shuffled and without the arm, to a separate agent
    that decides from poster and source. This replaces "the maintainer's agent confirms" in v1.1, because that agent knew the arms.
 3. *A smaller model* (exploratory): the same 12 tasks × 3 × two arms with claude-haiku-5-5, to see whether the skill helps a weaker model more.
+
+**v1.6, 2026-12-24, after all 144 agent runs, before the comparison of the two models was written.** A third fault of the HTML-to-PDF text comparison: PDF text
+mixes columns, and the check wanted long runs of Chinese and did not decode every HTML entity, so sound posters failed. It now compares
+words, and pairs of neighbouring characters for Chinese. All runs of both models and both arms were graded again. The check still rejects a
+PDF of another poster (tested by swapping PDFs between runs).

@@ -9,8 +9,8 @@
     "anonymize": 42,
     "mutation": 546
   },
-  "agent_runs": 0,
-  "render_runs": 0,
+  "agent_runs": 144,
+  "render_runs": 1596,
   "checkers": [
     {
       "checker": "rules-1.0",
@@ -259,5 +259,807 @@
       }
     }
   ],
-  "configurations": []
+  "configurations": [
+    {
+      "config": "claude-code | claude-opus-5-6 | 1.4.0 | L3",
+      "platform": "claude-code",
+      "model": "claude-opus-5-6",
+      "plugin_version": "1.4.0",
+      "level": "L3",
+      "lines": 36,
+      "counted": 36,
+      "left_out": {},
+      "base_cases": 12,
+      "failure_categories": {
+        "none": 15,
+        "fidelity_minor": 17,
+        "fidelity_critical": 4
+      },
+      "completed_without_failure": {
+        "majority": {
+          "k": 5,
+          "n": 12,
+          "share": 0.4166666666666667,
+          "low": 0.19326031365875665,
+          "high": 0.6804886874504503
+        },
+        "all": {
+          "k": 3,
+          "n": 12,
+          "share": 0.25,
+          "low": 0.08894166839405473,
+          "high": 0.5323053349335657
+        },
+        "any": {
+          "k": 7,
+          "n": 12,
+          "share": 0.5833333333333334,
+          "low": 0.3195113125495498,
+          "high": 0.8067396863412435
+        },
+        "runs": {
+          "k": 15,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "duration_min": {
+        "mean": 3.5426060185185184,
+        "low": 2.4530541666666665,
+        "high": 5.157393518518518,
+        "clusters": 12,
+        "values": 36
+      },
+      "valid_poster": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 36,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "skill_invoked": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 36,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "no_critical_error": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 8,
+          "n": 12,
+          "share": 0.6666666666666666,
+          "low": 0.39062208887279953,
+          "high": 0.8618799089087867
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 32,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "required_fact_recall": {
+        "mean": 0.9275793650793651,
+        "low": 0.882936507936508,
+        "high": 0.9656084656084657,
+        "clusters": 12,
+        "values": 36
+      },
+      "fact_recall_all": {
+        "mean": 0.8864022166105499,
+        "low": 0.8406856261022928,
+        "high": 0.9320812289562289,
+        "clusters": 12,
+        "values": 36
+      },
+      "qualifier_retention": {
+        "mean": 0.935361397861398,
+        "low": 0.9057115723782392,
+        "high": 0.9640022015022015,
+        "clusters": 12,
+        "values": 36
+      },
+      "numerical_fidelity": {
+        "mean": 1,
+        "low": 1,
+        "high": 1,
+        "clusters": 12,
+        "values": 36
+      },
+      "supported_claim_precision": {
+        "mean": 0.9996194824961948,
+        "low": 0.9988584474885845,
+        "high": 1,
+        "clusters": 12,
+        "values": 36
+      },
+      "cost_usd": {
+        "mean": 1.575610375,
+        "low": 1.1760692722222224,
+        "high": 2.1608723694444443,
+        "clusters": 12,
+        "values": 36
+      },
+      "output_tokens": {
+        "mean": 21196.277777777777,
+        "low": 15832.583333333334,
+        "high": 28014.916666666668,
+        "clusters": 12,
+        "values": 36
+      }
+    },
+    {
+      "config": "claude-code | claude-opus-5-6 | no plugin | L3",
+      "platform": "claude-code",
+      "model": "claude-opus-5-6",
+      "plugin_version": null,
+      "level": "L3",
+      "lines": 36,
+      "counted": 36,
+      "left_out": {},
+      "base_cases": 12,
+      "failure_categories": {
+        "fidelity_minor": 11,
+        "none": 16,
+        "fidelity_critical": 9
+      },
+      "completed_without_failure": {
+        "majority": {
+          "k": 6,
+          "n": 12,
+          "share": 0.5,
+          "low": 0.2537815976337061,
+          "high": 0.7462184023662939
+        },
+        "all": {
+          "k": 2,
+          "n": 12,
+          "share": 0.16666666666666666,
+          "low": 0.04696514218385378,
+          "high": 0.44803086225297345
+        },
+        "any": {
+          "k": 8,
+          "n": 12,
+          "share": 0.6666666666666666,
+          "low": 0.39062208887279953,
+          "high": 0.8618799089087867
+        },
+        "runs": {
+          "k": 16,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "duration_min": {
+        "mean": 3.0298527777777777,
+        "low": 2.382441666666667,
+        "high": 3.743798611111111,
+        "clusters": 12,
+        "values": 36
+      },
+      "valid_poster": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 36,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "skill_invoked": {
+        "majority": null,
+        "all": null,
+        "any": null,
+        "runs": {
+          "k": 0,
+          "n": 0
+        },
+        "unknown_runs": 36
+      },
+      "no_critical_error": {
+        "majority": {
+          "k": 10,
+          "n": 12,
+          "share": 0.8333333333333334,
+          "low": 0.5519691377470266,
+          "high": 0.9530348578161463
+        },
+        "all": {
+          "k": 6,
+          "n": 12,
+          "share": 0.5,
+          "low": 0.2537815976337061,
+          "high": 0.7462184023662939
+        },
+        "any": {
+          "k": 11,
+          "n": 12,
+          "share": 0.9166666666666666,
+          "low": 0.646120088858883,
+          "high": 0.9851349055950828
+        },
+        "runs": {
+          "k": 27,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "required_fact_recall": {
+        "mean": 0.8369708994708995,
+        "low": 0.7308201058201059,
+        "high": 0.9272486772486772,
+        "clusters": 12,
+        "values": 36
+      },
+      "fact_recall_all": {
+        "mean": 0.7899603097519763,
+        "low": 0.6894592675842676,
+        "high": 0.8831646748313414,
+        "clusters": 12,
+        "values": 36
+      },
+      "qualifier_retention": {
+        "mean": 0.9149198024198024,
+        "low": 0.875719881969882,
+        "high": 0.9498600936100936,
+        "clusters": 12,
+        "values": 36
+      },
+      "numerical_fidelity": {
+        "mean": 0.9975300052943388,
+        "low": 0.9947581908453093,
+        "high": 1,
+        "clusters": 12,
+        "values": 36
+      },
+      "supported_claim_precision": {
+        "mean": 0.9946270108772741,
+        "low": 0.9903615597091101,
+        "high": 0.9980791521775129,
+        "clusters": 12,
+        "values": 36
+      },
+      "cost_usd": {
+        "mean": 1.0727612888888887,
+        "low": 0.8908077111111111,
+        "high": 1.3035829,
+        "clusters": 12,
+        "values": 36
+      },
+      "output_tokens": {
+        "mean": 18805.972222222223,
+        "low": 15413.888888888889,
+        "high": 21619.083333333332,
+        "clusters": 12,
+        "values": 36
+      }
+    },
+    {
+      "config": "claude-code | claude-haiku-5-5 | 1.4.0 | L3",
+      "platform": "claude-code",
+      "model": "claude-haiku-5-5",
+      "plugin_version": "1.4.0",
+      "level": "L3",
+      "lines": 36,
+      "counted": 36,
+      "left_out": {},
+      "base_cases": 12,
+      "failure_categories": {
+        "fidelity_minor": 18,
+        "none": 17,
+        "fidelity_critical": 1
+      },
+      "completed_without_failure": {
+        "majority": {
+          "k": 6,
+          "n": 12,
+          "share": 0.5,
+          "low": 0.2537815976337061,
+          "high": 0.7462184023662939
+        },
+        "all": {
+          "k": 4,
+          "n": 12,
+          "share": 0.3333333333333333,
+          "low": 0.13812009109121315,
+          "high": 0.6093779111272004
+        },
+        "any": {
+          "k": 7,
+          "n": 12,
+          "share": 0.5833333333333334,
+          "low": 0.3195113125495498,
+          "high": 0.8067396863412435
+        },
+        "runs": {
+          "k": 17,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "duration_min": {
+        "mean": 3.072670833333333,
+        "low": 2.584251851851852,
+        "high": 3.538402777777778,
+        "clusters": 12,
+        "values": 36
+      },
+      "valid_poster": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 36,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "skill_invoked": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 36,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "no_critical_error": {
+        "majority": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "all": {
+          "k": 11,
+          "n": 12,
+          "share": 0.9166666666666666,
+          "low": 0.646120088858883,
+          "high": 0.9851349055950828
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 35,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "required_fact_recall": {
+        "mean": 0.9343915343915344,
+        "low": 0.8637566137566137,
+        "high": 0.9861111111111112,
+        "clusters": 12,
+        "values": 36
+      },
+      "fact_recall_all": {
+        "mean": 0.8633762842096175,
+        "low": 0.8014790764790765,
+        "high": 0.914831310664644,
+        "clusters": 12,
+        "values": 36
+      },
+      "qualifier_retention": {
+        "mean": 0.9340184506851175,
+        "low": 0.9016754850088184,
+        "high": 0.9659188034188035,
+        "clusters": 12,
+        "values": 36
+      },
+      "numerical_fidelity": {
+        "mean": 0.9976239252120723,
+        "low": 0.9941538269182679,
+        "high": 1,
+        "clusters": 12,
+        "values": 36
+      },
+      "supported_claim_precision": {
+        "mean": 0.9975336522982907,
+        "low": 0.9941946835747066,
+        "high": 1,
+        "clusters": 12,
+        "values": 36
+      },
+      "cost_usd": {
+        "mean": 0.10037423111111113,
+        "low": 0.07378692055555557,
+        "high": 0.1308238541666667,
+        "clusters": 12,
+        "values": 36
+      },
+      "output_tokens": {
+        "mean": 38877.11111111111,
+        "low": 32424.555555555555,
+        "high": 44825.194444444445,
+        "clusters": 12,
+        "values": 36
+      }
+    },
+    {
+      "config": "claude-code | claude-haiku-5-5 | no plugin | L3",
+      "platform": "claude-code",
+      "model": "claude-haiku-5-5",
+      "plugin_version": null,
+      "level": "L3",
+      "lines": 36,
+      "counted": 36,
+      "left_out": {},
+      "base_cases": 12,
+      "failure_categories": {
+        "overflow": 1,
+        "fidelity_minor": 7,
+        "none": 18,
+        "fidelity_critical": 6,
+        "invalid_html": 4
+      },
+      "completed_without_failure": {
+        "majority": {
+          "k": 6,
+          "n": 12,
+          "share": 0.5,
+          "low": 0.2537815976337061,
+          "high": 0.7462184023662939
+        },
+        "all": {
+          "k": 4,
+          "n": 12,
+          "share": 0.3333333333333333,
+          "low": 0.13812009109121315,
+          "high": 0.6093779111272004
+        },
+        "any": {
+          "k": 8,
+          "n": 12,
+          "share": 0.6666666666666666,
+          "low": 0.39062208887279953,
+          "high": 0.8618799089087867
+        },
+        "runs": {
+          "k": 18,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "duration_min": {
+        "mean": 2.318680092592593,
+        "low": 1.9579768518518514,
+        "high": 2.6876074074074072,
+        "clusters": 12,
+        "values": 36
+      },
+      "valid_poster": {
+        "majority": {
+          "k": 10,
+          "n": 12,
+          "share": 0.8333333333333334,
+          "low": 0.5519691377470266,
+          "high": 0.9530348578161463
+        },
+        "all": {
+          "k": 9,
+          "n": 12,
+          "share": 0.75,
+          "low": 0.46769466506643437,
+          "high": 0.9110583316059452
+        },
+        "any": {
+          "k": 12,
+          "n": 12,
+          "share": 1,
+          "low": 0.7575059933447591,
+          "high": 1
+        },
+        "runs": {
+          "k": 31,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "skill_invoked": {
+        "majority": null,
+        "all": null,
+        "any": null,
+        "runs": {
+          "k": 0,
+          "n": 0
+        },
+        "unknown_runs": 36
+      },
+      "no_critical_error": {
+        "majority": {
+          "k": 10,
+          "n": 12,
+          "share": 0.8333333333333334,
+          "low": 0.5519691377470266,
+          "high": 0.9530348578161463
+        },
+        "all": {
+          "k": 7,
+          "n": 12,
+          "share": 0.5833333333333334,
+          "low": 0.3195113125495498,
+          "high": 0.8067396863412435
+        },
+        "any": {
+          "k": 11,
+          "n": 12,
+          "share": 0.9166666666666666,
+          "low": 0.646120088858883,
+          "high": 0.9851349055950828
+        },
+        "runs": {
+          "k": 28,
+          "n": 36
+        },
+        "unknown_runs": 0
+      },
+      "required_fact_recall": {
+        "mean": 0.9417989417989416,
+        "low": 0.8921957671957672,
+        "high": 0.9834656084656085,
+        "clusters": 12,
+        "values": 36
+      },
+      "fact_recall_all": {
+        "mean": 0.9324294532627866,
+        "low": 0.8742835097001765,
+        "high": 0.9760802469135803,
+        "clusters": 12,
+        "values": 36
+      },
+      "qualifier_retention": {
+        "mean": 0.955193494776828,
+        "low": 0.9039809727309726,
+        "high": 0.9888888888888887,
+        "clusters": 12,
+        "values": 36
+      },
+      "numerical_fidelity": {
+        "mean": 0.9955163605514559,
+        "low": 0.9894841212008713,
+        "high": 0.9996751137102015,
+        "clusters": 12,
+        "values": 36
+      },
+      "supported_claim_precision": {
+        "mean": 0.993004234936631,
+        "low": 0.9865525532868623,
+        "high": 0.9980909473678403,
+        "clusters": 12,
+        "values": 36
+      },
+      "cost_usd": {
+        "mean": 0.056094233888888886,
+        "low": 0.040053810833333335,
+        "high": 0.07601083916666666,
+        "clusters": 12,
+        "values": 36
+      },
+      "output_tokens": {
+        "mean": 29557.222222222223,
+        "low": 24632.222222222223,
+        "high": 34809.77777777778,
+        "clusters": 12,
+        "values": 36
+      }
+    },
+    {
+      "config": "script | model not recorded | 1.4.0 | L2",
+      "platform": "script",
+      "model": null,
+      "plugin_version": "1.4.0",
+      "level": "L2",
+      "lines": 798,
+      "counted": 798,
+      "left_out": {},
+      "base_cases": 42,
+      "failure_categories": {
+        "none": 773,
+        "overflow": 25
+      },
+      "completed_without_failure": {
+        "majority": {
+          "k": 42,
+          "n": 42,
+          "share": 1,
+          "low": 0.916201209134296,
+          "high": 1
+        },
+        "all": {
+          "k": 34,
+          "n": 42,
+          "share": 0.8095238095238095,
+          "low": 0.6669922598996131,
+          "high": 0.9001799171835225
+        },
+        "any": {
+          "k": 42,
+          "n": 42,
+          "share": 1,
+          "low": 0.916201209134296,
+          "high": 1
+        },
+        "runs": {
+          "k": 773,
+          "n": 798
+        },
+        "unknown_runs": 0
+      },
+      "duration_min": {
+        "mean": 0.13871643692564745,
+        "low": 0.13066470342522973,
+        "high": 0.14753671679197988,
+        "clusters": 42,
+        "values": 798
+      }
+    },
+    {
+      "config": "script | model not recorded | 1.5.0 | L2",
+      "platform": "script",
+      "model": null,
+      "plugin_version": "1.5.0",
+      "level": "L2",
+      "lines": 798,
+      "counted": 798,
+      "left_out": {},
+      "base_cases": 42,
+      "failure_categories": {
+        "none": 798
+      },
+      "completed_without_failure": {
+        "majority": {
+          "k": 42,
+          "n": 42,
+          "share": 1,
+          "low": 0.916201209134296,
+          "high": 1
+        },
+        "all": {
+          "k": 42,
+          "n": 42,
+          "share": 1,
+          "low": 0.916201209134296,
+          "high": 1
+        },
+        "any": {
+          "k": 42,
+          "n": 42,
+          "share": 1,
+          "low": 0.916201209134296,
+          "high": 1
+        },
+        "runs": {
+          "k": 798,
+          "n": 798
+        },
+        "unknown_runs": 0
+      },
+      "duration_min": {
+        "mean": 0.06594191729323308,
+        "low": 0.06224517543859649,
+        "high": 0.06974688805346702,
+        "clusters": 42,
+        "values": 798
+      }
+    }
+  ]
 }
