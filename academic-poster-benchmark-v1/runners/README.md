@@ -37,6 +37,10 @@ node runners/run.mjs --platform claude-code --tasks all --reps 3 \
   --results ~/apb-runs/claude-code.jsonl --work ~/apb-runs/work --timeout-min 30
 ```
 
+Runs side by side on one machine share `/tmp` and can find each other's files. On Linux as root,
+`--opt isolate=<folder>[:<folder>]` gives each run its own empty `/tmp` and hides the named folders (put the package's
+repository there, so that the answers are out of reach); `--work` and `--plugin` must then lie elsewhere. Without it, run one at a time.
+
 ### OpenAI Codex CLI (adapter UNVERIFIED)
 
 Needs: Codex CLI installed (`codex --version`) and signed in (`codex login`, or an API key as its

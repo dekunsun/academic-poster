@@ -294,3 +294,9 @@ here with date and reason.
    text goes by words, not by whole blocks (reading order differs); text for screen readers only is not "clipped".
 2. *Comparison arm without the plugin* (exploratory): the same 12 tasks × 3 runs, the same model, client and environment note, with
    no plugin loaded. It shows what the skill adds over the bare agent. In this arm `plugin_loaded` and `skill_invoked` are null.
+
+**v1.3, 2026-12-24, main L3 experiment restarted.** The first start was stopped after 16 finished runs (8 per arm; four more were cut off): runs side by side
+shared the machine's `/tmp`, and one agent found another run's build folder under the name it had chosen itself. Those 16 runs are set aside, not counted, and their
+number is reported. Every run now has an empty `/tmp` of its own and cannot see the repository with the answers
+(`--opt isolate`). The decision was made from the transcripts, not from the scores. Also corrected: `input_read` did not recognise
+`cd input` followed by relative names. Graders, prompts, inputs, model and plugin are the same.
