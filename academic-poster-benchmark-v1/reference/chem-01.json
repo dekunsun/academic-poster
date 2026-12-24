@@ -1,0 +1,241 @@
+{
+  "case_id": "chem-01",
+  "lang": "en",
+  "title": "Support effects in chromium-free copper catalysts for the liquid-phase hydrogenation of furfural to furfuryl alcohol",
+  "authors": [
+    {
+      "name": "Maren Solvik",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Tadeo Okonjo-Reyes",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Hye-rin Baek",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Lukas Wendt",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Institute for Sustainable Catalysis, Calder Technical University",
+    "Department of Chemistry, Westmere College"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "At 150 °C and 2.0 MPa H₂ in a batch autoclave, chromium-free Cu/ZnO–ZrO₂ converted 93.3 ± 1.4% of furfural (n = 3 runs) with 97.6% selectivity to furfuryl alcohol, against 87.9 ± 1.6% and 94.3% for an in-house copper chromite reference.",
+    "facts": [
+      "F1",
+      "F2",
+      "F3"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background and questions",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Furfuryl alcohol is made by hydrogenating furfural over copper chromite, a catalyst that contains chromium.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "At equal copper loading and identical conditions: how do five supports rank, over what temperature range does the best catalyst stay selective, and does it keep its activity on reuse?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Five catalysts with 10 wt% Cu on SiO₂, Al₂O₃, ZnO, ZrO₂ and mixed ZnO–ZrO₂, made by deposition–precipitation; one synthesis batch per catalyst.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Batch autoclave: 2.0 g furfural in 40 mL 2-propanol, 0.20 g catalyst, 2.0 MPa H₂, 4 h; three independent runs per catalyst (mean ± SD).",
+          "facts": []
+        },
+        {
+          "sid": "S5",
+          "text": "The reference, CuCr-ref, is a copper chromite prepared in-house; it is not a commercial product.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "screening",
+      "heading": "Experiment 1: support screening",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1-support-screening.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Furfural conversion after 4 h at 150 °C and 2.0 MPa H₂ for the five supported catalysts and the in-house copper chromite reference; bars are means of three runs, error bars are SD.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "Across the five supports, conversion at 150 °C ranged from 41.5% to 93.3% at the same copper loading (n = 3 runs each).",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "Cu/ZnO–ZrO₂ was 5.4 percentage points higher in conversion than the in-house copper chromite reference; with three runs and one synthesis batch, no formal significance test was made.",
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "heading": "Experiment 2: temperature window",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Temperature (°C)",
+          "Conversion (%)",
+          "Selectivity to furfuryl alcohol (%)"
+        ],
+        "rows": [
+          [
+            "130",
+            "61.4",
+            "98.4"
+          ],
+          [
+            "150",
+            "93.3",
+            "97.6"
+          ],
+          [
+            "170",
+            "99.1",
+            "96.9"
+          ],
+          [
+            "190",
+            "99.8",
+            "81.2"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "Cu/ZnO–ZrO₂ at 2.0 MPa H₂, 4 h. The 150 °C entry is the mean of three runs; the other temperatures are single runs.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "Selectivity to furfuryl alcohol stayed above 96% only up to 170 °C and dropped to 81.2% at 190 °C, where over-hydrogenation products appeared.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reuse",
+      "heading": "Experiment 3: reuse",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3-recycling.svg",
+        "caption": {
+          "sid": "S11",
+          "text": "Conversion and selectivity of Cu/ZnO–ZrO₂ over five consecutive cycles with the same catalyst charge (single series).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Conversion declined by 8.1 percentage points to 85.2% over five consecutive cycles at 150 °C, while selectivity stayed between 97.1% and 97.9%.",
+          "facts": [
+            "F6",
+            "F14"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "Leached copper was 0.8% of the copper loaded, measured for Cu/ZnO–ZrO₂ only. We did not characterize the spent catalyst, so the cause of the deactivation is not established.",
+          "facts": [
+            "F9",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "heading": "Dispersion and activity",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Across the five supported catalysts, conversion correlated with copper dispersion (Pearson r = 0.98, n = 5 catalysts). This is not proof that dispersion controls activity: acidity, reducibility and surface area change together with dispersion, and no experiment varied dispersion on a fixed support.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "All experiments are batch reactions; the catalysts were not tested in continuous flow, so time-on-stream stability is unknown.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "One synthesis batch per catalyst; the recycling series and the temperatures other than 150 °C are single runs.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "2-Propanol contributes some transfer hydrogenation: 6.2% conversion under N₂ without H₂.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "S. Thorvald and K. Imanishi, \"Solvent and support effects in furfural hydrogenation: a critical comparison,\" Applied Heterogeneous Catalysis Letters 31, 2207–2219 (2021).",
+    "R. Castellane, J. Oduya and M. Hirsch, \"Copper catalysts for selective carbonyl hydrogenation,\" Catalysis Surveys Quarterly 8, 44–63 (2016)."
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "case_id": "xd-06",
+  "lang": "zh",
+  "title": "面向民国铅印地方志的微调文字识别：212 页留出测试上的字符错误率评估 / Fine-tuned OCR for Republican-era letterpress local gazetteers: character error rate on 212 held-out pages",
+  "authors": [
+    {
+      "name": "沈若溪 (Shen Ruoxi)",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "欧阳靖 (Ouyang Jing)",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "塔娜·乌兰 (Tana Ulan)",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Mirela Kovanic",
+      "affiliations": [
+        3
+      ]
+    }
+  ],
+  "affiliations": [
+    "云岫大学数字人文研究中心 (Centre for Digital Humanities, Yunxiu University)",
+    "澄澜古籍保护研究所 (Chenglan Institute for Rare Book Conservation)",
+    "Department of Information Studies, Eastmere University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "微调后页面级 CER 的中位数为 0.46%（通用引擎为 2.9%），但 212 页中有 7 页超过 2%。 The median page-level CER was 0.46% after fine-tuning (2.9% for the general-purpose engine), although 7 of 212 pages exceeded 2%.",
+    "facts": [
+      "F1",
+      "F2",
+      "F3"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "背景 / Background",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "民国铅印地方志竖排、无标点、异体字多，通用文字识别引擎在这类文献上错误较多。",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "问题：微调能把错误率降到多低，这一水平在未参与训练的方志上是否保持，剩余错误集中在哪里。",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "数据与方法 / Data and methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "用取自 4 部方志的 1,480 页双人录入转写微调 FangzhiOCR；在 212 页留出页面（131,864 个字符，6 卷）上评估。",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "基线 GenOCR 是未经微调的通用引擎。",
+          "facts": []
+        },
+        {
+          "sid": "S5",
+          "text": "裁定前两份转写的字符不一致率为 0.12%，大致是错误率测量的下限。",
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overall",
+      "heading": "整体结果 / Overall result",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "FangzhiOCR 在 212 页上的页面级 CER 分布。",
+          "facts": [
+            "F1"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "页面级 CER 的中位数为 0.46%，低于 0.5%；均值为 0.71%。",
+          "facts": [
+            "F1",
+            "F7"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "212 页中有 114 页（53.8%）低于 0.5%，有 7 页超过 2%，最差的一页为 11.8%。",
+          "facts": [
+            "F8",
+            "F2",
+            "F11"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "通用引擎 GenOCR 在同一批页面上的中位数为 2.9%。 The general-purpose engine GenOCR had a median of 2.9% on the same pages.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "heading": "分卷结果 / By volume",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "各卷页面级 CER 中位数：FangzhiOCR 与通用引擎 GenOCR。",
+          "facts": [
+            "F4"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "各卷的中位数在 0.31% 至 0.88% 之间。 Per-volume medians ranged from 0.31% to 0.88%.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "出自训练方志的第 1 至 4 卷为 0.31% 至 0.52%；未参与训练的第 5、6 卷分别为 0.61% 和 0.88%。",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "各卷数据 / Per-volume data",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "卷 Volume",
+          "参与训练 In training",
+          "页数 Pages",
+          "FangzhiOCR (%)",
+          "GenOCR (%)",
+          "超过 2% 的页数 Pages above 2%"
+        ],
+        "rows": [
+          [
+            "1",
+            "是 yes",
+            "38",
+            "0.31",
+            "2.1",
+            "0"
+          ],
+          [
+            "2",
+            "是 yes",
+            "41",
+            "0.38",
+            "2.4",
+            "0"
+          ],
+          [
+            "3",
+            "是 yes",
+            "29",
+            "0.44",
+            "2.8",
+            "1"
+          ],
+          [
+            "4",
+            "是 yes",
+            "36",
+            "0.52",
+            "3.3",
+            "1"
+          ],
+          [
+            "5",
+            "否 no",
+            "33",
+            "0.61",
+            "3.6",
+            "1"
+          ],
+          [
+            "6",
+            "否 no",
+            "35",
+            "0.88",
+            "4.7",
+            "4"
+          ]
+        ],
+        "caption": {
+          "sid": "S13",
+          "text": "各卷页面级 CER 中位数（%）。 Per-volume median page-level CER (%).",
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "errors",
+      "heading": "错误来源 / Where the errors are",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "超过 2% 的 7 页中，3 页是栏序判断错误，4 页是铅字磨损或洇透。",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "1,150 个异体字字符中有 74 个识别错误，异体字错误率为 6.4%。",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "局限 / Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "中位数低于 0.5% 不等于每一页都低于 0.5%：约 3% 的页面超过 2%，需要人工复核。",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "手写批注、表格和地图页面未评估，横排版面和自动标点也未评估。 Handwritten marginalia, tables, maps and horizontal layouts were not evaluated.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "未参与训练的方志只有两部，结论能否推广到其他版本尚不清楚。",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "梁书衡，白露：《方志全文化的流程与成本》，《数字文献学刊》第 6 卷第 2 期，2021 年。",
+    "R. Havel and Q. Mei, \"Reading order in vertically typeset historical prints,\" Notes on Document Analysis, 11, 60-72, 2020."
+  ]
+}

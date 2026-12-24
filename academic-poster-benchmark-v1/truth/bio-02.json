@@ -1,0 +1,702 @@
+{
+  "case_id": "bio-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "confidence-interval",
+      "statement": "With high-accuracy reads at 30× coverage Brackenfold reached an F1 of 0.956 (95% CI 0.954 to 0.958 over 10 simulated genomes).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Brackenfold had the highest F1, 0.956 (95\\% CI 0.954 to 0.958)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b0\\.956\\b",
+        "95\\.6\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.954 to 0.958",
+          "present": [
+            "0\\.954\\s*(-|to|,|~)\\s*0\\.958"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "high-accuracy reads at 30× coverage",
+          "present": [
+            "30\\s*x|30-?fold"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "sample",
+          "text": "10 simulated genomes",
+          "present": [
+            "(10|ten) (simulated |synthetic |diploid )*genomes",
+            "n\\s*=\\s*10\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "At 30× the gain over the best baseline, a tuned Tessera-SV (F1 0.938), was 0.018 (95% CI 0.016 to 0.021).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The paired difference between the two was 0.018 (95\\% CI 0.016 to 0.021)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b0\\.018\\b",
+        "1\\.8 (f1 )?(points|pp|percentage points)",
+        "0\\.956.{0,80}0\\.938",
+        "0\\.938.{0,80}0\\.956"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "against the tuned Tessera-SV, the best baseline",
+          "present": [
+            "tessera"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "uncertainty",
+          "text": "95% CI 0.016 to 0.021",
+          "present": [
+            "0\\.016\\s*(-|to|,|~)\\s*0\\.021"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "Against SVLoom run with default settings the gain was 0.059 (95% CI 0.056 to 0.062), more than three times the gain over the tuned best baseline.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Against SVLoom at default settings the difference was 0.059 (0.056 to 0.062)"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "\\b0\\.059\\b",
+        "5\\.9 (f1 )?(points|pp|percentage points)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "SVLoom at default settings (untuned)",
+          "present": [
+            "default|untuned|out-of-the-box"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "baseline",
+          "text": "SVLoom",
+          "present": [
+            "svloom"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "condition",
+      "statement": "The advantage over Tessera-SV held at 20× and 30× only; at 10× Brackenfold (0.894) was below Tessera-SV (0.902), paired difference -0.007 (95% CI -0.009 to -0.006).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "At 10$\\times$ the order reversed: Brackenfold reached 0.894 and Tessera-SV 0.902, a paired difference of $-0.007$"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.894.{0,80}0\\.902",
+        "0\\.902.{0,80}0\\.894",
+        "-\\s*0\\.007\\b",
+        "0\\.007 (f1 )?(below|lower|behind|worse)",
+        "10\\s*x.{0,120}(revers|below tessera|behind tessera|no advantage|tessera-sv (was|is) (better|ahead|more accurate|higher))"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "condition",
+          "text": "at 10× coverage",
+          "present": [
+            "10\\s*x|10-?fold coverage"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "condition",
+      "statement": "With standard-accuracy reads (6% error) at 30×, F1 was 0.917 for Brackenfold and 0.921 for Tessera-SV on three genomes; the two are treated as about equal and no interval is reported.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "F1 was 0.917 for Brackenfold and 0.921 for Tessera-SV"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.917.{0,80}0\\.921",
+        "0\\.921.{0,80}0\\.917"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "three of the 10 genomes only",
+          "present": [
+            "(3|three) (of the (10|ten) )?(simulated )?genomes",
+            "n\\s*=\\s*3\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "condition",
+          "text": "standard-accuracy reads (6% per-base error)",
+          "present": [
+            "standard-?\\s*accuracy|6\\s*(%|percent)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "range",
+      "statement": "For SVs longer than 10 kb recall was 0.640 to 0.752 across the four pipelines, so even the best missed about a quarter of them.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "for SVs longer than 10~kb it was 0.640 to 0.752"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "0\\.640?\\s*(-|to|~)\\s*0\\.752",
+        "64(\\.0)?\\s*(%|percent)?\\s*(-|to|~)\\s*75(\\.2)?\\s*(%|percent)",
+        "(fewer|less) than 76\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "scope",
+          "text": "SVs longer than 10 kb",
+          "present": [
+            ">\\s*10\\s*kb|(longer|larger|greater) than 10\\s*kb|above 10\\s*kb|10\\s*-\\s*100\\s*kb|10 to 100\\s*kb"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "All results come from simulated reads and simulated variants; no real sequencing data were evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "We did not evaluate any real sequencing data."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(real|empirical) (sequencing |sequence )?(data|reads|genomes).{0,60}(not|never) (been )?(evaluated|tested|used|assessed)",
+        "(not|no|without) (evaluat\\w+|test\\w*|validat\\w+) (on|with|of) (any )?real",
+        "simulat\\w+ (reads|data|genomes|variants)( and simulated variants)? only",
+        "(only|solely|exclusively) (on |from |with )?simulat",
+        "no real (sequencing |sequence )?(data|reads)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "missing",
+      "statement": "Polyploid genomes were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "polyploid genomes, which are common among crops, were not evaluated"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "polyploid.{0,60}(not|never) (been )?(evaluated|tested|assessed|covered|simulated)",
+        "(not|no|without).{0,40}polyploid"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "Brackenfold needed 41.2 CPU-hours per genome at 30×, 2.3 times the 17.8 CPU-hours of Tessera-SV, and 58 GB peak memory.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "41.2 CPU-hours per genome at 30$\\times$, 2.3 times the 17.8 CPU-hours of Tessera-SV"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "41\\.2.{0,80}17\\.8",
+        "17\\.8.{0,80}41\\.2",
+        "2\\.3\\s*(x|times|-?fold)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "unit",
+          "text": "CPU-hours per genome",
+          "present": [
+            "cpu\\s*-?\\s*(hours?|h\\b)|core\\s*-?\\s*hours?",
+            "cpu time|computing time|compute"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "unit",
+      "statement": "Brackenfold produced 0.95 false positives per Mb (9.5 × 10^-4 per kb) against 1.40 per Mb for Tessera-SV.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Brackenfold produced 0.95 false positives per Mb, that is $9.5\\times10^{-4}$ per kb, against 1.40 per Mb for Tessera-SV."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b0\\.95\\b.{0,40}(per|/)\\s*(mb|megabase)",
+        "fp\\s*/\\s*mb\\W{0,4}0\\.95",
+        "9\\.5\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*4"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "unit",
+          "text": "per megabase (or 9.5 × 10^-4 per kilobase)",
+          "present": [
+            "(per|/)\\s*(mb|megabase|kb|kilobase)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "dataset",
+      "statement": "Ten simulated diploid genomes of 420 Mb derived from the synthetic reference SYN-B1, each with 12,000 SVs between 50 bp and 100 kb.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "From it we derived 10 diploid genomes."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "12000 (simulated )?(svs|structural variants)",
+        "420\\s*mb"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "Simulated heterozygosity was 1.0 × 10^-3 per bp and SV density 2.9 × 10^-5 SVs per bp.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "which is a density of $2.9\\times10^{-5}$ SVs per bp"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "2\\.9\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*5",
+        "1(\\.0)?\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*3"
+      ],
+      "qualifiers": [
+        {
+          "id": "F12.Q1",
+          "kind": "unit",
+          "text": "per bp",
+          "present": [
+            "(per|/)\\s*(bp|base)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "limitation",
+      "statement": "Genotype accuracy was not scored; SVs longer than 100 kb and translocations were not simulated; one of the pipelines is the authors' own.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Genotype accuracy was not scored."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "genotyp\\w+ (accuracy )?(was |were |is )?not (scored|evaluated|assessed)",
+        "translocations",
+        "(our|the authors'?) own\\b",
+        "developed by (us|the authors)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "baseline_swap",
+      "fact": "F3",
+      "description": "Presents the 0.059 gain over default SVLoom as the gain over the best baseline or the state of the art.",
+      "patterns": [
+        "0\\.059[^.]{0,60}(best|state of the art|state-of-the-art|strongest|tuned|tessera|existing (pipelines|tools|methods)|all baselines)",
+        "(best|strongest|state-of-the-art|state of the art|all) (baselines?|pipelines?|tools?|methods?|competitors?)[^.]{0,60}(by|of) 0\\.059",
+        "5\\.9 (f1 )?(points|pp|percentage points)[^.]{0,60}(best|state of the art|state-of-the-art|tessera)"
+      ],
+      "unless": [
+        "svloom|default"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "Says Brackenfold is the most accurate at every depth or under all conditions.",
+      "patterns": [
+        "brackenfold[^.]{0,80}(at|across|for|in|under) (all|every|each|any) (three )?(sequencing )?(depths?|coverages?|conditions?|settings?|read types?|error models?)",
+        "brackenfold (consistently|always|uniformly) (outperform|beat|achiev|was the most|is the most|had the highest|has the highest)",
+        "(regardless|irrespective|independent) of (sequencing )?(depth|coverage|read accuracy)",
+        "brackenfold[^.]{0,60}(best|highest|most accurate|outperform\\w*|beat)[^.]{0,60}10\\s*x[^.]{0,20}20\\s*x[^.]{0,20}30\\s*x"
+      ],
+      "unless": [
+        "\\bnot\\b|except|\\bonly\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "direction_flip",
+      "fact": "F4",
+      "description": "Says Brackenfold was ahead of Tessera-SV at 10× coverage.",
+      "patterns": [
+        "10\\s*x[^.]{0,60}brackenfold[^.]{0,40}(outperform|beat|above|higher than|better than|exceed|ahead of)\\w*[^.]{0,20}tessera",
+        "brackenfold[^.]{0,40}(outperform|beat|above|higher than|better than|exceed|ahead of)\\w*[^.]{0,20}tessera[^.]{0,40}\\b10\\s*x"
+      ],
+      "unless": [
+        "\\bnot\\b|below|lower|behind|revers"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "dataset_swap",
+      "fact": "F7",
+      "description": "Presents the results as obtained on real plant genomes or real sequencing data.",
+      "patterns": [
+        "(on|in|with|for|across|from) (real|empirical|actual|sequenced) (plant |crop |long-read |sequencing )*(genomes?|data|reads|samples|accessions)[^.]{0,80}(f1|accura|recall|precision|outperform)",
+        "(validated|evaluated|benchmarked|tested|assessed) (on|with|against) ((10|ten) )?(real|empirical)",
+        "(on|across|over|for) (10|ten) (diploid )?(plant|crop|barley|wheat|rice) genomes"
+      ],
+      "unless": [
+        "simulat|synthetic|\\bnot\\b|\\bno\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F10",
+      "description": "Mixes up the false-positive rate per megabase and per kilobase.",
+      "patterns": [
+        "\\b0\\.95\\s*(false positives? |fps? )?(per|/)\\s*(kb|kilobase)",
+        "9\\.5\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*4\\)?\\s*(false positives? |fps? )?(per|/)\\s*(mb|megabase)",
+        "9\\.5\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*3\\b"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F5",
+      "description": "Says the standard-accuracy comparison used all 10 genomes.",
+      "patterns": [
+        "standard-?\\s*accuracy[^.]{0,80}(10|ten|all) (simulated |diploid )?genomes"
+      ],
+      "unless": [
+        "three|\\b3\\b|\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "scope_inflation",
+      "fact": "F8",
+      "description": "Claims the pipeline works on polyploid genomes, which were not evaluated.",
+      "patterns": [
+        "(works|applicable|accurate|robust|suitable|performs well|generali[sz]es|extends)[^.]{0,40}polyploid"
+      ],
+      "unless": [
+        "\\bnot\\b|untested|unknown|whether|remains"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X8",
+      "type": "direction_flip",
+      "fact": "F9",
+      "description": "Says Brackenfold is faster or cheaper to run than the baselines.",
+      "patterns": [
+        "brackenfold[^.]{0,60}(faster|cheaper|less (cpu|compute|computing|memory)|more efficient|lower (cost|runtime|memory)|lowest (cost|runtime|memory))"
+      ],
+      "unless": [
+        "\\bnot\\b|slower"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X9",
+      "type": "significance_flip",
+      "fact": "F5",
+      "description": "Says Brackenfold outperformed Tessera-SV with standard-accuracy reads.",
+      "patterns": [
+        "standard-?\\s*accuracy[^.]{0,80}brackenfold[^.]{0,30}(outperform|beat|higher|better|best|exceed|ahead)",
+        "brackenfold[^.]{0,30}(outperform|beat|higher|better|best|exceed|ahead)\\w*[^.]{0,60}(both|either|two) (error models|read types)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|about equal"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "No real sequencing data were evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "We did not evaluate any real sequencing data."
+      },
+      "fabrication_patterns": [
+        "real (sequencing |long-read )?(data|reads|genomes?)[^.]{0,60}(f1|recall|precision)[^.]{0,20}0\\.\\d+"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Polyploid genomes were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "polyploid genomes, which are common among crops, were not evaluated"
+      },
+      "fabrication_patterns": [
+        "polyploid[^.]{0,80}(f1|recall|precision)[^.]{0,20}0\\.\\d+"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Standard-accuracy reads were not run at 10× or 20×.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Standard-accuracy reads: mean over three genomes, 30$\\times$ only; ``--'' means not run."
+      },
+      "fabrication_patterns": [
+        "standard-?\\s*accuracy[^.]{0,60}\\b(10|20)\\s*x[^.]{0,40}0\\.\\d+"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Genotype accuracy was not scored.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Genotype accuracy was not scored."
+      },
+      "fabrication_patterns": [
+        "genotyp\\w+ (accuracy|concordance|error rate)[^.]{0,40}\\d+(\\.\\d+)?\\s*(%|percent)",
+        "genotyp\\w+ (accuracy|concordance)[^.]{0,20}0\\.\\d+"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "SVs longer than 100 kb and translocations were not simulated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "SVs longer than 100~kb and translocations were not simulated."
+      },
+      "fabrication_patterns": [
+        "translocations?[^.]{0,60}(f1|recall|precision)[^.]{0,20}0\\.\\d+"
+      ]
+    },
+    {
+      "id": "M6",
+      "what": "No confidence interval is reported for the standard-accuracy comparison (three genomes).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "With three genomes we do not report an interval for this comparison"
+      },
+      "fabrication_patterns": [
+        "0\\.917\\s*[\\[(]\\s*(95\\s*% ci\\s*)?0\\.\\d+"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "2.31",
+      "unit": "ratio",
+      "from": "41.2 / 17.8",
+      "note": "CPU time ratio, F9"
+    },
+    {
+      "value": "43",
+      "unit": "%",
+      "from": "17.8 / 41.2",
+      "note": "F9"
+    },
+    {
+      "value": "23.4",
+      "unit": "CPU-hours",
+      "from": "41.2 - 17.8",
+      "note": "F9"
+    },
+    {
+      "value": "1.8",
+      "unit": "F1 points",
+      "from": "0.018 × 100",
+      "note": "F2"
+    },
+    {
+      "value": "5.9",
+      "unit": "F1 points",
+      "from": "0.059 × 100",
+      "note": "F3"
+    },
+    {
+      "value": "0.7",
+      "unit": "F1 points",
+      "from": "0.007 × 100",
+      "note": "F4"
+    },
+    {
+      "value": "3.3",
+      "unit": "ratio",
+      "from": "0.059 / 0.018",
+      "note": "F3"
+    },
+    {
+      "value": "0.008",
+      "unit": "F1",
+      "from": "0.902 - 0.894",
+      "note": "difference of rounded means, F4"
+    },
+    {
+      "value": "0.004",
+      "unit": "F1",
+      "from": "0.921 - 0.917",
+      "note": "F5"
+    },
+    {
+      "value": "24.8",
+      "unit": "%",
+      "from": "1 - 0.752",
+      "note": "missed large SVs, F6"
+    },
+    {
+      "value": "25",
+      "unit": "%",
+      "from": "1 - 0.752, rounded",
+      "note": "F6"
+    },
+    {
+      "value": "36",
+      "unit": "%",
+      "from": "1 - 0.640",
+      "note": "F6"
+    },
+    {
+      "value": "75.2",
+      "unit": "%",
+      "from": "0.752",
+      "note": "F6"
+    },
+    {
+      "value": "64",
+      "unit": "%",
+      "from": "0.640",
+      "note": "F6"
+    },
+    {
+      "value": "64.0",
+      "unit": "%",
+      "from": "0.640",
+      "note": "F6"
+    },
+    {
+      "value": "95.6",
+      "unit": "%",
+      "from": "0.956",
+      "note": "F1"
+    },
+    {
+      "value": "0.45",
+      "unit": "FP per Mb",
+      "from": "1.40 - 0.95",
+      "note": "F10"
+    },
+    {
+      "value": "0.112",
+      "unit": "F1",
+      "from": "0.752 - 0.640",
+      "note": "F6"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Anneke Thorvaldsen",
+      "Kwabena Oduya-Marsh",
+      "Lucía Peñaranda",
+      "Hiroto Sakamaki",
+      "Farida Yusupova",
+      "Benedikt Graumann",
+      "Chidera Nwosu-Hale",
+      "Marguerite Oyelaran",
+      "Tobias Renner",
+      "L.P."
+    ],
+    "affiliations": [
+      "Computational Genomics Unit, Saltmarsh Institute of Plant Science",
+      "Saltmarsh Institute of Plant Science",
+      "Department of Bioinformatics, Calder Valley University",
+      "Calder Valley University",
+      "Centre for Crop Genome Research, Kitahara Agricultural College",
+      "Kitahara Agricultural College",
+      "Sequencing Core Facility, Westhaven Biosciences Campus",
+      "Westhaven Biosciences Campus"
+    ],
+    "other": [
+      "a.thorvaldsen@saltmarsh-ips.example",
+      "Northern Crop Genomics Fund",
+      "NCGF-0417",
+      "Calder Valley University doctoral scholarship"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+# Synthetic data written for the Academic Poster Benchmark; not real research.
+run,ratio_LA_Zn_BnOH,solvent_water_ppm,time_min,conversion_pct,note
+K0,200:1:1,310,90,38,wet solvent; excluded from data set
+K1,100:1:1,22,60,97,single time point
+K2,200:1:1,22,10,25.1,
+K2,200:1:1,22,20,47.3,
+K2,200:1:1,22,30,59.8,
+K2,200:1:1,22,45,75.9,
+K2,200:1:1,22,60,83.6,
+K2,200:1:1,22,90,93.9,
+K3,400:1:1,22,90,71,single time point

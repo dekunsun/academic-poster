@@ -1,0 +1,143 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{authblk}
+
+\title{Effect of a Phenethylammonium Iodide Surface Treatment on the Efficiency, Trap Density and Damp-Heat Stability of Formamidinium--Caesium Lead Iodide Perovskite Solar Cells Blade-Coated in Ambient Air\thanks{Synthetic study written for the Academic Poster Benchmark; not real research.}}
+
+\author[1]{Oluwaseun Adebayo-Lindh}
+\author[1]{Katarzyna Wierzbicka}
+\author[2]{Rahim Sultanov}
+\author[2]{Mei-Ling Trang}
+\author[3]{Bastien Durocher}
+\author[4]{Ngozi Ekwueme}
+\author[1]{Halvard Nystrand\thanks{Corresponding author: h.nystrand@eastmoor-tech.example}}
+\affil[1]{Thin-Film Photovoltaics Laboratory, Eastmoor University of Technology}
+\affil[2]{Institute for Printed Energy Devices, Calder Polytechnic}
+\affil[3]{Department of Physics, Valcourt University}
+\affil[4]{Riverbend Centre for Materials Characterisation}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Perovskite films coated in ambient air carry more surface defects than films made in a glovebox, and the resulting non-radiative losses limit the open-circuit voltage. We apply a phenethylammonium iodide (PEAI) solution to blade-coated FA$_{0.85}$Cs$_{0.15}$PbI$_3$ films and compare treated and untreated devices made in the same runs. With 24 devices per group and an aperture of 0.09\,cm$^2$, the mean power conversion efficiency rose from $19.2 \pm 0.9$\% to $20.6 \pm 0.7$\% (difference 1.4 percentage points, 95\% CI 0.9 to 1.9); the best treated device reached 22.1\%. The gain comes from the open-circuit voltage and the fill factor; the short-circuit current density did not change significantly ($p = 0.39$). The trap density from space-charge-limited current measurements fell from $3.2\times10^{15}$ to $1.1\times10^{15}$\,cm$^{-3}$. Under damp heat the median $T_{80}$ of encapsulated devices increased from 310\,h to 540\,h. On 1.0\,cm$^2$ devices the treated mean was 18.3\%. All efficiencies are in-house measurements and have not been independently certified; operational stability was tracked on one device per group only.
+\end{abstract}
+
+\section{Introduction}
+Blade coating in ambient air is attractive for scaling perovskite photovoltaics because it avoids both spin coating and inert-atmosphere processing \cite{harlow2021blade}. The price is a film surface that has been exposed to moisture during crystallisation. Under-coordinated lead and iodide vacancies at the surface and at grain boundaries act as non-radiative recombination centres \cite{okonjo2020defects}. Bulky ammonium salts such as phenethylammonium iodide are widely used to passivate these sites, either through coordination of the ammonium group or through formation of a thin low-dimensional capping phase \cite{brandt2019peai,tsoi2022lowd}. Most reports of this treatment concern spin-coated films prepared in nitrogen. We examine whether it transfers to air-processed blade-coated films, how large the benefit is for a population of devices rather than for a single champion, and whether it changes stability under damp heat.
+
+\section{Experimental}
+\paragraph{Devices.} The stack was FTO / SnO$_2$ / FA$_{0.85}$Cs$_{0.15}$PbI$_3$ / (PEAI) / spiro-OMeTAD / Au. The perovskite ink (1.2\,M in DMF:NMP 9:1) was blade-coated at 12\,mm\,s$^{-1}$ in laboratory air at 35--45\% relative humidity, quenched with an air knife and annealed at 150\,$^\circ$C for 10 min. The film thickness was 600\,nm and the optical band gap 1.55\,eV. For treated devices, PEAI dissolved in isopropanol was blade-coated onto the cooled film and the film was used without further annealing.
+
+\paragraph{Design.} A screening batch (eight devices per concentration) was used to choose the PEAI concentration. The main comparison used a separate batch: six coating runs, each yielding four control and four treated substrates from the same perovskite film, for 24 devices per group. Devices were masked with a 0.09\,cm$^2$ aperture. A further eight devices per group were made with a 1.0\,cm$^2$ aperture.
+
+\paragraph{Measurements.} Current--voltage curves were recorded under a class AAA solar simulator at 100\,mW\,cm$^{-2}$ (AM1.5G), calibrated with a filtered silicon reference cell, scanning from open circuit to short circuit at 50\,mV\,s$^{-1}$. The hysteresis index is $(\mathrm{PCE}_\mathrm{reverse}-\mathrm{PCE}_\mathrm{forward})/\mathrm{PCE}_\mathrm{reverse}$. Trap densities were obtained from the trap-filled-limit voltage $V_\mathrm{TFL}$ of electron-only devices (FTO / SnO$_2$ / perovskite / PCBM / Ag), using $n_t = 2\varepsilon_r\varepsilon_0 V_\mathrm{TFL}/(qL^2)$ with $\varepsilon_r = 46.9$ and $L = 600$\,nm. Time-resolved photoluminescence used 640\,nm excitation at a fluence of $5\times10^{-9}$\,J\,cm$^{-2}$ per pulse on glass / perovskite samples.
+
+\paragraph{Stability.} Six glass--glass encapsulated devices per group were stored at 85\,$^\circ$C and 85\% relative humidity and measured at intervals; $T_{80}$ is the time at which the efficiency fell to 80\% of its initial value. One encapsulated device per group was held at its maximum power point under white-LED illumination equivalent to one sun at 45\,$^\circ$C for 1000\,h.
+
+\paragraph{Statistics.} Groups were compared with Welch's $t$-test. Values are mean $\pm$ standard deviation unless stated otherwise.
+
+\section{Results}
+
+\subsection{Choice of PEAI concentration}
+Table~\ref{tab:screen} gives the screening result. Efficiency peaked at 5\,mg\,mL$^{-1}$ and fell again at 10\,mg\,mL$^{-1}$, where the fill factor dropped, consistent with an insulating layer that has become too thick. All later experiments used 5\,mg\,mL$^{-1}$. The screening batch is separate from the main batch and its numbers should not be mixed with those in Table~\ref{tab:jv}.
+
+\begin{table}[h]
+\centering
+\caption{Screening batch: efficiency versus PEAI concentration (0.09\,cm$^2$ aperture, reverse scan, eight devices per concentration).}
+\label{tab:screen}
+\begin{tabular}{lcc}
+\toprule
+PEAI concentration (mg\,mL$^{-1}$) & PCE (\%) & FF (\%) \\
+\midrule
+0 (control) & $19.1 \pm 0.8$ & $73.1 \pm 1.9$ \\
+2.5 & $20.0 \pm 0.7$ & $74.2 \pm 1.5$ \\
+5 & $20.7 \pm 0.6$ & $74.9 \pm 1.3$ \\
+10 & $19.4 \pm 1.0$ & $70.6 \pm 2.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Photovoltaic parameters}
+Table~\ref{tab:jv} lists the device parameters of the main batch. The treatment raised the mean efficiency of 0.09\,cm$^2$ devices from 19.2\% to 20.6\%, a difference of 1.4 percentage points (95\% CI 0.9 to 1.9; $p = 3.4\times10^{-7}$). The open-circuit voltage increased by 54\,mV, from 1.082\,V to 1.136\,V, and the fill factor by 1.3 percentage points ($p = 0.004$). The short-circuit current density was 24.2 and 24.3\,mA\,cm$^{-2}$; this difference was not statistically significant ($p = 0.39$). The hysteresis index fell from 0.062 to 0.021.
+
+The best treated device reached 22.1\% ($V_\mathrm{oc} = 1.152$\,V, $J_\mathrm{sc} = 24.8$\,mA\,cm$^{-2}$, FF $= 77.4$\%), and the best control device 20.8\%. We report these champion values for comparison with the literature, but the population means are the fairer description of the process: only 3 of the 24 treated devices exceeded 21.5\%.
+
+With a 1.0\,cm$^2$ aperture the efficiencies were lower for both groups, $16.9 \pm 1.1$\% for control and $18.3 \pm 0.9$\% for treated devices ($p = 0.015$, eight devices each), with a best treated device of 19.4\%. The loss relative to the small aperture is mainly in fill factor and reflects the sheet resistance of the FTO and thickness variation of the blade-coated film over the larger area.
+
+\begin{table}[h]
+\centering
+\caption{Main batch: photovoltaic parameters from reverse scans (mean $\pm$ standard deviation). $n$ is the number of devices.}
+\label{tab:jv}
+\begin{tabular}{llccccc}
+\toprule
+Aperture & Group & $n$ & $V_\mathrm{oc}$ (V) & $J_\mathrm{sc}$ (mA\,cm$^{-2}$) & FF (\%) & PCE (\%) \\
+\midrule
+0.09\,cm$^2$ & Control & 24 & $1.082 \pm 0.012$ & $24.2 \pm 0.4$ & $73.4 \pm 1.6$ & $19.2 \pm 0.9$ \\
+0.09\,cm$^2$ & PEAI & 24 & $1.136 \pm 0.010$ & $24.3 \pm 0.4$ & $74.7 \pm 1.4$ & $20.6 \pm 0.7$ \\
+1.0\,cm$^2$ & Control & 8 & $1.076 \pm 0.015$ & $23.6 \pm 0.5$ & $66.6 \pm 2.8$ & $16.9 \pm 1.1$ \\
+1.0\,cm$^2$ & PEAI & 8 & $1.128 \pm 0.013$ & $23.7 \pm 0.5$ & $68.5 \pm 2.3$ & $18.3 \pm 0.9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trap density and carrier lifetime}
+Table~\ref{tab:traps} summarises the defect-related measurements. The trap-filled-limit voltage of electron-only devices fell from 0.22\,V to 0.076\,V, which corresponds to a trap density of $3.2\times10^{15}$\,cm$^{-3}$ for control films and $1.1\times10^{15}$\,cm$^{-3}$ for treated films (four devices each), a reduction of 66\%. The average photoluminescence lifetime increased from 412\,ns to 968\,ns and the photoluminescence quantum yield from 1.8\% to 6.5\%. These changes agree in direction with the 54\,mV gain in open-circuit voltage. The space-charge-limited current method assumes a single carrier type and neglects mobile ions, so the absolute trap densities are uncertain; we rely on the ratio between the two groups rather than on the absolute values.
+
+\begin{table}[h]
+\centering
+\caption{Defect-related properties. Trap density from electron-only devices ($n = 4$ per group); lifetime and quantum yield from films on glass ($n = 3$ per group).}
+\label{tab:traps}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Control & PEAI \\
+\midrule
+$V_\mathrm{TFL}$ (V) & 0.22 & 0.076 \\
+Trap density (cm$^{-3}$) & $(3.2 \pm 0.4)\times10^{15}$ & $(1.1 \pm 0.2)\times10^{15}$ \\
+Average PL lifetime (ns) & 412 & 968 \\
+PL quantum yield (\%) & 1.8 & 6.5 \\
+Water contact angle ($^\circ$) & 54 & 78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stability}
+Table~\ref{tab:stab} reports the stability tests. Under damp heat (85\,$^\circ$C, 85\% relative humidity) the median $T_{80}$ of six encapsulated devices was 310\,h for control (range 280--365\,h) and 540\,h for treated devices (range 480--610\,h). The ranges do not overlap. The higher water contact angle of the treated surface (78$^\circ$ against 54$^\circ$) is a possible contributor, but we did not separate the effect of hydrophobicity from that of defect passivation.
+
+In maximum-power-point tracking at 45\,$^\circ$C, the treated device retained 91\% and the control device 84\% of the initial efficiency after 1000\,h. This comparison rests on a single device per group; it is preliminary and we do not draw a conclusion about operational lifetime from it.
+
+\begin{table}[h]
+\centering
+\caption{Stability of encapsulated devices.}
+\label{tab:stab}
+\begin{tabular}{lccc}
+\toprule
+Test & $n$ per group & Control & PEAI \\
+\midrule
+Damp heat 85\,$^\circ$C / 85\% RH, median $T_{80}$ (h) & 6 & 310 & 540 \\
+Damp heat, range of $T_{80}$ (h) & 6 & 280--365 & 480--610 \\
+MPP tracking 45\,$^\circ$C, PCE retained after 1000\,h (\%) & 1 & 84 & 91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+The PEAI treatment transfers to air-processed, blade-coated films: the efficiency gain of 1.4 percentage points is of the size reported for spin-coated films. The improvement is a voltage and fill-factor effect. Because the short-circuit current density is unchanged, there is no indication that the treatment alters light absorption or charge collection.
+
+Two cautions apply to the headline numbers. The 22.1\% value belongs to one device with a 0.09\,cm$^2$ aperture; the mean of the same group is 20.6\%, and at 1.0\,cm$^2$ the mean is 18.3\%. A statement of the efficiency of this process should carry the aperture area and say whether it is a mean or a best value.
+
+\section{Limitations}
+Efficiencies were measured in our own laboratory and have not been certified by an independent test centre; no stabilised power output from a certified measurement is available. Outdoor operation, thermal cycling and ultraviolet exposure were not evaluated. Lead leakage from damaged devices was not measured. The operational-stability test used one device per group. All devices came from one ink lot and one blade coater, over six coating runs within three weeks, so long-term process reproducibility is unknown. We did not determine whether PEAI forms a two-dimensional capping phase on these films; grazing-incidence diffraction is planned.
+
+\section{Conclusion}
+A PEAI surface treatment at 5\,mg\,mL$^{-1}$ raised the mean efficiency of ambient-air blade-coated FA$_{0.85}$Cs$_{0.15}$PbI$_3$ solar cells from 19.2\% to 20.6\% at 0.09\,cm$^2$ (24 devices per group), lowered the measured trap density from $3.2\times10^{15}$ to $1.1\times10^{15}$\,cm$^{-3}$, and extended the median damp-heat $T_{80}$ from 310\,h to 540\,h. Certified efficiencies and multi-device operational lifetimes remain to be obtained.
+
+\section*{Acknowledgements}
+We thank Petronella Ashgrove for assistance with encapsulation. This work was supported by the Calder Regional Energy Fund under grant CREF-PV-0418.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

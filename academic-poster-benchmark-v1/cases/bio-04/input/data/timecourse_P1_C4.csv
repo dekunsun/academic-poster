@@ -1,0 +1,8 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+minutes_after_addition,cells_tracked,cells_fragmented,fragmented_fraction
+0,31,5,0.161
+10,31,6,0.194
+20,31,9,0.290
+30,31,13,0.419
+45,31,15,0.484
+60,31,16,0.516

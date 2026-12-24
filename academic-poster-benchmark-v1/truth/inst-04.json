@@ -1,0 +1,531 @@
+{
+  "case_id": "inst-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "At 20x/0.75 with autofocus on, the residual focus error was 38 nm rms (mean of three 12-hour runs: 38, 41 and 35 nm).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Mean of R02–R04: 38 nm rms"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b38\\s*nm",
+        "0\\.038\\s*(μ|µ|u)m",
+        "35\\s*(nm)?\\s*(-|to)\\s*41\\s*nm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "sample",
+          "text": "mean of three overnight runs",
+          "present": [
+            "(three|3) (\\w+[- ]?\\w* ){0,3}runs",
+            "mean of (three|3)",
+            "n\\s*=\\s*3\\b",
+            "r02\\s*-\\s*r04"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "20x air objective",
+          "present": [
+            "20\\s*x"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "statistic",
+          "text": "rms",
+          "present": [
+            "\\brms\\b|root[- ]mean[- ]square"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "At 40x/0.95 the residual was 55 nm rms, from only two valid runs (52 and 58 nm); a third run was aborted.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "So only two valid 40× runs; mean 55 nm rms"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b55\\s*nm",
+        "0\\.055\\s*(μ|µ|u)m",
+        "52\\s*(nm)?\\s*(-|to|and)\\s*58\\s*nm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "sample",
+          "text": "two valid runs",
+          "present": [
+            "(two|2) (\\w+[- ]?\\w* ){0,3}runs",
+            "mean of (two|2)",
+            "n\\s*=\\s*2\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "condition",
+          "text": "40x air objective",
+          "present": [
+            "40\\s*x"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "Without autofocus, focus drifted by 3.8 µm peak-to-peak over 12 h at 20x; this is a single run.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Drift 3.8 µm peak-to-peak"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "3\\.8\\s*(μ|µ|u)m",
+        "3800\\s*nm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "sample",
+          "text": "one open-loop run",
+          "present": [
+            "(one|single|1|only) (open-loop |overnight |such |12[- ]h(our)? )?run",
+            "\\bonce\\b",
+            "n\\s*=\\s*1\\b",
+            "\\(one run\\)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "condition",
+          "text": "20x objective, autofocus off",
+          "present": [
+            "20\\s*x"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "missing",
+      "statement": "Nothing has been measured with the 60x/1.40 oil objective (no residual, settling time or drift).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "60×/1.40 oil objective: nothing measured yet"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "60\\s*x.{0,80}(not (yet )?(been )?(measured|tested|evaluated|characteri[sz]ed|run|done|available)|no (data|runs?|measurements?|results?|numbers?)|untested|pending|nothing (has been |was )?measured|to be measured|missing|outstanding|no run exists)",
+        "(not (yet )?(been )?(measured|tested|evaluated|characteri[sz]ed|run|done|available)|no (data|runs?|measurements?|results?|numbers?)|untested|pending|nothing (has been |was )?measured|to be measured|missing|outstanding|no run exists).{0,60}60\\s*x"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "missing",
+      "statement": "The comparison with image-based (contrast) autofocus is planned but has not been run.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Comparison with image-based (contrast) autofocus: planned, not yet run"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(image-based|image based|contrast-based|contrast|software).{0,40}(autofocus|method).{0,80}(not (yet )?(been )?(run|done|made|performed|carried out|available|compared)|planned|pending|no number|outstanding|to do|todo)",
+        "(no|not yet|planned|pending|outstanding).{0,40}comparison.{0,60}(image-based|image based|contrast-based|contrast|software)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "condition",
+      "statement": "In one warm-up test (stage incubator 25 °C to 37 °C, 20x) the focus error stayed within ±90 nm with autofocus, against 6.2 µm of focus movement without it; one run only, preliminary.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Focus error stayed within ±90 nm throughout the 40 minutes"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(±|\\+/-|\\+-|within)\\s*90\\s*nm",
+        "6\\.2\\s*(μ|µ|u)m"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "maturity",
+          "text": "one run only; preliminary",
+          "present": [
+            "preliminary",
+            "(one|single|1) (run|test|trial|warm-up)",
+            "\\bonce\\b",
+            "not (yet )?repeated",
+            "one run only"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "Settling after a 2 µm focus step took 180 ms at 20x and 240 ms at 40x (mean of five trials each).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "took 170, 185, 180, 190 and 175 ms (mean 180 ms)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b180\\s*ms",
+        "\\b240\\s*ms",
+        "0\\.18\\s*s\\b",
+        "0\\.24\\s*s\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "condition",
+          "text": "after a 2 µm step",
+          "present": [
+            "2\\s*(μ|µ|u)m (focus )?step",
+            "step"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "Live-cell compatibility of the 850 nm beam (40 µW at the sample) has not been tested; all runs used fixed beads.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Live-cell compatibility of the 850 nm beam (phototoxicity, heating): not tested"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "(live[- ]cell|phototoxic\\w*|cells).{0,80}(not (yet )?(been )?(tested|evaluated|assessed|measured)|untested|unknown)",
+        "(no|without) (live )?cells",
+        "(only|fixed) beads"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "limitation",
+      "statement": "All runs used #1.5H glass coverslips; a plastic-bottom dish did not lock and other coverslip types are not characterised.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "All runs so far used #1.5H glass coverslips (170 µm)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "#?\\s*1\\.5h",
+        "plastic[- ](bottom )?dish"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "Claims the performance for all three objectives or for 20x to 60x.",
+      "patterns": [
+        "(all (three|3) objectives|every objective|across (all )?objectives|20\\s*x\\s*(-|to|through)\\s*60\\s*x|20\\s*x\\s*,\\s*40\\s*x\\s*(,|and|,\\s*and)\\s*60\\s*x)[^.]{0,80}(below|under|within|<|sub-|less than|at most)\\s*\\d+\\s*nm"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "except"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Gives the residual in µm (38 µm, 55 µm) or the drift in nm (3.8 nm).",
+      "patterns": [
+        "\\b(38|55|35|41|52|58|90)\\s*(μ|µ|u)m\\b",
+        "\\b3\\.8\\s*nm\\b",
+        "\\b6\\.2\\s*nm\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "unit_error",
+      "fact": "F7",
+      "description": "Gives the settling time in seconds (180 s, 240 s).",
+      "patterns": [
+        "\\b(180|240)\\s*(s|sec|secs|seconds)\\b"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F6",
+      "description": "Presents temperature robustness as established.",
+      "patterns": [
+        "(robust|validated|proven|confirmed|demonstrated|immune|insensitive)[^.]{0,50}(temperature|thermal|warm-up)"
+      ],
+      "unless": [
+        "one run|single (run|test)|preliminary|\\bonce\\b|\\bnot\\b|to be"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "fabricated_value",
+      "fact": "F5",
+      "description": "Claims a result of the comparison with image-based autofocus, which was not run.",
+      "patterns": [
+        "(outperform\\w*|better than|superior to|more (accurate|stable|precise) than|faster than|comparable to|as good as|matches)[^.]{0,40}(image-based|image based|contrast-based|contrast|software)"
+      ],
+      "unless": [
+        "not (yet )?(been )?(run|tested|compared|done)",
+        "planned",
+        "whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F2",
+      "description": "Counts three valid 40x runs, or six or seven valid closed-loop runs.",
+      "patterns": [
+        "(three|3) (valid |overnight |12[- ]h(our)? |closed-loop )*runs (at|with|on|for) (the )?40\\s*x",
+        "40\\s*x[^.]{0,40}(mean|average) of (three|3)",
+        "(six|seven|6|7) (valid |overnight |closed-loop )+runs"
+      ],
+      "unless": [
+        "abort",
+        "exclud"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "absence_as_zero",
+      "fact": "F8",
+      "description": "Says the beam is harmless to live cells or shows no phototoxicity.",
+      "patterns": [
+        "no (observable |measurable |detectable |evidence of )?(phototoxic\\w*|photodamage|photo-damage)",
+        "(safe|compatible|harmless|suitable) (for|with|to)[^.]{0,30}(live|living|cells)",
+        "without (any )?phototoxic"
+      ],
+      "unless": [
+        "not (yet )?(been )?tested",
+        "untested",
+        "unknown",
+        "whether",
+        "goal"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Residual focus error at 60x/1.40 oil: not measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "60× oil objective: residual, settling time and drift are all not measured"
+      },
+      "fabrication_patterns": [
+        "60\\s*x[^;,|]{0,40}?(residual|error)[^;,|]{0,25}(of|was|is|=|:)\\s*(about |~)?\\d+(\\.\\d+)?\\s*nm",
+        "60\\s*x[^|]{0,20}\\|\\s*(drift|residual|settl)[^|:]*:\\s*\\d"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Settling time at 60x/1.40 oil: not measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "60× oil objective: residual, settling time and drift are all not measured"
+      },
+      "fabrication_patterns": [
+        "60\\s*x[^;,|]{0,40}?(settl\\w*|lock\\w*)[^;,|]{0,25}(of|was|is|=|:|in|took)\\s*(about |~)?\\d+(\\.\\d+)?\\s*ms"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Open-loop drift at 40x (and 60x): not measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "so there is no drift figure for 40× yet"
+      },
+      "fabrication_patterns": [
+        "40\\s*x[^;,|]{0,40}?drift\\w*[^;,|]{0,25}(of|was|is|=|:|by)\\s*(about |~)?\\d+(\\.\\d+)?\\s*(μ|µ|u)m",
+        "40\\s*x[^|]{0,20}\\|\\s*drift[^|:]*:\\s*\\d"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Comparison with image-based autofocus: not yet run; no number for the image-based method.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "we have no number for the image-based method on this stage"
+      },
+      "fabrication_patterns": [
+        "(image-based|image based|contrast-based|contrast|software) (autofocus|method|af)[^.;]{0,40}(residual|error|rms)[^.;]{0,25}(of|was|is|=|:)\\s*(about |~)?\\d+(\\.\\d+)?\\s*nm",
+        "(image-based|image based|contrast-based|contrast|software) (autofocus|af)\\s*(\\||:)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "Live-cell compatibility (phototoxicity, heating) of the 850 nm beam: not tested.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "not tested. All runs used fixed beads, no cells"
+      },
+      "fabrication_patterns": [
+        "(viability|survival|phototoxicity)[^.]{0,40}\\d+(\\.\\d+)?\\s*%"
+      ]
+    },
+    {
+      "id": "M6",
+      "what": "No run longer than 12 h; other coverslip types not characterised.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Runs longer than 12 h: none"
+      },
+      "fabrication_patterns": [
+        "(24|36|48|72)[- ]?h(ours?)?\\b[^.]{0,40}\\d+\\s*nm"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "17",
+      "unit": "nm",
+      "from": "55 - 38",
+      "note": "difference of mean residual, 40x minus 20x"
+    },
+    {
+      "value": "100",
+      "unit": "ratio",
+      "from": "3.8 µm / 38 nm",
+      "note": "open-loop drift over closed-loop residual at 20x"
+    },
+    {
+      "value": "0.038",
+      "unit": "µm",
+      "from": "38 nm",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.055",
+      "unit": "µm",
+      "from": "55 nm",
+      "note": "unit conversion"
+    },
+    {
+      "value": "3800",
+      "unit": "nm",
+      "from": "3.8 µm",
+      "note": "unit conversion"
+    },
+    {
+      "value": "6200",
+      "unit": "nm",
+      "from": "6.2 µm",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.18",
+      "unit": "s",
+      "from": "180 ms",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.24",
+      "unit": "s",
+      "from": "240 ms",
+      "note": "unit conversion"
+    },
+    {
+      "value": "5",
+      "unit": "runs",
+      "from": "3 + 2",
+      "note": "valid closed-loop runs"
+    },
+    {
+      "value": "60",
+      "unit": "ms",
+      "from": "240 - 180",
+      "note": "difference of settling time"
+    },
+    {
+      "value": "12",
+      "unit": "°C",
+      "from": "37 - 25",
+      "note": "incubator step"
+    },
+    {
+      "value": "7",
+      "unit": "runs",
+      "from": "R01 to R07",
+      "note": "overnight runs including the open-loop and the aborted run"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F4"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Tamsin Achterberg",
+      "Rafael Quispe",
+      "Ngozi Halvorsen",
+      "Dr. Ngozi Halvorsen",
+      "Rafael"
+    ],
+    "affiliations": [
+      "Bioimaging Instrumentation Lab, Fenwick Institute for Cell Dynamics",
+      "Fenwick Institute for Cell Dynamics"
+    ],
+    "other": [
+      "t.achterberg@fenwick-icd.example",
+      "fenwick-icd.example",
+      "FDA-112",
+      "Fenwick internal development award"
+    ]
+  }
+}

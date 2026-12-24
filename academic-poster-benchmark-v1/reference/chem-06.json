@@ -1,0 +1,241 @@
+{
+  "case_id": "chem-06",
+  "lang": "zh",
+  "title": "氯化胆碱类低共熔溶剂提取柑橘皮中的橙皮苷：与 70% 乙醇的对比 / Choline chloride deep eutectic solvents for extracting hesperidin from citrus peel: a comparison with 70% ethanol",
+  "authors": [
+    {
+      "name": "沈语桐 (Shen Yutong)",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "欧阳立诚 (Ouyang Licheng)",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Marguerite Delacroix-Ba",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "贺兰芝 (He Lanzhi)",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "青岚大学化学与化工学院 / School of Chemistry and Chemical Engineering, Qinglan University",
+    "瓦尔蒙理工学院绿色过程工程研究所 / Institute of Green Process Engineering, Valmont Polytechnic"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "在 60 °C、含水 30%（w/w）的条件下，ChCl–LA 的橙皮苷得率为 38.6 ± 1.4 mg/g 干重（n = 3），比 70% 乙醇（31.2 ± 1.1 mg/g）高约 24%；这一优势只在含水 30%–40% 时成立。With 30% (w/w) water at 60 °C, ChCl–LA gave 38.6 ± 1.4 mg/g dry weight (n = 3), about 24% more than 70% ethanol (31.2 ± 1.1 mg/g); the advantage holds only at 30–40% water.",
+    "facts": [
+      "F1",
+      "F2",
+      "F3",
+      "F5"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "背景与问题 Background and questions",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "橙皮苷是柑橘皮中含量最高的黄酮苷，工业上多用乙醇或碱液提取；低共熔溶剂（DES）蒸气压低，但黏度高，通常需要加水稀释。",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "问题：四种氯化胆碱类 DES 与 70% 乙醇相比得率如何？最佳 DES 的优势在多大的含水量范围内成立？Questions: how do four choline chloride DES compare with 70% ethanol, and over what range of water content does the best one keep its advantage?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "方法 Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "1.00 g 干燥柑橘皮粉（同一批次、同一品种）加入 20 mL 溶剂，60 °C、400 rpm 搅拌 40 min；HPLC-UV（283 nm）外标法定量；每种溶剂平行三次（n = 3）。",
+          "facts": [
+            "F9",
+            "F12"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "得率以每克干皮粉提取出的橙皮苷毫克数表示。Yields are in mg per g of dry peel.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "solvents",
+      "heading": "不同溶剂的得率 Yield by solvent",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1-yield-by-solvent.svg",
+        "caption": {
+          "sid": "S5",
+          "text": "六种溶剂的橙皮苷得率（n = 3，误差线为标准差）。Hesperidin yield for the six solvents (n = 3; error bars are SD).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "四种 DES 的得率在 24.9–38.6 mg/g 之间；只有 ChCl–LA 和 ChCl–Gly 高于 70% 乙醇，ChCl–EG 和 ChCl–U 低于乙醇，因此不能笼统地说 DES 优于乙醇。",
+          "facts": [
+            "F4",
+            "F11"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The four DES spanned 24.9–38.6 mg/g; only two of them exceeded 70% ethanol, so \"DES outperform ethanol\" does not hold in general.",
+          "facts": [
+            "F4",
+            "F11"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "ChCl–LA 比 70% 乙醇高 7.4 mg/g（约 24%）；纯水的得率只有 10.3 ± 0.6 mg/g。",
+          "facts": [
+            "F3",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "heading": "得率汇总 Yields",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "溶剂 Solvent",
+          "得率 Yield (mg/g 干重 dry weight)"
+        ],
+        "rows": [
+          [
+            "ChCl–乳酸 ChCl–LA (1:2)",
+            "38.6 ± 1.4"
+          ],
+          [
+            "ChCl–甘油 ChCl–Gly (1:2)",
+            "33.3 ± 1.2"
+          ],
+          [
+            "ChCl–乙二醇 ChCl–EG (1:2)",
+            "29.6 ± 1.1"
+          ],
+          [
+            "ChCl–尿素 ChCl–U (1:2)",
+            "24.9 ± 0.9"
+          ],
+          [
+            "70% 乙醇 70% ethanol",
+            "31.2 ± 1.1"
+          ],
+          [
+            "水 Water",
+            "10.3 ± 0.6"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "各溶剂的橙皮苷得率（60 °C，40 min，料液比 1:20 g/mL；DES 含水 30% w/w；平均值 ± 标准差，n = 3）。Mean ± SD, n = 3.",
+          "facts": []
+        }
+      },
+      "statements": []
+    },
+    {
+      "id": "water",
+      "heading": "含水量的影响 Effect of water content",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2-water-content.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "ChCl–LA 含水量对得率的影响；虚线为 70% 乙醇的得率。Effect of the water content of ChCl–LA on yield; the dashed line is the yield with 70% ethanol.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "含水 10%、20%、30%、40%、50% 时，得率分别为 22.3、29.8、38.6、36.2 和 30.4 mg/g；只有在含水 30%–40% 时，ChCl–LA 的得率才高于 70% 乙醇。",
+          "facts": [
+            "F5",
+            "F6"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "At 10% water the yield (22.3 mg/g) was lower than with ethanol. Viscosity was not measured, so the viscosity explanation is only a conjecture.",
+          "facts": [
+            "F6",
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reuse",
+      "heading": "溶剂重复使用（初步）Solvent reuse (preliminary)",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "初步结果，单次实验（n = 1）：回收的 ChCl–LA 第 1、2、3 次使用时的得率依次为 38.2、35.9 和 33.0 mg/g。Preliminary, single experiment (n = 1): the yield went from 38.2 to 35.9 to 33.0 mg/g over three uses.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "局限 Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "只使用了一个批次、一个品种的柑橘皮。Only one batch and one cultivar of peel.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "没有进行生命周期评价，也没有测定溶剂回收的能耗和 DES 的生态毒性，“绿色”未经验证。No life-cycle assessment, energy balance or ecotoxicity test was made, so the label \"green\" is unverified here.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "没有对乙醇和 DES 分别优化条件；没有测定提取物的纯度和橙皮苷在酸性 DES 中的降解。Conditions were not optimised separately for ethanol; extract purity and degradation were not measured.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "N. Abernathy-Osei and F. Lindholm, \"Deep eutectic solvents as extraction media for plant phenolics,\" Green Separation Letters 6, 310–324 (2019).",
+    "祁文澜，K. Stavros．含水量对氯化胆碱类低共熔溶剂氢键结构的影响．《溶液化学通讯》，2022，9(1)：5–13．"
+  ]
+}

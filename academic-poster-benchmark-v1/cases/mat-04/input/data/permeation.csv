@@ -1,0 +1,13 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+# Single-gas permeation, constant-volume method, 35 C, 2 bar feed. Permeability in Barrer.
+membrane_id,zif8_wt_pct_nominal,film,thickness_um,p_co2_barrer,p_n2_barrer,ideal_selectivity_co2_n2,measured_on,note
+0-A,0,A,68,412,18.9,21.8,2026-10-19,
+0-B,0,B,71,428,19.3,22.2,2026-10-19,
+5-A,5,A,65,505,22.4,22.5,2026-10-20,
+5-B,5,B,62,521,23.6,22.1,2026-10-20,
+10-A,10,A,70,640,27.1,23.6,2026-10-21,
+10-B,10,B,74,668,28.9,23.1,2026-10-21,
+15-A,15,A,75,702,33.0,21.3,2026-10-22,
+15-B,15,B,66,815,47.9,17.0,2026-10-23,suspected defect; SEM pending
+20-A,20,A,,,,,,cracked on drying; not measured
+20-B,20,B,,,,,,cracked on drying; not measured

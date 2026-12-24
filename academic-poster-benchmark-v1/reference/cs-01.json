@@ -1,0 +1,271 @@
+{
+  "case_id": "cs-01",
+  "lang": "en",
+  "title": "Tidewater: Deferring Compaction to Idle Zones Reduces Write Amplification in Log-Structured Stores on Zoned Flash",
+  "authors": [
+    {
+      "name": "Marisol Okonjo-Brandt",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Teodor Halvorsen",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Priyanka Deshmukh-Laine",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Department of Computer Science, Kestrel Bay University",
+    "Storage Systems Group, Aldermoor Institute of Technology"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "With 4 KB values, deferring compaction until a zone is idle lowered write amplification by 18% to 31% across four workloads relative to leveled compaction (LC) in the same engine, at the cost of more space.",
+    "facts": [
+      "F1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Why wait to compact?",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "On zoned flash the host performs all garbage collection, so every rewrite during compaction costs device lifetime.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Leveled compaction merges a level while its zones are still being invalidated, and part of that output is invalidated again before the next merge.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "heading": "Tidewater and setup",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Tidewater marks an over-full level as pending and compacts it only when one of its zones becomes idle or when the store exceeds a space budget of 1.35 times the live data.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "Implemented in the Harrowdb engine and compared with its default leveled compaction on a 4 TB zoned NVMe drive with 1 GiB zones; every configuration was run five times.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Tiered and universal compaction were not compared.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-wa",
+      "heading": "Write amplification across workloads",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Write amplification by workload with 4 KB values; means of five runs, error bars ± 1 standard deviation.",
+          "facts": [
+            "F1"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "With 4 KB values the reduction ranged from 18.0% (Ingest) to 31.0% (Update-heavy) relative to LC across the four workloads.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "On Update-heavy, write amplification was 14.62 with LC and 10.09 with Tidewater.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Update-heavy throughput was 61.3 MiB/s with Tidewater and 58.9 MiB/s with LC; the difference was not statistically significant (p = 0.09).",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-size",
+      "heading": "The benefit depends on value size",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "Write amplification against value size on the Update-heavy workload; means of five runs.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "The benefit appears only for values of 1 KB or larger: 15.0%, 31.0% and 29.0% lower write amplification at 1 KB, 4 KB and 16 KB.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "At 512 B and 128 B the difference from LC was not statistically significant (p = 0.18 and p = 0.41).",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "In the 128 B runs, 94% of compactions were triggered by the space budget rather than by an idle zone.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-latency",
+      "heading": "Tail latency",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Workload",
+          "LC median p99 (ms)",
+          "LC slowest (ms)",
+          "Tidewater median p99 (ms)",
+          "Tidewater slowest (ms)"
+        ],
+        "rows": [
+          [
+            "Ingest",
+            "5.2",
+            "6.1",
+            "3.6",
+            "4.4"
+          ],
+          [
+            "Update-heavy",
+            "6.8",
+            "8.9",
+            "4.1",
+            "4.8"
+          ],
+          [
+            "Mixed",
+            "6.4",
+            "7.7",
+            "4.3",
+            "5.6"
+          ],
+          [
+            "Scan-heavy",
+            "7.1",
+            "10.4",
+            "4.7",
+            "9.7"
+          ]
+        ],
+        "caption": {
+          "sid": "S14",
+          "text": "p99 write latency with 4 KB values: median and slowest of five runs.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "Over all 20 runs per system, the median p99 write latency was 4.25 ms for Tidewater and 6.4 ms for LC.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "Tidewater stayed below the 5 ms target in 17 of 20 runs; the slowest run, on Scan-heavy, reached 9.7 ms.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "Mean write latency on Update-heavy was 212 µs with Tidewater and 198 µs with LC, about 7% higher.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "heading": "Cost in space",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S18",
+          "text": "Peak space amplification on Update-heavy rose from 1.12 with LC to 1.31 with Tidewater, about 17% more drive capacity at the peak.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S19",
+          "text": "All measurements come from two units of a single drive model on one server.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S20",
+          "text": "Multi-tenant devices were not evaluated, and crash-recovery time was not measured.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S21",
+          "text": "The idle threshold was chosen on the Update-heavy workload and reused; its sensitivity was not studied.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "R. Lindqvist and A. Oyelaran. Leveled merging in log-structured stores: cost bounds and practice. Journal of Storage Engineering, 14(2):101-129, 2019.",
+    "H. Takemura, S. Brightwater and J. Elizondo. Host-managed garbage collection for zoned flash. Proceedings of the Workshop on Storage Architectures, pages 33-41, 2021."
+  ]
+}

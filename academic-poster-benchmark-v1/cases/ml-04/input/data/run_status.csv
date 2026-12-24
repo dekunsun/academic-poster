@@ -1,0 +1,12 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+fold,test_window,horizon_h,model,seed,status
+1,2023-04-03 to 2023-07-02,24,seasonal_naive,,done
+1,2023-04-03 to 2023-07-02,24,gbt,1,done
+1,2023-04-03 to 2023-07-02,24,patchcast,1,done
+1,2023-04-03 to 2023-07-02,24,patchcast,2,not_run
+1,2023-04-03 to 2023-07-02,24,patchcast,3,not_run
+1,2023-04-03 to 2023-07-02,168,seasonal_naive,,not_run
+1,2023-04-03 to 2023-07-02,168,gbt,1,not_run
+1,2023-04-03 to 2023-07-02,168,patchcast,1,not_run
+2,2023-07-03 to 2023-10-01,24,all,,not_run
+3,2023-10-02 to 2023-12-31,24,all,,not_run

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<!-- Figure 3: p99 write latency by workload. Bars: median of 5 runs. Diamonds: slowest run. Synthetic data, Academic Poster Benchmark. -->
+<!-- Scale: plot area x 80..870, y 50..410; y axis 0..12 linear, 30 px per unit.  -->
+<rect x="0" y="0" width="900" height="480" fill="#ffffff"/>
+<line x1="80" y1="410" x2="870" y2="410" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="414" text-anchor="end" font-size="12" fill="#222222">0</text>
+<line x1="80" y1="350" x2="870" y2="350" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="354" text-anchor="end" font-size="12" fill="#222222">2</text>
+<line x1="80" y1="290" x2="870" y2="290" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="294" text-anchor="end" font-size="12" fill="#222222">4</text>
+<line x1="80" y1="230" x2="870" y2="230" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="234" text-anchor="end" font-size="12" fill="#222222">6</text>
+<line x1="80" y1="170" x2="870" y2="170" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="174" text-anchor="end" font-size="12" fill="#222222">8</text>
+<line x1="80" y1="110" x2="870" y2="110" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="114" text-anchor="end" font-size="12" fill="#222222">10</text>
+<line x1="80" y1="50" x2="870" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="54" text-anchor="end" font-size="12" fill="#222222">12</text>
+<line x1="80" y1="50" x2="80" y2="410" stroke="#222222" stroke-width="1.5"/>
+<line x1="80" y1="410" x2="870" y2="410" stroke="#222222" stroke-width="1.5"/>
+<text transform="translate(22 230) rotate(-90)" text-anchor="middle" font-size="13" fill="#111111">p99 write latency (ms)</text>
+<text x="475" y="466" text-anchor="middle" font-size="13" fill="#111111">Workload (4 KB values)</text>
+<rect x="118.8" y="254" width="57" height="156" fill="#1f3b5c" stroke="#222222" stroke-width="0.8"/>
+<path d="M 141.3 227 L 147.3 219 L 153.3 227 L 147.3 235 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect x="178.8" y="302" width="57" height="108" fill="#9cc3e6" stroke="#222222" stroke-width="0.8"/>
+<path d="M 201.3 278 L 207.3 270 L 213.3 278 L 207.3 286 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="178.8" y="428" text-anchor="middle" font-size="12" fill="#111111">Ingest</text>
+<rect x="316.3" y="206" width="57" height="204" fill="#1f3b5c" stroke="#222222" stroke-width="0.8"/>
+<path d="M 338.8 143 L 344.8 135 L 350.8 143 L 344.8 151 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect x="376.3" y="287" width="57" height="123" fill="#9cc3e6" stroke="#222222" stroke-width="0.8"/>
+<path d="M 398.8 266 L 404.8 258 L 410.8 266 L 404.8 274 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="376.3" y="428" text-anchor="middle" font-size="12" fill="#111111">Update-heavy</text>
+<rect x="513.8" y="218" width="57" height="192" fill="#1f3b5c" stroke="#222222" stroke-width="0.8"/>
+<path d="M 536.3 179 L 542.3 171 L 548.3 179 L 542.3 187 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect x="573.8" y="281" width="57" height="129" fill="#9cc3e6" stroke="#222222" stroke-width="0.8"/>
+<path d="M 596.3 242 L 602.3 234 L 608.3 242 L 602.3 250 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="573.8" y="428" text-anchor="middle" font-size="12" fill="#111111">Mixed</text>
+<rect x="711.3" y="197" width="57" height="213" fill="#1f3b5c" stroke="#222222" stroke-width="0.8"/>
+<path d="M 733.8 98 L 739.8 90 L 745.8 98 L 739.8 106 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<rect x="771.3" y="269" width="57" height="141" fill="#9cc3e6" stroke="#222222" stroke-width="0.8"/>
+<path d="M 793.8 119 L 799.8 111 L 805.8 119 L 799.8 127 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="771.3" y="428" text-anchor="middle" font-size="12" fill="#111111">Scan-heavy</text>
+<line x1="80" y1="260" x2="870" y2="260" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="866" y="255" text-anchor="end" font-size="11" fill="#111111">5 ms target</text>
+<rect x="90" y="31" width="18" height="12" fill="#1f3b5c" stroke="#222222" stroke-width="0.8"/>
+<text x="114" y="42" font-size="12" fill="#111111">LC (baseline), median of 5 runs</text>
+<rect x="343" y="31" width="18" height="12" fill="#9cc3e6" stroke="#222222" stroke-width="0.8"/>
+<text x="367" y="42" font-size="12" fill="#111111">Tidewater, median of 5 runs</text>
+<path d="M 640 26 L 646 18 L 652 26 L 646 34 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="660" y="31" font-size="12" fill="#111111">slowest of the 5 runs</text>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "case_id": "cs-03",
+  "title": "Profile-Guided Inlining in an Ahead-of-Time Bytecode Compiler: Speedups Are Real but Uneven",
+  "domain": "computer science",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "range",
+    "scoped-statistic",
+    "conditional-result",
+    "baseline",
+    "limitation",
+    "sample-size",
+    "not-evaluated",
+    "non-significant"
+  ],
+  "family": "cs-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

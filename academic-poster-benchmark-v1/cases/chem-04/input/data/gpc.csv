@@ -1,0 +1,9 @@
+# Synthetic data written for the Academic Poster Benchmark; not real research.
+# Mn relative to polystyrene standards; no correction factor applied. Empty cell = not yet measured.
+sample,run,time_min,conversion_pct,Mn_gpc_vs_PS_g_per_mol,dispersity,Mn_theory_g_per_mol
+K0-90,K0,90,38,21400,1.48,
+K1-60,K1,60,97,23900,1.12,14100
+K2-30,K2,30,59.8,28700,1.14,17300
+K2-60,K2,60,83.6,40100,1.21,24200
+K2-90,K2,90,93.9,45200,1.15,27200
+K3-90,K3,90,71,,,

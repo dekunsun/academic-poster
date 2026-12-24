@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-008",
+  "name": "Missing scientific results",
+  "case_id": "inst-04",
+  "board": "A1",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}

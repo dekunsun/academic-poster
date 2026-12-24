@@ -1,0 +1,30 @@
+{
+  "case_id": "inst-03",
+  "title": "Calibrating ruthenium-oxide chip thermometers from 20 mK to 1 K with a pulsed femtowatt readout",
+  "domain": "scientific instrumentation",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "scoped-statistic",
+    "conditional-result",
+    "range",
+    "baseline",
+    "preliminary",
+    "not-evaluated",
+    "limitation",
+    "sample-size",
+    "unit-trap"
+  ],
+  "family": "inst-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

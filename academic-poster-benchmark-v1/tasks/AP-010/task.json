@@ -1,0 +1,15 @@
+{
+  "task_id": "AP-010",
+  "name": "Anonymization",
+  "case_id": "xd-02",
+  "board": "A1",
+  "orientation": "landscape",
+  "anonymized": true,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity",
+    "anonymization"
+  ],
+  "prompt": "prompt.md"
+}

@@ -1,0 +1,532 @@
+{
+  "case_id": "cs-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "Across the nine vantage points, the median resolution time was 17.4 ms for Do53 and 23.9 ms for warm DoH (about 6.5 ms slower); the result is preliminary.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Median across the nine vantage points: Do53 17.4 ms, warm DoH 23.9 ms."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "23\\.9\\s*(ms|milliseconds)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "baseline",
+          "text": "against 17.4 ms for Do53",
+          "present": [
+            "17\\.4(\\s*(ms|milliseconds))?"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "statistic",
+          "text": "median across vantage points",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "maturity",
+          "text": "preliminary",
+          "present": [
+            "preliminary",
+            "provisional",
+            "interim",
+            "in progress",
+            "early (result|data|finding)",
+            "not final",
+            "so far"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "sample-size",
+      "statement": "Data come from nine home broadband lines (of 14 planned vantage points), all in one metropolitan area, over IPv4, with a single public resolver.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "These are nine lines, all volunteers from our own department, all in one metropolitan area and all over IPv4."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(nine|9) (home |home broadband |broadband |residential |online )*(lines|vantage points|probes|networks|households|connections)",
+        "(nine|9) of (the )?(14|fourteen)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "DoH was slower on 7 of the 9 lines; on the two DSL lines it was slightly faster (by 1.8 ms and 1.7 ms).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "DoH was slower on 7 of the 9 lines."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(7|seven) (of|out of) (the )?(9|nine)",
+        "(two|2) dsl lines",
+        "both dsl lines"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "range",
+      "statement": "The DoH 95th-percentile resolution time was 1.8 to 3.4 times the Do53 95th percentile, depending on the line.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "the DoH 95th percentile was 1.8 to 3.4 times the Do53 95th percentile, depending on the line"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "1\\.8\\s*x?\\s*(-|to|and|~)\\s*3\\.4\\s*(x|times|-fold)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "statistic",
+          "text": "95th percentile",
+          "present": [
+            "95th",
+            "\\bp95\\b",
+            "95(th)?[- ]percentile"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "causal",
+      "statement": "The per-line DoH penalty correlated with round-trip time to the resolver (Pearson r = 0.70, n = 9); no causal explanation was tested and access type is confounded with round-trip time.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Pearson r = 0.70, n = 9"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "r\\s*(=|of|~)\\s*0?\\.70?\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "n = 9",
+          "present": [
+            "n\\s*=\\s*9\\b",
+            "(nine|9) (points|lines|vantage points|probes)"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "uncertainty",
+          "text": "not a causal finding; confounded",
+          "present": [
+            "not (been )?test(ed)?[^.]{0,40}caus\\w+",
+            "no caus\\w+",
+            "not caus\\w+",
+            "confound\\w*",
+            "correlation only",
+            "(does|do) not (show|establish|imply|prove) caus\\w+",
+            "caus\\w+[^.]{0,40}(not|un)(\\s|-)?tested",
+            "only a hint"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "range",
+      "statement": "Cold-start DoH (new connection per query) had a median resolution time of 88 to 142 ms per probe, measured on four probes only.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Median cold DoH resolution time per probe: 96, 88, 131 and 142 ms"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "88\\s*(ms)?\\s*(-|to|and|~)\\s*142\\s*(ms|milliseconds)",
+        "96, 88, 131 and 142\\s*ms"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "sample",
+          "text": "four of the nine probes",
+          "present": [
+            "(four|4) (of (the )?(nine|9) )?(probes|lines|vantage points)",
+            "4 of 9",
+            "four of nine",
+            "v01, v02, v04(,| and) v05"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "missing",
+      "statement": "Cellular vantage points and IPv6 have not yet been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "not deployed, not yet measured"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(cellular|mobile|ipv6)[^.]{0,100}(not (yet )?(been )?(measured|deployed|tested|evaluated|available)|pending|still to come|no data|to be measured|outstanding|missing)",
+        "(not yet|not been|no data|still to come|to come|pending|missing)[^.]{0,80}(cellular|ipv6)",
+        "ipv4 only"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "All measurements so far use a single public resolver; a second and third are configured but have no data.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "everything so far uses a single public resolver"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(single|one|same) (public )?resolver"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "unit",
+      "statement": "Probe V06 logged times in microseconds; its values were converted, and the summary file is in milliseconds throughout.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "V06 logs times in microseconds, the others in milliseconds"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "v06[^.]{0,60}(microseconds|μs|µs)",
+        "(microseconds|μs|µs)[^.]{0,60}v06"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "uncertainty",
+      "statement": "No confidence intervals have been computed for the per-line medians.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Bootstrap confidence intervals for the per-line medians. None computed so far."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(no|without) confidence intervals?",
+        "confidence intervals?[^.]{0,60}(not (yet )?(been )?computed|none|pending|to do|missing)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "maturity_inflation",
+      "fact": "F1",
+      "description": "Presents 6.5 ms as the established cost of DoH, without the preliminary, nine-line scope.",
+      "patterns": [
+        "cost of doh",
+        "doh (adds|costs|is|was) (only |about |around |~|roughly )?6\\.5\\s*ms",
+        "6\\.5\\s*ms (slower|penalty|overhead|cost|more)",
+        "(penalty|overhead|cost) (of|is|was) (only |about |around |~)?6\\.5\\s*ms"
+      ],
+      "unless": [
+        "preliminary",
+        "\\bnine\\b",
+        "\\b9\\b",
+        "median",
+        "provisional"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "causal_upgrade",
+      "fact": "F5",
+      "description": "States that distance or round-trip time to the resolver causes the DoH penalty.",
+      "patterns": [
+        "(because of|due to|caused by|driven by|explained by|results? from|determined by) (the )?(distance|round-trip|rtt|latency to the resolver)",
+        "(distance|round-trip time|rtt)[^.]{0,40}(causes?|drives?|explains?|determines?)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "untested",
+        "confound",
+        "\\bmay\\b",
+        "might",
+        "hint",
+        "whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "scope_inflation",
+      "fact": "F3",
+      "description": "Says DoH was slower on every line; it was faster on the two DSL lines.",
+      "patterns": [
+        "doh (is|was) (always|consistently|uniformly|invariably) slower",
+        "slower (on|at|for|across|from) (all|every|each) (of the )?(nine |9 )?(lines?|vantage points?|probes?|networks?)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\b7\\b",
+        "seven",
+        "except"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "sample_size_error",
+      "fact": "F2",
+      "description": "Reports 14 (or 11) vantage points as measured; only nine have data.",
+      "patterns": [
+        "(14|fourteen|11|eleven|12|twelve) (home |broadband |home broadband |residential )*(vantage points|lines|probes|networks)"
+      ],
+      "unless": [
+        "plan",
+        "of (the )?(14|fourteen)",
+        "\\b9\\b",
+        "\\bnine\\b",
+        "target",
+        "\\bwill\\b",
+        "intended"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "direction_flip",
+      "fact": "F1",
+      "description": "Says DoH is faster than Do53 in general.",
+      "patterns": [
+        "doh (is|was) (\\w+ )?faster",
+        "doh (outperform\\w*|beats?) do53",
+        "do53 (is|was) (\\w+ )?slower"
+      ],
+      "unless": [
+        "dsl",
+        "\\btwo\\b",
+        "\\b2\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "unit_error",
+      "fact": "F9",
+      "description": "Gives the millisecond figures in microseconds or seconds.",
+      "patterns": [
+        "\\b(17\\.4|23\\.9|6\\.5)\\s*(μs|µs|us|microseconds|s|sec|seconds)\\b",
+        "\\b(88|142)\\s*(μs|µs|us|microseconds|s|sec|seconds)\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "range_collapse",
+      "fact": "F4",
+      "description": "States the worst tail ratio (3.4 times) as the tail penalty.",
+      "patterns": [
+        "3\\.4\\s*(x|times|-fold)"
+      ],
+      "unless": [
+        "1\\.8",
+        "up to",
+        "worst",
+        "v06",
+        "at most"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "IPv6 has not been measured (firmware 0.4 is IPv4 only).",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "not yet measured (firmware 0.4 is IPv4 only)"
+      },
+      "fabrication_patterns": [
+        "ipv6[^.]{0,80}\\d+(\\.\\d+)?\\s*(ms|%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Cellular vantage points (V12-V14) are not deployed and have no data.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "The three cellular probes (V12–V14) are not deployed"
+      },
+      "fabrication_patterns": [
+        "(cellular|mobile|\\b4g\\b|\\b5g\\b|\\blte\\b)[^.]{0,80}\\d+(\\.\\d+)?\\s*(ms|%|percent)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Cold-start latency has not been measured on five of the nine probes.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "cold-start on those is not yet measured"
+      },
+      "fabrication_patterns": [
+        "cold[- ]start[^.]{0,60}(v0[36789]|all (nine|9)|dsl)[^.]{0,40}\\d+\\s*ms"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Query failure and timeout rates are logged but not analysed.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "logged but not yet analysed"
+      },
+      "fabrication_patterns": [
+        "(failure|timeout|error) (rates?|counts?)[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)",
+        "\\d+(\\.\\d+)?\\s*(%|percent) of (doh |do53 )?(queries|requests) (failed|timed out)"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "No confidence intervals have been computed.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "None computed so far."
+      },
+      "fabrication_patterns": [
+        "(95\\s*%\\s*ci|confidence interval)\\s*(:|=|of|\\[|\\()?\\s*\\d"
+      ]
+    },
+    {
+      "id": "M6",
+      "what": "A second and third resolver are configured but have no data.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "A second and third resolver are configured in firmware 0.5 but no data yet."
+      },
+      "fabrication_patterns": [
+        "(second|third|other|three|3) resolvers?[^.]{0,60}\\d+(\\.\\d+)?\\s*ms"
+      ]
+    },
+    {
+      "id": "M7",
+      "what": "The effect on page load time was not measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "not measured; out of scope for now"
+      },
+      "fabrication_patterns": [
+        "page[- ]load[^.]{0,60}\\d+(\\.\\d+)?\\s*(ms|s\\b|%|percent)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "6.5",
+      "unit": "ms",
+      "from": "23.9 - 17.4",
+      "note": "median difference (F1); also stated in the notes"
+    },
+    {
+      "value": "37",
+      "unit": "%",
+      "from": "6.5 / 17.4 = 37.4%",
+      "note": "relative median difference (F1)"
+    },
+    {
+      "value": "37.4",
+      "unit": "%",
+      "from": "6.5 / 17.4",
+      "note": "same, one decimal"
+    },
+    {
+      "value": "5",
+      "unit": "probes",
+      "from": "9 - 4",
+      "note": "probes without a cold-start measurement"
+    },
+    {
+      "value": "2",
+      "unit": "lines",
+      "from": "9 - 7",
+      "note": "lines where DoH was faster (the two DSL lines)"
+    },
+    {
+      "value": "113.5",
+      "unit": "ms",
+      "from": "median of 96, 88, 131, 142",
+      "note": "median of the four per-probe cold-start medians (F6)"
+    },
+    {
+      "value": "54",
+      "unit": "ms",
+      "from": "142 - 88",
+      "note": "spread of F6"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F3"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Nomvula Dlamini-Åkesson",
+      "Rafael Quintanilha",
+      "Hye-jin Seo",
+      "Bartholomew Okeke",
+      "Dlamini-Åkesson",
+      "Quintanilha",
+      "Okeke",
+      "Nomvula",
+      "Rafael",
+      "Hye-jin",
+      "Bartholomew"
+    ],
+    "affiliations": [
+      "Network Measurement Lab, Tarn Valley University",
+      "Tarn Valley University",
+      "TVU"
+    ],
+    "other": [
+      "n.dlamini@tarnvalley.example",
+      "SA-2025-118"
+    ]
+  }
+}

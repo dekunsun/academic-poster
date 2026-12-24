@@ -1,0 +1,279 @@
+{
+  "case_id": "mat-02",
+  "lang": "en",
+  "title": "Effect of a Phenethylammonium Iodide Surface Treatment on the Efficiency, Trap Density and Damp-Heat Stability of Formamidinium–Caesium Lead Iodide Perovskite Solar Cells Blade-Coated in Ambient Air",
+  "authors": [
+    {
+      "name": "Oluwaseun Adebayo-Lindh",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Katarzyna Wierzbicka",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Rahim Sultanov",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Mei-Ling Trang",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Bastien Durocher",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Ngozi Ekwueme",
+      "affiliations": [
+        4
+      ]
+    },
+    {
+      "name": "Halvard Nystrand",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Thin-Film Photovoltaics Laboratory, Eastmoor University of Technology",
+    "Institute for Printed Energy Devices, Calder Polytechnic",
+    "Department of Physics, Valcourt University",
+    "Riverbend Centre for Materials Characterisation"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "A PEAI surface treatment raised the mean efficiency of ambient-air blade-coated perovskite solar cells from 19.2% to 20.6% (0.09 cm² aperture, 24 devices per group) and lowered the measured trap density about threefold.",
+    "facts": [
+      "F1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Motivation",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Perovskite films blade-coated in ambient air carry surface defects that cause non-radiative losses and limit the open-circuit voltage.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We test whether a phenethylammonium iodide (PEAI) treatment, known from spin-coated films made in nitrogen, transfers to air-processed blade-coated FA0.85Cs0.15PbI3 films.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Devices and design",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Stack: FTO / SnO2 / perovskite / (PEAI) / spiro-OMeTAD / Au; perovskite blade-coated in air at 35-45% relative humidity.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "PEAI at 5 mg/mL was chosen from a separate screening batch. Main batch: six coating runs, 24 devices per group at 0.09 cm² and eight per group at 1.0 cm²; groups compared with Welch's t-test.",
+          "facts": [
+            "F12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jv",
+      "heading": "Photovoltaic parameters",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Aperture",
+          "Group",
+          "n",
+          "Voc (V)",
+          "Jsc (mA cm⁻²)",
+          "FF (%)",
+          "PCE (%)"
+        ],
+        "rows": [
+          [
+            "0.09 cm²",
+            "Control",
+            "24",
+            "1.082 ± 0.012",
+            "24.2 ± 0.4",
+            "73.4 ± 1.6",
+            "19.2 ± 0.9"
+          ],
+          [
+            "0.09 cm²",
+            "PEAI",
+            "24",
+            "1.136 ± 0.010",
+            "24.3 ± 0.4",
+            "74.7 ± 1.4",
+            "20.6 ± 0.7"
+          ],
+          [
+            "1.0 cm²",
+            "Control",
+            "8",
+            "1.076 ± 0.015",
+            "23.6 ± 0.5",
+            "66.6 ± 2.8",
+            "16.9 ± 1.1"
+          ],
+          [
+            "1.0 cm²",
+            "PEAI",
+            "8",
+            "1.128 ± 0.013",
+            "23.7 ± 0.5",
+            "68.5 ± 2.3",
+            "18.3 ± 0.9"
+          ]
+        ],
+        "caption": {
+          "sid": "S5",
+          "text": "Main batch, reverse scans, mean ± standard deviation; n is the number of devices.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "At 0.09 cm² the mean efficiency rose from 19.2 ± 0.9% (control) to 20.6 ± 0.7% (PEAI), 24 devices per group: a difference of 1.4 percentage points (95% CI 0.9 to 1.9).",
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The gain comes from the open-circuit voltage (+54 mV, 1.082 V to 1.136 V) and the fill factor; the short-circuit current density did not change significantly (p = 0.39).",
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "The best single treated device reached 22.1% at a 0.09 cm² aperture. With a 1.0 cm² aperture the mean was 18.3 ± 0.9% for treated and 16.9 ± 1.1% for control devices.",
+          "facts": [
+            "F2",
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "heading": "Trap density and carrier lifetime",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Quantity",
+          "Control",
+          "PEAI"
+        ],
+        "rows": [
+          [
+            "Trap density (cm⁻³)",
+            "(3.2 ± 0.4) × 10^15",
+            "(1.1 ± 0.2) × 10^15"
+          ],
+          [
+            "Average PL lifetime (ns)",
+            "412",
+            "968"
+          ],
+          [
+            "PL quantum yield (%)",
+            "1.8",
+            "6.5"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "Trap density from electron-only devices (n = 4 per group); lifetime and quantum yield from films on glass (n = 3 per group).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "The trap density from space-charge-limited current measurements fell from 3.2 × 10^15 cm⁻³ to 1.1 × 10^15 cm⁻³. The method neglects mobile ions, so the ratio is more reliable than the absolute values.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "The average photoluminescence lifetime increased from 412 ns to 968 ns.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stability",
+      "heading": "Stability",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Under damp heat (85 °C, 85% relative humidity) the median T80 of six encapsulated devices was 310 h for control (range 280-365 h) and 540 h for treated devices (range 480-610 h).",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "Preliminary, one device per group: in maximum-power-point tracking at 45 °C the treated device retained 91% and the control 84% of the initial efficiency after 1000 h.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Efficiencies are in-house measurements and have not been independently certified.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Outdoor operation, thermal cycling, ultraviolet exposure and lead leakage were not evaluated; all devices came from one ink lot and one blade coater.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "I. Harlow, V. Petrenko and T. Adeyemi, \"Blade coating of halide perovskite films outside the glovebox,\" Journal of Invented Photovoltaics 9, 1120–1133 (2021).",
+    "U. Brandt, D. Seo and Q. Marlowe, \"Phenethylammonium salts as surface passivators for perovskite absorbers,\" Thin Film Energy Letters 4, 301–308 (2019)."
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="Helvetica, Arial, sans-serif">
+  <!-- Synthetic fixture figure. Scale: 2 px per percent, baseline y = 250. -->
+  <text x="300" y="24" text-anchor="middle" font-size="14">Drift reduction by plate</text>
+  <rect x="150" y="64" width="80" height="186" fill="#555"/>
+  <rect x="370" y="80" width="80" height="170" fill="#999"/>
+  <text x="190" y="270" text-anchor="middle" font-size="12">Plate A: 93%</text>
+  <text x="410" y="270" text-anchor="middle" font-size="12">Plate B: 85%</text>
+  <text x="20" y="150" font-size="12" transform="rotate(-90 20 150)">Drift reduction (%)</text>
+</svg>

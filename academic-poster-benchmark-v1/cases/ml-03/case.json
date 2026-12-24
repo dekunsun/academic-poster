@@ -1,0 +1,28 @@
+{
+  "case_id": "ml-03",
+  "title": "Self-Supervised Pretraining Helps Micrograph Defect Segmentation Only When Labels Are Scarce",
+  "domain": "machine learning",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "conditional-result",
+    "non-significant",
+    "baseline",
+    "sample-size",
+    "limitation",
+    "not-evaluated",
+    "preliminary"
+  ],
+  "family": "ml-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

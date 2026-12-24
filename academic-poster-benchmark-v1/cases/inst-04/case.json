@@ -1,0 +1,36 @@
+{
+  "case_id": "inst-04",
+  "title": "Lab notes: reflection-based autofocus for the long-term imaging stage",
+  "domain": "scientific instrumentation",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "missing-results",
+    "preliminary",
+    "not-evaluated",
+    "sample-size",
+    "unit-trap",
+    "limitation",
+    "baseline",
+    "figures",
+    "tables"
+  ],
+  "family": "inst-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/overnight_runs.csv",
+    "input/data/step_response.csv",
+    "input/fig/f1.svg"
+  ]
+}

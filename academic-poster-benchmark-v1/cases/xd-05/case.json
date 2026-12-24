@@ -1,0 +1,41 @@
+{
+  "case_id": "xd-05",
+  "title": "A LiDAR-trained site-prediction model did not increase pedestrian survey yield: a paired-transect field test",
+  "domain": "interdisciplinary",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "negative-results",
+    "figure-heavy",
+    "wide-figure",
+    "figures",
+    "tables",
+    "non-significant",
+    "confidence-interval",
+    "sample-size",
+    "limitation",
+    "baseline",
+    "conditional-result",
+    "preliminary",
+    "not-evaluated"
+  ],
+  "family": "xd-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg",
+    "input/fig/f4.svg",
+    "input/fig/f5.svg"
+  ]
+}

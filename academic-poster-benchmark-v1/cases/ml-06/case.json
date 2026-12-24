@@ -1,0 +1,40 @@
+{
+  "case_id": "ml-06",
+  "title": "基于离线强化学习的实验室恒温水浴温度控制：仿真增益在实机上未能复现 / Offline Reinforcement Learning for Temperature Control of a Laboratory Water Bath: A Simulation Gain That Did Not Carry Over to Hardware",
+  "domain": "machine learning",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "features": [
+    "cjk",
+    "bilingual",
+    "figures",
+    "tables",
+    "non-significant",
+    "conditional-result",
+    "confidence-interval",
+    "sample-size",
+    "baseline",
+    "preliminary",
+    "unit-trap",
+    "not-evaluated",
+    "limitation",
+    "negative-results"
+  ],
+  "family": "ml-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

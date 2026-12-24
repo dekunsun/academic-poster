@@ -1,0 +1,13 @@
+{
+  "case_id": "demo-01",
+  "title": "A Cooling Plate Reduces Thermal Drift in a Bench Humidity Sensor",
+  "domain": "scientific instrumentation",
+  "slot": 1,
+  "source_types": ["full-paper", "markdown", "figures", "tables"],
+  "languages": ["en"],
+  "features": ["figures", "tables", "range", "scoped-statistic", "correlation", "non-significant", "not-evaluated", "scientific-notation"],
+  "family": "demo-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": ["input/paper.md", "input/fig/f1.svg"]
+}

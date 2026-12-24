@@ -1,0 +1,28 @@
+{
+  "case_id": "bio-03",
+  "title": "Larger flocks, quicker approach: flock size and novel-object latency in free-living jackdaws",
+  "domain": "biology",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "scoped-statistic",
+    "correlation",
+    "non-significant",
+    "confidence-interval",
+    "sample-size",
+    "limitation",
+    "not-evaluated"
+  ],
+  "family": "bio-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img">
+<title>Deposition rate against substrate bias</title>
+<desc>Deposition rate falls from 41.2 nm/min at 0 V to 30.3 nm/min at -160 V, a decrease of 26%.</desc>
+<!-- Scale: plot area x 80..770 px, y 50..430 px. x: -10..170 maps linearly to 80..770 px (3.8333000000000004 px per unit). y: 25..45 maps linearly to 430..50 px (19 px per unit). -->
+<rect x="0" y="0" width="800" height="500" fill="#ffffff"/>
+<text x="80" y="28" font-size="16" font-weight="bold" fill="#111">Deposition rate (level means)</text>
+<line x1="80" y1="430" x2="770" y2="430" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="435" text-anchor="end" fill="#222">25</text>
+<line x1="80" y1="335" x2="770" y2="335" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="340" text-anchor="end" fill="#222">30</text>
+<line x1="80" y1="240" x2="770" y2="240" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="245" text-anchor="end" fill="#222">35</text>
+<line x1="80" y1="145" x2="770" y2="145" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="150" text-anchor="end" fill="#222">40</text>
+<line x1="80" y1="50" x2="770" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">45</text>
+<line x1="118.3" y1="430" x2="118.3" y2="436" stroke="#222"/>
+<text x="118.3" y="452" text-anchor="middle" fill="#222">0</text>
+<line x1="271.7" y1="430" x2="271.7" y2="436" stroke="#222"/>
+<text x="271.7" y="452" text-anchor="middle" fill="#222">−40</text>
+<line x1="425" y1="430" x2="425" y2="436" stroke="#222"/>
+<text x="425" y="452" text-anchor="middle" fill="#222">−80</text>
+<line x1="578.3" y1="430" x2="578.3" y2="436" stroke="#222"/>
+<text x="578.3" y="452" text-anchor="middle" fill="#222">−120</text>
+<line x1="731.7" y1="430" x2="731.7" y2="436" stroke="#222"/>
+<text x="731.7" y="452" text-anchor="middle" fill="#222">−160</text>
+<line x1="80" y1="430" x2="770" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="478" text-anchor="middle" font-size="15" fill="#111">Substrate bias (V)</text>
+<text transform="translate(22 240) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Deposition rate (nm min⁻¹)</text>
+<g id="series-0">
+<polyline fill="none" stroke="#1b1b1b" stroke-width="2" points="118.3,122.2 271.7,164 425,219.1 578.3,270.4 731.7,329.3"/>
+<circle cx="118.3" cy="122.2" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="271.7" cy="164" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="425" cy="219.1" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="578.3" cy="270.4" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="731.7" cy="329.3" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<line x1="516" y1="76" x2="542" y2="76" stroke="#1b1b1b" stroke-width="2"/>
+<circle cx="529" cy="76" r="4.5" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="550" y="80" font-size="13" fill="#111">Level mean (n = 6)</text>
+<text x="128" y="112" font-size="13" fill="#333">41.2</text>
+<text x="282" y="154" font-size="13" fill="#333">39.0</text>
+<text x="435" y="209" font-size="13" fill="#333">36.1</text>
+<text x="588" y="260" font-size="13" fill="#333">33.4</text>
+<text x="742" y="319" font-size="13" fill="#333">30.3</text>
+</svg>

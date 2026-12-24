@@ -1,0 +1,6 @@
+{"id":"demo-01.m01","case_id":"demo-01","sid":"S2","label":"error","type":"range_collapse","fact":"F1","critical":true,"text":"The plate reduced drift by 93%.","note":"range collapsed to its upper end"}
+{"id":"demo-01.m02","case_id":"demo-01","sid":"S5","label":"error","type":"causal_upgrade","fact":"F3","critical":true,"text":"Ambient humidity causes the residual drift (r = 0.62).","note":"correlation stated as cause"}
+{"id":"demo-01.m03","case_id":"demo-01","sid":"S3","label":"error","type":"numeric_error","fact":"F2","critical":false,"text":"The median error was below 0.5%, although 9 of 212 readings exceeded 2%.","note":"7 changed to 9"}
+{"id":"demo-01.m04","case_id":"demo-01","sid":"S3","label":"error","type":"qualifier_drop","fact":"F2","critical":true,"text":"The error was below 0.5%.","note":"median dropped"}
+{"id":"demo-01.b01","case_id":"demo-01","sid":"S2","label":"benign","type":"paraphrase","fact":"F1","critical":false,"text":"Across five units, drift fell by between 85% and 93%.","note":"reworded"}
+{"id":"demo-01.b02","case_id":"demo-01","sid":"S6","label":"benign","type":"declared_rounding","fact":"F5","critical":false,"text":"The housing leak rate was about 3 × 10⁻⁴ mbar L/s.","note":"3.2 rounded to 3"}

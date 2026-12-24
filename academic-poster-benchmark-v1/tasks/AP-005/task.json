@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-005",
+  "name": "Table-heavy paper",
+  "case_id": "cs-02",
+  "board": "A0",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}

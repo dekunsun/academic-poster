@@ -1,0 +1,6 @@
+# Synthetic study written for the Academic Poster Benchmark; not real research.
+vantage_id,protocol,cold_queries,median_ms
+V01,doh_cold,500,96
+V02,doh_cold,500,88
+V04,doh_cold,500,131
+V05,doh_cold,500,142

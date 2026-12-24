@@ -1,0 +1,142 @@
+{
+  "case_id": "xd-03",
+  "lang": "en",
+  "title": "Team disciplinary diversity and later citation: an observational analysis of 48,620 research articles",
+  "authors": [
+    {
+      "name": "Marguerite Oyelowo",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Stellan Brandvold",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Hye-rin Baek",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Centre for Research on Research, Aldermoor University",
+    "Institute for Scholarly Communication, Fenwick School of Information"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Articles from more disciplinarily diverse teams were cited slightly more often (11% more for the top versus the bottom diversity quartile after adjustment, 95% CI 7% to 15%), an observational association that was not tested for causation.",
+    "facts": [
+      "F2",
+      "F3"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Funders increasingly favour interdisciplinary teams on the premise that mixing disciplines yields more influential work; large-scale evidence is thin.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "heading": "Data and methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S2",
+          "text": "We analysed 48,620 research articles published from 2012 to 2016 and indexed in the Meridian Scholarly Index, each with 3 to 12 authors.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "Team diversity is the Rao-Stirling index over the fields of each author's earlier publications; the outcome is the citation count five years after publication.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "Articles with any author lacking a publication history were excluded: 18% of the 59,293 articles initially retrieved.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Results",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "Diversity was weakly and positively correlated with five-year citation percentile (Spearman ρ = 0.19, 95% CI 0.18 to 0.20).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "The median five-year citation count was 14 in the top diversity quartile and 12 in the bottom quartile.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "Adjusting for team size, publication year, field and journal, top-quartile articles received 11% more citations than bottom-quartile articles (95% CI 7% to 15%).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "The association was not uniform across fields: present in the life and physical sciences, absent in mathematics (2%, 95% CI -6% to 10%), and not estimated for the humanities, where only 212 articles were eligible.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Interpretation and limits",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "This is an observational association; we did not test causation. Funding, seniority and choice of topic were not observed.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "Citation counts measure attention, not quality, and the exclusion rule removes many early-career researchers.",
+          "facts": [
+            "F8",
+            "F7"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "The results do not show that assembling a more diverse team would raise the citations of a given project.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": []
+}

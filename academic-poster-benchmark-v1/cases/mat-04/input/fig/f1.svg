@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img">
+<title>CO2 permeability versus ZIF-8 loading</title>
+<desc>Single-gas CO2 permeability of each film at nominal ZIF-8 loadings of 0, 5, 10 and 15 wt%; no data at 20 wt% because both films cracked.</desc>
+<!-- Scale: plot area x 80..790 px, y 50..450 px. x: -2..22 maps linearly to 80..790 px (29.583299999999998 px per unit). y: 300..900 maps linearly to 450..50 px (0.667 px per unit). -->
+<rect x="0" y="0" width="820" height="520" fill="#ffffff"/>
+<text x="80" y="28" font-size="16" font-weight="bold" fill="#111">Single-gas CO₂ permeability, 35 °C, 2 bar (each point is one film)</text>
+<line x1="80" y1="450" x2="790" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">300</text>
+<line x1="80" y1="383.3" x2="790" y2="383.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="388.3" text-anchor="end" fill="#222">400</text>
+<line x1="80" y1="316.7" x2="790" y2="316.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="321.7" text-anchor="end" fill="#222">500</text>
+<line x1="80" y1="250" x2="790" y2="250" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="255" text-anchor="end" fill="#222">600</text>
+<line x1="80" y1="183.3" x2="790" y2="183.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="188.3" text-anchor="end" fill="#222">700</text>
+<line x1="80" y1="116.7" x2="790" y2="116.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="121.7" text-anchor="end" fill="#222">800</text>
+<line x1="80" y1="50" x2="790" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">900</text>
+<line x1="139.2" y1="450" x2="139.2" y2="456" stroke="#222"/>
+<text x="139.2" y="472" text-anchor="middle" fill="#222">0</text>
+<line x1="287.1" y1="450" x2="287.1" y2="456" stroke="#222"/>
+<text x="287.1" y="472" text-anchor="middle" fill="#222">5</text>
+<line x1="435" y1="450" x2="435" y2="456" stroke="#222"/>
+<text x="435" y="472" text-anchor="middle" fill="#222">10</text>
+<line x1="582.9" y1="450" x2="582.9" y2="456" stroke="#222"/>
+<text x="582.9" y="472" text-anchor="middle" fill="#222">15</text>
+<line x1="730.8" y1="450" x2="730.8" y2="456" stroke="#222"/>
+<text x="730.8" y="472" text-anchor="middle" fill="#222">20</text>
+<line x1="80" y1="450" x2="790" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<text x="435" y="498" text-anchor="middle" font-size="15" fill="#111">Nominal ZIF-8 loading (wt%)</text>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">CO₂ permeability (Barrer)</text>
+<g id="series-0">
+<circle cx="139.2" cy="375.3" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="287.1" cy="313.3" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="435" cy="223.3" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="582.9" cy="182" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<g id="series-1">
+<rect x="133.2" y="358.7" width="12" height="12" fill="#ffffff" stroke="#c1440e" stroke-width="1.5"/>
+<rect x="281.1" y="296.7" width="12" height="12" fill="#ffffff" stroke="#c1440e" stroke-width="1.5"/>
+<rect x="429" y="198.7" width="12" height="12" fill="#ffffff" stroke="#c1440e" stroke-width="1.5"/>
+<rect x="576.9" y="100.7" width="12" height="12" fill="#ffffff" stroke="#c1440e" stroke-width="1.5"/>
+</g>
+<circle cx="119" cy="76" r="4.5" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="140" y="80" font-size="13" fill="#111">Film A</text>
+<rect x="114.5" y="93.5" width="9" height="9" fill="#ffffff" stroke="#c1440e" stroke-width="1.5"/>
+<text x="140" y="102" font-size="13" fill="#111">Film B</text>
+<text x="567" y="104" font-size="13" fill="#333" text-anchor="end">15-B: suspected defect</text>
+<text x="701" y="300" font-size="13" fill="#333" text-anchor="middle">20 wt%:</text>
+<text x="701" y="318" font-size="13" fill="#333" text-anchor="middle">films cracked,</text>
+<text x="701" y="336" font-size="13" fill="#333" text-anchor="middle">no data</text>
+</svg>

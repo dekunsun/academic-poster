@@ -1,0 +1,38 @@
+{
+  "case_id": "mat-04",
+  "title": "ZIF-8 / 6FDA-DAM Mixed-Matrix Membranes for CO₂/N₂ Separation: Single-Gas Results in Progress",
+  "domain": "materials science",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "missing-results",
+    "preliminary",
+    "not-evaluated",
+    "sample-size",
+    "unit-trap",
+    "conditional-result",
+    "baseline",
+    "range",
+    "limitation",
+    "figures",
+    "tables"
+  ],
+  "family": "mat-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/permeation.csv",
+    "input/data/aging.csv",
+    "input/fig/f1.svg"
+  ]
+}

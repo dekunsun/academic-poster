@@ -1,0 +1,237 @@
+{
+  "case_id": "bio-05",
+  "lang": "en",
+  "title": "Silicon seed priming did not measurably improve drought tolerance of spring barley seedlings in a pre-registered greenhouse experiment",
+  "authors": [
+    {
+      "name": "Oluwaseun Brathwaite",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Signe Halvorsrud",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Rafael Quintanilha",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Mei-Ling Tsering",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Crop Physiology Laboratory, Fenbrook Agricultural Research Station",
+    "School of Plant Sciences, Aldermoor University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Under drought, shoot dry mass was 1.435 g per pot with Si priming and 1.421 g with water priming (difference 0.014 g; 95% CI −0.079 to 0.107 g; p = 0.77): no detectable benefit, and a gain of 10% or more is unlikely.",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Silicon (Si) seed priming is recommended as a cheap way to make cereals more drought tolerant. Earlier experiments with 4 to 8 replicates per treatment reported biomass gains of 15 to 40%.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We tested the claim in a pre-registered experiment with 80% power to detect a 10% gain in shoot dry mass (d = 0.82).",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Design",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "96 pots of spring barley, one cultivar ('Tarn'), in a 2 × 2 design: seed primed in 1.5 mM sodium silicate or in water; plants well watered or exposed to drought from day 16; 24 pots per group.",
+          "facts": [
+            "F6",
+            "F7"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Primary outcome: shoot dry mass per pot at day 35. Secondary outcomes: relative water content, longest root, daily stomatal conductance and leaf Si concentration.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-1",
+      "heading": "No detectable effect on shoot dry mass under drought",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S5",
+          "text": "Shoot dry mass per pot at day 35; means and 95% confidence intervals, n = 24 pots per group.",
+          "facts": [
+            "F6"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "Under drought, Si-primed plants weighed 1.435 g and water-primed plants 1.421 g: a difference of 0.014 g (95% CI −0.079 to 0.107 g; p = 0.77), not statistically significant.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The upper limit of the interval is a 7.5% gain, below the pre-registered 10% (0.142 g); this is not proof of no effect, and a benefit of a few percent remains possible.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "When well watered, Si-primed plants were 0.12 g heavier (2.440 g against 2.317 g), which was not statistically significant (p = 0.064) and not a pre-registered hypothesis.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-2",
+      "heading": "Stomatal conductance",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S9",
+          "text": "Stomatal conductance from day 14 to day 35; daily means of eight pots per group.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "The Si-primed and water-primed drought curves lay on top of each other; on day 25 only they differed at p = 0.036 before correction (171 against 190 mmol m⁻² s⁻¹, Si-primed lower), which did not survive Holm's correction over 22 days.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-3",
+      "heading": "Water status and roots",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S11",
+          "text": "Relative water content of the youngest fully expanded leaf at day 35; means and 95% confidence intervals, n = 24.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Under drought, relative water content was 69.4% with Si priming against 67.7% (difference 1.7 percentage points; 95% CI −1.2 to 4.6; p = 0.24) and the longest root 35.68 cm against 35.45 cm (p = 0.87); neither difference was significant.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-4",
+      "heading": "The priming treatment was taken up",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f4.svg",
+        "caption": {
+          "sid": "S13",
+          "text": "Leaf silicon concentration at day 35; means and 95% confidence intervals, n = 24.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Leaf Si concentration was higher in Si-primed plants: 2.70 against 1.92 mg per g dry mass under drought (difference 0.78; 95% CI 0.50 to 1.06; p < 0.001).",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-5",
+      "heading": "All outcomes together",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f5.svg",
+        "caption": {
+          "sid": "S15",
+          "text": "Standardised mean differences (Cohen's d, 95% CI), Si-primed minus water-primed, under drought; dashed line at d = 0.82.",
+          "facts": [
+            "F10"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Standardised differences ranged from d = 0.05 (longest root) to d = 0.34 (relative water content), and every interval included zero.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "The null result is limited to one cultivar, to seedlings grown in 2 L pots for 35 days, and to one priming concentration and one drought intensity; the experiment was run once.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "Grain yield was not measured.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "Lindahl, M. and Otieno, P. Silicon and plant water relations: a review. Annals of Crop Physiology 58, 1-24.",
+    "Abernathy, G. and Sorokina, V. Sample size in seed-priming studies: a survey of 61 experiments. Crop Methods 3, 90-98."
+  ]
+}

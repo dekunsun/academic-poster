@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<!-- Figure 2: forest plot of intervention/control ratios with 95% CI. Synthetic data, Academic Poster Benchmark. -->
+<!-- Scale: x axis ratio 0.7..1.2 linear over x 360..820 (920 px per unit); rows 55 px apart. -->
+<rect width="1000" height="380" fill="#ffffff"/>
+<line x1="360.0" y1="50" x2="360.0" y2="310" stroke="#dddddd" stroke-width="1"/>
+<text x="360.0" y="328" text-anchor="middle" font-size="12" fill="#222222">0.7</text>
+<line x1="452.0" y1="50" x2="452.0" y2="310" stroke="#dddddd" stroke-width="1"/>
+<text x="452.0" y="328" text-anchor="middle" font-size="12" fill="#222222">0.8</text>
+<line x1="544.0" y1="50" x2="544.0" y2="310" stroke="#dddddd" stroke-width="1"/>
+<text x="544.0" y="328" text-anchor="middle" font-size="12" fill="#222222">0.9</text>
+<line x1="636.0" y1="50" x2="636.0" y2="310" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="636.0" y="328" text-anchor="middle" font-size="12" fill="#222222">1.0</text>
+<line x1="728.0" y1="50" x2="728.0" y2="310" stroke="#dddddd" stroke-width="1"/>
+<text x="728.0" y="328" text-anchor="middle" font-size="12" fill="#222222">1.1</text>
+<line x1="820.0" y1="50" x2="820.0" y2="310" stroke="#dddddd" stroke-width="1"/>
+<text x="820.0" y="328" text-anchor="middle" font-size="12" fill="#222222">1.2</text>
+<text x="346" y="89" text-anchor="end" font-size="13" fill="#111111">Time to first review (primary)</text>
+<line x1="534.8" y1="85" x2="691.2" y2="85" stroke="#1f3b5c" stroke-width="2.5"/>
+<rect x="602.4" y="79" width="12" height="12" fill="#1f3b5c" stroke="#1f3b5c" stroke-width="2"/>
+<text x="832" y="89" font-size="12" fill="#111111">0.97 (0.89-1.06), p = 0.49</text>
+<text x="346" y="144" text-anchor="end" font-size="13" fill="#111111">Time to merge</text>
+<line x1="580.8" y1="140" x2="718.8" y2="140" stroke="#1f3b5c" stroke-width="2.5"/>
+<rect x="639.2" y="134" width="12" height="12" fill="#ffffff" stroke="#1f3b5c" stroke-width="2"/>
+<text x="832" y="144" font-size="12" fill="#111111">1.01 (0.94-1.09), p = 0.79</text>
+<text x="346" y="199" text-anchor="end" font-size="13" fill="#111111">First review, small repositories (n = 14)</text>
+<line x1="415.2" y1="195" x2="654.4" y2="195" stroke="#1f3b5c" stroke-width="2.5"/>
+<rect x="519.6" y="189" width="12" height="12" fill="#ffffff" stroke="#1f3b5c" stroke-width="2"/>
+<text x="832" y="199" font-size="12" fill="#111111">0.88 (0.76-1.02), p = 0.09</text>
+<text x="346" y="254" text-anchor="end" font-size="13" fill="#111111">First review, large repositories (n = 22)</text>
+<line x1="553.2" y1="250" x2="746.4" y2="250" stroke="#1f3b5c" stroke-width="2.5"/>
+<rect x="639.2" y="244" width="12" height="12" fill="#ffffff" stroke="#1f3b5c" stroke-width="2"/>
+<text x="832" y="254" font-size="12" fill="#111111">1.01 (0.91-1.12), p = 0.85</text>
+<line x1="360" y1="310" x2="820" y2="310" stroke="#222222" stroke-width="1.5"/>
+<text x="590" y="358" text-anchor="middle" font-size="13" fill="#111111">Ratio of geometric means, intervention / control (below 1.0 = faster with the recommender)</text>
+<text x="832" y="55" font-size="12" font-weight="bold" fill="#111111">Ratio (95% CI)</text>
+</svg>

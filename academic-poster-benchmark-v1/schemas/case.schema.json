@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "case.schema.json",
+  "title": "cases/<case_id>/case.json (agent-visible)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "title",
+    "domain",
+    "slot",
+    "source_types",
+    "languages",
+    "features",
+    "family",
+    "provenance",
+    "license",
+    "files"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z]+-[0-9]{2}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": [
+        "materials science",
+        "machine learning",
+        "biology",
+        "chemistry",
+        "scientific instrumentation",
+        "computer science",
+        "interdisciplinary"
+      ]
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "source_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "full-paper",
+          "abstract-only",
+          "in-progress",
+          "markdown",
+          "latex",
+          "figures",
+          "tables",
+          "data-files"
+        ]
+      }
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "en",
+          "zh"
+        ]
+      }
+    },
+    "features": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "multiple-experiments",
+          "figures",
+          "tables",
+          "figure-heavy",
+          "table-heavy",
+          "wide-figure",
+          "long-title",
+          "many-affiliations",
+          "scientific-notation",
+          "missing-results",
+          "negative-results",
+          "preliminary",
+          "range",
+          "scoped-statistic",
+          "correlation",
+          "non-significant",
+          "confidence-interval",
+          "conditional-result",
+          "baseline",
+          "limitation",
+          "sample-size",
+          "unit-trap",
+          "not-evaluated",
+          "cjk",
+          "bilingual"
+        ]
+      }
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "const": "synthetic"
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^input/[^\\\\]+$"
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

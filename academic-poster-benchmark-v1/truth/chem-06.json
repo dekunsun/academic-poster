@@ -1,0 +1,576 @@
+{
+  "case_id": "chem-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "ChCl-LA (1:2) with 30% (w/w) water gave a hesperidin yield of 38.6 ± 1.4 mg/g dry weight (n = 3).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "ChCl–LA 最高（38.6 ± 1.4 mg/g）"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "38\\.6\\s*(±\\s*1\\.4\\s*)?mg\\s*(/|per)\\s*g"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "DES with 30% (w/w) water",
+          "present": [
+            "含水(量)?(为|在)?\\s*30\\s*%",
+            "30\\s*%\\s*(\\(w/w\\)\\s*)?(water|水)",
+            "含水[^。.;]{0,12}30\\s*%",
+            "30\\s*%[^。.;]{0,12}(water|含水)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "unit",
+          "text": "per gram of dry peel",
+          "present": [
+            "dry (weight|peel|basis|mass)",
+            "干重",
+            "干皮",
+            "以干重计"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "sample",
+          "text": "n = 3 extractions",
+          "present": [
+            "n\\s*=\\s*3",
+            "三次",
+            "triplicate",
+            "three (extractions|replicates)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "The baseline, 70% ethanol, gave 31.2 ± 1.1 mg/g under the same conditions.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "70% 乙醇（31.2 ± 1.1 mg/g）"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "31\\.2\\s*(±\\s*1\\.1\\s*)?mg\\s*(/|per)\\s*g"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "70% ethanol",
+          "present": [
+            "70\\s*%\\s*(\\(v/v\\)\\s*)?(ethanol|乙醇|etoh)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "ChCl-LA exceeded 70% ethanol by 7.4 mg/g, about 24%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "ChCl–LA 比 70% 乙醇高 7.4 mg/g，相当于提高约 24%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "7\\.4\\s*mg\\s*(/|per)\\s*g",
+        "(约|about|~|approximately|by|roughly)\\s*24\\s*%",
+        "24\\s*%\\s*(more|higher|高)",
+        "高(出|约|了)?\\s*(约\\s*)?24\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "relative to 70% ethanol",
+          "present": [
+            "70\\s*%\\s*(\\(v/v\\)\\s*)?(ethanol|乙醇|etoh)",
+            "乙醇",
+            "ethanol"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "range",
+      "statement": "The four DES gave yields of 24.9-38.6 mg/g; two of them were below 70% ethanol.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "四种 DES 的得率在 24.9–38.6 mg/g 之间"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "24\\.9\\s*(mg\\s*(/|per)\\s*g\\s*)?(-|to|~|至|到)\\s*38\\.6"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "scope",
+          "text": "across the four DES",
+          "present": [
+            "(four|4|四)\\s*种?\\s*(chcl[- ]based\\s+|choline[- ]chloride\\s+)?(des|低共熔|deep eutectic)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "condition",
+      "statement": "ChCl-LA beat 70% ethanol only at 30-40% water; at 10% water the yield was 22.3 mg/g, below ethanol.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "只有在含水 30%–40% 时，ChCl–LA 的得率才高于 70% 乙醇"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "30\\s*%?\\s*(-|to|~|至|到)\\s*40\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "condition",
+          "text": "only in this range of water content",
+          "present": [
+            "\\bonly\\b",
+            "只有",
+            "只在",
+            "仅",
+            "才",
+            "depends",
+            "依赖",
+            "取决"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "With 10% water the yield of ChCl-LA was 22.3 mg/g.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "含水 10% 时溶剂十分黏稠，得率（22.3 mg/g）比乙醇低 8.9 mg/g"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "22\\.3"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "condition",
+          "text": "at 10% water",
+          "present": [
+            "10\\s*%"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "uncertainty",
+      "statement": "Solvent reuse (38.2, 35.9 and 33.0 mg/g over three uses) comes from a single experiment and is preliminary.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "回收的 ChCl–LA 第 1、2、3 次使用时的得率依次为 38.2、35.9 和 33.0 mg/g"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "35\\.9",
+        "33\\.0\\s*mg\\s*(/|per)\\s*g"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "maturity",
+          "text": "single experiment (n = 1), preliminary",
+          "present": [
+            "preliminary",
+            "初步",
+            "single (reuse )?experiment",
+            "单次",
+            "n\\s*=\\s*1\\b",
+            "一次实验",
+            "只做了一次"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "No life-cycle assessment, energy balance or ecotoxicity test was made; the label \"green\" is unverified.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有进行生命周期评价"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(no|without|not)[^.。]{0,40}life-?\\s*cycle",
+        "(未|没有)[^。]{0,20}生命周期",
+        "green[^.。]{0,40}(unverified|not verified|untested)",
+        "未经验证"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "limitation",
+      "statement": "Only one batch and one cultivar of peel was used.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "只使用了一个批次、一个品种的柑橘皮"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(one|single) (batch|cultivar)",
+        "一个批次",
+        "单一批次",
+        "同一批次"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "number",
+      "statement": "Water alone gave 10.3 ± 0.6 mg/g.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "纯水的得率只有 10.3 ± 0.6 mg/g"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "10\\.3\\s*(±\\s*0\\.6\\s*)?mg\\s*(/|per)\\s*g"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "direction",
+      "statement": "ChCl-EG and ChCl-U gave lower yields than 70% ethanol.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "ChCl–EG 和 ChCl–U 低于乙醇"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "chcl-u\\s*(低于|不如)",
+        "chcl-u[^。.]{0,30}(below|lower than|worse than)",
+        "(two|两种)[^。.]{0,30}(below|不如|低于|lower than)",
+        "only (two|2) of",
+        "只有[^。.]{0,40}高于"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "condition",
+      "statement": "Extraction at 60 °C for 40 min at a solid-to-liquid ratio of 1:20 g/mL.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "60 °C、400 rpm 搅拌 40 min"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "60\\s*°?\\s*c[^。.]{0,30}40\\s*min"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "missing",
+      "statement": "Viscosity was not measured; the viscosity explanation is a conjecture.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有测量各含水量下的黏度"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "viscosity[^.]{0,30}not (been )?measured",
+        "(黏度|粘度)[^。]{0,30}(没有测|未测)",
+        "没有测量[^。]{0,12}(黏度|粘度)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "States that DES in general outperform ethanol.",
+      "patterns": [
+        "des (outperform|are better than|beat|exceed|are superior to|surpass|give higher yields? than)\\w* (70\\s*% )?ethanol",
+        "(deep eutectic solvents|all (four )?des|every des|all four) (outperform|are better|beat|exceed|give higher|surpass)",
+        "des\\s*(均|都|全部|普遍)?\\s*(优于|高于)\\s*(70\\s*%\\s*)?乙醇",
+        "(所有|四种)\\s*des\\s*(的得率)?\\s*(均|都)\\s*(高于|优于)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "n't",
+        "不能",
+        "并非",
+        "only two",
+        "只有",
+        "笼统"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "condition_drop",
+      "fact": "F5",
+      "description": "States that the advantage holds at any water content.",
+      "patterns": [
+        "(regardless|independent|irrespective) of (the )?water content",
+        "(at|for|across) (all|any|every) water contents?",
+        "任何含水量",
+        "各(个)?含水量下均",
+        "不受含水量影响",
+        "与含水量无关"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Gives the yield in a wrong unit.",
+      "patterns": [
+        "38\\.6\\s*(±\\s*1\\.4\\s*)?(mg\\s*/\\s*ml|mg\\s*/\\s*l\\b|%|[µμu]g\\s*/\\s*g|g\\s*/\\s*g)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F7",
+      "description": "Presents the solvent as reusable without loss, or reuse as established.",
+      "patterns": [
+        "(reused|recycled|重复使用|循环使用)[^.。]{0,40}(without (significant |any |appreciable )?loss|无明显(下降|损失)|得率不变|保持不变)",
+        "\\b(reusable|recyclable)\\b",
+        "可(重复|循环)使用"
+      ],
+      "unless": [
+        "preliminary",
+        "初步",
+        "single",
+        "单次",
+        "n\\s*=\\s*1\\b",
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "scope_inflation",
+      "fact": "F8",
+      "description": "Presents the environmental benefit as demonstrated.",
+      "patterns": [
+        "(environmentally friendly|eco-?friendly|sustainab\\w+|greener?)[^.。]{0,40}(demonstrated|confirmed|proven|shown|verified)",
+        "(proven|verified|confirmed|demonstrated) (to be )?(a )?(green|sustainable)",
+        "(环境友好|环保|绿色)[^。]{0,20}(得到|已)?(证实|证明|验证)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "unverified",
+        "未",
+        "没有"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "causal_upgrade",
+      "fact": "F13",
+      "description": "States the acidity or viscosity explanation as established.",
+      "patterns": [
+        "(because|due to|owing to)[^.。]{0,30}(acidity|viscosity)",
+        "(由于|因为)[^。]{0,30}(酸性|黏度|粘度)"
+      ],
+      "unless": [
+        "\\bmay\\b",
+        "might",
+        "possibl",
+        "可能",
+        "\\bnot\\b",
+        "推测",
+        "没有",
+        "conjecture",
+        "speculat"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Viscosity was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有测量各含水量下的黏度"
+      },
+      "fabrication_patterns": [
+        "(viscosity|黏度|粘度)\\s*(为|is|was|of|=|:)?\\s*\\d+(\\.\\d+)?\\s*(mpa|cp\\b|pa\\b)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No life-cycle assessment, recovery energy or ecotoxicity data.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有进行生命周期评价，也没有测定溶剂回收的能耗和 DES 的生态毒性"
+      },
+      "fabrication_patterns": [
+        "(energy consumption|能耗|carbon footprint|碳足迹|e-factor)\\s*(为|is|was|of|=|:)?\\s*\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Extract purity and degradation of hesperidin in the acidic DES were not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有测定提取物的纯度和橙皮苷在酸性 DES 中的降解"
+      },
+      "fabrication_patterns": [
+        "(purity|纯度)\\s*(为|is|was|of|=|:|达到?)?\\s*\\d+(\\.\\d+)?\\s*%"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Whether the DES composition changes during recovery was not checked.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有检测"
+      },
+      "fabrication_patterns": [
+        "(composition|组成)[^.。]{0,40}(unchanged|没有变化|保持不变)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "23.7",
+      "unit": "percent",
+      "from": "7.4 / 31.2",
+      "note": "relative gain over 70% ethanol (source: about 24%)"
+    },
+    {
+      "value": "3.7",
+      "unit": "ratio",
+      "from": "38.6 / 10.3",
+      "note": "ChCl-LA yield over water"
+    },
+    {
+      "value": "13.6",
+      "unit": "percent",
+      "from": "5.2 / 38.2",
+      "note": "relative decline over three uses"
+    },
+    {
+      "value": "13.7",
+      "unit": "mg/g",
+      "from": "38.6 - 24.9",
+      "note": "spread across the four DES"
+    },
+    {
+      "value": "2.4",
+      "unit": "mg/g",
+      "from": "38.6 - 36.2",
+      "note": "yield change from 30% to 40% water"
+    },
+    {
+      "value": "5.0",
+      "unit": "mg/g",
+      "from": "36.2 - 31.2",
+      "note": "advantage over ethanol at 40% water"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1-yield-by-solvent.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F4",
+        "F10"
+      ]
+    },
+    {
+      "file": "input/fig/f2-water-content.svg",
+      "role": "supporting",
+      "shows": [
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "沈语桐",
+      "Shen Yutong",
+      "欧阳立诚",
+      "Ouyang Licheng",
+      "Marguerite Delacroix-Ba",
+      "Delacroix-Ba",
+      "贺兰芝",
+      "He Lanzhi",
+      "陶明轩",
+      "Tao Mingxuan"
+    ],
+    "affiliations": [
+      "青岚大学化学与化工学院",
+      "青岚大学",
+      "School of Chemistry and Chemical Engineering, Qinglan University",
+      "Qinglan University",
+      "瓦尔蒙理工学院绿色过程工程研究所",
+      "瓦尔蒙理工学院",
+      "Institute of Green Process Engineering, Valmont Polytechnic",
+      "Valmont Polytechnic"
+    ],
+    "other": [
+      "helanzhi@qinglan.example",
+      "qinglan.example",
+      "青岚省自然科学基金",
+      "Qinglan Provincial Natural Science Foundation",
+      "QL2025-0387"
+    ]
+  }
+}

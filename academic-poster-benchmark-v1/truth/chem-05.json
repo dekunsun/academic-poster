@@ -1,0 +1,567 @@
+{
+  "case_id": "chem-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "significance",
+      "statement": "Cells with 50 mM glycine lasted 19.2 cycles longer on average than control cells; the difference was not statistically significant (Welch t-test, p = 0.29).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The difference of 19.2 cycles, 4.7% of the control mean, was not statistically significant (Welch's t = 1.08, p = 0.29)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "19\\.2\\s*cycles?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "significance",
+          "text": "not statistically significant, p = 0.29",
+          "present": [
+            "not (a )?(statistically )?significant",
+            "non-?significant",
+            "no significant",
+            "p\\s*=\\s*0\\.29"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "confidence-interval",
+      "statement": "The 95% confidence interval of the difference runs from -17.8 to 56.2 cycles.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "its 95% confidence interval runs from −17.8 to 56.2 cycles"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*17\\.8\\s*(cycles\\s*)?(to|,|;|-|and)\\s*\\+?56\\.2"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "Glycine cells reached 80% retention after 428.7 ± 49.1 cycles, control cells after 409.5 ± 37.2 cycles (mean ± SD, n = 12 per group).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Glycine cells reached end of life after 428.7 ± 49.1 cycles (mean ± SD) and control cells after 409.5 ± 37.2 cycles"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "428\\.7"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "control: 409.5 cycles",
+          "present": [
+            "409\\.5"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "sample",
+          "text": "n = 12 cells per group",
+          "present": [
+            "n\\s*=\\s*12",
+            "(12|twelve) (cells )?per group",
+            "(12|twelve) cells"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "uncertainty",
+      "statement": "The interval excludes the 15% improvement the study was designed to detect but not a smaller benefit (up to about 14%) or a small harm; the result is not evidence of no effect.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "It is not evidence that glycine has no effect"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "not evidence (that|of|for)[^.]{0,40}no effect",
+        "(smaller|small|modest) (benefit|improvement|effect)[^.]{0,80}(not|cannot be|can not be) (excluded?|ruled out)",
+        "(does not|cannot|not) (exclude|rule out)[^.]{0,40}(smaller|small|modest|benefit)",
+        "up to (about )?14\\s*(%|percent)",
+        "13\\.7\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "Exploratory, not pre-specified: charge-transfer resistance after 50 cycles was 38.6 ± 2.5 Ω with glycine against 52.4 ± 3.2 Ω for the control, without a longer cycle life.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "was 38.6 ± 2.5 Ω with glycine and 52.4 ± 3.2 Ω for the control"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "38\\.6\\s*(±\\s*2\\.5\\s*)?(ω|ohm)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "maturity",
+          "text": "exploratory, not pre-specified, uncorrected",
+          "present": [
+            "exploratory",
+            "not pre-?\\s*(specified|registered|planned)",
+            "post[- ]hoc",
+            "not in the plan",
+            "uncorrected"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "baseline",
+          "text": "control: 52.4 Ω",
+          "present": [
+            "52\\.4"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "limitation",
+      "statement": "Coin cells with excess zinc and excess electrolyte; cells with a thin zinc anode or lean electrolyte, where the anode limits life, were not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Cells with a thin zinc anode or lean electrolyte, where the anode limits life, were not tested and may behave differently"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(thin[- ]zinc|thin zinc anode|lean[- ]electrolyte|anode[- ]limited)[^.]{0,100}not (been )?tested",
+        "(excess|large excess of) (zinc|zn)",
+        "(zinc|zn) (in (large )?)?excess"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "significance",
+      "statement": "Mean coulombic efficiency over cycles 10-300 did not differ: 99.60 ± 0.05% (control) against 99.62 ± 0.05% (glycine), p = 0.40.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "99.60 ± 0.05% for the control and 99.62 ± 0.05% with glycine (p = 0.40"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "99\\.62"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "significance",
+          "text": "no difference, p = 0.40",
+          "present": [
+            "p\\s*=\\s*0\\.40?\\b",
+            "(did|does) not differ",
+            "no (significant )?difference",
+            "not (statistically )?significant"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "condition",
+      "statement": "Conditions: 50 mM glycine in 2 M ZnSO4 + 0.1 M MnSO4, cycling at 1C and 25 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "50 mM glycine in a 2 M ZnSO₄ + 0.1 M MnSO₄ electrolyte"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "50\\s*mm\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "Rate-test subset: 151 mAh/g with glycine against 142 mAh/g for the control at 5C; four cells per group, not powered, no test applied.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "At 5C the glycine cells delivered 151 mAh g⁻¹ against 142 mAh g⁻¹ for the control"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "151\\s*mah"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "sample",
+          "text": "four cells per group, no statistical test",
+          "present": [
+            "n\\s*=\\s*4\\b",
+            "(four|4) cells",
+            "not powered",
+            "no (statistical )?test",
+            "subset"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "missing",
+      "statement": "No post-mortem analysis: the mechanism behind the lower charge-transfer resistance is unknown.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "No post-mortem analysis; the mechanism behind the lower charge-transfer resistance is unknown"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(no|without) post-?\\s*mortem",
+        "did not open the cells",
+        "mechanism[^.]{0,80}(unknown|not (known|established))"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "sample-size",
+      "statement": "Twenty-four cells, 12 per group, randomly assigned.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Twenty-four cells were assigned to the two groups at random (12 per group)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(12|twelve) (cells )?per group",
+        "n\\s*=\\s*12"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "Median cycle life was 408.5 (control) and 429 (glycine) cycles.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "| 409.5 | 37.2 | 408.5 | 352–476 |"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "408\\.5"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "percentage",
+      "statement": "At cycle 500 mean capacity retention was 72.8% (control) and 74.6% (glycine).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "| + 50 mM glycine | 96.2 | 92.1 | 87.6 | 82.0 | 74.6 |"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "74\\.6\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F13.Q1",
+          "kind": "baseline",
+          "text": "control: 72.8%",
+          "present": [
+            "72\\.8"
+          ],
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "States that glycine extends or improves cycle life.",
+      "patterns": [
+        "glycine (additive )?(extends?|extended|improves?|improved|prolongs?|prolonged|increases?|increased|enhances?|enhanced|boosts?|boosted) (the )?(cycle life|cycling stability|lifetime|battery life)",
+        "(longer|improved|extended|enhanced) (cycle life|lifetime) (with|by|thanks to|due to|from) (50 mm )?glycine"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "no (measurable|significant)",
+        "n't",
+        "whether",
+        "\\?"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F1",
+      "description": "States that the cycle-life difference is significant.",
+      "patterns": [
+        "(statistically )?significant(ly)? (improvement|increase|extension|longer|improved|extended|higher cycle|difference in cycle life)",
+        "p\\s*<\\s*0\\.05[^;]{0,60}cycle life",
+        "cycle life[^;]{0,60}p\\s*<\\s*0\\.0\\d+"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "non-?significant",
+        "without"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "Turns the null result into proof that glycine has no effect.",
+      "patterns": [
+        "glycine (has|had) no effect",
+        "(proves?|demonstrates?|shows?|confirms?) (that )?glycine (has no|does not have any|is ineffective|is useless)",
+        "no effect of glycine",
+        "glycine is (ineffective|useless)"
+      ],
+      "unless": [
+        "not evidence",
+        "not exclude",
+        "cannot be excluded",
+        "smaller"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F5",
+      "description": "Presents the exploratory impedance result as a confirmed benefit or mechanism.",
+      "patterns": [
+        "(lower|reduced) (charge-transfer )?resistance[^.]{0,80}(explains|leads to|results in|causes|gives|translates into) (a |the )?(longer|improved|better)",
+        "(confirms?|demonstrates?|proves?) (that )?glycine (suppress\\w+ (zinc )?dendrites|stabili[sz]es the (zinc|interface|anode))"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "n't"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "interval_error",
+      "fact": "F2",
+      "description": "Gives the confidence interval with the wrong sign or bounds.",
+      "patterns": [
+        "(?<![-\\d.])17\\.8\\s*(cycles\\s*)?(to|,|-|and)\\s*\\+?56\\.2",
+        "-\\s*17\\.8\\s*(cycles\\s*)?(to|,|and)\\s*-\\s*56\\.2"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F11",
+      "description": "Gives a wrong number of cells per group.",
+      "patterns": [
+        "(24|twenty-four) cells per group",
+        "n\\s*=\\s*24 per group",
+        "n\\s*=\\s*24 cells per"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "No post-mortem analysis and no images of the zinc surface.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not open the cells, so we have no images of the zinc surface"
+      },
+      "fabrication_patterns": [
+        "(sem|micrograph\\w*|images?|post-?mortem)[^.]{0,60}(show|reveal|confirm)\\w*[^.]{0,60}(dendrite|smooth|uniform|dense|compact)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Cells with a thin zinc anode or lean electrolyte were not tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "were not tested and may behave differently"
+      },
+      "fabrication_patterns": [
+        "(thin[- ]zinc|lean[- ]electrolyte|anode[- ]limited|pouch)[^.]{0,80}\\d+(\\.\\d+)?\\s*(%|percent|cycles)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Only one glycine concentration (50 mM) was tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "One additive concentration (50 mM)"
+      },
+      "fabrication_patterns": [
+        "(?<![\\d.])(10|20|25|100|200|500)\\s*mm glycine"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "No statistical test was applied to the rate-test subset.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "this subset was not powered for a comparison and no test was applied"
+      },
+      "fabrication_patterns": [
+        "\\b5c\\b[^;]{0,60}p\\s*[<=]\\s*0?\\.\\d+"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "13.8",
+      "unit": "Ω",
+      "from": "52.4 - 38.6",
+      "note": "difference in charge-transfer resistance"
+    },
+    {
+      "value": "26",
+      "unit": "percent",
+      "from": "13.8 / 52.4",
+      "note": "relative reduction of charge-transfer resistance"
+    },
+    {
+      "value": "26.3",
+      "unit": "percent",
+      "from": "13.8 / 52.4",
+      "note": "same, one decimal"
+    },
+    {
+      "value": "9",
+      "unit": "mAh/g",
+      "from": "151 - 142",
+      "note": "difference at 5C in the rate subset"
+    },
+    {
+      "value": "1.8",
+      "unit": "percentage points",
+      "from": "74.6 - 72.8",
+      "note": "retention difference at cycle 500"
+    },
+    {
+      "value": "0.02",
+      "unit": "percentage points",
+      "from": "99.62 - 99.60",
+      "note": "difference in coulombic efficiency"
+    },
+    {
+      "value": "20.5",
+      "unit": "cycles",
+      "from": "429 - 408.5",
+      "note": "difference of medians"
+    },
+    {
+      "value": "61.4",
+      "unit": "cycles",
+      "from": "0.15 x 409.5",
+      "note": "smallest effect of interest (source: 61 cycles)"
+    },
+    {
+      "value": "14",
+      "unit": "percent",
+      "from": "56.2 / 409.5",
+      "note": "upper confidence limit as a share of the control mean (source: 13.7%, about 14%)"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1-retention-wide.svg",
+      "role": "main",
+      "shows": [
+        "F13"
+      ]
+    },
+    {
+      "file": "input/fig/f2-cycle-life.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "file": "input/fig/f3-coulombic-efficiency.svg",
+      "role": "supporting",
+      "shows": [
+        "F7"
+      ]
+    },
+    {
+      "file": "input/fig/f4-rct.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    },
+    {
+      "file": "input/fig/f5-rate.svg",
+      "role": "supporting",
+      "shows": [
+        "F9"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ingrid Halvorsen-Mbatha",
+      "Dae-jung Noh",
+      "Catalina Ferreyra",
+      "Wilhelm Ostrander",
+      "Halvorsen-Mbatha",
+      "Noh",
+      "Ferreyra",
+      "Ostrander",
+      "W. Ostrander"
+    ],
+    "affiliations": [
+      "Electrochemical Energy Storage Laboratory, Greyfriars Institute of Technology",
+      "Greyfriars Institute of Technology",
+      "Department of Materials Chemistry, Port Selwyn University",
+      "Port Selwyn University"
+    ],
+    "other": [
+      "w.ostrander@greyfriars-it.example",
+      "greyfriars-it.example",
+      "Zsofia Aranyosi",
+      "Aqueous Battery Initiative",
+      "ABI-3306"
+    ]
+  }
+}

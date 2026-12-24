@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-007",
+  "name": "Bilingual CJK",
+  "case_id": "ml-06",
+  "board": "A0",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}

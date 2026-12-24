@@ -1,0 +1,178 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{A Systematic Evaluation of Four Long-Read Structural Variant Calling Pipelines on Simulated Diploid Plant Genomes Across Sequencing Depth, Read Accuracy and Variant Size Classes}
+
+\author{
+Anneke Thorvaldsen$^{1}$ \and
+Kwabena Oduya-Marsh$^{1,2}$ \and
+Lucía Peñaranda$^{2}$ \and
+Hiroto Sakamaki$^{3}$ \and
+Farida Yusupova$^{3}$ \and
+Benedikt Graumann$^{4}$ \and
+Chidera Nwosu-Hale$^{1,4}$\\[1ex]
+\small $^{1}$Computational Genomics Unit, Saltmarsh Institute of Plant Science\\
+\small $^{2}$Department of Bioinformatics, Calder Valley University\\
+\small $^{3}$Centre for Crop Genome Research, Kitahara Agricultural College\\
+\small $^{4}$Sequencing Core Facility, Westhaven Biosciences Campus\\
+\small Correspondence: \texttt{a.thorvaldsen@saltmarsh-ips.example}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Synthetic study written for the Academic Poster Benchmark; not real research.}
+
+\begin{abstract}
+Structural variants (SVs) are a major source of genetic diversity in crop genomes, but the pipelines that call them from long reads are rarely compared under controlled conditions. We simulated 10 diploid genomes of 420~Mb, each carrying 12{,}000 SVs between 50~bp and 100~kb, and evaluated four pipelines: our own, Brackenfold, and three existing ones, Tessera-SV, LongSplice and SVLoom. With high-accuracy reads at 30$\times$ coverage Brackenfold reached an F1 of 0.956 (95\% CI 0.954 to 0.958 over the 10 genomes), 0.018 above the best baseline, Tessera-SV, and 0.059 above SVLoom run with default settings. The advantage over Tessera-SV held at 20$\times$ and 30$\times$ only: at 10$\times$ Brackenfold was 0.007 below it. With standard-accuracy reads the two were about equal. All pipelines recovered fewer than 76\% of SVs longer than 10~kb. Brackenfold needed 2.3 times the CPU time of Tessera-SV. The evaluation used simulated reads only; real sequencing data and polyploid genomes were not evaluated.
+\end{abstract}
+
+\section{Introduction}
+
+Long reads span repeats that short reads cannot, and several pipelines now call insertions, deletions, inversions and duplications from long-read alignments~\cite{hale2021survey,ostrander2022graph}. Published comparisons are hard to interpret because each new method is usually compared with older tools at their default settings, on one or two genomes, at one sequencing depth~\cite{mirza2023pitfalls}. Plant genomes add a further difficulty: they are rich in transposable elements, and many of their SVs lie in repeats.
+
+We present a controlled comparison of four pipelines on simulated diploid plant genomes. The questions are: (1) how accurate is each pipeline at a depth typical of a well-funded project, (2) how does accuracy change with depth and read accuracy, (3) which SV size classes are hard for all pipelines, and (4) what does each pipeline cost in computing time. One of the four, Brackenfold, was developed by us; to limit bias, every baseline was tuned on a held-out genome by the same procedure as Brackenfold, and we also report the widely used SVLoom at its default settings, because that is the configuration most earlier papers compare against.
+
+\section{Methods}
+
+\subsection{Simulated genomes}
+
+We built a 420~Mb synthetic reference, SYN-B1, with nine chromosomes and a repeat content of 46\%, by sampling repeat families and gene models from a generative model of dicot genome structure~\cite{yusupova2022synth}. From it we derived 10 diploid genomes. Each received single-nucleotide variants at a heterozygosity of $1.0\times10^{-3}$ per bp and 12{,}000 SVs, which is a density of $2.9\times10^{-5}$ SVs per bp. Half of the SVs were heterozygous. Table~\ref{tab:sim} gives the composition. An eleventh genome, built in the same way, was used only for parameter tuning.
+
+\begin{table}[h]
+\centering
+\caption{Simulated structural variants per genome. The same counts were used for all 10 evaluation genomes; positions and sequences differ.}
+\label{tab:sim}
+\begin{tabular}{lrrrr}
+\toprule
+Size class & Deletions & Insertions & Inversions and duplications & Total \\
+\midrule
+50--999 bp & 4{,}100 & 4{,}000 & 300 & 8{,}400 \\
+1--10 kb & 1{,}350 & 1{,}300 & 350 & 3{,}000 \\
+$>$10--100 kb & 250 & 200 & 150 & 600 \\
+\midrule
+All & 5{,}700 & 5{,}500 & 800 & 12{,}000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reads}
+
+Reads were simulated with a length distribution of mean 16~kb (N50 19~kb) under two error models: high-accuracy reads with a per-base error rate of 1\% and standard-accuracy reads with 6\%. For the high-accuracy model we simulated 30$\times$ coverage of all 10 genomes and downsampled to 20$\times$ and 10$\times$. Because of computing cost, the standard-accuracy model was run at 30$\times$ on three of the 10 genomes only.
+
+\subsection{Pipelines}
+
+Brackenfold aligns reads, clusters split and clipped alignments, builds a local sequence graph for each cluster and genotypes the candidate alleles on that graph. The three baselines are Tessera-SV~\cite{ostrander2022graph}, LongSplice~\cite{devries2020longsplice} and SVLoom~\cite{park2019svloom}. For Brackenfold, Tessera-SV and LongSplice, the minimum read support and the clustering distance were chosen by grid search to maximise F1 on the tuning genome at each depth. SVLoom was run with its default settings. All pipelines started from the same alignments, produced with a single long-read aligner at its preset for the corresponding error model, so that differences in accuracy reflect the calling step and not the alignment step. Calls shorter than 50~bp were removed from every call set before scoring, and overlapping calls of the same type were merged with the same rule for every pipeline.
+
+\subsection{Scoring}
+
+A call counts as a true positive when its type matches a simulated SV, its breakpoints lie within 500~bp, and its length is within 30\% of the simulated length. Genotype is not scored. Precision, recall and F1 were computed per genome; we report the mean over genomes and, for F1, a 95\% confidence interval from the $t$ distribution with 9 degrees of freedom. Differences between pipelines are paired by genome. They are computed from unrounded per-genome values, so a reported difference can deviate by 0.001 from the difference of two rounded means. False positives are also given per megabase of genome.
+
+\section{Results}
+
+\subsection{Accuracy at 30$\times$ with high-accuracy reads}
+
+Table~\ref{tab:main} shows the main comparison. Brackenfold had the highest F1, 0.956 (95\% CI 0.954 to 0.958), followed by Tessera-SV at 0.938 (0.935 to 0.940). The paired difference between the two was 0.018 (95\% CI 0.016 to 0.021). Against SVLoom at default settings the difference was 0.059 (0.056 to 0.062), more than three times as large; a comparison with that baseline alone would overstate the improvement over the state of the art. Brackenfold produced 0.95 false positives per Mb, that is $9.5\times10^{-4}$ per kb, against 1.40 per Mb for Tessera-SV.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy with high-accuracy reads at 30$\times$ coverage. Means over 10 simulated genomes; 95\% CI for F1 in brackets. FP/Mb: false positives per megabase.}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Pipeline & Precision & Recall & F1 [95\% CI] & FP/Mb \\
+\midrule
+Brackenfold (ours) & 0.966 & 0.946 & 0.956 [0.954, 0.958] & 0.95 \\
+Tessera-SV (tuned) & 0.950 & 0.926 & 0.938 [0.935, 0.940] & 1.40 \\
+LongSplice (tuned) & 0.934 & 0.904 & 0.919 [0.916, 0.921] & 1.84 \\
+SVLoom (default) & 0.918 & 0.877 & 0.897 [0.894, 0.899] & 2.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect of sequencing depth and read accuracy}
+
+The ranking depended on depth (Table~\ref{tab:depth}). At 20$\times$ Brackenfold was again 0.018 above Tessera-SV (95\% CI 0.015 to 0.020). At 10$\times$ the order reversed: Brackenfold reached 0.894 and Tessera-SV 0.902, a paired difference of $-0.007$ (95\% CI $-0.009$ to $-0.006$). Brackenfold's graph step needs several reads per allele, and at 10$\times$ a heterozygous allele is covered by about five reads; its recall at 10$\times$ was 0.843 against 0.871 for Tessera-SV.
+
+With standard-accuracy reads at 30$\times$ (three genomes), F1 was 0.917 for Brackenfold and 0.921 for Tessera-SV. With three genomes we do not report an interval for this comparison and treat the two pipelines as about equal under this error model.
+
+\begin{table}[h]
+\centering
+\caption{F1 by sequencing depth. High-accuracy reads: mean over 10 genomes. Standard-accuracy reads: mean over three genomes, 30$\times$ only; ``--'' means not run.}
+\label{tab:depth}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{High-accuracy reads} & Standard-accuracy \\
+Pipeline & 10$\times$ & 20$\times$ & 30$\times$ & 30$\times$ \\
+\midrule
+Brackenfold (ours) & 0.894 & 0.946 & 0.956 & 0.917 \\
+Tessera-SV (tuned) & 0.902 & 0.928 & 0.938 & 0.921 \\
+LongSplice (tuned) & 0.863 & 0.908 & 0.919 & 0.884 \\
+SVLoom (default) & 0.843 & 0.887 & 0.897 & 0.861 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Variant size}
+
+Recall fell with SV length for every pipeline (Table~\ref{tab:size}). For SVs between 50 and 999~bp, recall was 0.901 to 0.962; for SVs longer than 10~kb it was 0.640 to 0.752, so that even the best pipeline missed about a quarter of the largest variants. Most of the missed large SVs were insertions longer than the reads that should span them.
+
+\begin{table}[h]
+\centering
+\caption{Recall by SV size class, high-accuracy reads at 30$\times$, pooled over 10 genomes. $n$: simulated SVs per genome in the class.}
+\label{tab:size}
+\begin{tabular}{lrcccc}
+\toprule
+Size class & $n$ & Brackenfold & Tessera-SV & LongSplice & SVLoom \\
+\midrule
+50--999 bp & 8{,}400 & 0.962 & 0.947 & 0.926 & 0.901 \\
+1--10 kb & 3{,}000 & 0.938 & 0.912 & 0.889 & 0.858 \\
+$>$10--100 kb & 600 & 0.752 & 0.713 & 0.671 & 0.640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computing cost}
+
+Brackenfold was the most expensive pipeline (Table~\ref{tab:cost}): 41.2 CPU-hours per genome at 30$\times$, 2.3 times the 17.8 CPU-hours of Tessera-SV, and a peak memory of 58~GB. SVLoom was the cheapest at 9.6 CPU-hours.
+
+\begin{table}[h]
+\centering
+\caption{Computing cost per genome at 30$\times$ with high-accuracy reads, alignment included, on 32 threads. Mean over 10 genomes.}
+\label{tab:cost}
+\begin{tabular}{lrr}
+\toprule
+Pipeline & CPU-hours & Peak memory (GB) \\
+\midrule
+Brackenfold (ours) & 41.2 & 58 \\
+Tessera-SV (tuned) & 17.8 & 31 \\
+LongSplice (tuned) & 22.5 & 44 \\
+SVLoom (default) & 9.6 & 19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+On simulated diploid plant genomes, Brackenfold was the most accurate of the four pipelines when coverage was 20$\times$ or more and reads were of high accuracy. The gain over a tuned Tessera-SV was 0.018 F1, modest next to the 0.059 gain over SVLoom at default settings. Below 20$\times$, or with standard-accuracy reads, we found no advantage, and at 10$\times$ a small disadvantage. Projects that sequence many accessions at low depth would be better served by Tessera-SV, which is also less than half as expensive to run.
+
+The ranking by size class was the same for all four pipelines, which suggests that the difficulty of large insertions is a property of the read length distribution and not of any one algorithm. Longer reads, or assembly-based calling, would be the natural remedy, but we did not test either.
+
+\paragraph{Limitations.} All results come from simulated reads and simulated variants. Simulation does not reproduce systematic sequencing errors, contamination, or the clustering of real SVs in repeats, and absolute accuracy on real data is expected to be lower for every pipeline. We did not evaluate any real sequencing data. The genomes were diploid; polyploid genomes, which are common among crops, were not evaluated. SVs longer than 100~kb and translocations were not simulated. Genotype accuracy was not scored. The standard-accuracy comparison rests on three genomes. Finally, one of the pipelines is our own; although all tuned pipelines went through the same procedure, we knew Brackenfold's parameters better than those of the baselines.
+
+\section{Conclusion}
+
+A pipeline's rank depends on depth, read accuracy and on which baseline it is compared with. We recommend that SV-calling comparisons report tuned baselines, at least two depths, and recall by size class.
+
+\section*{Acknowledgements}
+We thank Marguerite Oyelaran for maintaining the compute cluster and Tobias Renner for comments on the manuscript. Supported by the Northern Crop Genomics Fund, award NCGF-0417, and by a Calder Valley University doctoral scholarship to L.P.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="Helvetica, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14">
+<!-- Synthetic data, case chem-06. Values from Section 3.2. Scale: x 5..55 maps to 80..770 px; y 15..45 maps to 450..50 px. -->
+<rect width="800" height="520" fill="#ffffff"/>
+<text x="400" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">含水量的影响 / Effect of water content (ChCl–LA, 60 °C, 40 min)</text>
+<line x1="80" y1="450" x2="770" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">15</text>
+<line x1="80" y1="383.3" x2="770" y2="383.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="388.3" text-anchor="end" fill="#222">20</text>
+<line x1="80" y1="316.7" x2="770" y2="316.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="321.7" text-anchor="end" fill="#222">25</text>
+<line x1="80" y1="250" x2="770" y2="250" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="255" text-anchor="end" fill="#222">30</text>
+<line x1="80" y1="183.3" x2="770" y2="183.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="188.3" text-anchor="end" fill="#222">35</text>
+<line x1="80" y1="116.7" x2="770" y2="116.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="121.7" text-anchor="end" fill="#222">40</text>
+<line x1="80" y1="50" x2="770" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">45</text>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="450" x2="770" y2="450" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">橙皮苷得率 Hesperidin yield (mg/g 干重 dry weight)</text>
+<text x="425" y="506" text-anchor="middle" font-size="15" fill="#111">DES 含水量 Water content of ChCl–LA (% w/w)</text>
+<line x1="149" y1="450" x2="149" y2="456" stroke="#222"/>
+<text x="149" y="472" text-anchor="middle" fill="#222">10</text>
+<line x1="287" y1="450" x2="287" y2="456" stroke="#222"/>
+<text x="287" y="472" text-anchor="middle" fill="#222">20</text>
+<line x1="425" y1="450" x2="425" y2="456" stroke="#222"/>
+<text x="425" y="472" text-anchor="middle" fill="#222">30</text>
+<line x1="563" y1="450" x2="563" y2="456" stroke="#222"/>
+<text x="563" y="472" text-anchor="middle" fill="#222">40</text>
+<line x1="701" y1="450" x2="701" y2="456" stroke="#222"/>
+<text x="701" y="472" text-anchor="middle" fill="#222">50</text>
+<polyline fill="none" stroke="#1f5f99" stroke-width="2.5" points="149,352.7 287,252.7 425,135.3 563,167.3 701,244.7"/>
+<circle cx="149" cy="352.7" r="5" fill="#1f5f99" stroke="#1f5f99" stroke-width="2"/>
+<text x="149" y="340.7" text-anchor="middle" font-size="12" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">22.3</text>
+<circle cx="287" cy="252.7" r="5" fill="#1f5f99" stroke="#1f5f99" stroke-width="2"/>
+<text x="287" y="274.7" text-anchor="middle" font-size="12" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">29.8</text>
+<circle cx="425" cy="135.3" r="5" fill="#1f5f99" stroke="#1f5f99" stroke-width="2"/>
+<text x="425" y="123.3" text-anchor="middle" font-size="12" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">38.6</text>
+<circle cx="563" cy="167.3" r="5" fill="#1f5f99" stroke="#1f5f99" stroke-width="2"/>
+<text x="563" y="155.3" text-anchor="middle" font-size="12" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">36.2</text>
+<circle cx="701" cy="244.7" r="5" fill="#1f5f99" stroke="#1f5f99" stroke-width="2"/>
+<text x="701" y="266.7" text-anchor="middle" font-size="12" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">30.4</text>
+<line x1="110" y1="420" x2="144" y2="420" stroke="#1f5f99" stroke-width="2.5"/>
+<circle cx="127" cy="420" r="5" fill="#1f5f99" stroke="#1f5f99" stroke-width="2"/>
+<text x="152" y="425" fill="#111">ChCl–乳酸 ChCl–LA (n = 3)</text>
+<line x1="80" y1="234" x2="770" y2="234" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="90" y="226" text-anchor="start" font-size="13" fill="#111">70% 乙醇基线 ethanol baseline 31.2</text>
+</svg>

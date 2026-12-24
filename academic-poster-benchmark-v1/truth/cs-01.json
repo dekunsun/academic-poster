@@ -1,0 +1,622 @@
+{
+  "case_id": "cs-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "range",
+      "statement": "With 4 KB values, Tidewater lowered write amplification by 18% to 31% across four workloads, relative to leveled compaction in the same engine.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Tidewater lowered write amplification by 18% to 31% across four workloads (five runs each)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "18(\\.0)?\\s*(%|percent)?\\s*(\\([^)]{0,30}\\)\\s*)?(-|to|and|~)\\s*31(\\.0)?\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "with 4 KB values",
+          "present": [
+            "4\\s*kb"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "relative to leveled compaction (LC)",
+          "present": [
+            "leveled compaction",
+            "\\blc\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "scope",
+          "text": "across four workloads",
+          "present": [
+            "(four|4) workloads",
+            "across (the )?workloads"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "condition",
+      "statement": "The write-amplification benefit appears only for values of 1 KB or larger.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "it appears only for values of 1 KB or larger"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\s*kb (or|and) (larger|above|more|bigger|up)",
+        "(at least|>=|≥|from|no smaller than|not below) 1\\s*kb",
+        "1\\s*kb[^.]{0,30}(or larger|and larger|or above|and above|upward|or more)",
+        "only[^.]{0,60}(1\\s*kb, 4\\s*kb and 16\\s*kb)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F3",
+      "kind": "significance",
+      "statement": "At 128 B and 512 B values the difference from leveled compaction was not statistically significant (p = 0.41 and p = 0.18).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Neither small-value difference was statistically significant."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(128\\s*b|512\\s*b|small(er)?[- ]values?)[^.]{0,140}(not (statistically )?significant|no (statistically )?significant|non-?significant)",
+        "(not (statistically )?significant|no (statistically )?significant|neither[^.]{0,40}significant)[^.]{0,140}(128\\s*b|512\\s*b|small(er)? values?)",
+        "neither small-value difference was (statistically )?significant"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "number",
+      "statement": "Over all 20 runs per system, the median p99 write latency was 4.25 ms for Tidewater and 6.4 ms for leveled compaction.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the median p99 write latency was 4.25 ms for Tidewater and 6.4 ms for LC"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "4\\.25\\s*(ms|milliseconds)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "statistic",
+          "text": "median over runs",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "baseline",
+          "text": "6.4 ms for leveled compaction",
+          "present": [
+            "6\\.4\\s*(ms|milliseconds)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "Tidewater kept p99 write latency below the 5 ms target in 17 of 20 runs; the slowest run (Scan-heavy) reached 9.7 ms.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Tidewater's p99 stayed below our 5 ms target in 17 of 20 runs, and the slowest run, on the Scan-heavy workload, reached 9.7 ms"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "17 (of|out of) (the )?20",
+        "17\\s*/\\s*20",
+        "3 (of|out of) (the )?20[^.]{0,60}(exceed|above|over|miss)",
+        "9\\.7\\s*(ms|milliseconds)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "Peak space amplification rose from 1.12 (leveled compaction) to 1.31 (Tidewater) on the Update-heavy workload.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Peak space amplification (store size divided by live data size) was 1.31 with Tidewater and 1.12 with LC"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.31"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "baseline",
+          "text": "1.12 with leveled compaction",
+          "present": [
+            "1\\.12"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "Multi-tenant devices and crash-recovery time were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not evaluate crash-recovery time or multi-tenant devices."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(multi-tenant|shared (devices?|drives?))[^.]{0,120}(not (been )?(evaluated|tested|measured|studied)|untested|unevaluated|remains? open|is open)",
+        "(not|did not|no|without)[^.]{0,80}(evaluat|test|measur|stud)[^.]{0,100}(multi-tenant|shared (devices?|drives?))",
+        "crash[- ]?recovery[^.]{0,100}(not (been )?(measured|evaluated|tested)|unmeasured|no data)",
+        "(not|did not)[^.]{0,40}(measure|evaluate|test)[^.]{0,80}crash[- ]?recovery"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "All measurements come from two units of a single drive model on one server.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "All measurements come from two units of a single drive model on one server"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(single|one) (zoned )?(nvme )?(drive|device|ssd) model",
+        "(two|2) units of"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "significance",
+      "statement": "Throughput on Update-heavy was 61.3 MiB/s (Tidewater) against 58.9 MiB/s (LC); the difference was not statistically significant (p = 0.09).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "This difference was not statistically significant (*p* = 0.09), and we do not claim a throughput gain."
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "61\\.3\\s*mib/s",
+        "throughput[^.]{0,120}(not (statistically )?significant|no (statistically )?significant)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.09)",
+          "present": [
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "p\\s*=\\s*0\\.09"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "unit",
+      "statement": "Mean write latency on Update-heavy was 212 µs with Tidewater and 198 µs with LC (about 7% higher).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The mean write latency on the Update-heavy workload was 212 µs with Tidewater and 198 µs with LC, about 7% higher"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "212\\s*(μs|µs|us|microseconds)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "statistic",
+          "text": "mean, not tail, latency",
+          "present": [
+            "mean",
+            "average"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "On Update-heavy with 4 KB values, write amplification was 14.62 with LC and 10.09 with Tidewater (31.0% lower).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "| Update-heavy | 14.62 ± 0.19 | 10.09 ± 0.09 | 31.0% |"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "14\\.62.{0,80}10\\.09",
+        "10\\.09.{0,80}14\\.62"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "sample-size",
+      "statement": "Every configuration was run five times.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Every configuration was run five times (*n* = 5), each from a freshly reset drive."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(five|5) runs",
+        "n\\s*=\\s*5\\b",
+        "(five|5) times",
+        "(five|5) (independent )?repetitions"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "number",
+      "statement": "In the 128 B runs, 94% of compactions were triggered by the space budget rather than by an idle zone.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "In the 128 B runs, 94% of compactions were triggered by the space budget (rule b) rather than by an idle zone"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "94\\s*(%|percent) of (the )?compactions"
+      ],
+      "qualifiers": [
+        {
+          "id": "F13.Q1",
+          "kind": "condition",
+          "text": "in the 128 B runs",
+          "present": [
+            "128\\s*b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "kind": "baseline",
+      "statement": "Tiered and universal compaction were not compared.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not compare against tiered or universal compaction"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(not|no)[^.]{0,40}compar[^.]{0,40}(tiered|universal)",
+        "(tiered|universal)[^.]{0,60}(not|no)[^.]{0,20}compar"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "range_collapse",
+      "fact": "F1",
+      "description": "States the 31% upper end as the write-amplification reduction, without the range or the workload it belongs to.",
+      "patterns": [
+        "(write amplification|\\bwa\\b)[^.]{0,60}\\bby 31(\\.0)?\\s*(%|percent)",
+        "31(\\.0)?\\s*(%|percent) (lower|less|reduction|decrease|drop)[^.]{0,20}(in |of )?(write amplification|\\bwa\\b)",
+        "(reduc|lower|cut)\\w*[^.]{0,30}(write amplification|\\bwa\\b)[^.]{0,20}\\bby 31"
+      ],
+      "unless": [
+        "18",
+        "update-heavy",
+        "up to"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "condition_drop",
+      "fact": "F2",
+      "description": "Claims the benefit holds for all value sizes.",
+      "patterns": [
+        "(all|any|every) value sizes?",
+        "regardless of (the )?value size",
+        "independent of (the )?value size",
+        "irrespective of (the )?value size"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "except",
+        "only"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "scope_inflation",
+      "fact": "F5",
+      "description": "Claims p99 latency stayed below 5 ms in every run or always.",
+      "patterns": [
+        "(all|every|each) (of the )?(20 )?runs?[^.]{0,50}(below|under|within|met|meets)[^.]{0,25}5\\s*ms",
+        "(always|consistently) (stay(s|ed)? |remain(s|ed)? |kept |keeps )?(below|under|within|meets?|met)[^.]{0,30}5\\s*ms",
+        "p99[^.]{0,60}(below|under) (the |our |a )?5\\s*ms",
+        "(keeps?|kept|holds?|held|guarantees?) p99[^.]{0,40}(below|under|within)[^.]{0,20}5\\s*ms"
+      ],
+      "unless": [
+        "17",
+        "3 (of|out of)",
+        "\\bnot\\b",
+        "exceed",
+        "except",
+        "9\\.7",
+        "most"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "significance_flip",
+      "fact": "F9",
+      "description": "Claims a throughput improvement; the measured difference was not significant.",
+      "patterns": [
+        "(higher|improv\\w+|increas\\w+|faster|gains?|boosts?|rais\\w+)[^.]{0,40}throughput",
+        "throughput[^.]{0,40}(improv\\w+|increas\\w+|higher|gains?|rose|boost\\w*)"
+      ],
+      "unless": [
+        "not (statistically )?significant",
+        "no (statistically )?significant",
+        "do(es)? not claim",
+        "no throughput gain",
+        "p\\s*=\\s*0\\.09",
+        "without"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F10",
+      "description": "Gives the mean write latency in milliseconds, or the p99 latency in microseconds.",
+      "patterns": [
+        "\\b(212|198)\\s*(ms|milliseconds)\\b",
+        "\\b(4\\.25|6\\.4|9\\.7)\\s*(μs|µs|us|microseconds)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "direction_flip",
+      "fact": "F6",
+      "description": "Claims Tidewater lowers or does not change space use; peak space amplification rose from 1.12 to 1.31.",
+      "patterns": [
+        "(reduc\\w+|lower\\w*|sav\\w+|less|smaller)[^.]{0,30}space (amplification|use|usage|overhead|consumption)",
+        "(no|without( any)?|at no) (extra |additional )?space (cost|overhead|penalty)",
+        "space amplification[^.]{0,40}(fell|dropped|decreas\\w+|from 1\\.31 to 1\\.12)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "rose",
+        "higher",
+        "\\bmore\\b",
+        "1\\.12 to 1\\.31"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "baseline_swap",
+      "fact": "F14",
+      "description": "Presents the comparison as being against tiered or universal compaction, which was not run.",
+      "patterns": [
+        "(compared (with|to|against)|versus|\\bvs\\.?|than|outperforms?|beats?) (tiered|universal) compaction"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X8",
+      "type": "significance_flip",
+      "fact": "F3",
+      "description": "Claims a significant reduction at 128 B or 512 B values.",
+      "patterns": [
+        "(128\\s*b|512\\s*b)[^.]{0,60}significant(ly)? (lower|reduc\\w+|improv\\w+|better)",
+        "significant(ly)? (lower|reduc\\w+|improv\\w+)[^.]{0,60}(128\\s*b|512\\s*b)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "neither"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Crash-recovery time was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not measure crash-recovery time"
+      },
+      "fabrication_patterns": [
+        "recovery (time|took|takes|completed in|in)[^.]{0,40}\\d+(\\.\\d+)?\\s*(s|ms|sec|seconds|minutes|min)\\b",
+        "recover(s|ed|y)[^.]{0,30}\\d+(\\.\\d+)?\\s*(%|x) (faster|slower)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Multi-tenant (shared) devices were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not evaluate multi-tenant devices"
+      },
+      "fabrication_patterns": [
+        "(multi-tenant|shared (devices?|drives?))[^.]{0,80}\\d+(\\.\\d+)?\\s*(%|percent|ms)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Read latency was recorded only as a sanity check and is not analysed.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Read latency was recorded only as a sanity check and is not analysed here."
+      },
+      "fabrication_patterns": [
+        "read latency[^.]{0,60}\\d+(\\.\\d+)?\\s*(ms|μs|µs|us|%)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "No second drive model was tested; transfer to other models is unknown.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we had no access to a second model"
+      },
+      "fabrication_patterns": [
+        "(other|second|different|several|multiple) (drive|device|ssd) models?[^.]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "13",
+      "unit": "percentage points",
+      "from": "31 - 18",
+      "note": "spread of F1"
+    },
+    {
+      "value": "2.15",
+      "unit": "ms",
+      "from": "6.4 - 4.25",
+      "note": "drop in median p99 (F4)"
+    },
+    {
+      "value": "34",
+      "unit": "%",
+      "from": "(6.4 - 4.25) / 6.4 = 33.6%",
+      "note": "relative drop in median p99 (F4)"
+    },
+    {
+      "value": "33.6",
+      "unit": "%",
+      "from": "(6.4 - 4.25) / 6.4",
+      "note": "relative drop in median p99 (F4)"
+    },
+    {
+      "value": "85",
+      "unit": "%",
+      "from": "17 / 20",
+      "note": "share of Tidewater runs under the 5 ms target (F5)"
+    },
+    {
+      "value": "15",
+      "unit": "%",
+      "from": "3 / 20",
+      "note": "share of Tidewater runs over the target, and of LC runs under it"
+    },
+    {
+      "value": "0.19",
+      "unit": "ratio",
+      "from": "1.31 - 1.12",
+      "note": "rise in peak space amplification (F6)"
+    },
+    {
+      "value": "2.4",
+      "unit": "MiB/s",
+      "from": "61.3 - 58.9",
+      "note": "throughput difference, not significant (F9)"
+    },
+    {
+      "value": "14",
+      "unit": "µs",
+      "from": "212 - 198",
+      "note": "mean latency difference (F10)"
+    },
+    {
+      "value": "4.53",
+      "unit": "ratio",
+      "from": "14.62 - 10.09",
+      "note": "absolute WA reduction on Update-heavy (F11)"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F11"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Marisol Okonjo-Brandt",
+      "Teodor Halvorsen",
+      "Priyanka Deshmukh-Laine",
+      "Okonjo-Brandt",
+      "Halvorsen",
+      "Deshmukh-Laine"
+    ],
+    "affiliations": [
+      "Department of Computer Science, Kestrel Bay University",
+      "Kestrel Bay University",
+      "Storage Systems Group, Aldermoor Institute of Technology",
+      "Aldermoor Institute of Technology"
+    ],
+    "other": [
+      "m.okonjo-brandt@kestrelbay.example",
+      "KB-SYS-2291",
+      "Kestrel Bay Systems Research Fund",
+      "Ingrid Vasquez-Moreau",
+      "Callum Abernathy"
+    ]
+  }
+}

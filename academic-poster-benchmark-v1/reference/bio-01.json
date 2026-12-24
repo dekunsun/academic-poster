@@ -1,0 +1,247 @@
+{
+  "case_id": "bio-01",
+  "lang": "en",
+  "title": "Biochar amendment and ammonia-oxidising archaea in an acidic sandy loam: an eight-week mesocosm experiment with a small field pilot",
+  "authors": [
+    {
+      "name": "Henrike Solvang",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Tomasz Okonjo",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Mirela Castellanos",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Dae-ho Lindqvist",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Soil Microbiology Group, Marrowfield Institute for Land Research",
+    "Department of Environmental Sciences, Eastmere University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "After eight weeks, biochar at 2% w/w was followed by 1.5-fold more archaeal amoA genes than in the control, while bacterial amoA abundance did not differ significantly (p = 0.68).",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Biochar raises the pH of acidic soils and has been proposed to change which microorganisms carry out the first step of nitrification.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We asked whether biochar changes the abundance of ammonia-oxidising archaea (AOA) and bacteria (AOB) in an acidic sandy loam, and whether potential nitrification rate is related to either group.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Design",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "24 mesocosms of one acidic sandy loam (initial pH 5.4) were incubated for eight weeks at 18 °C: 12 with oak-wood biochar at 2% w/w and 12 without (control).",
+          "facts": [
+            "F9",
+            "F10"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Archaeal and bacterial amoA genes were quantified by qPCR, potential nitrification rate (PNR) by a shaken-slurry assay, and community composition by 16S rRNA gene sequencing.",
+          "facts": []
+        },
+        {
+          "sid": "S5",
+          "text": "A field pilot at the same site had four plots with biochar at 20 t per ha and four tilled control plots.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-1",
+      "heading": "Archaeal, not bacterial, amoA abundance was higher with biochar",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "amoA gene abundance after eight weeks; means and 95% confidence intervals, n = 12 mesocosms per treatment. Archaeal abundance is in units of 10^6 and bacterial abundance in units of 10^5 copies per g dry soil.",
+          "facts": [
+            "F9"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "Archaeal amoA abundance was 5.36 × 10^6 copies per g dry soil with biochar against 3.49 × 10^6 in the control, 1.5-fold higher (difference 1.87 × 10^6; 95% CI 0.94 to 2.80 × 10^6; p < 0.001).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "Bacterial amoA abundance did not differ significantly: 8.87 × 10^5 copies per g with biochar against 8.62 × 10^5 in the control (p = 0.68).",
+          "facts": [
+            "F2",
+            "F12"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Soil pH rose by 0.30 to 0.56 units in the biochar mesocosms and did not change in the control.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-2",
+      "heading": "Nitrification rate: a correlation, not a tested cause",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "Potential nitrification rate against archaeal amoA abundance, one point per mesocosm (n = 24).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "PNR was 5.56 mg N per kg per day with biochar against 4.01 in the control (difference 1.55; 95% CI 0.42 to 2.67; p = 0.010).",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Across all 24 mesocosms PNR was correlated with archaeal amoA abundance (Spearman ρ = 0.62), but biochar changed pH and archaeal abundance together and we did not test causation.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-3",
+      "heading": "Community composition and field pilot",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Measure",
+          "Control",
+          "Biochar"
+        ],
+        "rows": [
+          [
+            "Archaeal amoA, mesocosms (× 10^6 copies per g)",
+            "3.49",
+            "5.36"
+          ],
+          [
+            "Bacterial amoA, mesocosms (× 10^5 copies per g)",
+            "8.62",
+            "8.87"
+          ],
+          [
+            "PNR (mg N per kg per day)",
+            "4.01",
+            "5.56"
+          ],
+          [
+            "Nitrososphaera, median share of 16S reads (%)",
+            "1.85",
+            "4.75"
+          ],
+          [
+            "Archaeal amoA, field pilot (× 10^6 copies per g)",
+            "3.3",
+            "4.6"
+          ]
+        ],
+        "caption": {
+          "sid": "S13",
+          "text": "Treatment means after eight weeks (mesocosms, n = 12 per treatment) and 12 weeks (field pilot, four plots per treatment); Nitrososphaera values are medians.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "The median relative abundance of Nitrososphaera-affiliated sequences was 4.75% with biochar and 1.85% in the control, although 3 of the 12 biochar mesocosms stayed below 2%.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "In the field pilot archaeal amoA abundance was 1.4-fold higher with biochar (4.6 × 10^6 against 3.3 × 10^6 copies per g); with four plots per treatment at one site in one season and no significance test, this is preliminary.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Nitrous oxide emissions were not measured in any experiment, so the study says nothing about gaseous nitrogen losses.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "One soil and one biochar were used; other soil textures, feedstocks and application rates were not evaluated.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "Gene abundance was measured at a single time point, and amoA gene copies indicate the potential for ammonia oxidation, not activity; transcripts were not quantified.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "Hartwell, J. and Mbeki, R. Niche separation of archaeal and bacterial ammonia oxidisers along soil pH gradients. Journal of Soil Ecology 41, 112-125.",
+    "Okafor-Reyes, L. and Strand, E. Biochar and nitrogen turnover in incubated soils: a synthesis of 40 experiments. Agricultural Soil Reports 9, 201-219."
+  ]
+}

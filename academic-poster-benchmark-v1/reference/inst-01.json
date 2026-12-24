@@ -1,0 +1,273 @@
+{
+  "case_id": "inst-01",
+  "lang": "en",
+  "title": "A chopper-stabilised preamplifier for thermopile readout: low-frequency noise, offset drift, and where chopping stops helping",
+  "authors": [
+    {
+      "name": "Ilse Varga",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Daniyar Suleimenov",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Marguerite Oyelaran",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Sensor Electronics Group, Westmere Institute of Technology",
+    "Department of Physics, Calder Bay University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Chopping cut the 10 Hz noise to 1.8–2.4 nV/√Hz across five boards, a factor of 3.0 below the same boards with the chopper disabled, but only below about 500 Hz; above that the chopped amplifier is noisier.",
+    "facts": [
+      "F1",
+      "F2",
+      "F3"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Thermopile signals are microvolt-level and lie below a few hertz, where amplifier flicker noise and offset drift set the detection limit.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We built a chopper-stabilised preamplifier (gain 1000 V/V, chopping at 25 kHz) to replace our discrete JFET preamplifier PA-2.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Five boards from one fabrication lot were characterised; the chopper clock can be stopped on each board, so both conditions share all other components.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "All measurements used a 50 Ω source; current noise was not measured and no source above 50 Ω was tested.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Offset drift was measured with the chopper running at 10, 20, 30, 40 and 50 °C; noise is referred to the input.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "heading": "Noise density: lower only below about 500 Hz",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Input-referred noise density of board B5 with the chopper disabled and running; the fitted curves cross near 500 Hz.",
+          "facts": [
+            "F3"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "At 10 Hz the chopped boards measured 1.8–2.4 nV/√Hz (mean 2.04 nV/√Hz), against a mean of 6.06 nV/√Hz with the chopper disabled.",
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "Above about 500 Hz chopping makes the amplifier noisier: 1.7 nV/√Hz against 1.5 nV/√Hz at 3 kHz, about 13% higher.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "The −3 dB bandwidth is 4.2 kHz, and the residual 25 kHz ripple is 14 nV rms referred to the input.",
+          "facts": [
+            "F9",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lowfreq",
+      "heading": "Noise in the 0.1–10 Hz band",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "Peak-to-peak noise in the 0.1–10 Hz band for each board, chopper disabled and running.",
+          "facts": [
+            "F4"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "The median 0.1–10 Hz noise was 59 nV peak-to-peak with chopping (range 54–74 nV) and 262 nV peak-to-peak, or 0.26 µV, without.",
+          "facts": [
+            "F4",
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "heading": "Offset drift, 10–50 °C",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S12",
+          "text": "Input-referred offset relative to its value at 30 °C for the five boards, chopper running.",
+          "facts": [
+            "F6"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "The median offset drift between 10 °C and 50 °C was 12 nV/°C, but one of the five boards (B4) drifted by 41 nV/°C.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "A cold solder joint was found on B4 afterwards; the board has not been re-measured, so the cause of its drift is not established.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "Comparison with the PA-2 preamplifier",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Quantity",
+          "This work, chopper running",
+          "PA-2 (one unit)"
+        ],
+        "rows": [
+          [
+            "Noise density at 10 Hz (nV/√Hz)",
+            "2.04 (mean)",
+            "3.4"
+          ],
+          [
+            "Noise density at 3 kHz (nV/√Hz)",
+            "1.7",
+            "1.1"
+          ],
+          [
+            "Noise, 0.1–10 Hz (nV p-p)",
+            "59",
+            "95"
+          ],
+          [
+            "Offset drift, 10–50 °C (nV/°C)",
+            "12",
+            "150"
+          ],
+          [
+            "−3 dB bandwidth (kHz)",
+            "4.2",
+            "20"
+          ],
+          [
+            "Input bias current (pA)",
+            "85",
+            "< 1"
+          ]
+        ],
+        "caption": {
+          "sid": "S15",
+          "text": "Median of five boards unless stated otherwise; the PA-2 figures come from a single unit.",
+          "facts": [
+            "F13"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Against the PA-2 (3.4 nV/√Hz at 10 Hz) the new amplifier is quieter by a factor of 1.7, less than the factor of 3.0 found against the same boards unchopped.",
+          "facts": [
+            "F7",
+            "F2"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "The PA-2 keeps a lower white noise, a 20 kHz bandwidth and an input bias current below 1 pA, against 85 pA here.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S18",
+          "text": "Only a 50 Ω source was used: current noise and operation with high-impedance sources were not characterised, and no thermopile was connected.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S19",
+          "text": "The five boards come from one fabrication lot, the PA-2 comparison rests on one unit, and drift was not measured outside 10–50 °C or with the chopper disabled.",
+          "facts": [
+            "F5",
+            "F13"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "H. Lindqvist and A. Moreau, Offset and flicker-noise cancellation in precision amplifiers: a tutorial, Journal of Analog Measurement 12, 101–124 (2011).",
+    "C. Abara and J. Whitlock, Charge injection and residual offset in chopped input stages, Sensor Interface Letters 4(2), 55–61 (2018)."
+  ]
+}

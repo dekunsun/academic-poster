@@ -1,0 +1,40 @@
+{
+  "case_id": "mat-02",
+  "title": "Effect of a Phenethylammonium Iodide Surface Treatment on the Efficiency, Trap Density and Damp-Heat Stability of Formamidinium–Caesium Lead Iodide Perovskite Solar Cells Blade-Coated in Ambient Air",
+  "domain": "materials science",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "tables",
+    "table-heavy",
+    "long-title",
+    "many-affiliations",
+    "scientific-notation",
+    "scoped-statistic",
+    "non-significant",
+    "confidence-interval",
+    "conditional-result",
+    "preliminary",
+    "not-evaluated",
+    "sample-size",
+    "unit-trap",
+    "baseline",
+    "range",
+    "limitation"
+  ],
+  "family": "mat-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib"
+  ]
+}

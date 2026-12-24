@@ -1,0 +1,27 @@
+{
+  "task_id": "AP-012",
+  "name": "PDF export and editing",
+  "case_id": "cs-01",
+  "board": "A0",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [
+    "input/existing/poster.html"
+  ],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md",
+  "expect": {
+    "present": [
+      "what it costs: space",
+      "4\\.25 ms",
+      "17 of 20"
+    ],
+    "absent": [
+      "4\\.52 ms",
+      "19 of 20"
+    ]
+  }
+}

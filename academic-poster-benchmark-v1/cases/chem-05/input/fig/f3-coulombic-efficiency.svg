@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic data, case chem-05. The y axis starts at 99.0%, not at zero. Scale: x 0..2 maps to 80..610 px; y 99..100 maps to 430..50 px. -->
+<rect width="640" height="500" fill="#ffffff"/>
+<text x="320" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Secondary endpoint: coulombic efficiency</text>
+<line x1="80" y1="430" x2="610" y2="430" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="435" text-anchor="end" fill="#222">99.0</text>
+<line x1="80" y1="354" x2="610" y2="354" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="359" text-anchor="end" fill="#222">99.2</text>
+<line x1="80" y1="278" x2="610" y2="278" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="283" text-anchor="end" fill="#222">99.4</text>
+<line x1="80" y1="202" x2="610" y2="202" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="207" text-anchor="end" fill="#222">99.6</text>
+<line x1="80" y1="126" x2="610" y2="126" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="131" text-anchor="end" fill="#222">99.8</text>
+<line x1="80" y1="50" x2="610" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">100.0</text>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="430" x2="610" y2="430" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(24 240) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Mean coulombic efficiency, cycles 10–300 (%)</text>
+<text x="345" y="486" text-anchor="middle" font-size="15" fill="#111">Electrolyte (n = 12 cells, error bars = SD)</text>
+<rect x="133" y="202" width="159" height="228" fill="#333333" stroke="#222" stroke-width="1"/>
+<line x1="212.5" y1="221" x2="212.5" y2="183" stroke="#000" stroke-width="1.5"/>
+<line x1="206.5" y1="183" x2="218.5" y2="183" stroke="#000" stroke-width="1.5"/>
+<line x1="206.5" y1="221" x2="218.5" y2="221" stroke="#000" stroke-width="1.5"/>
+<text x="212.5" y="175" text-anchor="middle" font-size="13" fill="#111">99.60</text>
+<text x="212.5" y="452" text-anchor="middle" fill="#222">Control</text>
+<rect x="398" y="194.4" width="159" height="235.6" fill="#c05a00" stroke="#222" stroke-width="1"/>
+<line x1="477.5" y1="213.4" x2="477.5" y2="175.4" stroke="#000" stroke-width="1.5"/>
+<line x1="471.5" y1="175.4" x2="483.5" y2="175.4" stroke="#000" stroke-width="1.5"/>
+<line x1="471.5" y1="213.4" x2="483.5" y2="213.4" stroke="#000" stroke-width="1.5"/>
+<text x="477.5" y="167.4" text-anchor="middle" font-size="13" fill="#111">99.62</text>
+<text x="477.5" y="452" text-anchor="middle" fill="#222">+ 50 mM glycine</text>
+</svg>

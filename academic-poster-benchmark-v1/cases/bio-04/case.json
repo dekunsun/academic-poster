@@ -1,0 +1,34 @@
+{
+  "case_id": "bio-04",
+  "title": "Does the candidate uncoupler CX-41 fragment the mitochondrial network in mouse fibroblasts? First imaging results",
+  "domain": "biology",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "missing-results",
+    "preliminary",
+    "not-evaluated",
+    "sample-size",
+    "limitation",
+    "figures",
+    "conditional-result",
+    "baseline"
+  ],
+  "family": "bio-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/wells.csv",
+    "input/data/timecourse_P1_C4.csv",
+    "input/fig/f1.svg"
+  ]
+}

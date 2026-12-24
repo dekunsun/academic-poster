@@ -1,0 +1,362 @@
+{
+  "case_id": "chem-02",
+  "lang": "en",
+  "title": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions",
+  "authors": [
+    {
+      "name": "Priyanka Raghunathan†",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Mateus Calderwood†",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Shu-fen Hsiao",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Oleksandr Tymchenko",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Amara Nwachukwu-Bell",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Jonas Hallgrimsson",
+      "affiliations": [
+        4
+      ]
+    },
+    {
+      "name": "Leilani Kahananui",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Rafael Ibáñez-Montoro",
+      "affiliations": [
+        5
+      ]
+    },
+    {
+      "name": "Wen Qiaoling",
+      "affiliations": [
+        1,
+        4
+      ]
+    },
+    {
+      "name": "Dorothea Kessel*",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Laboratory for Food Analytical Chemistry, Northmoor University",
+    "Department of Chemistry, Estuary State College",
+    "Tea Science Unit, Kaolin Valley Agricultural Research Station",
+    "Centre for Metrology in Chemistry, Sundvik Institute of Technology",
+    "Mass Spectrometry Core Facility, Altamira Polytechnic"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Six polyphenols are quantified in cold-brewed green and black tea in a 9 min run, with mean recoveries of 91.8% to 104.6% (green-tea matrix, three spike levels) and inter-day RSDs of 2.9–7.4%; EGCG is biased low in all three laboratories (mean −9.0%).",
+    "facts": [
+      "F1",
+      "F3",
+      "F6"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Why a cold-brew method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Cold brewing extracts polyphenols more slowly and in different proportions than hot brewing, and the matrix changes ion suppression in electrospray ionisation.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Methods validated for hot infusions cannot be assumed to transfer. † Equal contribution. * Corresponding author.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Method and validation design",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Infusions (5.0 g leaf in 500 mL water, 4 °C, 12 h) are filtered and diluted 100-fold before injection; ethyl gallate is the single internal standard and no isotope-labelled standards were used.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Validation covered recovery at 50, 500 and 1500 ng/mL (n = 6 per level), intra-day (n = 6) and inter-day (n = 18) precision, matrix effects by post-extraction addition at 500 ng/mL; bias was then compared in three laboratories.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensitivity",
+      "heading": "Sensitivity",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Analyte",
+          "LOD (ng/mL)",
+          "LOQ (ng/mL)",
+          "LOD (mol/L)"
+        ],
+        "rows": [
+          [
+            "GA",
+            "0.6",
+            "2.0",
+            "3.5 × 10⁻⁹"
+          ],
+          [
+            "CA",
+            "0.5",
+            "1.7",
+            "2.8 × 10⁻⁹"
+          ],
+          [
+            "C",
+            "0.8",
+            "2.7",
+            "2.8 × 10⁻⁹"
+          ],
+          [
+            "EC",
+            "0.8",
+            "2.7",
+            "2.8 × 10⁻⁹"
+          ],
+          [
+            "EGCG",
+            "1.2",
+            "4.0",
+            "2.6 × 10⁻⁹"
+          ],
+          [
+            "Q3G",
+            "0.4",
+            "1.3",
+            "8.6 × 10⁻¹⁰"
+          ]
+        ],
+        "caption": {
+          "sid": "S5",
+          "text": "Limits of detection and quantification in the injected (100-fold diluted) solution.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "LOQs were 1.3–4.0 ng/mL in the injected solution, which is 0.13–0.40 µg/mL in the undiluted infusion; LODs were 0.4–1.2 ng/mL (8.6 × 10⁻¹⁰ to 3.5 × 10⁻⁹ mol/L).",
+          "facts": [
+            "F2",
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Recovery and precision",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1-recovery.svg",
+        "caption": {
+          "sid": "S7",
+          "text": "Mean spike recovery of the six analytes at 50, 500 and 1500 ng/mL in green-tea matrix (n = 6 per level); the dashed line marks 100%.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "Mean recoveries ranged from 91.8% (EGCG at 50 ng/mL) to 104.6% (Q3G at 1500 ng/mL); recovery was determined in the green-tea matrix only.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Intra-day RSDs were 1.2–4.8% and inter-day RSDs 2.9–7.4%; precision was poorest at the lowest level and for EGCG.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "heading": "Matrix effects",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Analyte",
+          "Green tea (%)",
+          "Black tea (%)"
+        ],
+        "rows": [
+          [
+            "GA",
+            "−6",
+            "−9"
+          ],
+          [
+            "CA",
+            "−8",
+            "−11"
+          ],
+          [
+            "C",
+            "−10",
+            "−14"
+          ],
+          [
+            "EC",
+            "−12",
+            "−15"
+          ],
+          [
+            "EGCG",
+            "−19",
+            "−31"
+          ],
+          [
+            "Q3G",
+            "−4",
+            "−13"
+          ]
+        ],
+        "caption": {
+          "sid": "S10",
+          "text": "Matrix effect at 500 ng/mL; negative values indicate ion suppression.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "The median matrix effect over twelve analyte–matrix combinations was −11.5%, but the spread was wide: from −4% (Q3G, green tea) to −31% (EGCG, black tea).",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Matrix-matched calibration per tea type is required.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "interlab",
+      "heading": "Inter-laboratory exercise",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "Over 18 laboratory–analyte combinations the mean bias was −1.9% (95% CI −4.1% to 0.2%); the interval includes zero, so an overall bias is not demonstrated.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "EGCG was low in all three laboratories (−6.3% to −11.2%, mean −9.0%), whereas the mean bias of the other five analytes was −0.5%.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Laboratory C was low on average (−4.6%); degradation during its 6 days in transit is suspected but was not tested.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "heading": "Retail teas",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "In 24 retail teas, EGCG in the undiluted infusion ranged from 18.4 to 186 µg/mL in the 14 green teas (median 96.5 µg/mL) and from 1.9 to 24.7 µg/mL in the 10 black teas. Note the unit: µg/mL of infusion, against ng/mL of injected solution for the calibration.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "Diluted extracts were stable for 48 h at 4 °C (changes below 5%); stability beyond 48 h and freeze–thaw stability were not evaluated.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "The method is not validated for oolong, dark (post-fermented) or powdered teas, or for infusions with added fruit or sweetener.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S19",
+          "text": "EGCG results carry a larger uncertainty than those of the other analytes; an isotope-labelled EGCG standard was not tested.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "sid": "S20",
+          "text": "Three laboratories are too few to estimate reproducibility standard deviations with useful precision.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "A. de Vries and M. Santoro, \"Assessing matrix effects in electrospray ionisation by post-extraction addition,\" Analytical Methods Review 22, 1180–1192 (2017).",
+    "Working Group on Method Validation, \"General guideline for the validation of chromatographic methods,\" Association of Analytical Laboratories, AAL-G-04 (2015)."
+  ]
+}

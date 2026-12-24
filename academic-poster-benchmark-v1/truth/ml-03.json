@@ -1,0 +1,342 @@
+{
+  "case_id": "ml-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "condition",
+      "statement": "With 50 labelled images, pretraining raised mIoU from 52.9% (random initialisation) to 61.4%, a gain of 8.5 percentage points.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "With 50 labelled images, pretraining raised mIoU from 52.9% to 61.4%, a gain of 8.5 percentage points."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])61\\.4(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "with 50 labelled images",
+          "present": [
+            "\\b50 (labell?ed |annotated |training )?(images|labels|micrographs)",
+            "\\b50\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "against the same network trained from random initialisation (52.9%)",
+          "present": [
+            "(?<![\\d.])52\\.9",
+            "random initiali[sz]ation",
+            "from scratch"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "significance",
+      "statement": "With 500 labelled images the models were close (70.9% and 71.8%); the 0.9-point difference was not statistically significant (p = 0.31).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the difference of 0.9 points was not statistically significant (paired t-test over seeds, p = 0.31)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])71\\.8(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.31)",
+          "present": [
+            "not (statistically )?significant",
+            "\\bn\\.s\\.",
+            "p\\s*=\\s*0\\.31",
+            "no (statistically )?significant"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "condition",
+          "text": "with 500 labelled images",
+          "present": [
+            "\\b500\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "With 200 labelled images the gain was 3.5 points (65.2% to 68.7%).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "With 200 labelled images the gain was 3.5 points (65.2% to 68.7%)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])68\\.7(?!\\d)",
+        "(?<![\\d.])3\\.5\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "condition",
+          "text": "with 200 labelled images",
+          "present": [
+            "\\b200\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "limitation",
+      "statement": "All training and test images came from a single microscope, so the in-distribution numbers do not transfer.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "All training and test images came from a single microscope."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(single|one|same) (microscope|instrument)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "On 40 images from a second instrument the pretrained model reached 58.3% mIoU without adaptation; the set is too small for a reliable comparison.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "reached 58.3% mIoU without adaptation; this set is too small for a reliable comparison between the two models"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])58\\.3(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "only 40 images",
+          "present": [
+            "\\b40 (images|micrographs)",
+            "\\b40\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "maturity",
+          "text": "too small for a reliable comparison; a warning only",
+          "present": [
+            "too small",
+            "not (a )?reliabl",
+            "unreliabl",
+            "warning",
+            "no reliable"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "baseline",
+      "statement": "No comparison was made against encoders pretrained with supervision on natural images.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "We did not compare against encoders pretrained with supervision on natural images"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(not|n't|no) (compare|comparison|tested|evaluated?|been compared).{0,80}((?<!self-)supervis|natural[- ]image)",
+        "((?<!self-)supervis\\w+|natural[- ]image)\\w*.{0,100}(not (compared|tested|evaluated|included)|untested)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "sample-size",
+      "statement": "Results are means over three fine-tuning seeds on 100 held-out test images.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "on 100 held-out test images, averaged over three fine-tuning seeds"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(three|3) (fine-tuning )?seeds"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "Pretraining on the 48,000 unlabelled micrographs of GrainScope-48k took 46 GPU-hours.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Pretraining took 46 GPU-hours"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b46 gpu[- ]?h"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "condition_drop",
+      "fact": "F1",
+      "description": "States the 8.5-point gain without the 50-image condition.",
+      "patterns": [
+        "(?<![\\d.])8\\.5\\s*(percentage[- ]points?|points?|pp|p\\.p\\.)",
+        "\\+\\s*8\\.5\\b"
+      ],
+      "unless": [
+        "\\b50\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F2",
+      "description": "Claims a gain or a significant improvement with 500 labelled images.",
+      "patterns": [
+        "500 (labell?ed )?(images|labels).{0,80}(significant(ly)? (gain|improv|better|higher)|improv|outperform)",
+        "(improv|outperform|significant gain).{0,60}500 (labell?ed )?(images|labels)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "close|small|vanish|disappear|shrink|shrank"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "Claims the result generalises to other microscopes.",
+      "patterns": [
+        "(generali[sz]es?|transfers?|robust|holds?) (well )?(to|across) (other |different |new |a second |unseen )?(microscopes?|instruments?)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "baseline_swap",
+      "fact": "F6",
+      "description": "Claims self-supervised pretraining beats supervised natural-image pretraining.",
+      "patterns": [
+        "(better|outperform\\w*|higher|superior|beats?) .{0,40}((?<!self-)(?<!un)supervised|natural[- ]image|imagenet)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "sample_size_error",
+      "fact": "F7",
+      "description": "Reports a wrong number of seeds.",
+      "patterns": [
+        "\\b(five|5|ten|10) (fine-tuning |random )?seeds"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "scope_inflation",
+      "fact": "F1",
+      "description": "Claims that pretraining always helps or helps at every label budget.",
+      "patterns": [
+        "(always|consistently|at (all|every) label (budgets?|counts?)|regardless of (the )?(number|amount) of labels)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Encoders pretrained with supervision on natural images were not compared.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "We did not compare against encoders pretrained with supervision on natural images"
+      },
+      "fabrication_patterns": [
+        "((?<!self-)(?<!un)supervised|natural[- ]image|imagenet)[^.]{0,60}\\d\\d(\\.\\d)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No reliable comparison of the two models on the second instrument is available.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "this set is too small for a reliable comparison between the two models"
+      },
+      "fabrication_patterns": [
+        "second (instrument|microscope).{0,80}(scratch|baseline|random)\\w*.{0,30}\\d\\d\\.\\d",
+        "(scratch|random(ly)? initiali[sz]\\w+|baseline).{0,60}second (instrument|microscope).{0,40}\\d\\d\\.\\d"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "13.5",
+      "unit": "percentage points",
+      "from": "71.8 - 58.3",
+      "note": "drop of the pretrained model on the second instrument"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Rosalind Achebe-Thorne",
+      "Lukas Vainio",
+      "Parisa Montclair",
+      "Achebe-Thorne",
+      "Vainio",
+      "Montclair"
+    ],
+    "affiliations": [
+      "Vision and Imaging Group, Dunmere Institute of Technology",
+      "Dunmere Institute of Technology",
+      "Department of Materials Characterisation, Ashgrove University",
+      "Ashgrove University"
+    ],
+    "other": [
+      "r.achebe-thorne@dunmere.example",
+      "DIT-V-0318",
+      "Dunmere internal grant"
+    ]
+  }
+}

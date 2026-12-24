@@ -1,0 +1,308 @@
+{
+  "case_id": "ml-02",
+  "lang": "en",
+  "title": "How Many Test Items Are Enough? Rank Stability of a Twelve-Model Leaderboard under Item Subsampling, Answer-Key Disputes and Prompt Paraphrase on a Synthetic Chemistry Question Benchmark",
+  "authors": [
+    {
+      "name": "Anneliese Torvund",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Kwabena Osei-Larkin",
+      "affiliations": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Mirela Dragovic",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Thandiwe Mabuza-Flint",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Hyun-woo Castellane",
+      "affiliations": [
+        3
+      ]
+    },
+    {
+      "name": "Farrukh Yusupov",
+      "affiliations": [
+        4
+      ]
+    },
+    {
+      "name": "Odalys Brennecke",
+      "affiliations": [
+        1,
+        4
+      ]
+    }
+  ],
+  "affiliations": [
+    "Centre for Machine Learning Evaluation, Wrenfield University",
+    "Department of Statistics, Saltmarsh Technical University",
+    "Calder Vale Institute for Chemical Informatics",
+    "Northgate Laboratory for Language Technology"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "The top of this twelve-model leaderboard is a three-way tie: the two best models differ by 1.29 percentage points, which is not statistically significant (McNemar p = 0.19).",
+    "facts": [
+      "F1",
+      "F7"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Leaderboards are read as exact rankings; we measure how much of one ranking survives item subsampling, answer-key disputes and rewording of the questions.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "QuantaQA is a synthetic benchmark of 2400 four-option chemistry questions, 400 in each of six areas; twelve language models were evaluated with greedy decoding.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Methods",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Models are compared with McNemar's test on discordant items, with a Bonferroni threshold of 7.6 × 10⁻⁴ for the 66 pairs.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "Subsampling: 1000 random subsets of 100 to 1600 items, each ranked and compared with the full ranking by Kendall's τ.",
+          "facts": []
+        },
+        {
+          "sid": "S5",
+          "text": "Audit: three annotators answered 300 randomly sampled items without the key. Paraphrase: five rewordings of a 400-item subset.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results-tests",
+      "heading": "Which gaps are significant?",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Ranks",
+          "Gap (points)",
+          "χ²",
+          "p"
+        ],
+        "rows": [
+          [
+            "1 vs 2",
+            "1.29",
+            "1.73",
+            "1.9 × 10⁻¹"
+          ],
+          [
+            "2 vs 3",
+            "1.00",
+            "1.00",
+            "3.2 × 10⁻¹"
+          ],
+          [
+            "3 vs 4",
+            "2.62",
+            "6.58",
+            "1.0 × 10⁻²"
+          ],
+          [
+            "1 vs 4",
+            "4.92",
+            "22.98",
+            "1.6 × 10⁻⁶"
+          ]
+        ],
+        "caption": {
+          "sid": "S6",
+          "text": "McNemar tests between the leading models on all 2400 items.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "Kestrel-L (84.00%) leads Orrin-XL (82.71%) by 1.29 percentage points; the difference is not statistically significant (p = 0.19).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "The first clear gap is between the first and the fourth model (p = 1.6 × 10⁻⁶); 53 of 66 pairs pass the Bonferroni threshold, but only 1 of the 11 adjacent pairs.",
+          "facts": [
+            "F2",
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-subsampling",
+      "heading": "Item subsampling",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Items",
+          "Median τ",
+          "Top-1 found (%)",
+          "Top-3 set found (%)"
+        ],
+        "rows": [
+          [
+            "100",
+            "0.773",
+            "37.9",
+            "43.9"
+          ],
+          [
+            "200",
+            "0.848",
+            "52.0",
+            "62.5"
+          ],
+          [
+            "400",
+            "0.909",
+            "63.3",
+            "84.3"
+          ],
+          [
+            "800",
+            "0.955",
+            "78.6",
+            "96.9"
+          ],
+          [
+            "1600",
+            "0.970",
+            "96.5",
+            "100.0"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "Rank stability over 1000 resamples per subsample size.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "With 400 items the median Kendall τ against the full ranking is already 0.909, yet the best model is identified in only 63.3% of 1000 resamples of 400 items.",
+          "facts": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "Identifying the best model in more than 95% of resamples needed 1600 items (96.5%).",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-audit",
+      "heading": "Answer-key audit",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Of the 300 audited items, 18 were disputed (6.0%); removing them changed no rank. The other 2100 items were not audited.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "Annotator disagreement was associated with model error (r = 0.30, 95% CI 0.20 to 0.40); the audit does not show that unreliable keys cause model errors.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-paraphrase",
+      "heading": "Paraphrase",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Across five paraphrase sets, accuracy moved by a median of 3.75 percentage points per model (range 1.25 to 9.25).",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Kestrel-L was first in all five sets, but the order of the top three matched the original wording in only one set out of five.",
+          "facts": [
+            "F14"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "With 400 items the spread includes sampling noise and is an upper bound on the effect of wording.",
+          "facts": [
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "The benchmark is synthetic and multiple choice; free-response questions and languages other than English were not evaluated.",
+          "facts": [
+            "F12"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "The twelve models are not a sample from a population, so the results describe this leaderboard and are not a general rule about benchmark size.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "B. Halloran and R. Nakashima-Welles. Counting items: sampling error in accuracy leaderboards. Journal of Invented Evaluation Studies, 2021.",
+    "S. Petrakis, F. Adebayo-Lund and W. Zhou. Answer-key noise and what it does to rankings. Proceedings of the Symposium on Fictional Benchmarking, 2022."
+  ]
+}

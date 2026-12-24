@@ -1,0 +1,35 @@
+{
+  "case_id": "xd-04",
+  "title": "TITRA-ARM: a benchtop robot arm for acid-base titration (research in progress)",
+  "domain": "interdisciplinary",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "missing-results",
+    "preliminary",
+    "not-evaluated",
+    "sample-size",
+    "range",
+    "unit-trap",
+    "limitation",
+    "figures",
+    "scoped-statistic"
+  ],
+  "family": "xd-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/dispense.csv",
+    "input/data/titration.csv",
+    "input/fig/f1.svg"
+  ]
+}

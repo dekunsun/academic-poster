@@ -1,0 +1,205 @@
+{
+  "case_id": "inst-04",
+  "lang": "en",
+  "title": "Reflection-based autofocus for a long-term imaging stage: work in progress",
+  "authors": [
+    {
+      "name": "Tamsin Achterberg",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Rafael Quispe",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Ngozi Halvorsen",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Bioimaging Instrumentation Lab, Fenwick Institute for Cell Dynamics"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "With autofocus on, the residual focus error over 12 h was 38 nm rms at 20× (mean of three runs) and 55 nm rms at 40× (two valid runs); the 60× oil objective has not been measured.",
+    "facts": [
+      "F1",
+      "F2",
+      "F4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "goal",
+      "heading": "Goal and set-up",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "An 850 nm laser diode is reflected off the coverslip–medium interface onto a line sensor, and a piezo Z stage closes the loop at 200 Hz; laser power at the sample is 40 µW.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "The goal is to hold focus overnight without taking extra images of the sample.",
+          "facts": []
+        },
+        {
+          "sid": "S3",
+          "text": "Residual is the rms focus error over a run, measured independently on 200 nm beads; drift is the peak-to-peak focus excursion with the loop open.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "residual",
+      "heading": "Closed-loop residual (work in progress)",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S4",
+          "text": "Residual focus error of the five valid closed-loop overnight runs; no run exists for the 60× oil objective.",
+          "facts": [
+            "F1",
+            "F2",
+            "F4"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "At 20×/0.75 air the residual was 38 nm rms, the mean of three 12 h runs (38, 41 and 35 nm).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "At 40×/0.95 air the residual was 55 nm rms from only two valid runs (52 and 58 nm); a third run was aborted after a piezo controller fault and excluded.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "Without autofocus, focus drifted by 3.8 µm peak-to-peak over 12 h at 20×; this is the only open-loop run so far (one run).",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "heading": "Status by objective",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Objective",
+          "Drift, autofocus off (µm per 12 h)",
+          "Residual, autofocus on (nm rms)",
+          "Settling after 2 µm step (ms)",
+          "Valid closed-loop runs"
+        ],
+        "rows": [
+          [
+            "20×/0.75 air",
+            "3.8 (one run)",
+            "38 (mean of 3)",
+            "180",
+            "3"
+          ],
+          [
+            "40×/0.95 air",
+            "not measured",
+            "55 (mean of 2)",
+            "240",
+            "2"
+          ],
+          [
+            "60×/1.40 oil",
+            "not measured",
+            "not measured",
+            "not measured",
+            "0"
+          ]
+        ],
+        "caption": {
+          "sid": "S8",
+          "text": "Status as of 2026-03-17; empty entries are not measured, not zero.",
+          "facts": [
+            "F4"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "Settling after a 2 µm focus step took 180 ms at 20× and 240 ms at 40× (mean of five trials each).",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warmup",
+      "heading": "Warm-up test (preliminary)",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "When the stage incubator was switched from 25 °C to 37 °C at 20×, the focus error stayed within ±90 nm with autofocus on, against 6.2 µm of focus movement without it; one run only, so this is preliminary.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "Not measured yet",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "60× oil objective: nothing has been measured; residual, settling time and drift are all not measured, and the air-objective numbers should not be assumed to carry over.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "The comparison with image-based (contrast) autofocus is planned but not yet run, so there is no number for the image-based method.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "There is no open-loop drift run at 40×, and no run longer than 12 h.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "Live-cell compatibility of the 850 nm beam has not been tested; all runs used fixed beads on #1.5H glass coverslips, and a plastic-bottom dish did not lock.",
+          "facts": [
+            "F8",
+            "F9"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": []
+}

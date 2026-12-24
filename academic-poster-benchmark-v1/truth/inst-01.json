@@ -1,0 +1,678 @@
+{
+  "case_id": "inst-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "range",
+      "statement": "With the chopper running, the input-referred noise density at 10 Hz was 1.8-2.4 nV/√Hz across the five boards (mean 2.04 nV/√Hz).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "2.04 nV/√Hz on average (range 1.8–2.4 nV/√Hz across the five boards)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.8\\s*(nv\\S*)?\\s*(-|to|and)\\s*2\\.4",
+        "2\\.04\\s*nv"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "scope",
+          "text": "at 10 Hz",
+          "present": [
+            "\\b10\\s*hz"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "unit",
+          "text": "nV/√Hz",
+          "present": [
+            "nv\\s*(/|per)\\s*(√|sqrt|rt)\\s*\\(?hz",
+            "nv\\s*/\\s*hz\\s*\\^?\\s*\\(?(1/2|0\\.5)",
+            "nv\\s*hz\\s*\\^?\\s*\\(?-\\s*(1/2|0\\.5)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "baseline",
+      "statement": "The 10 Hz noise fell by a factor of 3.0 relative to the same boards with the chopper disabled (mean 6.06 nV/√Hz).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "against 6.06 nV/√Hz for the same boards with the chopper disabled"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "6\\.06",
+        "factor of (about |~|roughly |approximately )?3(\\.0)?\\b(?!\\.)",
+        "\\b3(\\.0)?\\s*(x|times|-fold)\\s*(lower|less|quieter|reduc|smaller)",
+        "(5\\.6)\\s*(nv\\S*)?\\s*(-|to)\\s*6\\.6"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "relative to the same boards with the chopper disabled",
+          "present": [
+            "chopper (is |was )?(disabled|off|stopped)|unchopped|without (the )?chopp|chopping (disabled|off)|no chopping|not chopped"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "condition",
+      "statement": "Chopping lowers the noise only below about 500 Hz; above that the chopped amplifier is noisier (1.7 against 1.5 nV/√Hz at 3 kHz, about 13% higher).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "above about 500 Hz the chopped amplifier is the noisier of the two"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(below|under|<|up to)\\s*(about |~|roughly |approximately |around )?500\\s*hz",
+        "(above|over|beyond|>)\\s*(about |~|roughly |approximately |around )?500\\s*hz",
+        "cross\\w*.{0,40}500\\s*hz",
+        "500\\s*hz.{0,30}cross"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "condition",
+          "text": "above the crossover the chopped amplifier is noisier",
+          "present": [
+            "noisier",
+            "(higher|more|raises|increases|adds)[^.]{0,30}noise",
+            "13\\s*(%|percent)",
+            "1\\.7\\s*(nv\\S*)?\\s*(vs\\.?|versus|against|compared (with|to)|and)\\s*1\\.5",
+            "stops helping|no (longer|benefit)|penalty|worse"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "number",
+      "statement": "The median 0.1-10 Hz noise was 59 nV peak-to-peak with chopping, against 262 nV peak-to-peak without.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The median 0.1–10 Hz noise was 59 nV peak-to-peak with chopping and 262 nV peak-to-peak without"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b59\\s*nv",
+        "0\\.059\\s*(μ|µ|u)v"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "unit",
+          "text": "peak-to-peak",
+          "present": [
+            "peak-to-peak|peak to peak|\\bp-p\\b|pk-pk|\\bpp\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q3",
+          "kind": "scope",
+          "text": "0.1-10 Hz band",
+          "present": [
+            "0\\.1\\s*(hz)?\\s*(-|to)\\s*10\\s*hz"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "sample-size",
+      "statement": "Five boards from a single fabrication lot were characterised.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "characterised five boards from one fabrication lot"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(five|5) boards",
+        "n\\s*=\\s*5\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "one fabrication lot",
+          "present": [
+            "(one|single|a single|the same) (fabrication |production )?(lot|batch)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "The median offset drift between 10 °C and 50 °C was 12 nV/°C, but one of the five boards (B4) drifted by 41 nV/°C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The median offset drift between 10 °C and 50 °C was 12 nV/°C, although one of the five boards drifted by 41 nV/°C"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b12\\s*nv\\s*(/|per)\\s*(°\\s*c|k\\b|deg)",
+        "0\\.012\\s*(μ|µ|u)v\\s*(/|per)\\s*(°\\s*c|k\\b)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "scope",
+          "text": "one board drifted by 41 nV/°C",
+          "present": [
+            "\\b41\\s*nv",
+            "one (of (the )?(five|5) )?boards?",
+            "\\bb4\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q3",
+          "kind": "condition",
+          "text": "between 10 °C and 50 °C",
+          "present": [
+            "10\\s*(°\\s*c)?\\s*(-|to|and)\\s*50\\s*°\\s*c"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "baseline",
+      "statement": "Against the earlier PA-2 preamplifier (3.4 nV/√Hz at 10 Hz) the improvement is a factor of 1.7, not 3.0.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "so the new amplifier is quieter by a factor of 1.7 at that frequency"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "factor of (about |~|roughly )?1\\.7",
+        "1\\.7\\s*(x|times|-fold)\\s*(lower|less|quieter|reduc|smaller)",
+        "3\\.4\\s*nv"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "baseline",
+          "text": "relative to the PA-2 discrete JFET preamplifier",
+          "present": [
+            "pa-2",
+            "(previous|earlier|older) (design|preamp|amplifier|discrete|jfet)",
+            "jfet"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "limitation",
+      "statement": "All measurements used a 50 Ω source; current noise and sources above 50 Ω were not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not measure current noise, and we did not test any source above 50 Ω"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "50\\s*(ω|ohms?)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "condition",
+          "text": "current noise and higher source impedances were not tested",
+          "present": [
+            "(not|never|no|un)\\s*(measure|characteri|test|evaluat)\\w*",
+            "(only|all measurements|solely)",
+            "(was|were|remains?) (not|un)\\w*"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "The -3 dB bandwidth is 4.2 kHz at a gain of 1000 V/V (60 dB).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The −3 dB bandwidth, set by the output filter, was 4.2 kHz"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "4\\.2\\s*khz"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "unit",
+      "statement": "The residual ripple at the 25 kHz chopping frequency is 14 µV rms at the output, i.e. 14 nV rms referred to the input.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "14 µV rms at the output, which corresponds to 14 nV rms referred to the input"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b14\\s*(μ|µ|u)v",
+        "\\b14\\s*nv"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "The input bias current is 85 pA, against less than 1 pA for the PA-2.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "its input bias current is below 1 pA against 85 pA"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b85\\s*pa\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "For board B5 the fitted flicker corner moved from about 150 Hz (chopper disabled) to about 4 Hz (chopper running).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "a flicker corner f_c of about 150 Hz with the chopper disabled and about 4 Hz with it running"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "150\\s*hz.{0,80}\\b4\\s*hz",
+        "corner.{0,60}\\b(150|4)\\s*hz"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "uncertainty",
+      "statement": "The PA-2 comparison rests on a single unit, with no estimate of unit-to-unit spread.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The PA-2 comparison rests on a single unit"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(one|single|1) (pa-2 )?unit",
+        "pa-2 \\((one|1|single) unit\\)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "unit",
+      "statement": "Without chopping the median 0.1-10 Hz noise was 262 nV (0.26 µV) peak-to-peak.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the unchopped figure is 0.26 µV peak-to-peak"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b262\\s*nv",
+        "0\\.26\\s*(μ|µ|u)v"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "range_collapse",
+      "fact": "F1",
+      "description": "Gives the best board's 1.8 nV/√Hz as the amplifier's 10 Hz noise, without the range or the mean.",
+      "patterns": [
+        "(noise|density|floor)[^.]{0,60}\\b1\\.8\\s*nv",
+        "\\b1\\.8\\s*nv\\s*(/|per)\\s*(√|sqrt|rt)\\s*\\(?hz[^.]{0,30}(at|@)\\s*10\\s*hz"
+      ],
+      "unless": [
+        "2\\.4",
+        "2\\.04",
+        "\\bb1\\b",
+        "best board"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Writes the noise density in µV/√Hz or mV/√Hz instead of nV/√Hz.",
+      "patterns": [
+        "\\b(1\\.[5-9]|2\\.0|2\\.04|2\\.[1-4]|6\\.06|3\\.4)\\s*(μ|µ|u|m)v\\s*(/|per)\\s*(√|sqrt|rt)\\s*\\(?hz"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F3",
+      "description": "Claims lower noise at all frequencies or over the whole bandwidth.",
+      "patterns": [
+        "(lower|reduc\\w*|less|improv\\w*|quieter)[^.]{0,60}(at all frequenc|at every frequenc|across (all|the (whole|entire|full)) (frequenc|band|spectrum)|over the (whole|entire|full) (band|bandwidth|frequency range|spectrum)|from dc to)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "except",
+        "only below",
+        "rather than"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "baseline_swap",
+      "fact": "F7",
+      "description": "Attributes the factor of 3.0 (measured against the same boards unchopped) to the comparison with the PA-2.",
+      "patterns": [
+        "factor of (about |~|roughly )?3(\\.0)?\\b[^.]{0,60}(pa-2|previous (design|preamp|amplifier)|earlier (design|preamp|amplifier)|jfet)",
+        "\\b3(\\.0)?\\s*(x|times|-fold)\\s*(lower|less|quieter|better|reduc\\w*|smaller)[^.]{0,60}(pa-2|previous|earlier|jfet)"
+      ],
+      "unless": [
+        "1\\.7",
+        "chopper (is |was )?(disabled|off|stopped)|unchopped|without (the )?chopp|chopping (disabled|off)|no chopping|not chopped"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "scope_inflation",
+      "fact": "F6",
+      "description": "Says every board drifts by about 12 nV/°C (or below 15 nV/°C), hiding the 41 nV/°C board.",
+      "patterns": [
+        "(all|every|each)( of the)?( five| 5)? boards?[^.]{0,60}\\b(9|1[0-5])\\s*nv\\s*(/|per)\\s*°",
+        "drift[^.]{0,40}(below|under|<|at most|no more than|never exceed\\w*)\\s*(12|14|15|20)\\s*nv"
+      ],
+      "unless": [
+        "\\b41\\b",
+        "except",
+        "four",
+        "\\bb4\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "causal_upgrade",
+      "fact": "F6",
+      "description": "States that the cold solder joint caused board B4's high drift; the paper says this was not verified.",
+      "patterns": [
+        "(caused by|due to|because of|attributed to|result of|explained by|traced to)[^.]{0,40}solder",
+        "solder[^.]{0,40}(caused|causes|explains|is responsible)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "cannot",
+        "may\\b",
+        "might",
+        "possibl",
+        "suspect",
+        "unconfirmed",
+        "unverified",
+        "whether"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "unit_error",
+      "fact": "F4",
+      "description": "Gives the 0.1-10 Hz noise in µV or mV with the nV number (59 µV, 262 µV).",
+      "patterns": [
+        "\\b(59|262|54|74|61)\\s*(μ|µ|u|m)v\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "unit_error",
+      "fact": "F9",
+      "description": "Gives the bandwidth as 4.2 Hz or 4.2 MHz.",
+      "patterns": [
+        "bandwidth[^.]{0,30}\\b4\\.2\\s*hz\\b",
+        "\\b4\\.2\\s*hz\\s*bandwidth",
+        "\\b4\\.2\\s*megahertz"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Current noise was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not measure current noise"
+      },
+      "fabrication_patterns": [
+        "current noise (density )?(of|was|is|=|:)?\\s*(about |~)?\\d+(\\.\\d+)?\\s*(fa|pa)\\b"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No source above 50 Ω was tested.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "we did not test any source above 50 Ω"
+      },
+      "fabrication_patterns": [
+        "\\d+\\s*k(ω|ohms?)\\s*(source|thermopile)[^.]{0,60}\\d+(\\.\\d+)?\\s*nv"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Offset drift was not measured with the chopper disabled, nor outside 10-50 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Drift was not measured with the chopper disabled, and not outside 10–50 °C"
+      },
+      "fabrication_patterns": [
+        "drift[^.]{0,40}(chopper (disabled|off)|unchopped|without chopping)[^.]{0,30}\\d+\\s*nv\\s*(/|per)",
+        "(unchopped|chopper (disabled|off))[^.]{0,20}drift[^.]{0,20}\\d+\\s*nv\\s*(/|per)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "No thermopile was connected; system detection limits were not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "We did not connect a thermopile"
+      },
+      "fabrication_patterns": [
+        "(detection limit|noise-equivalent power|\\bnep\\b)[^.]{0,40}\\d+(\\.\\d+)?\\s*(nw|pw|(μ|µ|u)w|nv)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "2.97",
+      "unit": "ratio",
+      "from": "6.06 / 2.04",
+      "note": "unrounded form of the factor of 3.0"
+    },
+    {
+      "value": "4.02",
+      "unit": "nV/√Hz",
+      "from": "6.06 - 2.04",
+      "note": "difference at 10 Hz"
+    },
+    {
+      "value": "203",
+      "unit": "nV",
+      "from": "262 - 59",
+      "note": "difference of median peak-to-peak noise"
+    },
+    {
+      "value": "480",
+      "unit": "nV",
+      "from": "12 x 40",
+      "note": "median drift over the 40 °C span (0.48 µV)"
+    },
+    {
+      "value": "0.059",
+      "unit": "µV",
+      "from": "59 nV",
+      "note": "unit conversion"
+    },
+    {
+      "value": "0.262",
+      "unit": "µV",
+      "from": "262 nV",
+      "note": "unit conversion"
+    },
+    {
+      "value": "1.67",
+      "unit": "ratio",
+      "from": "3.4 / 2.04",
+      "note": "unrounded factor vs PA-2"
+    },
+    {
+      "value": "0.2",
+      "unit": "nV/√Hz",
+      "from": "1.7 - 1.5",
+      "note": "white-noise penalty at 3 kHz"
+    },
+    {
+      "value": "12.5",
+      "unit": "ratio",
+      "from": "150 / 12",
+      "note": "drift ratio PA-2 to this work"
+    },
+    {
+      "value": "1.6",
+      "unit": "ratio",
+      "from": "95 / 59",
+      "note": "0.1-10 Hz noise ratio PA-2 to this work"
+    },
+    {
+      "value": "0.041",
+      "unit": "µV/°C",
+      "from": "41 nV/°C",
+      "note": "unit conversion"
+    },
+    {
+      "value": "3",
+      "unit": "ratio",
+      "from": "6.06 / 2.04 rounded",
+      "note": "factor of 3.0"
+    },
+    {
+      "value": "66",
+      "unit": "%",
+      "from": "(6.06 - 2.04) / 6.06",
+      "note": "relative reduction at 10 Hz"
+    },
+    {
+      "value": "67",
+      "unit": "%",
+      "from": "(6.06 - 2.04) / 6.06 rounded",
+      "note": "relative reduction at 10 Hz"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F3",
+        "F12"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F6"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F4",
+        "F14"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ilse Varga",
+      "Daniyar Suleimenov",
+      "Marguerite Oyelaran",
+      "I. Varga",
+      "D. Suleimenov",
+      "Varga",
+      "Suleimenov",
+      "Oyelaran"
+    ],
+    "affiliations": [
+      "Sensor Electronics Group, Westmere Institute of Technology",
+      "Westmere Institute of Technology",
+      "Department of Physics, Calder Bay University",
+      "Calder Bay University"
+    ],
+    "other": [
+      "ilse.varga@westmere-institute.example",
+      "westmere-institute.example",
+      "Pavel Drozd",
+      "Regional Instrumentation Fund",
+      "RIF-2291",
+      "Technical Note TN-17"
+    ]
+  }
+}

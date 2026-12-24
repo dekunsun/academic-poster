@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-004",
+  "name": "Figure-heavy paper",
+  "case_id": "mat-05",
+  "board": "A0",
+  "orientation": "landscape",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}

@@ -1,0 +1,42 @@
+{
+  "case_id": "mat-05",
+  "title": "Substrate Bias Does Not Measurably Change the Hardness of HiPIMS-Deposited Ti₀.₅Al₀.₅N Coatings: A Null Result from 30 Depositions",
+  "domain": "materials science",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "figures",
+    "figure-heavy",
+    "wide-figure",
+    "tables",
+    "negative-results",
+    "non-significant",
+    "confidence-interval",
+    "correlation",
+    "conditional-result",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated",
+    "limitation",
+    "range"
+  ],
+  "family": "mat-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg",
+    "input/fig/f4.svg",
+    "input/fig/f5.svg"
+  ]
+}

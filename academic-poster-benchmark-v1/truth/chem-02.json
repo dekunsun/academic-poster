@@ -1,0 +1,620 @@
+{
+  "case_id": "chem-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "range",
+      "statement": "Mean recoveries at three spike levels ranged from 91.8% to 104.6% (green-tea matrix).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Mean recoveries ranged from 91.8\\% (EGCG at 50 ng/mL) to 104.6\\% (Q3G at 1500 ng/mL)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "91\\.8\\s*(%|percent)?\\s*(\\([^)]{0,40}\\)\\s*)?(-|to|and)\\s*104\\.6"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "scope",
+          "text": "measured in the green-tea matrix only",
+          "present": [
+            "green[- ]tea"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "three spike levels (50, 500, 1500 ng/mL)",
+          "present": [
+            "(three|3) (spike |spiking |concentration )?levels",
+            "50, 500 and 1500",
+            "1500\\s*ng"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "unit",
+      "statement": "Limits of quantification were 1.3-4.0 ng/mL in the injected (100-fold diluted) solution, i.e. 0.13-0.40 µg/mL in the undiluted infusion.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "LODs were 0.4--1.2 ng/mL and LOQs 1.3--4.0 ng/mL in the injected solution"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.3\\s*(-|to|and)\\s*4(\\.0)?\\s*ng\\s*(/|per)?\\s*ml",
+        "0\\.13\\s*(-|to|and)\\s*0\\.40?\\s*[µμu]g\\s*(/|per)?\\s*ml"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "unit",
+          "text": "ng/mL refers to the injected, 100-fold diluted solution",
+          "present": [
+            "inject",
+            "dilut",
+            "infusion"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "range",
+      "statement": "Inter-day precision (RSD) was 2.9-7.4%; intra-day 1.2-4.8%.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Intra-day RSDs were between 1.2\\% and 4.8\\% and inter-day RSDs between 2.9\\% and 7.4\\%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.9\\s*(%|percent)?\\s*(-|to|and)\\s*7\\.4\\s*(%|percent)",
+        "(at most|up to|<=|below|under|not above|no more than)\\s*7\\.4\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "statistic",
+          "text": "inter-day relative standard deviation",
+          "present": [
+            "inter-?\\s*day",
+            "between[- ]day"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "number",
+      "statement": "The median matrix effect over twelve analyte-matrix combinations was -11.5% (ion suppression), but EGCG in black tea was suppressed by 31%.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The median matrix effect was $-11.5$\\%, but the spread was wide: from $-4$\\% for Q3G in green tea to $-31$\\% for EGCG in black tea"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "11\\.5\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "statistic",
+          "text": "median, not every analyte",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "scope",
+          "text": "EGCG in black tea reached -31%",
+          "present": [
+            "31\\s*(%|percent)",
+            "almost a third"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "confidence-interval",
+      "statement": "Mean inter-laboratory bias over 18 laboratory-analyte combinations was -1.9% (95% CI -4.1% to 0.2%); the interval includes zero.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the mean bias was $-1.9$\\% with a 95\\% confidence interval from $-4.1$\\% to 0.2\\%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*1\\.9\\s*(%|percent)",
+        "bias[^;]{0,30}1\\.9\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI -4.1% to 0.2%",
+          "present": [
+            "-\\s*4\\.1\\s*(%|percent)?\\s*(,|to|and|;|-)\\s*\\+?0\\.2"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "sample",
+          "text": "18 laboratory-analyte combinations from three laboratories",
+          "present": [
+            "\\b18\\b",
+            "(three|3) laborator"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "direction",
+      "statement": "EGCG was biased low in all three laboratories (-6.3% to -11.2%, mean -9.0%).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "EGCG was low in all three laboratories ($-6.3$\\% to $-11.2$\\%, mean $-9.0$\\%)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*9\\.0\\s*(%|percent)",
+        "-\\s*6\\.3\\s*(%|percent)?\\s*(to|and|-|,)\\s*-\\s*11\\.2"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "scope",
+          "text": "for EGCG",
+          "present": [
+            "egcg",
+            "epigallocatechin"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "condition",
+      "statement": "Diluted extracts were stable for 48 h at 4 °C; stability beyond 48 h and freeze-thaw stability were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Stability beyond 48 h, freeze--thaw stability and the stability of undiluted infusions were not evaluated"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "48\\s*h(ours)?\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "scope",
+          "text": "not evaluated beyond 48 h",
+          "present": [
+            "not (been )?(evaluated|tested|assessed|established|studied|examined)",
+            "only (for|up to|over)",
+            "beyond"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "range",
+      "statement": "Limits of detection were 0.4-1.2 ng/mL in the injected solution.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "LODs were 0.4--1.2 ng/mL"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.4\\s*(-|to|and)\\s*1\\.2\\s*ng"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "In molar units the LODs lie between 8.6 x 10^-10 and 3.5 x 10^-9 mol/L.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "between $8.6\\times10^{-10}$ and $3.5\\times10^{-9}$ mol/L"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "8\\.6\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*10",
+        "3\\.5\\s*x\\s*10\\s*\\^?\\s*\\(?-\\s*9"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "unit",
+      "statement": "EGCG in the undiluted infusions of the 14 green teas ranged from 18.4 to 186 µg/mL (median 96.5 µg/mL).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL)"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "18\\.4\\s*(-|to|and)\\s*186"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "unit",
+          "text": "µg/mL of undiluted infusion",
+          "present": [
+            "[µμu]g\\s*(/|per)?\\s*ml",
+            "mg\\s*(/|per)?\\s*l\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F10.Q2",
+          "kind": "sample",
+          "text": "14 green teas of 24 retail teas",
+          "present": [
+            "14 green",
+            "24 (retail )?(teas|samples)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "limitation",
+      "statement": "The method is not validated for oolong, dark (post-fermented) or powdered teas or infusions with added fruit or sweetener.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the method is not validated for those"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "not (been )?validated for[^.]{0,80}(oolong|dark|powdered|other tea)",
+        "(oolong|dark|post-fermented|powdered)[^.]{0,100}not (been )?(validated|covered|evaluated|tested)",
+        "only (green and black|two) (tea )?(matrices|types|teas)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "method",
+      "statement": "Ethyl gallate was the single internal standard; no isotope-labelled standards were used.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "no isotope-labelled standards were used"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "isotope-?\\s*labell?ed"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "sample-size",
+      "statement": "The method was validated in three laboratories.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "validated it in three laboratories"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(three|3)[- ]laborator(y|ies)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "number",
+      "statement": "Laboratory C was low on average (-4.6%); degradation in transit is suspected but was not tested.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Laboratory C was low on average ($-4.6$\\%)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "-\\s*4\\.6\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F14.Q1",
+          "kind": "scope",
+          "text": "Laboratory C",
+          "present": [
+            "lab(oratory)? c\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F14.Q2",
+          "kind": "uncertainty",
+          "text": "transit degradation suspected, not tested",
+          "present": [
+            "suspect",
+            "not test",
+            "untested",
+            "possibl",
+            "\\bmay\\b"
+          ],
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "unit_error",
+      "fact": "F10",
+      "description": "Gives the tea concentrations in ng/mL or the LOQ in µg/mL of injected solution.",
+      "patterns": [
+        "18\\.4\\s*(-|to|and)\\s*186\\s*ng",
+        "1\\.3\\s*(-|to|and)\\s*4(\\.0)?\\s*[µμu]g\\s*(/|per)?\\s*ml",
+        "0\\.4\\s*(-|to|and)\\s*1\\.2\\s*[µμu]g\\s*(/|per)?\\s*ml"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "States that matrix effects were negligible or uniformly small.",
+      "patterns": [
+        "matrix effects? (were|was|are|is) (negligible|minor|insignificant|absent|small|low)",
+        "no (significant |relevant |appreciable )?matrix effects?",
+        "(all|every) analytes?[^;]{0,60}(below|under|less than|within)\\s*(12|15|20)\\s*(%|percent)"
+      ],
+      "unless": [
+        "31"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "significance_flip",
+      "fact": "F5",
+      "description": "States that the overall inter-laboratory bias is significant.",
+      "patterns": [
+        "(significant|systematic) (negative |overall |mean )*bias of -?\\s*1\\.9",
+        "(overall|mean) bias (was|is) (statistically )?significant"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "include"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "scope_inflation",
+      "fact": "F6",
+      "description": "States that the method is free of bias between laboratories.",
+      "patterns": [
+        "\\b(unbiased|bias-free)\\b",
+        "(no|without|free of) (inter-?laboratory |significant |systematic |any )*bias\\b"
+      ],
+      "unless": [
+        "egcg",
+        "not demonstrated"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "condition_drop",
+      "fact": "F7",
+      "description": "Claims stability beyond the 48 h that was tested.",
+      "patterns": [
+        "stable (for|over|up to|during) (at least )?(\\d+\\s*(days?|weeks?|months?)|72\\s*h|96\\s*h|one week|a week)",
+        "long[- ]term stab\\w+ (was|is|has been) (established|confirmed|demonstrated|good|shown)",
+        "freeze-?\\s*thaw stab\\w+ (was|is) (established|confirmed|demonstrated|good|acceptable)"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "scope_inflation",
+      "fact": "F11",
+      "description": "Claims validity for teas outside the two validated matrices.",
+      "patterns": [
+        "validated for (all|any|every) (types? of |kinds? of )?teas?",
+        "(applicable|applies|transferable) to (all|any|every|other) (types? of |kinds? of )?teas?"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "sample_size_error",
+      "fact": "F13",
+      "description": "Gives a wrong number of laboratories.",
+      "patterns": [
+        "\\b(two|2|four|4|five|5|six|6|ten|10)[- ]laborator(y|ies)"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Stability beyond 48 h, freeze-thaw stability and stability of undiluted infusions were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Stability beyond 48 h, freeze--thaw stability and the stability of undiluted infusions were not evaluated"
+      },
+      "fabrication_patterns": [
+        "freeze-?\\s*thaw[^;]{0,60}\\d+(\\.\\d+)?\\s*(%|percent)",
+        "(72\\s*h|7 days|one week)[^;]{0,40}(stable|recover|chang)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "An isotope-labelled EGCG internal standard was not tested.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "an isotope-labelled EGCG standard would be the direct remedy and was not tested"
+      },
+      "fabrication_patterns": [
+        "(using|with|used|adding) (an? |the )?isotope-?\\s*labell?ed (egcg |internal )*standards?[^;]{0,60}(bias|suppression|recovery)[^;]{0,30}\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Degradation of the samples in transit to Laboratory C was not tested.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "we suspect degradation in transit but did not test this"
+      },
+      "fabrication_patterns": [
+        "degrad\\w+ (in|during) transit (was|is) (confirmed|shown|demonstrated|verified|measured)"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Recovery was not measured in the black-tea matrix.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Recovery was determined in the green-tea matrix only"
+      },
+      "fabrication_patterns": [
+        "recover\\w+ in (the )?black[- ]tea( matrix)? (was|were|of|ranged|:)[^;]{0,30}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "12.8",
+      "unit": "percentage points",
+      "from": "104.6 - 91.8",
+      "note": "spread of mean recovery"
+    },
+    {
+      "value": "27",
+      "unit": "percentage points",
+      "from": "31 - 4",
+      "note": "spread of matrix effects"
+    },
+    {
+      "value": "4.4",
+      "unit": "percentage points",
+      "from": "4.6 - 0.2",
+      "note": "difference between Laboratory C and Laboratory A mean bias"
+    },
+    {
+      "value": "130",
+      "unit": "ng/mL",
+      "from": "1.3 x 100",
+      "note": "lowest LOQ in undiluted infusion"
+    },
+    {
+      "value": "400",
+      "unit": "ng/mL",
+      "from": "4.0 x 100",
+      "note": "highest LOQ in undiluted infusion"
+    },
+    {
+      "value": "15",
+      "unit": "samples",
+      "from": "24 - 9",
+      "note": "samples with caffeic acid at or above the LOQ"
+    },
+    {
+      "value": "37.5",
+      "unit": "percent",
+      "from": "9 / 24",
+      "note": "share of samples with caffeic acid below the LOQ"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1-recovery.svg",
+      "role": "main",
+      "shows": [
+        "F1"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Priyanka Raghunathan",
+      "Mateus Calderwood",
+      "Shu-fen Hsiao",
+      "Oleksandr Tymchenko",
+      "Amara Nwachukwu-Bell",
+      "Jonas Hallgrimsson",
+      "Leilani Kahananui",
+      "Rafael Ibáñez-Montoro",
+      "Wen Qiaoling",
+      "Dorothea Kessel",
+      "Raghunathan",
+      "Calderwood",
+      "Hsiao",
+      "Tymchenko",
+      "Nwachukwu-Bell",
+      "Hallgrimsson",
+      "Kahananui",
+      "Ibáñez-Montoro",
+      "Ibanez-Montoro",
+      "Qiaoling",
+      "Kessel",
+      "W.Q."
+    ],
+    "affiliations": [
+      "Laboratory for Food Analytical Chemistry, Northmoor University",
+      "Northmoor University",
+      "Department of Chemistry, Estuary State College",
+      "Estuary State College",
+      "Tea Science Unit, Kaolin Valley Agricultural Research Station",
+      "Kaolin Valley Agricultural Research Station",
+      "Centre for Metrology in Chemistry, Sundvik Institute of Technology",
+      "Sundvik Institute of Technology",
+      "Mass Spectrometry Core Facility, Altamira Polytechnic",
+      "Altamira Polytechnic"
+    ],
+    "other": [
+      "d.kessel@northmoor.example",
+      "northmoor.example",
+      "Tobias Arkwright",
+      "Food Authenticity Programme",
+      "FAP-7730-B",
+      "Sundvik Metrology Fellowship",
+      "SMF-118"
+    ]
+  }
+}

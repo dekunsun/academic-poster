@@ -1,0 +1,215 @@
+{
+  "case_id": "xd-01",
+  "lang": "en",
+  "title": "Graph-surrogate ranking of sulfide lithium-ion conductors: retrospective accuracy and a 24-compound synthesis test",
+  "authors": [
+    {
+      "name": "Ilse Varga",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Tomasz Bielak",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Naledi Mokoena",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Rui Tanimoto",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Division of Data-Driven Discovery, Northfield Institute of Materials",
+    "Department of Chemistry, Harbour University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "A crystal-graph surrogate ranked held-out sulfide conductors better than a composition-only baseline, and gave 7 of 12 hits in synthesis against 2 of 12 for random selection, a difference that was not statistically significant (p = 0.089).",
+    "facts": [
+      "F2",
+      "F3"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Surrogate models are said to speed up the search for solid electrolytes, but most reports stop at retrospective error on a held-out split.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We asked whether lower retrospective error gives more good compounds on the bench, and whether the model can be trusted outside its training chemistry.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Data, models and synthesis test",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "LatticeRank, a crystal-graph network, was trained on IonBase-S (2,060 sulfides; 1,648 for training and validation, 412 held out by composition family) and compared with CompGB, a composition-only gradient-boosting baseline.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "For the prospective test we synthesized 24 compounds, one batch each: the 12 ranked highest by the model and 12 drawn at random from the same filtered pool of 1,236 candidates.",
+          "facts": [
+            "F14",
+            "F12"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Total conductivity was measured blind to group by impedance spectroscopy at 25 °C on cold-pressed pellets; a hit is at least 0.1 mS/cm.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "retrospective",
+      "heading": "Retrospective accuracy",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Mean absolute error with 95% bootstrap confidence intervals on held-out sulfides (n = 412) and on oxides (n = 96).",
+          "facts": [
+            "F1",
+            "F6"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "On the 412 held-out sulfides the MAE was 0.41 log10 units (95% CI 0.37-0.45) for LatticeRank against 0.58 (95% CI 0.53-0.63) for the CompGB baseline.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "Of the 50 top-ranked test compounds, 31 (62%) were hits for LatticeRank and 21 (42%) for CompGB; the base rate of the test set is 24%.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prospective",
+      "heading": "Synthesis of 24 compounds",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S9",
+          "text": "Measured total conductivity at 25 °C of the 12 model-selected and 12 randomly selected compounds (cold-pressed pellets, log scale); dashed line: hit threshold 0.1 mS/cm.",
+          "facts": [
+            "F2"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "Seven of the 12 model-selected compounds and 2 of the 12 random compounds reached 0.1 mS/cm; the difference was not statistically significant at the 0.05 level (Fisher exact test, two-sided p = 0.089).",
+          "facts": [
+            "F2",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "The best compound reached 2.3 mS/cm at 25 °C on a cold-pressed pellet; the nine hits ranged from 0.12 to 2.3 mS/cm.",
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Median measured conductivity was 0.155 mS/cm in the model-selected group and 0.015 mS/cm in the random group.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "The model predicted more than 1 mS/cm for all 12 of its selections, but only two exceeded 1 mS/cm when measured.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "heading": "Transfer to oxides",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "On 96 oxides the model showed no advantage: MAE 0.93 (95% CI 0.80-1.06) against 0.88 (95% CI 0.76-1.00) for the baseline. The benefit holds only for sulfides.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "Stability in air and electrochemical stability against lithium metal were not evaluated for any compound, so no hit can yet be called a usable electrolyte.",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "Each composition was synthesized once, sintered pellets were not measured, and 5 of the 24 products contained more than 10 wt% of secondary phases.",
+          "facts": [
+            "F12",
+            "F13"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "With 12 compounds per group the test is underpowered; the comparison group was random selection, not an experienced chemist.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "H. Lindqvist and A. Oyelaran, \"Surrogate models for ion transport in crystalline solids,\" Journal of Computational Materials Methods, 14, 201-219, 2021.",
+    "D. Achterberg, \"Reporting bias in compiled conductivity data,\" Solid State Data Letters, 3(2), 15-22, 2020."
+  ]
+}

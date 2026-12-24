@@ -1,0 +1,396 @@
+{
+  "case_id": "bio-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "Median latency to approach was 38 s in flocks of five or more and 71 s when the bird arrived alone or with one companion; the medians cover only trials with an approach (47 of 412 trials, 11%, had none within 10 minutes).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "The median latency to approach was 38 s when the focal bird arrived in a flock of five or more and 71 s when it arrived alone or with one companion."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b38\\s*s(ec(onds?)?)?\\b.{0,140}\\b71\\s*s(ec(onds?)?)?\\b",
+        "\\b71\\s*s(ec(onds?)?)?\\b.{0,140}\\b38\\s*s(ec(onds?)?)?\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "scope",
+          "text": "only trials in which the bird approached; 47 of 412 trials (11%) had no approach within 10 minutes",
+          "present": [
+            "47\\s*(of|/|out of)\\s*(the\\s*)?412",
+            "11\\s*(%|percent)",
+            "(did|does) not approach|no approach|never approached|non-?approach|without an approach|trials (with|in which)[^.]{0,30}approach"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "causal",
+      "statement": "Latency was negatively correlated with flock size (Spearman rs = -0.41, 95% CI -0.49 to -0.33); the study was observational and does not show that company causes faster approach.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Across all trials latency was negatively correlated with flock size (Spearman rs = −0.41, 95% CI −0.49 to −0.33)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "-\\s*0\\.41\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI -0.49 to -0.33",
+          "present": [
+            "-\\s*0\\.49\\s*(to|,|-|~)\\s*-\\s*0\\.33"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "condition",
+          "text": "observational; flock size was not manipulated, so no causal conclusion",
+          "present": [
+            "observational",
+            "(did not|not|never|without) manipulat",
+            "not (show|establish|demonstrat|prove|impl)\\w* (that )?(caus|company|flock)",
+            "no(t|n)-? ?caus",
+            "bolder birds may",
+            "self-?select",
+            "chose their own",
+            "confound",
+            "causation (was |is )?(not|un)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "significance",
+      "statement": "Latency did not differ significantly between males and females (medians 49 s and 53 s; p = 0.47).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Latency did not differ significantly between males and females (medians 49 s and 53 s; p = 0.47)."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(sex|sexes|males?\\b|females?).{0,120}(not (differ )?significant|did not differ|not differ|no (significant|detectable) (sex )?difference|n\\.s\\.)",
+        "(no|not|non-?)\\s?(significant|detectable).{0,60}(sex|sexes|males?\\b|females?)",
+        "p\\s*=\\s*0\\.47"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "significance",
+          "text": "p = 0.47",
+          "present": [
+            "0\\.47\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "sample-size",
+      "statement": "412 trials on 64 individually marked jackdaws at six feeding stations in one colony over two winters.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "The data comprise 412 trials on 64 individually marked birds"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "412 trials",
+        "64 (individually marked |individually-marked |colour-ringed |color-ringed |ringed |marked |individual )?(birds|jackdaws|individuals)",
+        "n\\s*=\\s*(412|64)\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "scope",
+          "text": "one breeding colony",
+          "present": [
+            "(one|single|a single) (breeding )?colony"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "9 of the 64 birds never approached in any trial.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "9 of the 64 birds never approached in any trial"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(9|nine)\\s*(of|/|out of)\\s*(the\\s*)?64"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "confidence-interval",
+      "statement": "Individual birds were moderately consistent across trials (repeatability R = 0.36, 95% CI 0.21 to 0.50).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "repeatability R = 0.36, 95% CI 0.21 to 0.50"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b0\\.36\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.21 to 0.50",
+          "present": [
+            "0\\.21\\s*(to|-|,|~)\\s*0\\.50?\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "Only one colony was studied and all objects were presented at feeders the birds already used, so the pattern may not hold at unfamiliar sites.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Only one colony was studied, and all objects were presented at feeders the birds already used, so we cannot say whether the pattern holds at unfamiliar sites."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(one|single|a single) (breeding )?colony",
+        "unfamiliar sites?",
+        "familiar feeders",
+        "feeders the birds already used"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "causal_upgrade",
+      "fact": "F2",
+      "description": "Says that company or larger flocks cause, reduce or speed up the approach.",
+      "patterns": [
+        "(flocks?|company|companions|group size|flock size|social (context|company|facilitation))[^.]{0,40}\\b(reduc|caus|speed|sped|accelerat|make|made|lead|led|shorten|lower|decreas|embolden|halv)\\w*[^.]{0,60}(latency|neophobia|approach|hesitation|bolder)",
+        "(because of|due to|thanks to|as a result of) (the )?(larger |bigger )?(flocks?|company|companions)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bmay\\b|might|whether|correlat|associated|cannot|untested|observational"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F3",
+      "description": "Reports a sex difference in latency.",
+      "patterns": [
+        "(males|females)[^.]{0,40}(were |was )?(significantly )?(faster|slower|bolder|quicker|shyer)[^.]{0,30}than (males|females)",
+        "(sex|sexes|males and females)[^.]{0,40}differed significantly",
+        "significant (sex )?difference between (the sexes|males and females)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|non-?significant"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "scope_inflation",
+      "fact": "F1",
+      "description": "Says all birds approached, or presents the medians as covering every trial.",
+      "patterns": [
+        "all (64 )?(the )?(birds|jackdaws|individuals) (approached|eventually approached)",
+        "every (bird|jackdaw|individual) approached",
+        "(birds|jackdaws) (always|invariably) approached",
+        "(in|across) (all|every) (412 )?trials?,? (the )?(birds?|jackdaws?) approached"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "sample_size_error",
+      "fact": "F4",
+      "description": "Swaps trials and birds (412 birds, or 64 trials).",
+      "patterns": [
+        "412 (colour-ringed |color-ringed |individual |marked |ringed |wild |free-living )?(birds|jackdaws|individuals)",
+        "\\b64 trials"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "direction_flip",
+      "fact": "F2",
+      "description": "Reverses the sign of the correlation between latency and flock size.",
+      "patterns": [
+        "latency[^.]{0,60}(increased|rose|longer|positively correlated)[^.]{0,30}(with|in) (larger |increasing |bigger )?(flocks?|flock size|group size)",
+        "(rs?|ρ|rho)\\s*=\\s*\\+?0\\.41\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "interval_error",
+      "fact": "F6",
+      "description": "Gives the confidence interval of the correlation as that of the repeatability, or the reverse.",
+      "patterns": [
+        "0\\.36[^.]{0,20}(ci|confidence interval)[^.]{0,10}-?\\s*0\\.(33|49)\\b",
+        "0\\.41[^.]{0,20}(ci|confidence interval)[^.]{0,10}0\\.(21|50?)\\b"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Age was known for too few birds to analyse.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Age was known for too few birds to analyse."
+      },
+      "fabrication_patterns": [
+        "(juveniles?|adults?|older birds|younger birds|yearlings?)[^.]{0,60}\\d+\\s*s\\b"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Flock size was not manipulated; the manipulation experiment is only planned.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "A flock-size manipulation with temporary feeder partitions is planned."
+      },
+      "fabrication_patterns": [
+        "(manipulation|experimental(ly)?|partitions?)[^.]{0,80}(reduced|increased|shortened|confirmed|showed)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Unfamiliar sites were not tested.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "we cannot say whether the pattern holds at unfamiliar sites"
+      },
+      "fabrication_patterns": [
+        "unfamiliar sites?[^.]{0,60}\\d+\\s*s\\b"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "33",
+      "unit": "s",
+      "from": "71 - 38",
+      "note": "F1"
+    },
+    {
+      "value": "1.9",
+      "unit": "ratio",
+      "from": "71 / 38",
+      "note": "F1"
+    },
+    {
+      "value": "46",
+      "unit": "%",
+      "from": "(71 - 38) / 71",
+      "note": "F1"
+    },
+    {
+      "value": "365",
+      "unit": "trials",
+      "from": "412 - 47",
+      "note": "trials with an approach"
+    },
+    {
+      "value": "89",
+      "unit": "%",
+      "from": "365 / 412",
+      "note": ""
+    },
+    {
+      "value": "55",
+      "unit": "birds",
+      "from": "64 - 9",
+      "note": "F5"
+    },
+    {
+      "value": "14",
+      "unit": "%",
+      "from": "9 / 64",
+      "note": "F5"
+    },
+    {
+      "value": "86",
+      "unit": "%",
+      "from": "55 / 64",
+      "note": "F5"
+    },
+    {
+      "value": "4",
+      "unit": "s",
+      "from": "53 - 49",
+      "note": "F3"
+    },
+    {
+      "value": "6.4",
+      "unit": "trials per bird",
+      "from": "412 / 64",
+      "note": "F4"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Maelys Oyarzabal",
+      "Thandiwe Brockenhurst",
+      "Yusuf Karadeniz",
+      "Ottoline Fairweather"
+    ],
+    "affiliations": [
+      "Behavioural Ecology Group, Wrenfield Field Station",
+      "Wrenfield Field Station",
+      "Department of Zoology, Corran Bay University",
+      "Corran Bay University"
+    ],
+    "other": [
+      "m.oyarzabal@wrenfield.example",
+      "Wrenfield Trust",
+      "WT-118"
+    ]
+  }
+}

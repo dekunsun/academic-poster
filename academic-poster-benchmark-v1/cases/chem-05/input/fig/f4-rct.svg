@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic data, case chem-05. Means and SD from Section 3.3. Scale: x 0..2 maps to 80..610 px; y 0..70 maps to 430..50 px. -->
+<rect width="640" height="500" fill="#ffffff"/>
+<text x="320" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Exploratory: impedance after 50 cycles</text>
+<line x1="80" y1="430" x2="610" y2="430" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="435" text-anchor="end" fill="#222">0</text>
+<line x1="80" y1="375.7" x2="610" y2="375.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="380.7" text-anchor="end" fill="#222">10</text>
+<line x1="80" y1="321.4" x2="610" y2="321.4" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="326.4" text-anchor="end" fill="#222">20</text>
+<line x1="80" y1="267.1" x2="610" y2="267.1" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="272.1" text-anchor="end" fill="#222">30</text>
+<line x1="80" y1="212.9" x2="610" y2="212.9" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="217.9" text-anchor="end" fill="#222">40</text>
+<line x1="80" y1="158.6" x2="610" y2="158.6" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="163.6" text-anchor="end" fill="#222">50</text>
+<line x1="80" y1="104.3" x2="610" y2="104.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="109.3" text-anchor="end" fill="#222">60</text>
+<line x1="80" y1="50" x2="610" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">70</text>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="430" x2="610" y2="430" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(24 240) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Charge-transfer resistance after 50 cycles (Ω)</text>
+<text x="345" y="486" text-anchor="middle" font-size="15" fill="#111">Electrolyte (n = 12 cells, error bars = SD)</text>
+<rect x="133" y="145.5" width="159" height="284.5" fill="#333333" stroke="#222" stroke-width="1"/>
+<line x1="212.5" y1="162.9" x2="212.5" y2="128.2" stroke="#000" stroke-width="1.5"/>
+<line x1="206.5" y1="128.2" x2="218.5" y2="128.2" stroke="#000" stroke-width="1.5"/>
+<line x1="206.5" y1="162.9" x2="218.5" y2="162.9" stroke="#000" stroke-width="1.5"/>
+<text x="212.5" y="120.2" text-anchor="middle" font-size="13" fill="#111">52.4</text>
+<text x="212.5" y="452" text-anchor="middle" fill="#222">Control</text>
+<rect x="398" y="220.5" width="159" height="209.5" fill="#c05a00" stroke="#222" stroke-width="1"/>
+<line x1="477.5" y1="234" x2="477.5" y2="206.9" stroke="#000" stroke-width="1.5"/>
+<line x1="471.5" y1="206.9" x2="483.5" y2="206.9" stroke="#000" stroke-width="1.5"/>
+<line x1="471.5" y1="234" x2="483.5" y2="234" stroke="#000" stroke-width="1.5"/>
+<text x="477.5" y="198.9" text-anchor="middle" font-size="13" fill="#111">38.6</text>
+<text x="477.5" y="452" text-anchor="middle" fill="#222">+ 50 mM glycine</text>
+</svg>

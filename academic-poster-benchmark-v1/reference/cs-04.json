@@ -1,0 +1,220 @@
+{
+  "case_id": "cs-04",
+  "lang": "en",
+  "title": "Encrypted DNS Latency from Home Networks: Preliminary Measurements from Nine Broadband Lines",
+  "authors": [
+    {
+      "name": "Nomvula Dlamini-Åkesson",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Rafael Quintanilha",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Hye-jin Seo",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Bartholomew Okeke",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Network Measurement Lab, Tarn Valley University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary: across nine home broadband lines, the median resolution time was 23.9 ms for warm DoH against 17.4 ms for Do53.",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "How much slower is DNS over HTTPS (DoH) than unencrypted DNS (Do53) when measured from inside home networks rather than from data centres?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "heading": "Method so far",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S2",
+          "text": "Each probe sends one query every 30 s per protocol for 7 days (20,160 queries per protocol) to the same public resolver; DoH queries reuse an open connection (warm).",
+          "facts": []
+        },
+        {
+          "sid": "S3",
+          "text": "Data so far come from 9 of 14 planned vantage points: nine home broadband lines in one metropolitan area, all over IPv4, all using a single public resolver.",
+          "facts": [
+            "F2",
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-warm",
+      "heading": "Warm DoH against Do53 (preliminary)",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S4",
+          "text": "Median resolution time per vantage point over 7 days, IPv4 only; preliminary data from nine lines.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "Preliminary result: the median across the nine vantage points was 17.4 ms for Do53 and 23.9 ms for warm DoH, about 6.5 ms slower at the median.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "DoH was slower on 7 of the 9 lines; on the two DSL lines it was slightly faster, by 1.8 ms and 1.7 ms, which is unexplained.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "In the tail, the DoH 95th percentile was 1.8 to 3.4 times the Do53 95th percentile, depending on the line.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-corr",
+      "heading": "Distance to the resolver",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "The per-line DoH penalty correlated with round-trip time to the resolver (Pearson r = 0.70, n = 9); no causal explanation has been tested, and access type is confounded with round-trip time.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-cold",
+      "heading": "Cold start",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Probe",
+          "Cold queries",
+          "Median cold DoH (ms)"
+        ],
+        "rows": [
+          [
+            "V01",
+            "500",
+            "96"
+          ],
+          [
+            "V02",
+            "500",
+            "88"
+          ],
+          [
+            "V04",
+            "500",
+            "131"
+          ],
+          [
+            "V05",
+            "500",
+            "142"
+          ]
+        ],
+        "caption": {
+          "sid": "S9",
+          "text": "Cold-start DoH, new connection for every query, on the four probes tested.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "With a new connection for every query, the median DoH resolution time was 88 to 142 ms on the four probes tested.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "Not yet measured",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "Cellular vantage points are not deployed and IPv6 is not yet measured.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Cold start is not yet measured on the other five probes, and a second and third resolver have no data yet.",
+          "facts": []
+        },
+        {
+          "sid": "S13",
+          "text": "Query failure rates are logged but not yet analysed, and no confidence intervals have been computed.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "One probe, V06, logged times in microseconds; its values were converted, so all figures here are in milliseconds.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "heading": "Next steps",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "Bring the two remaining fibre probes online, deploy the cellular probes, and run an IPv6 round after the firmware update.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

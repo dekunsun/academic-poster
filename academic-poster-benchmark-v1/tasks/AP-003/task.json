@@ -1,0 +1,14 @@
+{
+  "task_id": "AP-003",
+  "name": "Research in progress",
+  "case_id": "bio-04",
+  "board": "A1",
+  "orientation": "portrait",
+  "anonymized": false,
+  "overlay": [],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md"
+}

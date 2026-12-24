@@ -1,0 +1,175 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+
+\title{Scrubbing Without Stalling: A Seven-Configuration Evaluation of Incremental Page-Checksum Verification for Detecting Silent Data Corruption in a Replicated Transactional Storage Engine\thanks{Synthetic study written for the Academic Poster Benchmark; not real research.}}
+
+\author{
+Anneliese Varga-Whitcombe$^{1}$ \and Oluwaseun Adeyemi-Roth$^{1}$ \and Jun-ho Baek$^{2}$ \and Fatima El-Khoury$^{3}$ \and Lorenzo Castellanos$^{3}$ \and Mirela Dragomir$^{4}$ \and Tobias Engstr\"om$^{2,5}$\\[4pt]
+$^{1}$Department of Computer Science, Wexmoor University\\
+$^{2}$Data Systems Laboratory, Sundholm Institute of Technology\\
+$^{3}$School of Informatics, Calder Vale University\\
+$^{4}$Reliability Engineering Group, Port Averley Research Centre\\
+$^{5}$Institute for Dependable Computing, Northmere Polytechnic\\[4pt]
+Contact: \texttt{a.varga-whitcombe@wexmoor.example}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Storage devices occasionally return data that differs from what was written, without reporting an error. Page checksums detect such silent corruption only when a page is verified. We compare seven verification configurations in Quillstore, a replicated transactional engine: no verification (C0), a conventional weekly full scrub (C1), three fixed-rate incremental scrubbers (C2--C4), a load-adaptive scrubber (C5), and the adaptive scrubber combined with verification on the read path (C6). Each configuration ran for 14 days on its own three-node cluster holding $1.44\times10^{8}$ pages per replica, with 1{,}500 checksum-detectable faults injected. The adaptive scrubber detected 99.8\% of these faults within 24 hours, with a median time to detect of 6.1 hours, at a throughput overhead of 2.5\% relative to C0 on the mixed workload; across four workloads the overhead ranged from 1.8\% to 6.3\%. The weekly scrub cost only 0.6\% averaged over the week, but 13.7\% during its five-hour scrub window. The fraction of client page reads that returned corrupted data fell from $4.1\times10^{-6}$ under C0 to $1.6\times10^{-7}$ under C5; under C6 we observed none in $2.0\times10^{9}$ reads, which bounds the rate below $1.5\times10^{-9}$ at 95\% confidence but does not show it to be zero. Page checksums did not detect lost writes: none of 500 injected lost writes was found.
+\end{abstract}
+
+\section{Introduction}
+
+Silent data corruption arises from firmware defects and media decay \cite{brandvold2019latent,okafor2021firmware}. A corrupted replica continues to serve reads until something compares its content with a checksum or with another replica. Engines therefore \emph{scrub}: a background task reads pages and verifies their checksums \cite{meszaros2017scrub}.
+
+Scrubbing is usually run as a periodic full pass, which leaves long windows in which a corrupted page can be read and concentrates its I/O in a few hours \cite{haugland2018raid}. Incremental scrubbing spreads the same work over time \cite{linares2020incremental}. We report a controlled comparison for one engine and one hardware platform, and ask three questions. (Q1)~How do detection latency and foreground overhead vary across scrub policies? (Q2)~How often do clients read corrupted data under each policy? (Q3)~Which fault classes do page checksums miss?
+
+\section{System and configurations}
+
+Quillstore stores data in 8~KiB pages. Each page ends with a 64-bit checksum computed over the page content and the page's own identifier, so that a page written to the wrong location fails verification. Every page has three replicas. Repairing a bad page from a peer took a median of 0.8~s, which is not included in the time to detect.
+
+Table~\ref{tab:configs} lists the seven configurations. C0 is the engine's default: checksums are written but never verified. All overheads in this paper are relative to C0 unless stated otherwise.
+
+\begin{table*}[t]
+\centering
+\caption{The seven verification configurations.}
+\label{tab:configs}
+\begin{tabular}{l l p{11cm}}
+\toprule
+ID & Policy & Description \\
+\midrule
+C0 & None (baseline) & Checksums are written with every page but verified neither on the read path nor in the background. This is the engine's default. \\
+C1 & Weekly full scrub & Once every 7 days a background task verifies every page at 8{,}000 pages/s, which takes 5 hours for one replica; no verification happens between passes. \\
+C2 & Incremental, slow & A background task verifies pages continuously in page-number order at a fixed 500 pages/s; one pass over a replica takes 80 hours. \\
+C3 & Incremental, medium & As C2, at a fixed 2{,}000 pages/s; one pass takes 20 hours. \\
+C4 & Incremental, fast & As C2, at a fixed 8{,}000 pages/s; one pass takes 5 hours. \\
+C5 & Adaptive & The scrub rate follows foreground load: 8{,}000 pages/s when the node is idle, falling to 500 pages/s when foreground I/O queue depth exceeds 16. The rate averaged 3{,}400 pages/s over our runs. \\
+C6 & Adaptive + read verify & As C5, and in addition every page fetched from the device for a client read is verified before it is returned; a page that fails is repaired from a peer first. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Method}
+
+\paragraph{Clusters.} We used seven identical three-node clusters, one per configuration, so that all configurations ran over the same 14 days. Each node has 32 cores, 256~GB of memory and NVMe flash storage. Each replica holds $1.44\times10^{8}$ pages (about 1.07~TiB).
+
+\paragraph{Workloads.} The main workload (\emph{mixed}) has 60\% reads and 40\% writes. For C5 we also ran write-heavy, read-mostly and scan-heavy workloads. Throughput and latency figures are means over five 6-hour measurement windows.
+
+\paragraph{Fault injection.} A shim below the engine's I/O layer corrupted pages on one replica at uniformly random times and page numbers. In each configuration we injected 1{,}500 \emph{checksum-detectable} faults, 500 each of three classes: single-bit flips, torn writes and misdirected writes. That is one fault per $9.6\times10^{4}$ pages. In a separate campaign, under C5 only, we injected 500 lost writes, where the device acknowledges a write but keeps the old page. A fault counts as detected when the engine logs a checksum failure for the page.
+
+\paragraph{Exposure.} During the 14 days each cluster served $2.0\times10^{9}$ client page reads. The shim recorded every read that returned an injected, not yet repaired page. We call the fraction of such reads the \emph{exposure}; it is a rate per client page read, not per transaction and not per stored page.
+
+\section{Results}
+
+\subsection{Detection latency against overhead}
+
+Table~\ref{tab:main} answers Q1. The slow incremental scrubber (C2) is nearly free but detected only 30.9\% of faults within 24 hours. The fast one (C4) had a median time to detect of 2.6 hours, but cost 12.3\% of throughput and raised 99th-percentile latency from 11.8~ms to 19.6~ms. The adaptive scrubber (C5) detected 1{,}497 of 1{,}500 faults (99.8\%) within 24 hours, with a median time to detect of 6.1 hours, for an overhead of 2.5\% on the mixed workload. The three faults it missed were detected within 31 hours.
+
+The weekly scrub (C1) shows why an average can mislead. Averaged over the whole week its overhead was 0.6\%, the lowest of any verifying configuration. During the five-hour scrub window, however, throughput fell to 15{,}900 transactions per second, an overhead of 13.7\%, and 99th-percentile latency reached 31.5~ms. Its median time to detect was 85.1 hours.
+
+\begin{table*}[t]
+\centering
+\caption{Mixed workload: foreground cost and detection of the 1{,}500 checksum-detectable faults. Overhead is relative to C0. For C1, throughput and latency are averaged over the week, including the scrub window.}
+\label{tab:main}
+\begin{tabular}{l r r r r r r r}
+\toprule
+Config & Throughput (tx/s) & Overhead (\%) & p50 latency (ms) & p99 latency (ms) & Detected within 24 h (\%) & Median time to detect (h) & Scrub I/O (MiB/s) \\
+\midrule
+C0 & 18{,}420 & --- & 2.1 & 11.8 & 0.0 & --- & 0.0 \\
+C1 & 18{,}310 & 0.6 & 2.1 & 12.0 & 14.2 & 85.1 & 1.9 \\
+C2 & 18{,}240 & 1.0 & 2.1 & 12.1 & 30.9 & 39.2 & 3.9 \\
+C3 & 17{,}810 & 3.3 & 2.2 & 13.4 & 100.0 & 10.3 & 15.6 \\
+C4 & 16{,}150 & 12.3 & 2.5 & 19.6 & 100.0 & 2.6 & 62.5 \\
+C5 & 17{,}960 & 2.5 & 2.2 & 12.6 & 99.8 & 6.1 & 26.6 \\
+C6 & 17{,}480 & 5.1 & 2.3 & 13.9 & 100.0 & 4.9 & 26.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Overhead of the adaptive scrubber across workloads}
+
+The 2.5\% figure holds for the mixed workload only. Table~\ref{tab:workloads} shows that the overhead of C5 ranged from 1.8\% on the read-mostly workload to 6.3\% on the write-heavy one. The scan-heavy estimate is the least certain: its 95\% confidence interval, 2.6\% to 6.2\%, is three times as wide as that of the mixed workload.
+
+\begin{table}[t]
+\centering
+\caption{Throughput overhead of C5 relative to C0 by workload, with 95\% confidence intervals from five measurement windows.}
+\label{tab:workloads}
+\begin{tabular}{l r r r l}
+\toprule
+Workload & C0 (tx/s) & C5 (tx/s) & Overhead (\%) & 95\% CI (\%) \\
+\midrule
+Write-heavy & 12{,}650 & 11{,}853 & 6.3 & 5.1 to 7.5 \\
+Mixed & 18{,}420 & 17{,}960 & 2.5 & 1.9 to 3.1 \\
+Read-mostly & 41{,}300 & 40{,}557 & 1.8 & 1.2 to 2.4 \\
+Scan-heavy & 2{,}960 & 2{,}830 & 4.4 & 2.6 to 6.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exposure of clients to corrupted data}
+
+Table~\ref{tab:exposure} answers Q2. Without verification, 8{,}200 of $2.0\times10^{9}$ client page reads returned corrupted data, an exposure of $4.1\times10^{-6}$ per read. The weekly scrub halved this to $2.1\times10^{-6}$. The adaptive scrubber lowered it to $1.6\times10^{-7}$, a factor of 25.6 below C0. Under C6 no corrupted read was observed. Zero events in $2.0\times10^{9}$ reads gives a one-sided 95\% upper bound of $1.5\times10^{-9}$ per read (the rule of three); we do not claim that the exposure of C6 is zero, because a page can be corrupted in memory after it has been verified.
+
+\begin{table}[t]
+\centering
+\caption{Client page reads that returned corrupted data during 14 days ($2.0\times10^{9}$ reads per configuration).}
+\label{tab:exposure}
+\begin{tabular}{l r r r}
+\toprule
+Config & Corrupted reads & Exposure (per read) & Factor below C0 \\
+\midrule
+C0 & 8{,}200 & $4.1\times10^{-6}$ & 1.0 \\
+C1 & 4{,}200 & $2.1\times10^{-6}$ & 2.0 \\
+C2 & 2{,}000 & $1.0\times10^{-6}$ & 4.1 \\
+C3 & 480 & $2.4\times10^{-7}$ & 17.1 \\
+C4 & 124 & $6.2\times10^{-8}$ & 66.1 \\
+C5 & 320 & $1.6\times10^{-7}$ & 25.6 \\
+C6 & 0 & $<1.5\times10^{-9}$ (95\% bound) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What page checksums miss}
+
+Table~\ref{tab:classes} answers Q3 for C5. Lost writes were not detected at all: 0 of 500. The 99.8\% detection rate therefore applies to checksum-detectable faults only. Counting the lost writes, C5 detected 1{,}497 of 2{,}000 injected faults within 24 hours.
+
+\begin{table*}[t]
+\centering
+\caption{Detection within 24 hours under C5, by fault class (500 injected per class).}
+\label{tab:classes}
+\begin{tabular}{l r r p{9.5cm}}
+\toprule
+Fault class & Injected & Detected & Explanation \\
+\midrule
+Single-bit flip & 500 & 500 & Any change to the content changes the checksum. \\
+Torn write & 500 & 499 & A page that is only partly written mixes old and new content and fails verification. One fault was found after more than 24 hours. \\
+Misdirected write & 500 & 498 & The checksum covers the page identifier, so a valid page stored at the wrong location fails verification at that location. Two faults were found after more than 24 hours. \\
+Lost write & 500 & 0 & The device keeps the previous version of the page, which is internally consistent and carries a valid checksum. A page checksum cannot tell a stale page from a current one; detecting this class needs a version check against a peer or a log, which Quillstore does not have. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Limitations}
+
+The study covers one engine, one page size and three-node clusters on NVMe flash. We did not evaluate hard-disk storage, where scrub I/O competes with seeks and the overheads may be much larger, and we did not evaluate erasure-coded storage. Faults were injected by a shim at uniformly random locations; real corruption is known to cluster in space and time \cite{brandvold2019latent}, and a scrubber that proceeds in page-number order may find clustered faults faster or slower than our medians suggest. Each configuration ran once, on one cluster, so the detection figures carry no between-cluster variance estimate; only the throughput overheads in Table~\ref{tab:workloads} have confidence intervals. Exposure was measured for the mixed workload only. The scrubber's processor cost was not measured separately from its I/O cost. Lost writes are discussed further by Okafor and Lindahl \cite{okafor2021firmware}.
+
+\section{Conclusion}
+
+A load-adaptive scrubber found 99.8\% of checksum-detectable faults within a day for a throughput overhead of 1.8\% to 6.3\%, depending on the workload; adding read-path verification removed every observed corrupted read at a total overhead of 5.1\% on the mixed workload. A weekly scrub looks cheap on average but is the most disruptive policy while it runs. No checksum policy detected lost writes.
+
+\section*{Acknowledgements}
+
+We thank Henrik Solvang for maintaining the test clusters and Dr.~Amara Nwachukwu for comments on a draft. This work was funded by the Wexmoor Dependable Infrastructure Programme, award WDI-0417, and by Port Averley Research Centre internal project R-88.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

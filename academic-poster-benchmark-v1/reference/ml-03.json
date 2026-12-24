@@ -1,0 +1,171 @@
+{
+  "case_id": "ml-03",
+  "lang": "en",
+  "title": "Self-Supervised Pretraining Helps Micrograph Defect Segmentation Only When Labels Are Scarce",
+  "authors": [
+    {
+      "name": "Rosalind Achebe-Thorne",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Lukas Vainio",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Parisa Montclair",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Vision and Imaging Group, Dunmere Institute of Technology",
+    "Department of Materials Characterisation, Ashgrove University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Self-supervised pretraining raised defect-segmentation mIoU from 52.9% to 61.4% with 50 labelled images, but with 500 labelled images the gain was not statistically significant.",
+    "facts": [
+      "F1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question and method",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Pixel-level labels for electron micrographs are expensive; we test how far self-supervised pretraining reduces the need for them in grain-boundary defect segmentation.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "An encoder-decoder network with 31 M parameters was pretrained by masked-patch reconstruction on GrainScope-48k, 48000 unlabelled scanning electron micrographs, which took 46 GPU-hours.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "It was fine-tuned on 50, 200 or 500 labelled images; the baseline is the same network trained from random initialisation on the same labels.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "All results are mean intersection-over-union (mIoU) on 100 held-out test images, averaged over three fine-tuning seeds.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Results",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Labelled images",
+          "Random initialisation, mIoU (%)",
+          "Pretrained, mIoU (%)",
+          "Gain (points)"
+        ],
+        "rows": [
+          [
+            "50",
+            "52.9",
+            "61.4",
+            "8.5"
+          ],
+          [
+            "200",
+            "65.2",
+            "68.7",
+            "3.5"
+          ],
+          [
+            "500",
+            "70.9",
+            "71.8",
+            "0.9"
+          ]
+        ],
+        "caption": {
+          "sid": "S5",
+          "text": "mIoU on 100 test images, mean of three seeds.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "With 50 labelled images, pretraining raised mIoU from 52.9% with random initialisation to 61.4%, a gain of 8.5 percentage points.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "With 200 labelled images the gain was 3.5 points (65.2% to 68.7%).",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "With 500 labelled images the models were close, 70.9% and 71.8%; the difference of 0.9 points was not statistically significant (p = 0.31).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "The 46 GPU-hours of pretraining are repaid only when fewer than a few hundred labelled images are available.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "All training and test images came from a single microscope.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "On 40 images from a second instrument the pretrained model fine-tuned on 500 labels reached 58.3% mIoU without adaptation; this set is too small for a reliable comparison and is reported only as a warning.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "We did not compare against encoders pretrained with supervision on natural images, so we cannot say whether self-supervision on micrographs is the better choice.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "With three seeds, the smaller differences are uncertain.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": []
+}

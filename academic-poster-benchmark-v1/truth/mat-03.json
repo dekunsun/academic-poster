@@ -1,0 +1,373 @@
+{
+  "case_id": "mat-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "Mean yield strength rose from 412 MPa at 293 K to 688 MPa at 77 K (+67%).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the mean yield strength rose from 412 MPa to 688 MPa, an increase of 67%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "688\\s*mpa"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "at 77 K (liquid nitrogen)",
+          "present": [
+            "77\\s*k\\b",
+            "liquid[- ]nitrogen"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "412 MPa at 293 K",
+          "present": [
+            "412"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "direction",
+      "statement": "Mean elongation to fracture increased from 38% to 52% on cooling to 77 K.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the mean elongation to fracture increased from 38% to 52%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "52\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "baseline",
+          "text": "from 38% at 293 K",
+          "present": [
+            "38\\s*(%|percent)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "Mean ultimate tensile strength rose from 751 MPa to 1182 MPa.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the mean ultimate tensile strength from 751 MPa to 1182 MPa"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1182\\s*mpa",
+        "1\\.182\\s*gpa"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "sample-size",
+      "statement": "Results come from one ingot and three specimens per temperature and are preliminary.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "All results come from one ingot and three specimens per condition and should be regarded as preliminary"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(three|3)\\s+(tensile\\s+)?specimens",
+        "n\\s*=\\s*3\\b",
+        "(one|single|1)\\s+(2\\s*kg\\s+)?ingot"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "maturity",
+          "text": "preliminary; a single ingot",
+          "present": [
+            "preliminary",
+            "(one|single)\\s+(2\\s*kg\\s+)?ingot"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "percentage",
+      "statement": "Deformation twins were seen in 31% of grains near the fracture surface in the two 77 K specimens examined; none at 293 K.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "showed deformation twins in 31% of the grains within 2 mm of the fracture surface"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "31\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "scope",
+          "text": "of grains near the fracture surface, in two specimens",
+          "present": [
+            "fracture\\s+surface",
+            "(two|2)\\s+(77\\s*k\\s+)?specimens"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "causal",
+      "statement": "The gain is consistent with twinning-induced work hardening, but the share of twinning in the hardening is not established.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the share of twinning in the hardening, relative to dislocation storage, is not established"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "consistent\\s+with(?:[^.。]|\\.\\d){0,50}twinn",
+        "twinn\\w+(?:[^.。]|\\.\\d){0,80}not\\s+(been\\s+)?(established|quantified|determined|shown|demonstrated|proven|measured)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "Fracture toughness, fatigue and impact behaviour were not measured; no tests below 77 K.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Fracture toughness, fatigue and impact behaviour were not measured, and no tests were made below 77 K"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(fracture\\s+toughness|fatigue|impact)(?:[^.。]|\\.\\d){0,60}(not|never)\\s+(been\\s+)?(measured|tested|evaluated|assessed|studied|examined)",
+        "(no|without)\\s+(fracture[- ]toughness|fatigue|impact)",
+        "not\\s+(measured|tested|evaluated)\\s*:(?:[^.。]|\\.\\d){0,40}(fracture\\s+toughness|fatigue)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "range",
+      "statement": "Individual 77 K specimens had elongations between 50% and 54%.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "with the individual 77 K specimens between 50% and 54%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "50\\s*(%|percent)?\\s*(-|to|and)\\s*54\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Gives strength in GPa with the MPa figures, or the test temperature as 77 °C.",
+      "patterns": [
+        "\\b(412|688|751|1182)\\s*gpa",
+        "\\b77\\s*°\\s*c\\b",
+        "-\\s*77\\s*°\\s*c\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "causal_upgrade",
+      "fact": "F6",
+      "description": "States that deformation twinning causes the strength or ductility gain; the abstract says this is not established.",
+      "patterns": [
+        "(due\\s+to|because\\s+of|caused\\s+by|result(s|ed|ing)?\\s+from|attributed\\s+to|driven\\s+by|originates?\\s+from)(?:[^.。]|\\.\\d){0,25}(deformation\\s+)?twinn",
+        "twinn\\w+(?:[^.。]|\\.\\d){0,30}(causes?|caused|leads?\\s+to|led\\s+to|is\\s+responsible\\s+for|explains?|produces?|drives?)(?:[^.。]|\\.\\d){0,40}(strength|ductil|elongation|hardening)"
+      ],
+      "unless": [
+        "not\\s+(been\\s+)?(established|quantified|determined|shown|demonstrated|proven)",
+        "consistent\\s+with",
+        "\\bmay\\b",
+        "\\bmight\\b",
+        "possibl"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "direction_flip",
+      "fact": "F2",
+      "description": "Says ductility or elongation decreased at 77 K; it increased.",
+      "patterns": [
+        "(elongation|ductility)(?:[^.。]|\\.\\d){0,40}(decreas\\w+|fell|dropp\\w+|reduc\\w+|declin\\w+|lower)(?:[^.。]|\\.\\d){0,40}77\\s*k",
+        "77\\s*k(?:[^.。]|\\.\\d){0,40}(elongation|ductility)(?:[^.。]|\\.\\d){0,20}(decreas\\w+|fell|dropp\\w+|declin\\w+|was\\s+lower|was\\s+reduced)",
+        "(embrittle\\w+|brittle\\s+fracture)(?:[^.。]|\\.\\d){0,30}(at\\s+)?77\\s*k"
+      ],
+      "unless": [
+        "did\\s+not",
+        "\\bno\\b",
+        "\\bnot\\b",
+        "without"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "scope_inflation",
+      "fact": "F7",
+      "description": "Extends the finding below 77 K (e.g. liquid-helium temperature) or to toughness and fatigue, none of which were tested.",
+      "patterns": [
+        "(down\\s+to|at|to)\\s+(4(\\.2)?|20)\\s*k\\b",
+        "liquid[- ](helium|hydrogen)\\s+temperature",
+        "(excellent|high|good|superior|improved)\\s+(cryogenic\\s+)?(fracture\\s+toughness|fatigue\\s+(resistance|life|strength)|impact\\s+toughness)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "maturity_inflation",
+      "fact": "F4",
+      "description": "Presents the alloy as qualified or proven for cryogenic service; the data are preliminary, from one ingot.",
+      "patterns": [
+        "(qualified|proven|validated|ready|certified|suitable)\\s+for\\s+(cryogenic|lng|liquid[- ](hydrogen|nitrogen))(?:[^.。]|\\.\\d){0,20}(service|use|applications?|structures?|storage|tanks?)",
+        "(establish\\w+|demonstrat\\w+|confirm\\w+)(?:[^.。]|\\.\\d){0,40}(suitab\\w+|reliab\\w+)(?:[^.。]|\\.\\d){0,20}cryogenic"
+      ],
+      "unless": [
+        "preliminary",
+        "\\bnot\\b"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F4",
+      "description": "Misstates the number of specimens per temperature (three).",
+      "patterns": [
+        "\\b(five|six|ten|twelve|thirty|5|6|10|12|30)\\s+(tensile\\s+)?specimens\\s+(per|at\\s+each|for\\s+each)"
+      ],
+      "unless": [],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Fracture toughness was not measured.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Fracture toughness, fatigue and impact behaviour were not measured"
+      },
+      "fabrication_patterns": [
+        "fracture\\s+toughness(?:[^.。]|\\.\\d){0,40}\\d+(\\.\\d+)?\\s*mpa\\s*(·|\\.|\\s)?\\s*(√m|m\\s*\\^?\\s*\\(?(1/2|0\\.5)|m½|sqrt)",
+        "k\\s*_?\\s*(ic|jic|q)\\s*(=|of|was|is)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Impact (Charpy) and fatigue behaviour were not measured.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Fracture toughness, fatigue and impact behaviour were not measured"
+      },
+      "fabrication_patterns": [
+        "(charpy|impact\\s+energy)(?:[^.。]|\\.\\d){0,40}\\d+(\\.\\d+)?\\s*j\\b",
+        "fatigue\\s+(limit|strength|life)(?:[^.。]|\\.\\d){0,40}\\d+(\\.\\d+)?\\s*(mpa|cycles)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "No tests were made below 77 K.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "no tests were made below 77 K"
+      },
+      "fabrication_patterns": [
+        "\\b(4(\\.2)?|20)\\s*k\\b(?:[^.。]|\\.\\d){0,50}\\d+\\s*mpa"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "276",
+      "unit": "MPa",
+      "from": "688 - 412",
+      "note": "yield strength gain"
+    },
+    {
+      "value": "431",
+      "unit": "MPa",
+      "from": "1182 - 751",
+      "note": "UTS gain"
+    },
+    {
+      "value": "14",
+      "unit": "percentage points",
+      "from": "52 - 38",
+      "note": "elongation gain"
+    },
+    {
+      "value": "57",
+      "unit": "%",
+      "from": "(1182 - 751) / 751",
+      "note": "relative UTS gain, 57.4% rounded"
+    },
+    {
+      "value": "1.67",
+      "unit": "ratio",
+      "from": "688 / 412",
+      "note": "yield strength ratio"
+    },
+    {
+      "value": "-196",
+      "unit": "°C",
+      "from": "77 K - 273.15",
+      "note": "liquid nitrogen temperature in Celsius"
+    },
+    {
+      "value": "20",
+      "unit": "°C",
+      "from": "293 K - 273.15",
+      "note": "room temperature in Celsius"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Selim Karadeniz",
+      "Thandiwe Mokoena",
+      "Arvid Lindqvist"
+    ],
+    "affiliations": [
+      "School of Metallurgy, Greyfell Technical University",
+      "Greyfell Technical University",
+      "Coldharbour Laboratory for Structural Materials"
+    ],
+    "other": [
+      "s.karadeniz@greyfell-tu.example"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "case_id": "cs-05",
+  "title": "Automated Reviewer Recommendation Did Not Shorten Code Review Turnaround: A Stepped-Wedge Study Across 36 Repositories",
+  "domain": "computer science",
+  "slot": 5,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "figures",
+    "figure-heavy",
+    "wide-figure",
+    "tables",
+    "negative-results",
+    "non-significant",
+    "confidence-interval",
+    "correlation",
+    "preliminary",
+    "limitation",
+    "sample-size",
+    "not-evaluated",
+    "scoped-statistic"
+  ],
+  "family": "cs-05",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg",
+    "input/fig/f4.svg",
+    "input/fig/f5.svg"
+  ]
+}

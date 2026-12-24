@@ -1,0 +1,237 @@
+{
+  "case_id": "inst-05",
+  "lang": "en",
+  "title": "Active temperature stabilisation does not measurably improve the coincidence time resolution of bias-compensated SiPM scintillator modules",
+  "authors": [
+    {
+      "name": "Oluwaseun Ibekwe",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Greta Sandvik",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Arjun Malhotra",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Chiara Benedetti",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Detector Laboratory, Morrow Hill Institute for Particle Physics",
+    "Department of Physics, Sable Coast University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "With bias compensation already in place, adding Peltier stabilisation changed the coincidence time resolution by −1.5 ps (95% CI −4.5 to +1.5 ps), which is not statistically significant (p = 0.30, n = 16 modules).",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "SiPM gain and breakdown voltage depend on temperature; bias compensation adjusts the bias to keep the overvoltage constant, while active stabilisation holds the sensor at a fixed temperature with a Peltier element.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We asked whether Peltier stabilisation, at about 1.8 W per module, still improves timing once bias compensation is in use.",
+          "facts": [
+            "F14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "heading": "Set-up and design",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S3",
+          "text": "Schematic of the coincidence set-up; each module under test is measured against the same reference detector.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "Sixteen scintillator modules were measured in a crossover design in both arms: bias compensation only, and bias compensation plus Peltier stabilisation at 20 °C.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "The room temperature was cycled between 22 °C and 28 °C (±3 °C) with a period of 8 h; the primary analysis was a paired t-test fixed before data taking.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gain",
+      "heading": "Stabilisation works for gain",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Relative gain change over one 8 h room-temperature cycle for the three conditions; the uncompensated curve is from modules 1–4 only.",
+          "facts": [
+            "F3",
+            "F11"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "The peak-to-peak gain variation over 8 h fell from 1.4% with bias compensation alone to 0.5% with stabilisation added; uncompensated it was 6.1%.",
+          "facts": [
+            "F3",
+            "F11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "heading": "Timing: no significant difference",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S8",
+          "text": "CTR of each of the 16 modules in the two arms.",
+          "facts": [
+            "F1"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "The mean CTR was 149.5 ps FWHM with bias compensation alone and 148.0 ps FWHM with stabilisation added.",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "The paired difference of −1.5 ps (95% CI −4.5 to +1.5 ps) was not statistically significant (p = 0.30, n = 16); nine of the 16 modules had a lower CTR with stabilisation and seven a higher one.",
+          "facts": [
+            "F1",
+            "F13"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "An improvement larger than 4.5 ps, about 3% of the CTR, is excluded; a smaller benefit cannot be ruled out.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "heading": "Overvoltage scan",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f5.svg",
+        "caption": {
+          "sid": "S12",
+          "text": "Mean CTR of modules 1–4 against overvoltage in the two arms.",
+          "facts": [
+            "F9"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "From 2 V to 6 V the two arms differed by 2 ps or less at every overvoltage (four modules, one run per point, not tested for significance).",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S14",
+          "text": "For modules 1–4 the uncompensated CTR was 162.5 ps FWHM against 148.5 ps with bias compensation, so nearly all of the timing gain comes from bias compensation; this reference rests on four modules and a single run.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variation",
+      "heading": "Module-to-module variation",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f4.svg",
+        "caption": {
+          "sid": "S15",
+          "text": "CTR in the stabilised arm against light yield for the 16 modules.",
+          "facts": [
+            "F8"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Across the 16 modules CTR was correlated with light yield (r = −0.62); light yield was not varied experimentally, so this is an association only.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limits of the null result",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "The result holds for new SiPMs with bias compensation in a room that varies by ±3 °C; larger temperature swings and irradiated sensors were not evaluated.",
+          "facts": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "Runs lasted 8 h, so slow effects over weeks are not covered, and all modules used one SiPM type and one crystal size.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "F. Rousseau and N. Takeda, Temperature dependence of timing in analogue silicon photomultipliers, Journal of Detector Physics 29, 410–421 (2017).",
+    "A. Lindgren, Closed-loop bias compensation for photosensor arrays, Readout Electronics Notes 6, 12–19 (2019)."
+  ]
+}

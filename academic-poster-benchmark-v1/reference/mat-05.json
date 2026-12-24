@@ -1,0 +1,217 @@
+{
+  "case_id": "mat-05",
+  "lang": "en",
+  "title": "Substrate Bias Does Not Measurably Change the Hardness of HiPIMS-Deposited Ti₀.₅Al₀.₅N Coatings: A Null Result from 30 Depositions",
+  "authors": [
+    {
+      "name": "Ilse Vandermeulen",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Kwabena Asamoah-Reid",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Sorin Dragomir",
+      "affiliations": [
+        2
+      ]
+    },
+    {
+      "name": "Hye-rin Maeng",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Surface Engineering Laboratory, Ashcombe School of Engineering",
+    "Plasma Processing Group, Wrenfield Institute of Applied Physics"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Null result: across 30 HiPIMS depositions of Ti₀.₅Al₀.₅N at 450 °C, hardness did not differ significantly between substrate bias levels from 0 to −160 V (30.8 to 31.8 GPa; ANOVA p = 0.89).",
+    "facts": [
+      "F1",
+      "F2",
+      "F9"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Hypothesis",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "A negative substrate bias is widely used to harden sputtered nitride coatings; in HiPIMS the ion flux is already high without bias, so a further gain is not obvious.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Hypothesis fixed before the experiment: hardness increases with bias magnitude between 0 and −160 V, with 3 GPa as the smallest difference of practical interest.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Design",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Thirty depositions in randomised order, six at each bias level (0, −40, −80, −120, −160 V), substrates at 450 °C, every coating 3.0 ± 0.2 µm thick.",
+          "facts": [
+            "F9"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "Hardness by nanoindentation (mean of 25 indents per coating), residual stress from wafer curvature, wear rate from a ball-on-disc test.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "hardness-all",
+      "heading": "Hardness of every deposition",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S5",
+          "text": "Nanoindentation hardness of all 30 coatings grouped by substrate bias; bars are level means.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S6",
+          "text": "Mean hardness lay between 30.8 and 31.8 GPa at all levels and did not differ significantly between them (one-way ANOVA, F(4, 25) = 0.27, p = 0.89).",
+          "facts": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The fitted trend was 0.05 GPa per 100 V (95% CI −1.2 to 1.3).",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardness-ci",
+      "heading": "What the data cannot exclude",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S8",
+          "text": "Mean hardness per bias level with 95% confidence intervals (n = 6 depositions per level).",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "The largest pairwise difference, −80 V against 0 V, was 1.0 GPa (95% CI −1.3 to 3.4; p = 0.35): a difference of up to 3.4 GPa between individual levels cannot be excluded. A null result is not proof of no effect.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "heading": "The bias did act on the films",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "Residual stress against substrate bias; negative values are compressive.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "Compressive residual stress grew from −1.8 GPa at 0 V to −5.2 GPa at −160 V.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "The deposition rate fell from 41.2 to 30.3 nm min⁻¹, a decrease of 26%.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wear",
+      "heading": "Wear",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f5.svg",
+        "caption": {
+          "sid": "S13",
+          "text": "Wear rate against hardness for all 30 coatings, marked by bias level.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Wear rate did not differ between bias levels (ANOVA p = 0.99).",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Across the 30 coatings wear rate correlated with hardness (r = −0.70). This reflects run-to-run variation unrelated to bias, and the correlation does not show that hardness determines wear.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "One target composition, one substrate temperature (450 °C) and the bias range 0 to −160 V only; the result should not be extended to other aluminium contents, lower temperatures or direct-current sputtering.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "Adhesion was not measured, and high-temperature oxidation and cutting performance were not evaluated.",
+          "facts": [
+            "F11"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "D. Pellegrin and A. Stavros, \"Ion-assisted growth of transition-metal nitride films,\" Journal of Invented Surface Science 22, 410–428 (2018).",
+    "F. Whitlam and C. Ngata, \"Ionised metal flux in high-power impulse magnetron sputtering,\" Plasma Deposition Letters 11, 88–97 (2019)."
+  ]
+}

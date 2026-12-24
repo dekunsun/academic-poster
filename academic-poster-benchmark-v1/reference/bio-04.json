@@ -1,0 +1,220 @@
+{
+  "case_id": "bio-04",
+  "lang": "en",
+  "title": "Does the candidate uncoupler CX-41 fragment the mitochondrial network in mouse fibroblasts? First imaging results",
+  "authors": [
+    {
+      "name": "Noor Abdelrahman-Lind",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Casimir Wojcik",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Cell Dynamics Lab, Greywater Institute of Molecular Biology"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary: after 60 min at 5 µM CX-41, 47.5% of MF-7 fibroblasts (142 of 299 cells, two plates from one thaw) had a fragmented mitochondrial network, against 17.0% in vehicle; whether CX-41 uncouples is not yet tested.",
+    "facts": [
+      "F1"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "CX-41 came out of a respirometry screen as a possible mild uncoupler; if it uncouples, the mitochondrial network should fragment within an hour.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We are quantifying fragmentation in MF-7 mouse fibroblasts expressing mito-GFP as a function of CX-41 concentration. This is work in progress.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Protocol so far",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S3",
+          "text": "Cells were treated with vehicle (0.1% DMSO) or CX-41 at 1, 5 and 20 µM for 60 min, three wells per condition per plate, and imaged by spinning-disk confocal microscopy.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "A cell is scored fragmented when its mean branch length is below 1.5 µm; the threshold was set by eye on vehicle cells from plate 1.",
+          "facts": [
+            "F10"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Two plates have been imaged. They come from the same thaw, one passage apart: technical repeats, not independent biological replicates (n = 1), so no statistics have been run.",
+          "facts": [
+            "F2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-1",
+      "heading": "Fragmentation at 5 µM (preliminary)",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "Fraction of segmented cells with a fragmented network, one marker per well; plate 2 at 20 µM is not yet segmented.",
+          "facts": [
+            "F9"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "Preliminary, two plates from one thaw: at 5 µM, 142 of 299 cells (47.5%) were fragmented, against 58 of 341 (17.0%) in vehicle.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "All six 5 µM wells (38% to 54%) lay above every vehicle well.",
+          "facts": []
+        },
+        {
+          "sid": "S9",
+          "text": "At 1 µM, 62 of 339 cells (18.3%) were fragmented; the wells are too noisy to claim either an effect or no effect.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-2",
+      "heading": "Why 20 µM is not a dose-response point yet",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "At 20 µM, 59 of 71 cells (83.1%) were scored fragmented on plate 1 only, but only 71 cells could be segmented against 151 to 183 in the other conditions, and viability was not measured, so this may be dying cells.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "In a live series on one well at 5 µM (one field, 31 tracked cells) the fragmented fraction rose from 16.1% to 51.6% over 60 min; this is an anecdote for now.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "Automated scoring agreed with manual calls on 34 of 40 cells (85%); the manual calls were not blinded.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "heading": "Not yet measured",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Measurement",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Membrane potential (TMRM)",
+            "not yet measured"
+          ],
+          [
+            "Cellular ATP",
+            "not measured"
+          ],
+          [
+            "Viability",
+            "not measured at any concentration"
+          ],
+          [
+            "Plate 2, 20 µM",
+            "imaged, segmentation pending"
+          ],
+          [
+            "Reversibility after washout",
+            "not tested"
+          ],
+          [
+            "Positive control (known uncoupler)",
+            "not included on plates 1 and 2"
+          ],
+          [
+            "Independent biological replicates",
+            "none yet"
+          ]
+        ],
+        "caption": {
+          "sid": "S13",
+          "text": "Open items as of 28 October.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Membrane potential (TMRM) has not been measured, and we have no evidence yet that CX-41 uncouples in these cells; fragmentation is compatible with uncoupling but also with general toxicity.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "Viability has not been measured at any concentration.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "heading": "Next steps",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "Plates 3 and 4 from new thaws, with a known-uncoupler positive control, a viability stain, and 2.5 and 10 µM added.",
+          "facts": []
+        },
+        {
+          "sid": "S17",
+          "text": "TMRM at 5 µM for 60 min, and blind scoring of 100 cells by a second person.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

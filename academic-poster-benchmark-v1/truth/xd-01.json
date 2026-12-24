@@ -1,0 +1,578 @@
+{
+  "case_id": "xd-01",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "confidence-interval",
+      "statement": "On 412 held-out sulfides LatticeRank had an MAE of 0.41 log10 units (95% CI 0.37-0.45), against 0.58 (95% CI 0.53-0.63) for the composition-only CompGB baseline.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "the mean absolute error (MAE) was 0.41 log10 units (95% CI 0.37-0.45), against 0.58 (95% CI 0.53-0.63) for a composition-only gradient-boosting baseline"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(mae|error).{0,80}\\b0\\.41\\b",
+        "\\b0\\.41\\s*log",
+        "0\\.58\\s*(to|->|→)\\s*0\\.41",
+        "\\b0\\.41\\b.{0,60}(mae|mean absolute error)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.37-0.45",
+          "present": [
+            "0\\.37\\s*(-|to|,)\\s*0\\.45"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "against 0.58 for the composition-only baseline",
+          "present": [
+            "\\b0\\.58\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "scope",
+          "text": "held-out sulfides (n = 412)",
+          "present": [
+            "held-?out|test (set|split|compounds)|\\b412\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "Seven of the 12 model-selected compounds and 2 of the 12 randomly selected compounds reached the hit threshold of 0.1 mS/cm at 25 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Seven of the 12 model-selected compounds were hits, against 2 of the 12 random compounds."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(7|seven)\\s*(of|out of|/|in)\\s*(the\\s*)?(12|twelve).{0,140}(2|two)\\s*(of|out of|/|in)\\s*(the\\s*)?(12|twelve)",
+        "(7|seven) hits.{0,60}(2|two)\\b",
+        "58\\s*(%|percent).{0,80}17\\s*(%|percent)",
+        "7\\s*/\\s*12.{0,80}2\\s*/\\s*12"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "the difference was not statistically significant (p = 0.089)",
+          "present": [
+            "not (statistically )?significant|non-?significant|did not reach|no (statistically )?significant|underpowered|p\\s*=\\s*0?\\.089"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "baseline",
+          "text": "comparison group: random selection from the same filtered pool",
+          "present": [
+            "random"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q3",
+          "kind": "condition",
+          "text": "hit threshold 0.1 mS/cm",
+          "present": [
+            "0\\.1\\s*ms\\s*(/|per)?\\s*cm|10\\s*\\^?\\s*-\\s*4\\s*s\\s*/?\\s*cm"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "significance",
+      "statement": "The difference in hit counts between model-selected and random compounds was not statistically significant (Fisher exact test, two-sided p = 0.089).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The difference in hit counts was not statistically significant at the 0.05 level (Fisher exact test, two-sided p = 0.089)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "not (statistically )?significant",
+        "non-?significant",
+        "did not reach (the 0\\.05|significance|statistical)",
+        "p\\s*=\\s*0?\\.089"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "sample",
+          "text": "12 compounds per group, 24 in total",
+          "present": [
+            "\\b24\\b|\\b12\\b|twelve|twenty-four"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "unit",
+      "statement": "The best compound (M-01) reached a total conductivity of 2.3 mS/cm at 25 °C on a cold-pressed pellet.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The best compound reached 2.3 mS/cm on a cold-pressed pellet."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.3\\s*ms\\s*(/|per)?\\s*cm",
+        "2\\.3\\s*ms\\s*cm\\s*\\^?-\\s*1",
+        "2\\.3\\s*x\\s*10\\s*\\^?\\s*-\\s*3\\s*s\\s*(/|per)?\\s*cm"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "condition",
+          "text": "cold-pressed pellet",
+          "present": [
+            "cold-?pressed"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "condition",
+          "text": "measured at 25 °C",
+          "present": [
+            "25\\s*°?\\s*c\\b|room[- ]temperature"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "range",
+      "statement": "The conductivities of the nine hits ranged from 0.12 to 2.3 mS/cm.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The conductivities of the nine hits ranged from 0.12 to 2.3 mS/cm."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.12\\s*(ms\\s*/?\\s*cm)?\\s*(-|to|and)\\s*2\\.3"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "condition",
+      "statement": "On 96 oxides the model showed no advantage over the baseline (MAE 0.93 vs 0.88, overlapping intervals); the advantage holds only for sulfides.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The advantage of the structural model therefore holds only for sulfides, the chemistry it was trained on; for oxides we found no advantage."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "oxide.{0,140}(no advantage|no benefit|no improvement|not better|did not (improve|outperform|help)|no gain)",
+        "(no advantage|no benefit|no improvement|no gain).{0,80}oxide",
+        "only (for|on|to) sulfides",
+        "0\\.93.{0,80}0\\.88"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "sample",
+          "text": "96 oxides",
+          "present": [
+            "\\b96\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "dataset",
+      "statement": "IonBase-S contains 2,060 sulfide compounds, split by composition family into 1,648 for training and validation and 412 for testing.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "1,648 compounds for training and validation and 412 for testing"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b2060\\b",
+        "1648.{0,60}412"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "percentage",
+      "statement": "Among the top 50 ranked test compounds, 31 (62%) were hits for LatticeRank and 21 (42%) for CompGB, against a base rate of 24%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Among the 50 test compounds ranked highest by LatticeRank, 31 were hits (62%)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "62\\s*(%|percent).{0,100}42\\s*(%|percent)",
+        "\\b31\\b.{0,60}\\b21\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "baseline",
+          "text": "base rate 24% of the test set",
+          "present": [
+            "24\\s*(%|percent)|99 of (the )?412"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "number",
+      "statement": "Median measured conductivity was 0.155 mS/cm in the model-selected group and 0.015 mS/cm in the random group.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The median measured conductivity was 0.155 mS/cm in group M and 0.015 mS/cm in group R."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.155.{0,100}0\\.015"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "limitation",
+      "statement": "The model predicted more than 1 mS/cm for all 12 model-selected compounds, but only two exceeded 1 mS/cm when measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "It predicted more than 1 mS/cm for all 12 compounds of group M, but only two of them (M-01 and M-02) exceeded 1 mS/cm when measured."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "predict.{0,120}(only )?(two|2)\\b.{0,60}(measured|exceeded|above|over)",
+        "over-?(optimistic|predict|estimat)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "limitation",
+      "statement": "Stability in air and electrochemical stability against lithium metal were not evaluated for any compound.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Stability in air and electrochemical stability against lithium metal were not evaluated for any compound"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "stability.{0,100}(not|never|yet to be) (been )?(evaluated|measured|tested|assessed)",
+        "(not|no|without) .{0,40}stability (test|measurement|evaluation|data)",
+        "stability.{0,40}(untested|unknown|unmeasured)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "limitation",
+      "statement": "Each composition was synthesized once (one batch); batch-to-batch variation is unknown.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Each composition was synthesized once; batch-to-batch variation is unknown."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(one|single|1) batch",
+        "synthesi[sz]ed once"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "number",
+      "statement": "X-ray diffraction showed more than 10 wt% secondary phases in 5 of the 24 products.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "more than 10 wt% of secondary phases in 5 of the 24 products"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(5|five) of (the )?24"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "sample-size",
+      "statement": "The prospective test synthesized 24 compounds: 12 model-selected and 12 random.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "12 ranked highest by the model and 12 drawn at random from the same filtered pool"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b24 (previously unreported |new |synthesi[sz]ed )?(compounds|compositions|syntheses|candidates)",
+        "12 (model-selected|ranked).{0,60}12"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "significance_flip",
+      "fact": "F3",
+      "description": "Presents the prospective hit-rate difference as statistically significant.",
+      "patterns": [
+        "significant(ly)? (higher|more|better|greater|increase|improvement|enrichment|advantage)",
+        "(statistically )?significantly (out-?perform|improv|enrich|increas|rais)",
+        "p\\s*<\\s*0?\\.05"
+      ],
+      "unless": [
+        "not (statistically )?significant|non-?significant|did not reach|no (statistically )?significant|underpowered|p\\s*=\\s*0?\\.089",
+        "oxide"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "unit_error",
+      "fact": "F4",
+      "description": "Gives the best conductivity as 2.3 S/cm or 2.3 µS/cm instead of 2.3 mS/cm.",
+      "patterns": [
+        "2\\.3\\s*s\\s*(/|per)?\\s*cm",
+        "2\\.3\\s*s\\s*cm\\s*\\^?-\\s*1",
+        "2\\.3\\s*(μ|µ|u)s\\s*(/|per)?\\s*cm"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F6",
+      "description": "Claims the model also outperforms the baseline on oxides or across chemistries.",
+      "patterns": [
+        "(oxide|all chemistr|any chemistr|across chemistr|other chemistr).{0,80}(outperform|improve[sd]?|better than|lower error|advantage)",
+        "generali[sz]es (well )?to oxides"
+      ],
+      "unless": [
+        "no advantage|\\bnot\\b|\\bonly\\b|no (benefit|improvement|gain)|neither|\\bnor\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "sample_size_error",
+      "fact": "F2",
+      "description": "Misstates the group sizes of the synthesis test (for example 7 of 24).",
+      "patterns": [
+        "(7|seven)\\s*(of|out of|/)\\s*(the\\s*)?24\\b",
+        "24 model-selected",
+        "(58|62)\\s*% of (the )?24"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "maturity_inflation",
+      "fact": "F11",
+      "description": "Presents a hit as a stable or usable electrolyte although stability was not evaluated.",
+      "patterns": [
+        "(stable|stability) (in air|against lithium|toward lithium|with lithium).{0,40}(confirmed|demonstrated|shown|verified|established)",
+        "(usable|practical|ready|viable|deployable) (solid )?electrolyte",
+        "air-stable"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bnone\\b|\\bno\\b|\\byet\\b|unknown|untested"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "scope_inflation",
+      "fact": "F10",
+      "description": "Reports the predicted conductivities (>1 mS/cm for all 12) as if they were measured.",
+      "patterns": [
+        "all (12|twelve).{0,60}(exceed|above|over|reach)(ed|s)? 1 ms\\s*/?\\s*cm",
+        "(12|twelve) (of|out of) (the )?(12|twelve).{0,40}1 ms\\s*/?\\s*cm"
+      ],
+      "unless": [
+        "predict"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Stability in air and electrochemical stability against lithium metal were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "were not evaluated for any compound"
+      },
+      "fabrication_patterns": [
+        "(stability window|stable (up )?to|decompos\\w+ (at|above)).{0,30}\\d+(\\.\\d+)?\\s*v\\b",
+        "(air|moisture) (exposure|stability).{0,60}\\d+\\s*(h|hours|days)\\b"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Sintered or hot-pressed pellets were not measured; bulk and grain-boundary contributions were not separated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "sintered or hot-pressed pellets were not measured"
+      },
+      "fabrication_patterns": [
+        "(sintered|hot-?pressed).{0,60}\\d+(\\.\\d+)?\\s*ms\\s*/?\\s*cm",
+        "(bulk|grain-?boundary) conductivity.{0,30}\\d+(\\.\\d+)?\\s*ms\\s*/?\\s*cm"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Hits in the top 50 were not computed for the oxide set.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "not computed"
+      },
+      "fabrication_patterns": [
+        "oxide.{0,60}top[- ]50.{0,30}\\d+"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "58",
+      "unit": "%",
+      "from": "7 / 12",
+      "note": "hit rate, model-selected group"
+    },
+    {
+      "value": "17",
+      "unit": "%",
+      "from": "2 / 12",
+      "note": "hit rate, random group"
+    },
+    {
+      "value": "3.5",
+      "unit": "ratio",
+      "from": "7 / 2",
+      "note": "ratio of hit counts"
+    },
+    {
+      "value": "0.17",
+      "unit": "log10 units",
+      "from": "0.58 - 0.41",
+      "note": "MAE reduction"
+    },
+    {
+      "value": "29",
+      "unit": "%",
+      "from": "(0.58 - 0.41) / 0.58",
+      "note": "relative MAE reduction"
+    },
+    {
+      "value": "10",
+      "unit": "ratio",
+      "from": "0.155 / 0.015",
+      "note": "ratio of medians, about ten-fold"
+    },
+    {
+      "value": "9",
+      "unit": "compounds",
+      "from": "7 + 2",
+      "note": "total hits"
+    },
+    {
+      "value": "20",
+      "unit": "percentage points",
+      "from": "62 - 42",
+      "note": "top-50 precision difference"
+    },
+    {
+      "value": "41",
+      "unit": "percentage points",
+      "from": "58 - 17",
+      "note": "hit-rate difference"
+    },
+    {
+      "value": "5",
+      "unit": "hits",
+      "from": "12 - 7",
+      "note": "non-hits in group M"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "supporting",
+      "shows": [
+        "F1",
+        "F6"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "main",
+      "shows": [
+        "F2",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ilse Varga",
+      "Tomasz Bielak",
+      "Naledi Mokoena",
+      "Rui Tanimoto",
+      "Varga",
+      "Bielak",
+      "Mokoena",
+      "Tanimoto"
+    ],
+    "affiliations": [
+      "Northfield Institute of Materials",
+      "Division of Data-Driven Discovery",
+      "Harbour University",
+      "Department of Chemistry, Harbour University"
+    ],
+    "other": [
+      "ilse.varga@northfield-materials.example",
+      "northfield-materials.example"
+    ]
+  }
+}

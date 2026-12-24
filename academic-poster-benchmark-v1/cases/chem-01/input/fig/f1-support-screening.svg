@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic data, Academic Poster Benchmark case chem-01. Mean conversion per catalyst; bar heights from Table 2. Scale: x 0..6 maps to 80..870 px; y 0..100 maps to 450..50 px. -->
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Support screening</text>
+<line x1="80" y1="450" x2="870" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">0</text>
+<line x1="80" y1="370" x2="870" y2="370" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="375" text-anchor="end" fill="#222">20</text>
+<line x1="80" y1="290" x2="870" y2="290" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="295" text-anchor="end" fill="#222">40</text>
+<line x1="80" y1="210" x2="870" y2="210" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="215" text-anchor="end" fill="#222">60</text>
+<line x1="80" y1="130" x2="870" y2="130" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="135" text-anchor="end" fill="#222">80</text>
+<line x1="80" y1="50" x2="870" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">100</text>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="450" x2="870" y2="450" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Furfural conversion after 4 h (%)</text>
+<text x="475" y="506" text-anchor="middle" font-size="15" fill="#111">Catalyst (10 wt% Cu) — 150 °C, 2.0 MPa H₂, n = 3 runs, error bars = SD</text>
+<rect x="106.3" y="284" width="79" height="166" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="145.8" y1="291.6" x2="145.8" y2="276.4" stroke="#000" stroke-width="1.5"/>
+<line x1="139.8" y1="276.4" x2="151.8" y2="276.4" stroke="#000" stroke-width="1.5"/>
+<line x1="139.8" y1="291.6" x2="151.8" y2="291.6" stroke="#000" stroke-width="1.5"/>
+<text x="145.8" y="268.4" text-anchor="middle" font-size="13" fill="#111">41.5</text>
+<text x="145.8" y="472" text-anchor="middle" fill="#222">Cu/SiO₂</text>
+<rect x="238" y="214.8" width="79" height="235.2" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="277.5" y1="222.8" x2="277.5" y2="206.8" stroke="#000" stroke-width="1.5"/>
+<line x1="271.5" y1="206.8" x2="283.5" y2="206.8" stroke="#000" stroke-width="1.5"/>
+<line x1="271.5" y1="222.8" x2="283.5" y2="222.8" stroke="#000" stroke-width="1.5"/>
+<text x="277.5" y="198.8" text-anchor="middle" font-size="13" fill="#111">58.8</text>
+<text x="277.5" y="472" text-anchor="middle" fill="#222">Cu/Al₂O₃</text>
+<rect x="369.7" y="160.8" width="79" height="289.2" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="409.2" y1="170" x2="409.2" y2="151.6" stroke="#000" stroke-width="1.5"/>
+<line x1="403.2" y1="151.6" x2="415.2" y2="151.6" stroke="#000" stroke-width="1.5"/>
+<line x1="403.2" y1="170" x2="415.2" y2="170" stroke="#000" stroke-width="1.5"/>
+<text x="409.2" y="143.6" text-anchor="middle" font-size="13" fill="#111">72.3</text>
+<text x="409.2" y="472" text-anchor="middle" fill="#222">Cu/ZnO</text>
+<rect x="501.3" y="125.2" width="79" height="324.8" fill="#cccccc" stroke="#222" stroke-width="1"/>
+<line x1="540.8" y1="132.8" x2="540.8" y2="117.6" stroke="#000" stroke-width="1.5"/>
+<line x1="534.8" y1="117.6" x2="546.8" y2="117.6" stroke="#000" stroke-width="1.5"/>
+<line x1="534.8" y1="132.8" x2="546.8" y2="132.8" stroke="#000" stroke-width="1.5"/>
+<text x="540.8" y="109.6" text-anchor="middle" font-size="13" fill="#111">81.2</text>
+<text x="540.8" y="472" text-anchor="middle" fill="#222">Cu/ZrO₂</text>
+<rect x="633" y="76.8" width="79" height="373.2" fill="#1f5f99" stroke="#222" stroke-width="1"/>
+<line x1="672.5" y1="82.4" x2="672.5" y2="71.2" stroke="#000" stroke-width="1.5"/>
+<line x1="666.5" y1="71.2" x2="678.5" y2="71.2" stroke="#000" stroke-width="1.5"/>
+<line x1="666.5" y1="82.4" x2="678.5" y2="82.4" stroke="#000" stroke-width="1.5"/>
+<text x="672.5" y="63.2" text-anchor="middle" font-size="13" fill="#111">93.3</text>
+<text x="672.5" y="472" text-anchor="middle" fill="#222">Cu/ZnO–ZrO₂</text>
+<rect x="764.7" y="98.4" width="79" height="351.6" fill="#888888" stroke="#222" stroke-width="1"/>
+<line x1="804.2" y1="104.8" x2="804.2" y2="92" stroke="#000" stroke-width="1.5"/>
+<line x1="798.2" y1="92" x2="810.2" y2="92" stroke="#000" stroke-width="1.5"/>
+<line x1="798.2" y1="104.8" x2="810.2" y2="104.8" stroke="#000" stroke-width="1.5"/>
+<text x="804.2" y="84" text-anchor="middle" font-size="13" fill="#111">87.9</text>
+<text x="804.2" y="472" text-anchor="middle" fill="#222">CuCr-ref</text>
+</svg>

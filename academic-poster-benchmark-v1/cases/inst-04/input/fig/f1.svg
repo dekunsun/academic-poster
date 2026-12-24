@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Helvetica, Arial, sans-serif" fill="#111111">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. Figure 1: residual focus error of the five valid closed-loop overnight runs; no run exists for the 60x oil objective. Scale: x: 0..9 -> px 85..870; y: 0..70 -> px 430..60. Bars: R02 38, R03 41, R04 35 (20x/0.75 air), R05 52, R06 58 (40x/0.95 air) nm rms; bar centres at x = 1, 2, 3, 4.5, 5.5; no data for 60x oil (x = 7 to 8.5). -->
+<title>Figure 1: residual focus error of the five valid closed-loop overnight runs; no run exists for the 60x oil objective.</title>
+<rect x="0" y="0" width="900" height="520" fill="#ffffff"/>
+<text x="450" y="28" text-anchor="middle" font-size="17" font-weight="bold">Residual focus error, closed-loop overnight runs (12 h)</text>
+<rect x="85" y="60" width="785" height="370" fill="none" stroke="#222222" stroke-width="1.2"/>
+<line x1="85" y1="430.0" x2="870" y2="430.0" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="430.0" x2="85" y2="430.0" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="434.5" text-anchor="end" font-size="13">0</text>
+<line x1="85" y1="377.1" x2="870" y2="377.1" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="377.1" x2="85" y2="377.1" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="381.6" text-anchor="end" font-size="13">10</text>
+<line x1="85" y1="324.3" x2="870" y2="324.3" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="324.3" x2="85" y2="324.3" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="328.8" text-anchor="end" font-size="13">20</text>
+<line x1="85" y1="271.4" x2="870" y2="271.4" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="271.4" x2="85" y2="271.4" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="275.9" text-anchor="end" font-size="13">30</text>
+<line x1="85" y1="218.6" x2="870" y2="218.6" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="218.6" x2="85" y2="218.6" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="223.1" text-anchor="end" font-size="13">40</text>
+<line x1="85" y1="165.7" x2="870" y2="165.7" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="165.7" x2="85" y2="165.7" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="170.2" text-anchor="end" font-size="13">50</text>
+<line x1="85" y1="112.9" x2="870" y2="112.9" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="112.9" x2="85" y2="112.9" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="117.4" text-anchor="end" font-size="13">60</text>
+<line x1="85" y1="60.0" x2="870" y2="60.0" stroke="#dddddd" stroke-width="1"/>
+<line x1="79" y1="60.0" x2="85" y2="60.0" stroke="#222222" stroke-width="1.2"/>
+<text x="75" y="64.5" text-anchor="end" font-size="13">70</text>
+<rect x="142.2" y="229.1" width="60" height="200.9" fill="#1f4e79" stroke="#222222" stroke-width="1"/>
+<text x="172.2" y="223.1" text-anchor="middle" font-size="12">38</text>
+<text x="172.2" y="450" text-anchor="middle" font-size="13" fill="#111111">R02</text>
+<rect x="229.4" y="213.3" width="60" height="216.7" fill="#1f4e79" stroke="#222222" stroke-width="1"/>
+<text x="259.4" y="207.3" text-anchor="middle" font-size="12">41</text>
+<text x="259.4" y="450" text-anchor="middle" font-size="13" fill="#111111">R03</text>
+<rect x="316.7" y="245.0" width="60" height="185.0" fill="#1f4e79" stroke="#222222" stroke-width="1"/>
+<text x="346.7" y="239.0" text-anchor="middle" font-size="12">35</text>
+<text x="346.7" y="450" text-anchor="middle" font-size="13" fill="#111111">R04</text>
+<rect x="447.5" y="155.1" width="60" height="274.9" fill="#8a8a8a" stroke="#222222" stroke-width="1"/>
+<text x="477.5" y="149.1" text-anchor="middle" font-size="12">52</text>
+<text x="477.5" y="450" text-anchor="middle" font-size="13" fill="#111111">R05</text>
+<rect x="534.7" y="123.4" width="60" height="306.6" fill="#8a8a8a" stroke="#222222" stroke-width="1"/>
+<text x="564.7" y="117.4" text-anchor="middle" font-size="12">58</text>
+<text x="564.7" y="450" text-anchor="middle" font-size="13" fill="#111111">R06</text>
+<text x="259.4" y="472" text-anchor="middle" font-size="13" fill="#111111">20×/0.75 air</text>
+<text x="521.1" y="472" text-anchor="middle" font-size="13" fill="#111111">40×/0.95 air</text>
+<text x="761.0" y="472" text-anchor="middle" font-size="13" fill="#111111">60×/1.40 oil</text>
+<rect x="695.6" y="112.9" width="130.8" height="317.1" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="761.0" y="271.4" text-anchor="middle" font-size="14" fill="#555555">not measured</text>
+<line x1="119.9" y1="229.1" x2="399.0" y2="229.1" stroke="#1f4e79" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="403.4" y="233.1" text-anchor="start" font-size="12" fill="#111111">mean 38</text>
+<line x1="425.2" y1="139.3" x2="617.1" y2="139.3" stroke="#555555" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="621.4" y="143.3" text-anchor="start" font-size="12" fill="#111111">mean 55</text>
+<text x="22" y="245" text-anchor="middle" font-size="15" transform="rotate(-90 22 245)">Residual focus error (nm rms)</text>
+<text x="477.5" y="506" text-anchor="middle" font-size="15" fill="#111111">Run and objective</text>
+</svg>

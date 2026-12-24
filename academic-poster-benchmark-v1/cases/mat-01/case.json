@@ -1,0 +1,38 @@
+{
+  "case_id": "mat-01",
+  "title": "Aluminium–Zirconium Co-Doping of a Nickel-Rich Layered Cathode: Capacity Retention, Rate Capability and Thermal Onset",
+  "domain": "materials science",
+  "slot": 1,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "figures",
+    "tables",
+    "range",
+    "baseline",
+    "conditional-result",
+    "correlation",
+    "preliminary",
+    "not-evaluated",
+    "confidence-interval",
+    "sample-size",
+    "limitation"
+  ],
+  "family": "mat-01",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg",
+    "input/fig/f3.svg"
+  ]
+}

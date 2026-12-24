@@ -1,0 +1,36 @@
+{
+  "case_id": "cs-04",
+  "title": "Encrypted DNS Latency from Home Networks: Preliminary Measurements from Nine Broadband Lines",
+  "domain": "computer science",
+  "slot": 4,
+  "source_types": [
+    "in-progress",
+    "markdown",
+    "data-files",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "figures",
+    "missing-results",
+    "preliminary",
+    "range",
+    "scoped-statistic",
+    "correlation",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated"
+  ],
+  "family": "cs-04",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/notes.md",
+    "input/data/latency_summary.csv",
+    "input/data/cold_start.csv",
+    "input/fig/f1.svg"
+  ]
+}

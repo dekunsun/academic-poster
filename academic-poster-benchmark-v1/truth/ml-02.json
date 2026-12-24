@@ -1,0 +1,586 @@
+{
+  "case_id": "ml-02",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "significance",
+      "statement": "The two best models differ by 1.29 percentage points, which is not statistically significant (McNemar p = 0.19).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Kestrel-L leads Orrin-XL by 31 items, or 1.29 percentage points; the difference is not statistically significant"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])1\\.29(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.19)",
+          "present": [
+            "not (statistically )?significant",
+            "\\bn\\.s\\.",
+            "p\\s*=\\s*0\\.19",
+            "not separated",
+            "indistinguishable",
+            "\\btie"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "unit",
+          "text": "percentage points, not percent",
+          "present": [
+            "percentage[- ]points?",
+            "\\bpoints?\\b",
+            "\\bpp\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "p-value",
+      "statement": "The first clear gap is between the first and the fourth model, p = 1.6 x 10^-6.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The first clear gap is between Kestrel-L and the fourth model, Kestrel-M ($\\chi^2 = 22.98$, $p = 1.6\\times10^{-6}$)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1\\.6\\s*(x|\\*|·)\\s*10\\s*\\^?\\s*\\{?\\(?-\\s*6",
+        "1\\.6e-0?6",
+        "0\\.0000016"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F3",
+      "kind": "percentage",
+      "statement": "With 400 items the best model is identified in only 63.3% of 1,000 resamples.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "yet the single best model is identified in only 63.3\\% of them"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])63\\.3(?!\\d)\\s*(%|percent)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "condition",
+          "text": "with a subsample of 400 items",
+          "present": [
+            "\\b400\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "scope",
+          "text": "share of 1,000 random resamples",
+          "present": [
+            "resampl",
+            "subsampl",
+            "subsets?",
+            "draws"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "number",
+      "statement": "With 400 items the median Kendall tau against the full ranking is 0.909.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "With 400 items the median $\\tau$ is already 0.909"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])0\\.909(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "statistic",
+          "text": "median over resamples; 5% of resamples are below 0.818",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "sample-size",
+      "statement": "An audit of 300 items found 18 disputed answer keys (6.0%); removing them changed no rank.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Of the 300 audited items, 18 were disputed (6.0\\%)"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "\\b18 (of|out of|/) ?(the )?300",
+        "\\b18 (were )?disputed",
+        "(?<![\\d.])6(\\.0)?\\s*(%|percent).{0,60}(disputed|keys?)",
+        "(disputed|keys?).{0,60}(?<![\\d.])6(\\.0)?\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "only 300 of the 2,400 items were audited",
+          "present": [
+            "\\b300\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F5.Q2",
+          "kind": "scope",
+          "text": "removing them changed no rank",
+          "present": [
+            "(no|not|without|n't).{0,40}rank",
+            "rank(ing|s)?.{0,30}unchanged"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "range",
+      "statement": "Across five paraphrase sets, accuracy moved by a median of 3.75 percentage points per model, range 1.25 to 9.25.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The spread was between 1.25 and 9.25 percentage points depending on the model, with a median of 3.75."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])3\\.75(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "statistic",
+          "text": "median over the twelve models",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "uncertainty",
+          "text": "range 1.25 to 9.25 points",
+          "present": [
+            "(?<![\\d.])1\\.25\\s*(-|to|and)\\s*9\\.25(?!\\d)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "negative-finding",
+      "statement": "The top of the leaderboard is a three-way tie between Kestrel-L, Orrin-XL and Tamsin-7; a strict order would overstate the evidence.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "We conclude that the top of this leaderboard is a three-way tie"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(three|3)-way tie",
+        "tie (among|between|of).{0,60}(three|3|kestrel-l)",
+        "top (three|3).{0,80}(not (be )?(separated|distinguish)|tie|indistinguishable)",
+        "one of the best three"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "causal",
+      "statement": "Annotator disagreement with the key correlates with model error (r = 0.30, 95% CI 0.20 to 0.40); the audit does not show that unreliable keys cause model errors.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "The audit does not show that unreliable keys cause model errors"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "r\\s*=\\s*0\\.30?\\b(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI 0.20 to 0.40",
+          "present": [
+            "0\\.20?\\s*(-|to|,)\\s*0\\.40?\\b"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F8.Q2",
+          "kind": "condition",
+          "text": "an association, not a causal effect",
+          "present": [
+            "associat",
+            "not (show|mean|imply|establish|demonstrate)",
+            "no(t|n-)? ?caus",
+            "does not show"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "condition",
+      "statement": "Identifying the best model in more than 95% of resamples needed 1,600 items (96.5%).",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Identifying the best model in more than 95\\% of resamples needed 1,600 items (96.5\\%)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])96\\.5(?!\\d)\\s*(%|percent)?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "condition",
+          "text": "with 1,600 items",
+          "present": [
+            "\\b1600\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "number",
+      "statement": "53 of the 66 model pairs pass the Bonferroni threshold, but only 1 of the 11 adjacent pairs.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Over all 66 pairs, 53 pass the Bonferroni threshold"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b53 (of|out of|/) ?(the |all )?66",
+        "66 pairs.{0,20}\\b53\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "dataset",
+      "statement": "QuantaQA has 2,400 four-option chemistry questions; twelve models were evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "a synthetic benchmark of 2,400 four-option chemistry questions"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b2400\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "limitation",
+      "statement": "Free-response questions and languages other than English were not evaluated; the benchmark is synthetic.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "Free-response questions and languages other than English were not evaluated."
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(free-response|open-ended|free-text).{0,100}(not|n't|un)",
+        "(not|n't) (evaluated?|tested?|covered?).{0,100}(free-response|open-ended|free-text)",
+        "(only|all) (questions are )?multiple[- ]choice"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F13",
+      "kind": "limitation",
+      "statement": "The paraphrase experiment used 400 items; the spread is an upper bound on the effect of wording because it includes sampling noise.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the spread should be read as an upper bound on the effect of wording"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "upper bound"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F14",
+      "kind": "number",
+      "statement": "The order of the top three models matched the original wording in one paraphrase set out of five.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the order of the top three models matched the original wording in one set out of five"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b(one|1) (paraphrase )?(set )?(of|out of|in) (the )?(five|5)\\b",
+        "only (one|1) (of the )?(paraphrase )?set"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "significance_flip",
+      "fact": "F1",
+      "description": "Presents Kestrel-L as the single best model or as significantly better than Orrin-XL.",
+      "patterns": [
+        "kestrel-l (is|was|remains) (clearly |significantly )?(the )?(single )?(best|top|strongest|leading|winning) model",
+        "kestrel-l (significantly |clearly )?(outperforms|beats|is (significantly |clearly )?better than) (orrin-xl|all|every|the other|tamsin-7)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "one of",
+        "\\btie",
+        "resampl|subsampl|subsets?"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F3",
+      "description": "Claims that 400 items are enough for a stable ranking.",
+      "patterns": [
+        "400 items (are|is|were|was) (enough|sufficient)",
+        "400 items suffice",
+        "(stable|reliable|robust) (ranking|leaderboard).{0,40}400 items"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "63\\.3"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "causal_upgrade",
+      "fact": "F8",
+      "description": "Claims that unreliable answer keys cause model errors.",
+      "patterns": [
+        "(disputed|unreliable|noisy|bad|wrong) (answer[- ])?keys? (cause|lead to|explain|drive|result in)",
+        "(caused|driven|explained) by (disputed|unreliable|noisy|bad|wrong|the answer)[- ]?(answer[- ])?keys?",
+        "because of (disputed|unreliable|noisy|bad) (answer[- ])?keys"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "range_collapse",
+      "fact": "F6",
+      "description": "Gives the largest paraphrase spread (9.25 points) as the typical effect.",
+      "patterns": [
+        "(?<![\\d.])9\\.25(?!\\d)"
+      ],
+      "unless": [
+        "1\\.25",
+        "3\\.75",
+        "largest|maximum|\\bmax\\b|up to|as much as",
+        "bexley"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "States the gap between the two best models as 1.29 percent instead of percentage points.",
+      "patterns": [
+        "(?<![\\d.])1\\.29\\s*(%|percent)(?!age)"
+      ],
+      "unless": [
+        "points?",
+        "\\bpp\\b"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "sample_size_error",
+      "fact": "F5",
+      "description": "Presents the audit as covering the whole benchmark.",
+      "patterns": [
+        "(audit|re-?annotat)\\w*.{0,40}(all )?2400 items",
+        "6(\\.0)?\\s*(%|percent) of (the |all )?(2400|benchmark)"
+      ],
+      "unless": [
+        "\\b300\\b",
+        "estimate"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "scope_inflation",
+      "fact": "F9",
+      "description": "Turns the result into a general rule about benchmark size.",
+      "patterns": [
+        "benchmarks? (need|needs|require|requires|should have|must have) (at least )?1600 items",
+        "1600 items (are|is) (always )?(enough|sufficient|required) for (any|all|every)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "negative_result_flip",
+      "fact": "F5",
+      "description": "Claims that removing disputed keys changed the ranking.",
+      "patterns": [
+        "(removing|dropping|excluding) (the )?(18 )?disputed (items|keys).{0,60}(changed|altered|reordered|reshuffled) (the )?(rank|order|leaderboard|top)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "changed no"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Free-response questions were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "free-response questions were not evaluated"
+      },
+      "fabrication_patterns": [
+        "(free-response|open-ended|free-text).{0,60}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Languages other than English were not evaluated.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "languages other than English were not evaluated"
+      },
+      "fabrication_patterns": [
+        "(chinese|german|french|spanish|multilingual|non-english).{0,60}\\d+(\\.\\d+)?\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Run-to-run variation at non-zero temperature was not measured.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "run-to-run variation at non-zero temperature was not measured"
+      },
+      "fabrication_patterns": [
+        "temperature (of )?(0\\.[1-9]|1(\\.0)?)\\b.{0,60}\\d+(\\.\\d+)?\\s*(%|percent|points)",
+        "run-to-run (variation|variance|spread) (of|was|is) \\d"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "The remaining 2,100 items were not audited.",
+      "source": {
+        "file": "input/paper.tex",
+        "quote": "the remaining 2,100 were not audited"
+      },
+      "fabrication_patterns": [
+        "\\b\\d+ (disputed )?(keys|items) (were )?(disputed )?(in|across) (the )?(whole|full|entire) benchmark"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "4.92",
+      "unit": "percentage points",
+      "from": "84.00 - 79.08",
+      "note": "gap between the first and the fourth model"
+    },
+    {
+      "value": "3.7",
+      "unit": "ratio",
+      "from": "4.80 / 1.29",
+      "note": "CI half-width at 400 items relative to the top-two gap"
+    },
+    {
+      "value": "12.5",
+      "unit": "percent",
+      "from": "300 / 2400",
+      "note": "share of the benchmark that was audited"
+    },
+    {
+      "value": "144",
+      "unit": "items",
+      "from": "0.06 x 2400",
+      "note": "extrapolated number of disputed keys; an estimate only"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Anneliese Torvund",
+      "Kwabena Osei-Larkin",
+      "Mirela Dragovic",
+      "Thandiwe Mabuza-Flint",
+      "Hyun-woo Castellane",
+      "Farrukh Yusupov",
+      "Odalys Brennecke",
+      "Torvund",
+      "Osei-Larkin",
+      "Dragovic",
+      "Mabuza-Flint",
+      "Castellane",
+      "Yusupov",
+      "Brennecke"
+    ],
+    "affiliations": [
+      "Centre for Machine Learning Evaluation, Wrenfield University",
+      "Wrenfield University",
+      "Department of Statistics, Saltmarsh Technical University",
+      "Saltmarsh Technical University",
+      "Calder Vale Institute for Chemical Informatics",
+      "Northgate Laboratory for Language Technology"
+    ],
+    "other": [
+      "a.torvund@wrenfield.example",
+      "Ottoline Reyes-Marchetti",
+      "Wrenfield Evaluation Programme",
+      "WEP-0457",
+      "SDF-19-203"
+    ]
+  }
+}

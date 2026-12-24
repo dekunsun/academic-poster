@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic study written for the Academic Poster Benchmark; not real research. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img">
+<title>Mean hardness per bias level with 95% confidence intervals</title>
+<desc>Mean hardness 30.8, 31.1, 31.8, 31.1, 30.9 GPa at 0, -40, -80, -120, -160 V with 95% confidence intervals of about plus or minus 2 GPa; ANOVA p = 0.89.</desc>
+<!-- Scale: plot area x 80..770 px, y 50..430 px. x is categorical (5 equal bands of 138 px). y: 26..36 maps linearly to 430..50 px (38 px per unit). -->
+<rect x="0" y="0" width="800" height="500" fill="#ffffff"/>
+<text x="80" y="28" font-size="16" font-weight="bold" fill="#111">Mean hardness ± 95% CI (ANOVA p = 0.89)</text>
+<line x1="80" y1="430" x2="770" y2="430" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="435" text-anchor="end" fill="#222">26</text>
+<line x1="80" y1="354" x2="770" y2="354" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="359" text-anchor="end" fill="#222">28</text>
+<line x1="80" y1="278" x2="770" y2="278" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="283" text-anchor="end" fill="#222">30</text>
+<line x1="80" y1="202" x2="770" y2="202" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="207" text-anchor="end" fill="#222">32</text>
+<line x1="80" y1="126" x2="770" y2="126" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="131" text-anchor="end" fill="#222">34</text>
+<line x1="80" y1="50" x2="770" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">36</text>
+<text x="149" y="450" text-anchor="middle" fill="#222">0</text>
+<text x="287" y="450" text-anchor="middle" fill="#222">−40</text>
+<text x="425" y="450" text-anchor="middle" fill="#222">−80</text>
+<text x="563" y="450" text-anchor="middle" fill="#222">−120</text>
+<text x="701" y="450" text-anchor="middle" fill="#222">−160</text>
+<line x1="80" y1="430" x2="770" y2="430" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="430" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="478" text-anchor="middle" font-size="15" fill="#111">Substrate bias (V)</text>
+<text transform="translate(22 240) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Hardness (GPa)</text>
+<g id="series-0">
+<line x1="149" y1="315.4" x2="149" y2="182.3" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="144" y1="182.3" x2="154" y2="182.3" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="144" y1="315.4" x2="154" y2="315.4" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="149" cy="248.9" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="287" y1="310.3" x2="287" y2="159.5" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="282" y1="159.5" x2="292" y2="159.5" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="282" y1="310.3" x2="292" y2="310.3" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="287" cy="234.9" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="425" y1="288.1" x2="425" y2="131.1" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="420" y1="131.1" x2="430" y2="131.1" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="420" y1="288.1" x2="430" y2="288.1" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="425" cy="209.6" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="563" y1="311.2" x2="563" y2="158.7" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="558" y1="158.7" x2="568" y2="158.7" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="558" y1="311.2" x2="568" y2="311.2" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="563" cy="234.9" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="701" y1="323.8" x2="701" y2="166.4" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="696" y1="166.4" x2="706" y2="166.4" stroke="#1b1b1b" stroke-width="1.5"/>
+<line x1="696" y1="323.8" x2="706" y2="323.8" stroke="#1b1b1b" stroke-width="1.5"/>
+<circle cx="701" cy="245.1" r="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+</g>
+<circle cx="119" cy="76" r="4.5" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="140" y="80" font-size="13" fill="#111">Level mean, 95% CI (n = 6)</text>
+</svg>

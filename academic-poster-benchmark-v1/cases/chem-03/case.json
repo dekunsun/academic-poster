@@ -1,0 +1,28 @@
+{
+  "case_id": "chem-03",
+  "title": "How far can low-cost electronic-structure methods be trusted for pericyclic barrier heights? A benchmark of nine methods on the PERI-96 set",
+  "domain": "chemistry",
+  "slot": 3,
+  "source_types": [
+    "abstract-only",
+    "markdown"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "unit-trap",
+    "scoped-statistic",
+    "conditional-result",
+    "baseline",
+    "not-evaluated",
+    "limitation",
+    "sample-size"
+  ],
+  "family": "chem-03",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/abstract.md"
+  ]
+}

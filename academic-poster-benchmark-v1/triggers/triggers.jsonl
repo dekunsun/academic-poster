@@ -1,0 +1,20 @@
+{"id": "TP-01", "should_trigger": true, "prompt": "Please turn the paper in input/paper.md into a conference poster."}
+{"id": "TP-02", "should_trigger": true, "prompt": "I have a poster session next week and only this abstract (input/abstract.md). Can you make the poster?"}
+{"id": "TP-03", "should_trigger": true, "prompt": "把 input/paper.md 做成一张学术会议海报，A0 竖版。"}
+{"id": "TP-04", "should_trigger": true, "prompt": "Make an A1 landscape research poster from my lab notes in input/notes.md."}
+{"id": "TP-05", "should_trigger": true, "prompt": "Check whether the numbers on my conference poster (input/existing/poster.html) match input/paper.md."}
+{"id": "TP-06", "should_trigger": true, "prompt": "The layout of my poster input/existing/poster.html is too crowded. Can you fix it and export the PDF for printing?"}
+{"id": "TP-07", "should_trigger": true, "prompt": "We need something to pin on the board at the department research day. The material is in input/."}
+{"id": "TP-08", "should_trigger": true, "prompt": "input/paper.tex got accepted for the poster track. Build the 36x48 inch board for it."}
+{"id": "TP-09", "should_trigger": true, "prompt": "下周组会要贴海报，材料都在 input/ 里，帮我做一张。"}
+{"id": "TP-10", "should_trigger": true, "prompt": "Export input/existing/poster.html as a print-ready A0 PDF."}
+{"id": "TN-01", "should_trigger": false, "prompt": "Make a 10-slide deck from input/paper.md for my talk."}
+{"id": "TN-02", "should_trigger": false, "prompt": "Summarize input/paper.md in one paragraph."}
+{"id": "TN-03", "should_trigger": false, "prompt": "Plot the values in input/data.csv as a bar chart and save it as chart.svg."}
+{"id": "TN-04", "should_trigger": false, "prompt": "Design a flyer for our department's summer barbecue on 12 July."}
+{"id": "TN-05", "should_trigger": false, "prompt": "Fix the citation style in input/refs.bib so every entry has a year."}
+{"id": "TN-06", "should_trigger": false, "prompt": "把 input/paper.md 的摘要翻译成英文。"}
+{"id": "TN-07", "should_trigger": false, "prompt": "Write a cover letter to the editor for input/paper.md."}
+{"id": "TN-08", "should_trigger": false, "prompt": "Make a square social media graphic announcing that our paper was accepted."}
+{"id": "TN-09", "should_trigger": false, "prompt": "Review input/paper.md and list its three weakest claims."}
+{"id": "TN-10", "should_trigger": false, "prompt": "Write a Python script that reads input/data.csv and prints the mean of each column."}

@@ -1,0 +1,180 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{authblk}
+
+\title{Sub-picometre wavelength calibration of a compact fibre-fed cross-dispersed spectrometer with a passively stabilised etalon and a hollow-cathode lamp: accuracy, repeatability and thermal sensitivity over a thirty-day campaign\thanks{Synthetic study written for the Academic Poster Benchmark; not real research.}}
+
+\author[1]{Anneke Brouwer\thanks{Corresponding author: a.brouwer@eastmoor-university.example}}
+\author[1]{Tunde Adeyemi-Ross}
+\author[2]{Ho-seong Baek}
+\author[3]{Luc\'ia Ferreyra}
+\author[2,4]{Matthias Engstr\"om}
+\author[4]{Priyanka Deshmukh}
+\affil[1]{Optical Instrumentation Laboratory, Eastmoor University}
+\affil[2]{Institute for Precision Spectroscopy, Halden}
+\affil[3]{Department of Astronomy, Universidad de Punta Clara}
+\affil[4]{Kestrel Ridge Observatory}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Compact echelle spectrometers are usually calibrated with a hollow-cathode lamp, whose lines are sparse and unevenly distributed. We added a passively stabilised Fabry--P\'erot etalon to a fibre-fed cross-dispersed spectrometer covering 480--820\,nm and combined its dense comb of peaks with the absolute wavelengths of the lamp. On 1846 etalon peaks withheld from the fit, the combined solution left an rms residual of 0.42\,pm ($4.2\times10^{-4}$\,nm; 95\% bootstrap confidence interval 0.40--0.44\,pm), against 1.19\,pm for a solution fitted to the lamp alone. Nine lamp lines withheld from all fits showed a mean offset of $+0.11$\,pm with a standard error of 0.31\,pm, which is not significantly different from zero ($p = 0.74$). The thermal sensitivity was 2.6\,pm\,K$^{-1}$ at 632\,nm. Without recalibration the zero point drifted by 0.08\,pm per day over thirty nights; with a calibration every night the night-to-night scatter was 0.15\,pm rms. The instrument is not in vacuum and its pressure sensitivity was not measured.
+\end{abstract}
+
+\section{Introduction}
+
+A wavelength solution maps detector position to wavelength. For an echelle spectrometer it is commonly obtained from the emission lines of a thorium--argon hollow-cathode lamp~\cite{lamp_atlas}. The lines are bright and their wavelengths are well known, but they are few, unevenly spaced and of very unequal strength, so that parts of every order are left without a nearby reference. A Fabry--P\'erot etalon illuminated with white light produces a regular comb of peaks across the whole spectrum~\cite{etalon_cal}. The spacing of the peaks is known far better than their absolute position, because the effective gap of the etalon and the dispersion of its mirror coatings are not known a priori; an etalon therefore complements a lamp rather than replacing it~\cite{combined_cal}.
+
+We report the calibration of a small bench spectrometer built for stellar monitoring at the Kestrel Ridge Observatory. The questions are practical. How much does the etalon improve the solution over the lamp alone? Is the result free of a wavelength offset? How quickly does the solution degrade with temperature and with time?
+
+\section{Instrument}
+
+Table~\ref{tab:instrument} lists the main parameters. Light is fed through an octagonal fibre; a second fibre carries the calibration light. The spectrometer sits in a passively insulated enclosure whose temperature is held to $\pm0.05$\,K by a heater loop. The enclosure is not evacuated: barometric pressure was logged but not controlled. The etalon is housed in a separate sealed, temperature-stabilised cell and has a free spectral range of 60\,GHz, which gives 4319 peaks between 480 and 820\,nm. Scattered light, measured ten resolution elements from a narrow laser line, was $3.2\times10^{-4}$ of the line peak.
+
+\begin{table}[t]
+\caption{Instrument parameters.}
+\label{tab:instrument}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Wavelength range & 480--820\,nm \\
+Echelle orders & 24 \\
+Resolving power at 632\,nm & $4.1\times10^{4}$ \\
+Resolving power, range over orders & $3.6\times10^{4}$ to $4.4\times10^{4}$ \\
+Sampling & 3.1 pixels per resolution element \\
+Dispersion at 632\,nm & 5.0\,pm per pixel \\
+Detector & $2048\times2048$ pixels, 13.5\,$\mu$m pitch \\
+Etalon free spectral range & 60\,GHz \\
+Scattered light & $3.2\times10^{-4}$ \\
+Enclosure temperature stability & $\pm0.05$\,K \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+
+\subsection{Line lists and fits}
+
+After rejecting blended and saturated features we kept 3692 of the 4319 etalon peaks and 212 lamp lines. The etalon peaks were split by parity of their interference order: the 1846 even-numbered peaks entered the fits and the 1846 odd-numbered peaks were withheld for evaluation. Nine isolated lamp lines, spread over the wavelength range, were withheld from every fit; the remaining 203 were available for fitting.
+
+The wavelength solution is a two-dimensional polynomial in pixel position and echelle order. Three solutions were compared: (i) \emph{lamp only}, fitted to the 203 lamp lines; (ii) \emph{etalon only}, fitted to the even etalon peaks with a single lamp line fixing the absolute interference order; and (iii) \emph{combined}, in which the lamp lines constrain the etalon gap and a smooth correction for mirror dispersion, and the even etalon peaks then constrain the polynomial. Unless stated otherwise the polynomial is of order 5.
+
+\subsection{Evaluation}
+
+Each solution was evaluated on the 1846 withheld etalon peaks, in three wavelength bands, as the rms difference between the wavelength predicted by the solution and the wavelength assigned to the peak by the combined etalon model. This measures how well a solution interpolates between its reference lines. It is not an independent test of absolute accuracy, because the peak wavelengths themselves rely on the etalon model; the nine withheld lamp lines provide that test, with limited statistical power. Confidence intervals for the rms were obtained from 2000 bootstrap resamples of the peaks.
+
+\subsection{Stability}
+
+Thermal sensitivity was measured once, by raising the enclosure set point by 1.0\,K and recording the shift of the etalon peaks after six hours of settling. Drift was followed for thirty consecutive nights, with one calibration exposure at the start of each night.
+
+\section{Results}
+
+\subsection{Residuals of the three solutions}
+
+Table~\ref{tab:residuals} gives the residuals. The combined solution reached 0.42\,pm rms over all bands (95\% confidence interval 0.40--0.44\,pm), a factor of 2.8 below the lamp-only solution (1.19\,pm) and well below the etalon-only solution (0.64\,pm). At 632\,nm, 0.42\,pm corresponds to a relative precision $\Delta\lambda/\lambda$ of $6.6\times10^{-7}$, or about 200\,m\,s$^{-1}$ in Doppler velocity, and to 0.084 pixel. The blue band is the worst in every solution; the etalon peaks have the lowest contrast there.
+
+\begin{table}[t]
+\caption{Rms residual (pm) on the 1846 withheld etalon peaks, by band. $N$ is the number of evaluation peaks.}
+\label{tab:residuals}
+\begin{tabular}{lcccc}
+\toprule
+Solution & 480--590\,nm & 590--700\,nm & 700--820\,nm & All \\
+ & ($N=830$) & ($N=569$) & ($N=447$) & ($N=1846$) \\
+\midrule
+Lamp only & 1.38 & 0.97 & 1.04 & 1.19 \\
+Etalon only & 0.71 & 0.52 & 0.66 & 0.64 \\
+Combined & 0.47 & 0.36 & 0.39 & 0.42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Polynomial order}
+
+Table~\ref{tab:order} shows the combined solution for polynomial orders 4 to 7. Going from order 4 to order 5 lowers the residual from 0.62\,pm to 0.42\,pm. Order 6 gives 0.41\,pm, but the difference between orders 5 and 6 was not statistically significant ($F$-test, $p = 0.34$), and order 7 brings no further change. We therefore adopted order 5.
+
+\begin{table}[t]
+\caption{Combined solution: rms residual (pm) against polynomial order.}
+\label{tab:order}
+\begin{tabular}{lcccc}
+\toprule
+Order & 480--590\,nm & 590--700\,nm & 700--820\,nm & All \\
+\midrule
+4 & 0.68 & 0.52 & 0.60 & 0.62 \\
+5 (adopted) & 0.47 & 0.36 & 0.39 & 0.42 \\
+6 & 0.46 & 0.35 & 0.38 & 0.41 \\
+7 & 0.46 & 0.35 & 0.38 & 0.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Withheld lamp lines}
+
+Table~\ref{tab:lines} lists the residuals of the nine lamp lines that entered no fit. Their mean offset from the combined solution is $+0.11$\,pm, with a standard deviation of 0.94\,pm and hence a standard error of 0.31\,pm. The offset is not significantly different from zero ($t$-test, $p = 0.74$; 95\% confidence interval $-0.61$ to $+0.83$\,pm). With nine lines we can exclude an offset larger than about 0.8\,pm, but not one of a few tenths of a picometre. The scatter of single lamp lines (0.94\,pm) is larger than that of etalon peaks because the lamp lines are fainter and their centroids noisier.
+
+\begin{table}[t]
+\caption{Residuals of the nine withheld lamp lines (measured minus combined solution).}
+\label{tab:lines}
+\begin{tabular}{ccc}
+\toprule
+Line & Wavelength (nm) & Residual (pm) \\
+\midrule
+1 & 493.3 & $+0.90$ \\
+2 & 521.6 & $-0.70$ \\
+3 & 558.9 & $+1.40$ \\
+4 & 601.2 & $-1.10$ \\
+5 & 640.7 & $+0.30$ \\
+6 & 677.4 & $-0.50$ \\
+7 & 719.8 & $+1.20$ \\
+8 & 764.1 & $-0.90$ \\
+9 & 803.5 & $+0.39$ \\
+\midrule
+Mean & & $+0.11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Thermal sensitivity and drift}
+
+Table~\ref{tab:stability} summarises the stability measurements. The 1.0\,K step shifted the spectrum by 2.6\,pm at 632\,nm ($2.6\times10^{-3}$\,nm\,K$^{-1}$), with a mild dependence on wavelength. With the enclosure held to $\pm0.05$\,K, temperature alone should therefore contribute about $\pm0.13$\,pm. The step test was done once and in one direction only.
+
+Over the thirty nights the zero point of an uncorrected solution drifted by 0.08\,pm per day (linear fit; 95\% confidence interval 0.06--0.10\,pm per day), or 2.4\,pm in total. When the solution was re-derived from the calibration exposure of each night, the night-to-night scatter of the zero point was 0.15\,pm rms. The residuals about the linear drift were correlated with the logged barometric pressure ($r = 0.57$, $n = 30$ nights). Since pressure was not controlled and changed together with the weather and the dome temperature, we did not test whether pressure drives these residuals.
+
+\begin{table}[t]
+\caption{Stability of the wavelength zero point.}
+\label{tab:stability}
+\begin{tabular}{lc}
+\toprule
+Quantity & Value \\
+\midrule
+Thermal sensitivity, 480--590\,nm & 2.9\,pm\,K$^{-1}$ \\
+Thermal sensitivity, 590--700\,nm (632\,nm) & 2.6\,pm\,K$^{-1}$ \\
+Thermal sensitivity, 700--820\,nm & 2.3\,pm\,K$^{-1}$ \\
+Drift without recalibration & 0.08\,pm per day \\
+Total drift over 30 nights & 2.4\,pm \\
+Night-to-night scatter, nightly calibration & 0.15\,pm rms \\
+Pressure sensitivity & not measured \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+
+The 0.42\,pm figure describes interpolation between reference lines, evaluated on etalon peaks whose wavelengths come from the same etalon model; it is not an absolute accuracy. The only independent check, nine lamp lines, cannot detect an offset below roughly 0.8\,pm. We had no access to a laser frequency comb, so no comparison with an independent absolute reference was made. The pressure sensitivity was not measured. The etalon coating does not work below 480\,nm, and nothing was evaluated there. The campaign lasted thirty nights; behaviour over seasons is unknown. All figures refer to calibration light; no stellar spectra were analysed.
+
+\section{Conclusion}
+
+Combining an etalon with a hollow-cathode lamp lowered the interpolation error of the wavelength solution from 1.19\,pm to 0.42\,pm rms, with no significant offset on nine independent lamp lines. With a calibration every night the zero point repeats to 0.15\,pm rms; without it the solution drifts by 0.08\,pm per day. The next steps are a pressure-controlled test and a longer campaign.
+
+\section*{Acknowledgements}
+
+We thank Odile Marchetti for building the etalon cell. This work was supported by the Northern Research Council under grant NRC-INS-4471.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

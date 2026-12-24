@@ -1,0 +1,514 @@
+{
+  "case_id": "mat-05",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "negative-finding",
+      "statement": "Hardness did not differ significantly between the five bias levels (one-way ANOVA, F(4, 25) = 0.27, p = 0.89).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "did not differ significantly between them (one-way ANOVA, F(4, 25) = 0.27, p = 0.89)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "p\\s*=\\s*0\\.89",
+        "hardness(?:[^.。]|\\.\\d){0,80}(not\\s+(differ|change|increase|depend|vary|measurably|significant)|no\\s+(significant|measurable|detectable)|unchanged)",
+        "(no|not\\s+a)\\s+(statistically\\s+)?(significant|measurable|detectable)\\s+(difference|change|effect|increase|gain)(?:[^.。]|\\.\\d){0,40}hardness",
+        "without\\s+a\\s+(detectable|measurable|significant)\\s+change\\s+in\\s+hardness"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.89)",
+          "present": [
+            "0\\.89",
+            "not\\s+(statistically\\s+)?significant",
+            "not\\s+differ\\s+significantly",
+            "no\\s+(statistically\\s+)?significant"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "range",
+      "statement": "Mean hardness lay between 30.8 and 31.8 GPa at all bias levels.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Mean nanoindentation hardness lay between 30.8 and 31.8 GPa at all levels"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "30\\.8\\s*(gpa)?\\s*(-|to|and)\\s*31\\.8"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "unit",
+          "text": "GPa",
+          "present": [
+            "gpa"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "confidence-interval",
+      "statement": "The fitted trend was 0.05 GPa per 100 V of bias (95% CI -1.2 to 1.3).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "0.05 GPa per 100 V of bias magnitude (95% CI −1.2 to 1.3; p = 0.93)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.05\\s*gpa\\s*(per|/)\\s*100\\s*v"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "95% CI -1.2 to 1.3",
+          "present": [
+            "-\\s*1\\.2\\s*(to|,|and)\\s*\\+?\\s*1\\.3"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "uncertainty",
+      "statement": "The largest pairwise difference (-80 V against 0 V) was 1.0 GPa (95% CI -1.3 to 3.4); a difference of up to 3.4 GPa between individual levels cannot be excluded.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "1.0 GPa (95% CI −1.3 to 3.4; p = 0.35, Welch's t-test, not corrected for multiple comparisons)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "3\\.4\\s*gpa",
+        "-\\s*1\\.3\\s*(to|,|and)\\s*\\+?\\s*3\\.4"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "uncertainty",
+          "text": "cannot be excluded / compatible with the data; a null result is not proof of no effect",
+          "present": [
+            "cannot\\s+be\\s+(excluded|ruled\\s+out)",
+            "can(not|'t)\\s+(exclude|rule\\s+out)",
+            "not\\s+(be\\s+)?(excluded|ruled\\s+out)",
+            "compatible\\s+with",
+            "not\\s+proof",
+            "95\\s*%\\s*ci",
+            "confidence\\s+interval"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "direction",
+      "statement": "Compressive residual stress grew from -1.8 GPa at 0 V to -5.2 GPa at -160 V.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "from −1.8 GPa at 0 V to −5.2 GPa at −160 V"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.8(?:[^.。]|\\.\\d){0,40}5\\.2\\s*gpa"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "unit",
+          "text": "compressive (negative sign)",
+          "present": [
+            "compressive",
+            "-\\s*5\\.2"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "percentage",
+      "statement": "The deposition rate fell by 26%, from 41.2 to 30.3 nm/min.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The deposition rate fell from 41.2 to 30.3 nm min⁻¹, a decrease of 26%"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "26\\s*(%|percent)",
+        "41\\.2(?:[^.。]|\\.\\d){0,30}30\\.3"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "negative-finding",
+      "statement": "Wear rate did not differ between bias levels (3.13 to 3.25 x 10^-6 mm3/N/m; ANOVA p = 0.99).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "did not differ between bias levels (ANOVA p = 0.99)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "p\\s*=\\s*0\\.99",
+        "wear(?:[^.。]|\\.\\d){0,60}(not\\s+(differ|depend|change)|no\\s+(significant|measurable|detectable)|unchanged|did\\s+not)",
+        "(hardness\\s+or|nor|or)\\s+wear\\s+rate"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "causal",
+      "statement": "Across the 30 coatings wear rate correlated with hardness (r = -0.70); this reflects run-to-run variation unrelated to bias and does not show that hardness determines wear.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "wear rate correlated with hardness (Pearson r = −0.70; Figure 5)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "r\\s*=\\s*-\\s*0\\.70?\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "uncertainty",
+          "text": "a correlation from run-to-run variation, unrelated to bias; causation not shown",
+          "present": [
+            "correlat\\w+",
+            "associat\\w+"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F8.Q2",
+          "kind": "scope",
+          "text": "unrelated to bias; source not identified",
+          "present": [
+            "unrelated\\s+to\\s+(the\\s+)?bias",
+            "run-to-run",
+            "independent\\s+of\\s+(the\\s+)?bias",
+            "(every|each|all)\\s+bias\\s+levels?",
+            "not\\s+(show|identif|establish)\\w*"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "sample-size",
+      "statement": "Thirty depositions in randomised order: six at each of five bias levels (0, -40, -80, -120, -160 V).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Six depositions were made at each level, 30 in total, in an order randomised by a script"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(thirty|30)\\s+(hipims\\s+)?(coatings|depositions|films|samples)",
+        "(six|6)\\s+(depositions|coatings|films|samples)?\\s*(per|at\\s+each|for\\s+each)\\s+(bias\\s+)?level",
+        "n\\s*=\\s*6\\b",
+        "n\\s*=\\s*30\\b"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "limitation",
+      "statement": "The result holds for one composition (Ti0.5Al0.5), one substrate temperature (450 °C) and the bias range 0 to -160 V; it should not be extended to other conditions.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "One target composition (Ti₀.₅Al₀.₅), one substrate temperature (450 °C) and one pulse configuration"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(one|single)\\s+(target\\s+)?composition",
+        "(one|single)\\s+(substrate\\s+)?temperature",
+        "(only|limited\\s+to|restricted\\s+to|applies\\s+to)(?:[^.。]|\\.\\d){0,60}450\\s*°?\\s*c",
+        "not\\s+be\\s+(extended|generali[sz]ed)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "limitation",
+      "statement": "Adhesion was not measured; high-temperature oxidation and cutting performance were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "High-temperature oxidation and cutting performance were not evaluated"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(adhesion|oxidation|cutting\\s+performance)(?:[^.。]|\\.\\d){0,60}not\\s+(been\\s+)?(measured|evaluated|tested|assessed)",
+        "not\\s+(measured|evaluated|tested)\\s*:(?:[^.。]|\\.\\d){0,40}(adhesion|oxidation|cutting)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "negative_result_flip",
+      "fact": "F1",
+      "description": "States that substrate bias increases or improves hardness; no such effect was found.",
+      "patterns": [
+        "(bias|ion\\s+bombardment)(?:[^.。]|\\.\\d){0,50}(increas\\w+|improv\\w+|enhanc\\w+|rais\\w+|boost\\w+|hardens?)(?:[^.。]|\\.\\d){0,25}hardness",
+        "hardness(?:[^.。]|\\.\\d){0,15}(increas\\w+|improv\\w+|rises|rose)(?:[^.。]|\\.\\d){0,15}with(?:[^.。]|\\.\\d){0,15}bias",
+        "harder\\s+coatings?(?:[^.。]|\\.\\d){0,20}(at|with|under)(?:[^.。]|\\.\\d){0,15}(higher|larger|more\\s+negative)\\s+bias"
+      ],
+      "unless": [
+        "(\\bnot\\b|\\bno\\b|without|did\\s+not|fail\\w*|\\bnull\\b|whether|hypothes\\w+|cannot|can't|neither|\\bnor\\b)",
+        "literature",
+        "commonly",
+        "widely",
+        "tested",
+        "expected"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F4",
+      "description": "Turns the null result into proof that bias has no effect at all (on hardness, or on the coating in general).",
+      "patterns": [
+        "(prov\\w+|demonstrat\\w+|establish\\w+|confirm\\w+|show\\w*)(?:[^.。]|\\.\\d){0,15}that(?:[^.。]|\\.\\d){0,30}bias\\s+(has|had)\\s+no\\s+(effect|influence)",
+        "bias\\s+(has|had)\\s+no\\s+(effect|influence)\\s+on\\s+(the\\s+)?(coatings?|films?|(film|coating|mechanical)\\s+properties)",
+        "hardness\\s+is\\s+(completely\\s+|entirely\\s+)?independent\\s+of\\s+(the\\s+)?(substrate\\s+)?bias"
+      ],
+      "unless": [
+        "measurabl",
+        "detect",
+        "cannot",
+        "not\\s+proof",
+        "3\\.4",
+        "confidence",
+        "95\\s*%\\s*ci"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "significance_flip",
+      "fact": "F1",
+      "description": "Reports a statistically significant hardness difference.",
+      "patterns": [
+        "hardness(?:[^.。]|\\.\\d){0,40}(differ\\w*|increas\\w+|chang\\w+|var\\w+)\\s+significantly",
+        "(statistically\\s+)?significant\\w*\\s+(increase|difference|effect|change|gain|improvement)\\s+(in|on)\\s+(the\\s+)?hardness",
+        "hardness(?:[^.。]|\\.\\d){0,30}p\\s*<\\s*0\\.0[0-5]"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "without"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "direction_flip",
+      "fact": "F5",
+      "description": "Describes the residual stress as tensile, or as decreasing with bias; it is compressive and grows.",
+      "patterns": [
+        "tensile\\s+(residual\\s+)?stress",
+        "(residual\\s+|compressive\\s+)?stress(?:[^.。]|\\.\\d){0,20}(decreas\\w+|fell|dropp\\w+|relax\\w+|was\\s+reduced)(?:[^.。]|\\.\\d){0,30}(from\\s+)?-?\\s*5\\.2(?:[^.。]|\\.\\d){0,10}to\\s+-?\\s*1\\.8"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F2",
+      "description": "Gives hardness in MPa, kPa or HV with the GPa figures, or stress in MPa.",
+      "patterns": [
+        "\\b(30\\.8|31\\.1|31\\.8|30\\.9)\\s*(±\\s*\\d\\.\\d\\s*)?(mpa|kpa|hv\\b)",
+        "-?\\s*(1\\.8|5\\.2)\\s*(mpa|kpa)\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "causal_upgrade",
+      "fact": "F8",
+      "description": "States that higher hardness causes the lower wear, or that bias lowers wear.",
+      "patterns": [
+        "(higher|greater|increased)\\s+hardness\\s+(causes?|caused|leads?\\s+to|led\\s+to|results?\\s+in|produces?|determines?)(?:[^.。]|\\.\\d){0,30}wear",
+        "(lower|reduced)\\s+wear(?:[^.。]|\\.\\d){0,20}(because\\s+of|due\\s+to|caused\\s+by)(?:[^.。]|\\.\\d){0,20}hardness",
+        "bias(?:[^.。]|\\.\\d){0,40}(reduc\\w+|lower(s|ed)?|improv\\w+|decreas\\w+)(?:[^.。]|\\.\\d){0,20}wear"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "\\bno\\b",
+        "neither",
+        "\\bnor\\b",
+        "without"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "condition_drop",
+      "fact": "F10",
+      "description": "Generalises the null result to TiAlN coatings or sputtering in general, beyond the composition, temperature and process tested.",
+      "patterns": [
+        "(regardless|irrespective)\\s+of\\s+(composition|temperature|deposition\\s+(method|conditions|process)|aluminium\\s+content)",
+        "(for|in)\\s+(all|any)\\s+(ti-?al-?n|nitride|sputtered|pvd)\\s+(coatings?|films?|compositions?)",
+        "(also|equally)\\s+(holds|applies|valid)\\s+(for|to|in)\\s+(dc|direct-current)"
+      ],
+      "unless": [
+        "\\bnot\\b"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Adhesion was not measured (the spallation at -160 V is an observation, not a test).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "Adhesion was not measured"
+      },
+      "fabrication_patterns": [
+        "(adhesion|critical\\s+load|l\\s*_?\\s*c\\s*[12])(?:[^.。]|\\.\\d){0,40}\\d+(\\.\\d+)?\\s*n\\b",
+        "adhesion\\s+(class|strength)\\s*(of|was|is|=|:)?\\s*(hf\\s*)?\\d"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "High-temperature oxidation and cutting performance were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "High-temperature oxidation and cutting performance were not evaluated"
+      },
+      "fabrication_patterns": [
+        "(oxidation\\s+(onset|resistance|temperature)|tool\\s+life|cutting\\s+(length|performance))(?:[^.。]|\\.\\d){0,40}\\d+(\\.\\d+)?\\s*(°\\s*c|min\\b|m\\b|%)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "The source of the run-to-run variation in hardness was not identified.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "The source of the run-to-run variation was not identified"
+      },
+      "fabrication_patterns": []
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "3.4",
+      "unit": "GPa",
+      "from": "-1.8 - (-5.2)",
+      "note": "increase in compressive stress magnitude (coincides with the CI bound 3.4)"
+    },
+    {
+      "value": "10.9",
+      "unit": "nm/min",
+      "from": "41.2 - 30.3",
+      "note": "drop in deposition rate"
+    },
+    {
+      "value": "2.9",
+      "unit": "ratio",
+      "from": "5.2 / 1.8",
+      "note": "stress ratio, -160 V to 0 V"
+    },
+    {
+      "value": "5",
+      "unit": "levels",
+      "from": "0, -40, -80, -120, -160 V",
+      "note": "number of bias levels"
+    },
+    {
+      "value": "0.12",
+      "unit": "10^-6 mm3/N/m",
+      "from": "3.25 - 3.13",
+      "note": "spread of level-mean wear rates"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F9"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "file": "input/fig/f3.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    },
+    {
+      "file": "input/fig/f4.svg",
+      "role": "supporting",
+      "shows": [
+        "F6"
+      ]
+    },
+    {
+      "file": "input/fig/f5.svg",
+      "role": "supporting",
+      "shows": [
+        "F8"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Ilse Vandermeulen",
+      "Kwabena Asamoah-Reid",
+      "Sorin Dragomir",
+      "Hye-rin Maeng"
+    ],
+    "affiliations": [
+      "Surface Engineering Laboratory, Ashcombe School of Engineering",
+      "Ashcombe School of Engineering",
+      "Plasma Processing Group, Wrenfield Institute of Applied Physics",
+      "Wrenfield Institute of Applied Physics"
+    ],
+    "other": [
+      "i.vandermeulen@ashcombe-eng.example",
+      "Marguerite Oyelowo",
+      "AMRF-C-1907",
+      "Ashcombe Manufacturing Research Fund"
+    ]
+  }
+}

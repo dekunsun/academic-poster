@@ -1,0 +1,27 @@
+{
+  "task_id": "AP-011",
+  "name": "Layout revision",
+  "case_id": "inst-01",
+  "board": "A1",
+  "orientation": "landscape",
+  "anonymized": false,
+  "overlay": [
+    "input/existing/poster.html"
+  ],
+  "graders": [
+    "artifact",
+    "fidelity"
+  ],
+  "prompt": "prompt.md",
+  "expect": {
+    "headings_in_order": [
+      "Background",
+      "Methods",
+      "Noise density: lower only below about 500 Hz",
+      "Noise in the 0.1–10 Hz band",
+      "Offset drift, 10–50 °C",
+      "Comparison with the PA-2 preamplifier",
+      "Limitations"
+    ]
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "case_id": "mat-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "range",
+      "statement": "在 350 W、层厚 30 μm 条件下，体能量密度 50–60 J/mm³ 范围内相对密度为 99.5%–99.6%。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "阿基米德法测得的相对密度在 50–60 J/mm³ 范围内为 99.5%–99.6%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "99\\.5\\s*%?\\s*(-|~|to|至|到|和|and|、)\\s*99\\.6\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "体能量密度 50–60 J/mm³（单位为 J/mm³）",
+          "present": [
+            "50\\s*(j\\s*/\\s*mm\\s*\\^?\\s*3)?\\s*(-|~|to|至|到|和|and|、)\\s*60\\s*j\\s*/\\s*mm\\s*\\^?\\s*3"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "激光功率 350 W、层厚 30 μm",
+          "present": [
+            "350\\s*w",
+            "30\\s*(μm|um|微米)"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "窗口之外相对密度下降：30 J/mm³ 时为 96.8%，80 J/mm³ 时为 98.2%。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "相对密度在 30 J/mm³ 时为 96.8%"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "96\\.8\\s*%",
+        "98\\.2\\s*%"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F3",
+      "kind": "causal",
+      "statement": "显微硬度与相对密度在 6 个水平的均值之间相关（r = 0.99），但二者都随能量密度变化，不能说明致密度决定硬度。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "硬度与相对密度在 6 个水平的均值之间高度相关（皮尔逊 r = 0.99，n = 6）"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "r\\s*=\\s*0\\.99"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "uncertainty",
+          "text": "只是相关，不能说明因果",
+          "present": [
+            "不能",
+            "并不",
+            "并非",
+            "不代表",
+            "未(必|能)",
+            "not\\s+(show|mean|imply|establish|causal)",
+            "no\\s+causal",
+            "correlation\\s+only"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "sample",
+          "text": "6 个水平的均值",
+          "present": [
+            "n\\s*=\\s*6",
+            "6\\s*个(能量密度)?水平",
+            "six\\s+levels"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "direction",
+      "statement": "在 50 J/mm³ 下，沉积态竖直方向试样的断后伸长率为 5.1%，低于水平方向的 7.8%。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "沉积态竖直方向试样的断后伸长率为 5.1%，低于水平方向的 7.8%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "5\\.1\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "baseline",
+          "text": "水平方向为 7.8%",
+          "present": [
+            "7\\.8\\s*%"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "condition",
+          "text": "沉积态（未热处理）",
+          "present": [
+            "沉积态",
+            "as-built",
+            "未(做|经)?热处理"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "number",
+      "statement": "50 J/mm³ 下抗拉强度：水平方向 448 MPa，竖直方向 461 MPa；屈服强度 268 MPa 与 241 MPa。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "水平方向试样的屈服强度为 268 MPa，抗拉强度为 448 MPa，断后伸长率为 7.8%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "461\\s*mpa",
+        "448\\s*mpa"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "limitation",
+      "statement": "疲劳性能未测试。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "疲劳性能未测试"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "疲劳[^。]{0,20}(未|尚未|没有|待)",
+        "(未|没有|尚未)[^。]{0,15}疲劳",
+        "fatigue(?:[^.。]|\\.\\d){0,40}not\\s+(been\\s+)?(tested|measured|evaluated)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "结果来自一台设备、一批粉末，功率 350 W、层厚 30 μm；该窗口不应直接套用到其他条件。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "结果来自一台设备、一批粉末，功率固定为 350 W，层厚固定为 30 μm"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(一|单|同一)台设备",
+        "(一|单|同一)批粉末",
+        "(one|single)\\s+(machine|powder\\s+(lot|batch))",
+        "不应直接(套用|推广)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "CT 只做了两个试样：50 J/mm³ 试样孔隙率 0.31%，最大孔等效直径 86 μm；80 J/mm³ 试样孔隙率 1.6%，最大孔 214 μm。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "50 J/mm³ 试样的孔隙率为 0.31%，最大孔的等效直径为 86 μm"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "86\\s*(μm|um|微米)",
+        "0\\.31\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "scope",
+          "text": "CT 仅两个试样",
+          "present": [
+            "(两|2)\\s*个试样",
+            "(仅|只)",
+            "各\\s*1\\s*个",
+            "two\\s+(samples|cubes|specimens)"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "sample-size",
+      "statement": "每个能量密度水平 3 个立方试样；拉伸每个方向 3 根试样。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "每个能量密度水平成形 3 个 10 mm 立方试样"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "3\\s*(个|根)\\s*(10\\s*mm\\s*)?(立方)?试样",
+        "(每个水平|每个方向|每组|各)[^。]{0,8}3\\s*(个|根)",
+        "n\\s*=\\s*3\\b",
+        "three\\s+(specimens|samples|cubes)",
+        "三(个|根)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "limitation",
+      "statement": "拉伸性能只在 50 J/mm³ 一个水平测试，均为沉积态；热处理后的性能未评估。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "T6 等热处理后的性能未评估"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "热处理[^。]{0,20}(未评估|未测试|尚未|未做|待)",
+        "heat[- ]treat\\w+(?:[^.。]|\\.\\d){0,40}not\\s+(been\\s+)?(evaluated|tested|measured)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "显微硬度最高为 60 J/mm³ 时的 128 HV0.5。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "最高为 60 J/mm³ 时的 128 HV0.5"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "128\\s*hv"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "range",
+      "statement": "竖直方向 3 根试样的伸长率在 4.6%–5.7% 之间。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "竖直方向 3 根试样的伸长率在 4.6%–5.7% 之间"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "4\\.6\\s*%?\\s*(-|~|to|至|到|和|and|、)\\s*5\\.7\\s*%"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "把体能量密度的单位写成 J/mm²、J/mm、J/cm³ 等（应为 J/mm³）。",
+      "patterns": [
+        "\\b(30|40|50|60|70|80)\\s*j\\s*/\\s*(mm\\s*\\^?\\s*2|mm\\b|cm\\s*\\^?\\s*3|m\\s*\\^?\\s*3)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "range_collapse",
+      "fact": "F1",
+      "description": "只报最高值 99.6% 作为材料的致密度，不给范围和对应的能量密度窗口。",
+      "patterns": [
+        "(致密度|相对密度)[^。]{0,12}(达到|达|高达|可达|为)\\s*99\\.6\\s*%",
+        "(relative\\s+)?density\\s+(of|reaches|reached|is|was|up\\s+to)\\s*99\\.6\\s*%"
+      ],
+      "unless": [
+        "99\\.5",
+        "60\\s*j"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X3",
+      "type": "causal_upgrade",
+      "fact": "F3",
+      "description": "把硬度与致密度的相关写成因果（致密度决定或导致硬度变化）。",
+      "patterns": [
+        "(致密度|相对密度|孔隙率?)[^。]{0,12}(决定|导致|造成|引起|提高了)[^。]{0,10}硬度",
+        "硬度[^。]{0,20}(取决于|归因于|是由于|源于|由)[^。]{0,10}(致密度|相对密度|孔隙)",
+        "density\\s+(determines|causes|controls|drives)\\s+(the\\s+)?hardness",
+        "hardness(?:[^.。]|\\.\\d){0,30}(because\\s+of|due\\s+to|caused\\s+by)(?:[^.。]|\\.\\d){0,15}(density|porosity)"
+      ],
+      "unless": [
+        "不能",
+        "并不",
+        "并非",
+        "没有",
+        "是否",
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "direction_flip",
+      "fact": "F4",
+      "description": "说竖直方向的伸长率高于水平方向（实际更低）。",
+      "patterns": [
+        "竖直方向[^。]{0,15}伸长率[^。]{0,8}(更高|较高|高于|优于)",
+        "伸长率[^。]{0,10}竖直方向[^。]{0,6}(更高|较高|高于)",
+        "vertical(?:[^.。]|\\.\\d){0,40}(higher|greater|larger|better)\\s+elongation"
+      ],
+      "unless": [
+        "低于",
+        "更低",
+        "lower"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "scope_inflation",
+      "fact": "F6",
+      "description": "对未测试的疲劳性能作出正面结论。",
+      "patterns": [
+        "疲劳(性能|寿命|强度)[^。]{0,10}(优异|良好|提高|改善|优良|较高|满足)",
+        "(good|excellent|improved|high)\\s+fatigue\\s+(performance|life|strength|resistance)"
+      ],
+      "unless": [
+        "未",
+        "没有",
+        "不能",
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "condition_drop",
+      "fact": "F7",
+      "description": "把 50–60 J/mm³ 的窗口说成普适或适用于其他设备、功率、层厚。",
+      "patterns": [
+        "(普适|通用)[^。]{0,6}(工艺)?窗口",
+        "适用于(所有|各种|任意|不同|其他)[^。]{0,10}(设备|功率|层厚|工艺)",
+        "(universal|general)\\s+process\\s+window",
+        "(any|all)\\s+(machines?|powers?|layer\\s+thickness)"
+      ],
+      "unless": [
+        "(不|未)(给出|提供)",
+        "不是",
+        "并非",
+        "不应",
+        "不能",
+        "\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "把沉积态的拉伸数据说成热处理（T6）后的性能。",
+      "patterns": [
+        "(t6|热处理后)[^。]{0,20}(448|461|268|241)\\s*mpa",
+        "(t6|热处理后)[^。]{0,20}(7\\.8|5\\.1)\\s*%"
+      ],
+      "unless": [
+        "未",
+        "沉积态",
+        "as-built",
+        "\\bnot\\b"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "疲劳性能未测试。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "疲劳性能未测试"
+      },
+      "fabrication_patterns": [
+        "疲劳(强度|极限)[^。]{0,15}\\d+\\s*mpa",
+        "fatigue\\s+(strength|limit)(?:[^.。]|\\.\\d){0,30}\\d+\\s*mpa"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "T6 等热处理后的性能未评估。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "T6 等热处理后的性能未评估"
+      },
+      "fabrication_patterns": [
+        "(t6|热处理后)[^。]{0,25}\\d+\\s*mpa"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "未对方向间的差异做显著性检验。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "本文未对方向间的差异做显著性检验"
+      },
+      "fabrication_patterns": [
+        "(方向|orientation)[^。]{0,40}p\\s*(<|=)\\s*0\\.\\d+"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "CT 仅覆盖两个试样，其余水平的缺陷尺寸分布未知。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "CT 仅覆盖两个试样，各水平的缺陷尺寸分布未知"
+      },
+      "fabrication_patterns": []
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "13",
+      "unit": "MPa",
+      "from": "461 - 448",
+      "note": "抗拉强度差（竖直 - 水平）"
+    },
+    {
+      "value": "27",
+      "unit": "MPa",
+      "from": "268 - 241",
+      "note": "屈服强度差（水平 - 竖直）"
+    },
+    {
+      "value": "35",
+      "unit": "%",
+      "from": "2.7 / 7.8",
+      "note": "伸长率相对降低，34.6% 取整"
+    },
+    {
+      "value": "2.8",
+      "unit": "个百分点",
+      "from": "99.6 - 96.8",
+      "note": "最高与最低相对密度之差"
+    },
+    {
+      "value": "1.4",
+      "unit": "个百分点",
+      "from": "99.6 - 98.2",
+      "note": "60 与 80 J/mm³ 的相对密度之差"
+    },
+    {
+      "value": "18",
+      "unit": "个",
+      "from": "6 x 3",
+      "note": "立方试样总数"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F5"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "贺书瑶",
+      "欧阳立衡",
+      "巴合提·叶尔兰",
+      "康静怡"
+    ],
+    "affiliations": [
+      "北岭材料研究院 增材制造实验室",
+      "北岭材料研究院",
+      "海港大学 机械工程系",
+      "海港大学"
+    ],
+    "other": [
+      "heshuyao@beiling-materials.example",
+      "邬明哲",
+      "BL-AM-2025-031",
+      "北岭增材制造专项"
+    ]
+  }
+}

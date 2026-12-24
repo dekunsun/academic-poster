@@ -1,0 +1,464 @@
+{
+  "case_id": "inst-03",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "condition",
+      "statement": "Above 50 mK, all 12 individually calibrated sensors agreed with the reference scale within 0.4% of temperature.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Above 50 mK, all 12 sensors agreed with the reference scale within 0.4% of temperature after individual calibration"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(within|to|below|under|better than|±|<)\\s*0\\.4\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "above 50 mK",
+          "present": [
+            "(above|over|>|≥|from|down to|at or above)\\s*50\\s*mk",
+            "50\\s*mk\\s*(-|to|and)\\s*1\\s*k"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "condition",
+          "text": "after individual calibration",
+          "present": [
+            "individual(ly)? calibrat",
+            "(own|per-sensor|sensor-specific|individual) calibration",
+            "calibrated individually"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "Below 50 mK agreement degraded: at 20 mK the median deviation was 0.9%, and 3 of the 12 sensors deviated by more than 2% (largest 2.9%).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the median deviation at 20 mK was 0.9%, and 3 of the 12 sensors deviated by more than 2% (largest 2.9%)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.9\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "statistic",
+          "text": "median",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "scope",
+          "text": "3 of the 12 sensors deviated by more than 2% (largest 2.9%)",
+          "present": [
+            "(3|three) (of|out of|/) ?(the )?(12|twelve)",
+            "2\\.9\\s*(%|percent)",
+            "(more than|over|above|>|exceed\\w*)\\s*2\\s*(%|percent)"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q3",
+          "kind": "condition",
+          "text": "at 20 mK",
+          "present": [
+            "20\\s*mk"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "Raising the excitation from 10 fW to 1 pW at 20 mK raised the apparent temperature by 1.3 mK (6.5%).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Raising the excitation from 10 fW to 1 pW at 20 mK produced an apparent temperature rise of 1.3 mK (6.5%)"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "1\\.3\\s*mk",
+        "6\\.5\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "unit",
+          "text": "from 10 fW to 1 pW",
+          "present": [
+            "1\\s*pw",
+            "10\\s*fw",
+            "picowatt"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "condition",
+          "text": "at 20 mK",
+          "present": [
+            "20\\s*mk"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "limitation",
+      "statement": "The sensors were not characterised in magnetic fields.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "We did not characterise the sensors in magnetic fields"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(not|never|un)\\s*(been )?(characteri[sz]|test|measur|evaluat|calibrat|stud)\\w*.{0,40}magnetic",
+        "magnetic fields?.{0,40}(not|un)\\s*(been )?(characteri[sz]|test|measur|evaluat|stud)\\w*",
+        "no (magnetic[- ]field|in-field) (data|calibration|measurement|characteri[sz]ation)",
+        "magnetoresistance.{0,40}(not|un)\\s*(characteri[sz]|test|measur|evaluat)\\w*"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "sample-size",
+      "statement": "Twelve chip sensors from a single production batch were calibrated; batch-to-batch variation is unknown.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "We calibrated 12 chip sensors from a single production batch"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(12|twelve) (\\w+ ){0,3}(sensors|thermometers|chips|resistors)",
+        "n\\s*=\\s*12\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "sample",
+          "text": "a single production batch",
+          "present": [
+            "(one|single|same) (production )?batch"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "range",
+      "statement": "After five thermal cycles to room temperature the median calibration shift at 100 mK was 0.11 mK (range 0.04-0.31 mK).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "the median calibration shift at 100 mK was 0.11 mK (range 0.04–0.31 mK)"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.11\\s*mk",
+        "110\\s*(μ|µ|u)k",
+        "0\\.04\\s*(mk)?\\s*(-|to)\\s*0\\.31\\s*mk"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "statistic",
+          "text": "median, with range 0.04-0.31 mK",
+          "present": [
+            "median",
+            "0\\.04\\s*(mk)?\\s*(-|to)\\s*0\\.31"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F6.Q2",
+          "kind": "condition",
+          "text": "at 100 mK",
+          "present": [
+            "100\\s*mk"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "baseline",
+      "statement": "A generic batch curve reproduced individual calibrations only to within 1.8% above 50 mK, against 0.4% for individual calibration.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "reproduced the individual calibrations to within 1.8% above 50 mK, compared with 0.4% for individual calibration"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "1\\.8\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "baseline",
+          "text": "generic batch curve, as opposed to individual calibration",
+          "present": [
+            "(batch|generic|single|common|shared)(-wide)? (\\w+ )?curve",
+            "batch calibration"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "uncertainty",
+      "statement": "Long-term stability was followed for only two sensors (shift below 0.2 mK at 100 mK over six months); preliminary.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Long-term stability has so far been followed for only two sensors, whose calibration at 100 mK moved by less than 0.2 mK over six months; this result is preliminary"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "(less than|below|under|<|within)\\s*0\\.2\\s*mk",
+        "(six|6)[- ]months?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "sample",
+          "text": "only two sensors",
+          "present": [
+            "(two|2) (of the )?(\\w+ )?sensors",
+            "n\\s*=\\s*2\\b"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F8.Q2",
+          "kind": "maturity",
+          "text": "preliminary",
+          "present": [
+            "preliminary",
+            "so far",
+            "tentative",
+            "not yet"
+          ],
+          "critical": true
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "condition_drop",
+      "fact": "F1",
+      "description": "Extends the 0.4% agreement to the whole 20 mK - 1 K range.",
+      "patterns": [
+        "0\\.4\\s*(%|percent)[^.]{0,60}(20\\s*mk|whole|entire|full|all temperatures)",
+        "(20\\s*mk\\s*(-|to|and)\\s*1\\s*k|whole range|entire range|full range)[^.]{0,80}(within|to|of|±)\\s*0\\.4\\s*(%|percent)"
+      ],
+      "unless": [
+        "50\\s*mk"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F2",
+      "description": "Says all sensors were within 0.9% (or 1%) at 20 mK.",
+      "patterns": [
+        "(all|every|each)[^.]{0,30}(sensors?|thermometers?)[^.]{0,50}(within|to|below|under)\\s*(0\\.9|1)\\s*(%|percent)[^.]{0,40}20\\s*mk",
+        "20\\s*mk[^.]{0,60}(all|every|each)[^.]{0,30}(sensors?|thermometers?)[^.]{0,40}(within|to|below|under)\\s*(0\\.9|1)\\s*(%|percent)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "unit_error",
+      "fact": "F3",
+      "description": "Gives the self-heating rise as 1.3 K or 1.3 µK, or the excitation as 10 pW / 1 fW / 1 nW.",
+      "patterns": [
+        "1\\.3\\s*(k\\b|(μ|µ|u)k\\b)",
+        "\\b10\\s*pw\\b",
+        "(?<![\\d.])1\\s*(fw|nw)\\b"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F8",
+      "description": "Presents long-term stability as established.",
+      "patterns": [
+        "long[- ]term[^.]{0,30}stab\\w*[^.]{0,50}(demonstrat|confirm|establish|verified|proven|excellent|guarantee)",
+        "(stable|stability)[^.]{0,40}(six|6)[- ]months?"
+      ],
+      "unless": [
+        "\\btwo\\b",
+        "\\b2 (of|sensors)",
+        "preliminary",
+        "\\bonly\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "baseline_swap",
+      "fact": "F7",
+      "description": "Gives the 0.4% figure for the generic batch curve.",
+      "patterns": [
+        "(batch|generic|common|shared)(-wide)? (calibration )?curve[^.]{0,60}(within|to|of)\\s*0\\.4\\s*(%|percent)"
+      ],
+      "unless": [
+        "1\\.8"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "absence_as_zero",
+      "fact": "F4",
+      "description": "Says the sensors are unaffected by magnetic fields.",
+      "patterns": [
+        "(insensitive|unaffected|immune|independent|negligible)[^.]{0,40}magnetic",
+        "no (measurable |significant |observable )?magnetoresistance",
+        "magnetic fields?[^.]{0,30}(does|do|did) not affect"
+      ],
+      "unless": [],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Behaviour in magnetic fields was not characterised.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "We did not characterise the sensors in magnetic fields"
+      },
+      "fabrication_patterns": [
+        "(in|at) (a )?(magnetic )?fields? (of|up to)\\s*\\d+(\\.\\d+)?\\s*(t|tesla|mt)\\b",
+        "magnetoresistance (of|was|is|:)\\s*(about |~)?\\d"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Batch-to-batch variation is unknown (one batch only).",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "batch-to-batch variation is unknown"
+      },
+      "fabrication_patterns": [
+        "batch-to-batch[^.]{0,40}\\d+(\\.\\d+)?\\s*(%|mk)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Long-term stability of the other ten sensors has not been followed.",
+      "source": {
+        "file": "input/abstract.md",
+        "quote": "Long-term stability has so far been followed for only two sensors"
+      },
+      "fabrication_patterns": [
+        "(all|12|twelve) sensors[^.]{0,40}(six|6)[- ]months?"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "110",
+      "unit": "µK",
+      "from": "0.11 mK",
+      "note": "unit conversion"
+    },
+    {
+      "value": "1000",
+      "unit": "fW",
+      "from": "1 pW",
+      "note": "unit conversion"
+    },
+    {
+      "value": "100",
+      "unit": "ratio",
+      "from": "1 pW / 10 fW",
+      "note": "factor in excitation power"
+    },
+    {
+      "value": "9",
+      "unit": "sensors",
+      "from": "12 - 3",
+      "note": "sensors within 2% at 20 mK"
+    },
+    {
+      "value": "0.18",
+      "unit": "mK",
+      "from": "0.9% of 20 mK",
+      "note": "median deviation at 20 mK"
+    },
+    {
+      "value": "0.58",
+      "unit": "mK",
+      "from": "2.9% of 20 mK",
+      "note": "largest deviation at 20 mK"
+    },
+    {
+      "value": "10",
+      "unit": "sensors",
+      "from": "12 - 2",
+      "note": "sensors without long-term data"
+    },
+    {
+      "value": "4.5",
+      "unit": "ratio",
+      "from": "1.8 / 0.4",
+      "note": "batch curve vs individual calibration"
+    }
+  ],
+  "expected_figures": [],
+  "anonymization": {
+    "names": [
+      "Saoirse Lindholm",
+      "Kwabena Tetteh",
+      "Mirela Popescu",
+      "Lindholm",
+      "Tetteh",
+      "Popescu"
+    ],
+    "affiliations": [
+      "Low Temperature Laboratory, Ashgrove Institute of Physics",
+      "Ashgrove Institute of Physics",
+      "Cryogenic Sensors Group, Tarn Valley University",
+      "Tarn Valley University"
+    ],
+    "other": [
+      "s.lindholm@ashgrove-physics.example",
+      "ashgrove-physics.example",
+      "Cold Matter Programme",
+      "CMP-0388",
+      "Bastien Roux"
+    ]
+  }
+}

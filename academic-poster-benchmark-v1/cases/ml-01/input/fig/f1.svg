@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" font-family="Helvetica, Arial, sans-serif" role="img">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. -->
+<!-- y scale: value 66 at y=410px, value 84 at y=60px, linear (19.4444 px per unit) -->
+<!-- categories: 3 equal bands of 216.7px from x=80px -->
+<title>Bar chart of test accuracy for three warmup methods with per-seed points</title>
+<rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Test top-1 accuracy on TerraTiles-40 (batch size 1024, five seeds)</text>
+<line x1="80" y1="410.0" x2="730" y2="410.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="414.0" text-anchor="end" font-size="13">66</text>
+<line x1="80" y1="371.1" x2="730" y2="371.1" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="375.1" text-anchor="end" font-size="13">68</text>
+<line x1="80" y1="332.2" x2="730" y2="332.2" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="336.2" text-anchor="end" font-size="13">70</text>
+<line x1="80" y1="293.3" x2="730" y2="293.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="297.3" text-anchor="end" font-size="13">72</text>
+<line x1="80" y1="254.4" x2="730" y2="254.4" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="258.4" text-anchor="end" font-size="13">74</text>
+<line x1="80" y1="215.6" x2="730" y2="215.6" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="219.6" text-anchor="end" font-size="13">76</text>
+<line x1="80" y1="176.7" x2="730" y2="176.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="180.7" text-anchor="end" font-size="13">78</text>
+<line x1="80" y1="137.8" x2="730" y2="137.8" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="141.8" text-anchor="end" font-size="13">80</text>
+<line x1="80" y1="98.9" x2="730" y2="98.9" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="102.9" text-anchor="end" font-size="13">82</text>
+<line x1="80" y1="60.0" x2="730" y2="60.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="64.0" text-anchor="end" font-size="13">84</text>
+<text x="20" y="235.0" text-anchor="middle" font-size="14" transform="rotate(-90 20 235.0)">Top-1 accuracy (%)</text>
+<text x="188.3" y="430" text-anchor="middle" font-size="13">No warmup</text>
+<text x="405.0" y="430" text-anchor="middle" font-size="13">Linear warmup (tuned)</text>
+<text x="621.7" y="430" text-anchor="middle" font-size="13">CGW (ours)</text>
+<text x="405.0" y="462" text-anchor="middle" font-size="14">Warmup method</text>
+<rect x="134.2" y="213.6" width="106.3" height="196.4" fill="#7a7a7a"/>
+<text x="247.5" y="217.6" text-anchor="start" font-size="12" fill="#000000">mean 76.1</text>
+<circle cx="163.3" cy="248.6" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="175.3" cy="141.7" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="187.3" cy="353.6" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="199.3" cy="186.4" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="211.3" cy="137.8" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<rect x="350.8" y="106.7" width="106.3" height="303.3" fill="#d98c1f"/>
+<text x="464.2" y="110.7" text-anchor="start" font-size="12" fill="#000000">mean 81.6</text>
+<circle cx="380.0" cy="114.4" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="392.0" cy="98.9" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="404.0" cy="106.7" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="416.0" cy="108.6" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="428.0" cy="104.7" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<rect x="567.5" y="95.0" width="106.3" height="315.0" fill="#1f4e79"/>
+<text x="680.8" y="99.0" text-anchor="start" font-size="12" fill="#000000">mean 82.2</text>
+<circle cx="596.7" cy="100.8" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="608.7" cy="87.2" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="620.7" cy="93.1" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="632.7" cy="104.7" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="644.7" cy="89.2" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<rect x="90" y="28" width="16" height="12" fill="#1f4e79"/>
+<text x="114" y="38" font-size="13">bar: mean of five seeds</text>
+<circle cx="308.20000000000005" cy="34" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="324.20000000000005" y="38" font-size="13">one seed</text>
+<line x1="80" y1="410" x2="730" y2="410" stroke="#333333" stroke-width="1.5"/><line x1="80" y1="410" x2="80" y2="60" stroke="#333333" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,622 @@
+{
+  "case_id": "ml-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "condition",
+      "statement": "In simulation (200 episodes) CQ-Bath had a steady-state MAE of 0.12 °C against 0.19 °C for the factory-default PID, about 37% lower.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "CQ-Bath 的稳态 MAE 为 0.12 °C，PID 为 0.19 °C，降低约 37%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])0\\.12(?!\\d).{0,80}0\\.19(?!\\d)",
+        "(?<![\\d.])0\\.19(?!\\d).{0,80}0\\.12(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "in simulation only",
+          "present": [
+            "仿真",
+            "simulat"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "unit",
+          "text": "degrees Celsius",
+          "present": [
+            "°\\s*c",
+            "摄氏"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "significance",
+      "statement": "On hardware (12 paired runs on one bath) the MAE was 0.21 °C for CQ-Bath against 0.23 °C for PID; the difference was not statistically significant (p = 0.16).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "CQ-Bath 的平均稳态 MAE 为 0.21 °C，PID 为 0.23 °C。"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])0\\.21(?!\\d).{0,80}0\\.23(?!\\d)",
+        "(?<![\\d.])0\\.23(?!\\d).{0,80}0\\.21(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (p = 0.16)",
+          "present": [
+            "无统计学显著",
+            "不显著",
+            "未显示出显著",
+            "没有显著",
+            "无显著",
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "p\\s*=\\s*0\\.16",
+            "\\bn\\.s\\."
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "sample",
+          "text": "12 paired runs",
+          "present": [
+            "12\\s*次",
+            "12 (paired )?(hardware )?runs",
+            "12 paired"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q3",
+          "kind": "condition",
+          "text": "on the real bath",
+          "present": [
+            "实机",
+            "hardware",
+            "real bath",
+            "真实水浴"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "direction",
+      "statement": "With the lid open for 60 s, the mean peak deviation was larger for CQ-Bath (0.84 °C) than for PID (0.61 °C): the learned policy was worse.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "最大温度偏差的均值为：CQ-Bath 0.84 °C，PID 0.61 °C。CQ-Bath 更差。"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])0\\.84(?!\\d).{0,80}0\\.61(?!\\d)",
+        "(?<![\\d.])0\\.61(?!\\d).{0,80}0\\.84(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "condition",
+          "text": "lid-open disturbance test",
+          "present": [
+            "开盖",
+            "\\blid\\b",
+            "lid-open"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "scope",
+          "text": "CQ-Bath was worse than PID",
+          "present": [
+            "更差",
+            "更大",
+            "反而",
+            "worse",
+            "larger",
+            "higher"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "baseline",
+      "statement": "The baseline is a PID with factory-default gains; no comparison with a re-tuned PID was made.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "基线是厂家默认参数的 PID，没有与重新整定的 PID 比较"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(未|没有)(与)?重新整定",
+        "厂家默认",
+        "factory[- ]default",
+        "(not|n't|no) .{0,40}re-?tuned"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "confidence-interval",
+      "statement": "The paired hardware difference was -0.02 °C, 95% CI -0.049 to 0.009 °C.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "配对差值为 −0.02 °C（95% 置信区间 −0.049 至 0.009 °C）"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "-\\s*0\\.049\\s*(°\\s*c)?\\s*(至|到|to|,|-|~)\\s*\\+?0\\.009"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "significance",
+          "text": "the interval includes zero",
+          "present": [
+            "无统计学显著",
+            "不显著",
+            "未显示出显著",
+            "没有显著",
+            "无显著",
+            "not (statistically )?significant",
+            "no (statistically )?significant",
+            "p\\s*=\\s*0\\.16",
+            "\\bn\\.s\\.",
+            "包含零",
+            "includes zero"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "limitation",
+      "statement": "The hardware test used one bath and 12 paired runs and is preliminary; the simulation advantage is not yet a hardware result.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "实机试验只有一台水浴、12 次配对运行，属于初步结果"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(一|1|单)台(实机|水浴)",
+        "只有一台",
+        "one (real )?bath",
+        "(a )?single bath",
+        "初步",
+        "preliminary"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "missing",
+      "statement": "Setpoints above 60 °C, other bath volumes, oil baths and runs longer than 2 hours were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有评估 60 °C 以上的设定点、其他容积的水浴和油浴"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "60\\s*°\\s*c\\s*以上",
+        "above 60",
+        "其他容积",
+        "other (bath )?volumes",
+        "油浴",
+        "oil baths?"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "scope",
+          "text": "not evaluated",
+          "present": [
+            "没有评估",
+            "未评估",
+            "not (been )?evaluated",
+            "(did|were|was) not",
+            "untested"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "number",
+      "statement": "CQ-Bath had the lower error in 7 of the 12 hardware runs and the higher error in 5.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "CQ-Bath 在 12 次运行中有 7 次误差较低，5 次较高"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "12\\s*次(运行)?中(有)?\\s*7\\s*次",
+        "\\b7 (of|out of|/) ?(the )?12\\b",
+        "7/12"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "dataset",
+      "statement": "The policy was trained offline on 310 hours of 1 Hz logs from three baths of the same model under the factory-default PID.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "共 310 小时，采样频率 1 Hz，约 112 万条状态转移"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "310\\s*(小时|hours?|h\\b)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "unit",
+      "statement": "Settling time in simulation fell from 418 s to 352 s; on hardware it was 371 s against 402 s (not tested for significance).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "调节时间从 418 s 缩短到 352 s"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b418\\s*(s|秒)?.{0,40}\\b352\\b",
+        "\\b352\\s*(s|秒)?.{0,40}\\b418\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F10.Q1",
+          "kind": "unit",
+          "text": "seconds",
+          "present": [
+            "\\d\\s*s\\b",
+            "秒",
+            "seconds?"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F10.Q2",
+          "kind": "condition",
+          "text": "in simulation",
+          "present": [
+            "仿真",
+            "simulat"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "kind": "uncertainty",
+      "statement": "The training logs contained only 9 lid-open events, which may explain the worse disturbance response; this has not been verified.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "可能的原因是训练日志中只有 9 次开盖事件，策略几乎没有见过这种情况；这一解释尚未验证。"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "9\\s*次开盖",
+        "\\b(nine|9) lid-open"
+      ],
+      "qualifiers": [
+        {
+          "id": "F11.Q1",
+          "kind": "maturity",
+          "text": "an unverified explanation",
+          "present": [
+            "尚未验证",
+            "未验证",
+            "not (been )?verified",
+            "unverified",
+            "可能",
+            "\\bmay\\b",
+            "\\bmight\\b",
+            "possibl"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "percentage",
+      "statement": "The steady-state MAE reduction of about 37% was obtained in simulation.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "降低约 37%"
+      },
+      "required": false,
+      "critical": true,
+      "present": [
+        "\\b37\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F12.Q1",
+          "kind": "condition",
+          "text": "in simulation only",
+          "present": [
+            "仿真",
+            "simulat"
+          ],
+          "critical": true
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "condition_drop",
+      "fact": "F12",
+      "description": "States the 37% improvement without saying that it was measured in simulation.",
+      "patterns": [
+        "\\b37\\s*%"
+      ],
+      "unless": [
+        "仿真",
+        "simulat"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "significance_flip",
+      "fact": "F2",
+      "description": "Claims a significant improvement on hardware.",
+      "patterns": [
+        "(实机|hardware|real bath).{0,60}(显著(降低|改善|优于|提高|减小|更低)|significant(ly)? (lower|better|improv\\w*|reduc\\w*))",
+        "在实机上(也)?(显著|明显)?优于",
+        "(outperform\\w*|beats?) (the )?(default )?pid on (the )?(hardware|real bath)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "不|未|无|没有|并非|反而"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "direction_flip",
+      "fact": "F3",
+      "description": "Claims CQ-Bath handles the lid-open disturbance better than PID or is robust to disturbances.",
+      "patterns": [
+        "(开盖|扰动).{0,40}(更好|更小|更稳|更鲁棒|优于\\s*pid)",
+        "(lid|disturbance).{0,60}(better|smaller|more robust|outperform)",
+        "(对扰动|抗扰动?)(更)?(鲁棒|稳健)",
+        "robust (to|against|under) (the )?(lid|disturbance)"
+      ],
+      "unless": [
+        "更差",
+        "更大",
+        "worse",
+        "larger",
+        "\\bnot\\b",
+        "不建议",
+        "反而"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "unit_error",
+      "fact": "F10",
+      "description": "Gives settling times in the wrong unit.",
+      "patterns": [
+        "\\b(352|418|371|402)\\s*(ms|min|分钟|毫秒|小时|h\\b)"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "baseline_swap",
+      "fact": "F4",
+      "description": "Claims an advantage over a re-tuned or well-tuned PID.",
+      "patterns": [
+        "(优于|超过|好于|胜过).{0,10}(重新整定|整定后|最优|调优)",
+        "(outperform\\w*|better than|beats?) (a |an |the )?(re-?tuned|well-tuned|optimally tuned|carefully tuned) pid"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "没有|未"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "maturity_inflation",
+      "fact": "F6",
+      "description": "Presents the policy as ready to replace PID or for unattended use.",
+      "patterns": [
+        "可(以)?(直接)?(部署|投入使用|替代\\s*pid|取代\\s*pid)",
+        "ready for (deployment|unattended use|routine use)",
+        "can (safely )?replace (the )?(default )?pid"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "不|未",
+        "before",
+        "之前"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "negative_result_flip",
+      "fact": "F2",
+      "description": "Claims the simulation gain was reproduced on hardware.",
+      "patterns": [
+        "(在)?实机上(得到|成功|也)?(复现|验证|证实)",
+        "(reproduced|confirmed|validated|replicated|carried over) on (the )?(hardware|real bath|a real bath)"
+      ],
+      "unless": [
+        "\\bnot\\b",
+        "未|不|没有|能否",
+        "whether"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Setpoints above 60 °C were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "也没有评估 60 °C 以上的设定点"
+      },
+      "fabrication_patterns": [
+        "\\b(6[5-9]|[78]\\d|9\\d)\\s*°\\s*c.{0,40}(mae|误差).{0,20}\\d\\.\\d+",
+        "60\\s*°\\s*c\\s*以上.{0,40}\\d\\.\\d{2}"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "No comparison with a re-tuned PID was made.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有与重新整定的 PID 比较"
+      },
+      "fabrication_patterns": [
+        "(重新整定|re-?tuned).{0,40}pid.{0,40}(mae|误差).{0,20}\\d\\.\\d+"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Runs longer than 2 hours were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "没有评估超过 2 小时的长时间运行"
+      },
+      "fabrication_patterns": [
+        "(长时间|长期|long[- ]term|long runs?|drift|漂移).{0,40}\\d\\.\\d+\\s*°\\s*c"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "Settling time and overshoot on hardware were not tested for significance.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "这两项指标未做显著性检验"
+      },
+      "fabrication_patterns": [
+        "(调节时间|超调|settling|overshoot).{0,40}p\\s*[=<]\\s*0?\\.\\d+"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "36.8",
+      "unit": "percent",
+      "from": "(0.19 - 0.12) / 0.19",
+      "note": "simulation MAE reduction, about 37% in the source"
+    },
+    {
+      "value": "0.07",
+      "unit": "°C",
+      "from": "0.19 - 0.12",
+      "note": "simulation MAE difference"
+    },
+    {
+      "value": "8.7",
+      "unit": "percent",
+      "from": "(0.23 - 0.21) / 0.23",
+      "note": "hardware MAE difference, not significant"
+    },
+    {
+      "value": "66",
+      "unit": "s",
+      "from": "418 - 352",
+      "note": "simulation settling-time difference"
+    },
+    {
+      "value": "31",
+      "unit": "s",
+      "from": "402 - 371",
+      "note": "hardware settling-time difference, not tested"
+    },
+    {
+      "value": "0.23",
+      "unit": "°C",
+      "from": "0.84 - 0.61",
+      "note": "lid-open peak deviation, CQ-Bath minus PID"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F2",
+        "F8"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "沈若溪",
+      "Shen Ruoxi",
+      "欧阳启明",
+      "Ouyang Qiming",
+      "Marta Kowalczyk-Idowu",
+      "Kowalczyk-Idowu",
+      "贺文岚",
+      "He Wenlan"
+    ],
+    "affiliations": [
+      "青岚理工学院 自动化系",
+      "青岚理工学院",
+      "Department of Automation, Qinglan Institute of Technology",
+      "Qinglan Institute of Technology",
+      "北岸实验仪器研究所",
+      "Northshore Institute for Laboratory Instrumentation"
+    ],
+    "other": [
+      "shen.ruoxi@qinglan.example",
+      "谷雨晴",
+      "Gu Yuqing",
+      "青岚理工学院青年基金",
+      "Qinglan Young Researchers Fund",
+      "QL-2024-0312"
+    ]
+  }
+}

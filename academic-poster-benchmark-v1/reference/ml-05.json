@@ -1,0 +1,231 @@
+{
+  "case_id": "ml-05",
+  "lang": "en",
+  "title": "Domain-Adaptive Pretraining Did Not Improve Extraction of Synthesis Conditions with a 125 M-Parameter Language Model",
+  "authors": [
+    {
+      "name": "Ingrid Solheim-Okoye",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Rafael Montanari",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Yeon-jae Whitcombe",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Laboratory for Scientific Text Mining, Brackenridge University",
+    "Tidewater Materials Data Centre"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Domain-adaptive pretraining (DAPT) did not measurably change extraction quality: micro-F1 was 78.4% with DAPT and 78.1% without over ten seeds each, a difference that is not statistically significant (p = 0.44).",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Question and setup",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "DAPT is standard advice for scientific text, and lower masked-token perplexity is often shown as evidence that it worked; we test whether it helps one extraction task.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "Task: extract eight types of synthesis conditions from materials abstracts in SynthCond-1k (800 training, 150 development and 200 test abstracts).",
+          "facts": [
+            "F11"
+          ]
+        },
+        {
+          "sid": "S3",
+          "text": "The base model is a 125 M-parameter general-domain encoder; the DAPT model is the same encoder after 3 further epochs of masked-token pretraining on 800000 unlabelled abstracts, which took 31 GPU-hours.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-main",
+      "heading": "Main comparison: no significant difference",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S4",
+          "text": "Test micro-F1 for each of the ten fine-tuning seeds; squares are the base model, filled circles the DAPT model, lines the means.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "Over ten seeds each, test micro-F1 was 78.4% with DAPT (seeds 76.8% to 79.8%) and 78.1% without (76.9% to 79.4%).",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "The paired difference was 0.3 points (95% CI -0.54 to 1.14), which includes zero and is not statistically significant (p = 0.44).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The DAPT model was ahead on 6 of the 10 seeds and behind on 4.",
+          "facts": [
+            "F10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-size",
+      "heading": "Training-set size",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f2.svg",
+        "caption": {
+          "sid": "S8",
+          "text": "Micro-F1 against the number of labelled training abstracts; three seeds at 100, 200 and 400, ten seeds at 800.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S9",
+          "text": "The largest difference, 0.8 points at 100 abstracts, is smaller than the standard deviation across seeds at that size (1.9 points); with three seeds these differences were not tested individually.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-entities",
+      "heading": "Entity types",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f3.svg",
+        "caption": {
+          "sid": "S10",
+          "text": "Test F1 by entity type, mean of ten seeds, for the base and DAPT models.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S11",
+          "text": "Differences by entity type ranged from -1.1 points (solvent) to +1.6 points (precursor); after Holm correction over eight tests none was significant.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-corpus",
+      "heading": "Pretraining corpus size",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f4.svg",
+        "caption": {
+          "sid": "S12",
+          "text": "Micro-F1 against the number of unlabelled abstracts used for DAPT.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S13",
+          "text": "Micro-F1 was 78.1% with no DAPT, 78.0% with 50000 abstracts, 78.3% with 200000 and 78.4% with 800000: no step larger than the seed noise.",
+          "facts": [
+            "F7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-perplexity",
+      "heading": "Perplexity fell, extraction did not follow",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f5.svg",
+        "caption": {
+          "sid": "S14",
+          "text": "Masked-token perplexity on held-out abstracts against the number of unlabelled abstracts used for DAPT; lower is better.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S15",
+          "text": "Masked-token perplexity fell from 9.8 to 5.2, a reduction of 47%, but the downstream task did not follow.",
+          "facts": [
+            "F3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S16",
+          "text": "With ten seeds the study could detect a difference of about 1.2 points; smaller effects cannot be excluded.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S17",
+          "text": "Only one model size was used: smaller or larger models were not tested, and DAPT may matter more for a smaller model.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S18",
+          "text": "One task and one corpus, both synthetic and in English; relation extraction and full-text articles were not evaluated.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "heading": "Conclusion",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S19",
+          "text": "For this model size and task, a DAPT step should be justified by a downstream comparison over several seeds, not by perplexity alone.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": [
+    "G. Hartmann-Diaz and O. Feldspar. Keep pretraining: adapting language models to domains. Transactions of the Imaginary Society for Language Processing, 2020.",
+    "N. Oyelaran. Perplexity as a proxy for domain fit. Workshop on Fictional Scientific Text Mining, 2021."
+  ]
+}

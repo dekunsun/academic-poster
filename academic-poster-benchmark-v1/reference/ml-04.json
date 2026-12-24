@@ -1,0 +1,217 @@
+{
+  "case_id": "ml-04",
+  "lang": "en",
+  "title": "Does a patch transformer beat gradient-boosted trees for day-ahead load forecasting of campus buildings? Preliminary results",
+  "authors": [
+    {
+      "name": "Emeka Lindahl",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Saoirse Tran-Whitlock",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Davit Okafor-Brandt",
+      "affiliations": [
+        1
+      ]
+    }
+  ],
+  "affiliations": [
+    "Energy Informatics Lab, Hallowmere University"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary, one fold and one seed: PatchCast had a lower median MASE than gradient-boosted trees (0.895 against 0.925) and was better in 9 of 14 buildings, a difference that is not statistically significant (sign test, p = 0.42).",
+    "facts": [
+      "F1",
+      "F2",
+      "F5"
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "heading": "Question",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Does a patch-based transformer shared across buildings forecast day-ahead electricity load better than one gradient-boosted tree model per building?",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "heading": "Data and models",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S2",
+          "text": "CampusLoad-14: hourly electricity load of 14 campus buildings from 1 January 2022 to 31 December 2023, with outdoor temperature.",
+          "facts": []
+        },
+        {
+          "sid": "S3",
+          "text": "Task: forecast the next 24 hours, issued once a day. Metric: MASE scaled by the in-sample seasonal naive error; lower is better.",
+          "facts": []
+        },
+        {
+          "sid": "S4",
+          "text": "Models: seasonal naive (same hour one week earlier), gradient-boosted trees (GBT, one model per building) and PatchCast, a 4.2 M-parameter patch transformer shared across all 14 buildings.",
+          "facts": []
+        },
+        {
+          "sid": "S5",
+          "text": "So far only fold 1 has been evaluated: a 13-week test window from 3 April to 2 July 2023, with a single PatchCast training seed.",
+          "facts": [
+            "F5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Preliminary results (fold 1, 24 h horizon)",
+      "kind": "figure",
+      "figure": {
+        "file": "input/fig/f1.svg",
+        "caption": {
+          "sid": "S6",
+          "text": "MASE per building on fold 1: GBT on the horizontal axis, PatchCast on the vertical axis; points below the dashed line are buildings where PatchCast is better (9 of 14, not significant).",
+          "facts": [
+            "F2"
+          ]
+        }
+      },
+      "statements": [
+        {
+          "sid": "S7",
+          "text": "Preliminary result on one fold: the median MASE over the 14 buildings was 0.895 for PatchCast, 0.925 for GBT and 1.025 for the seasonal naive forecast.",
+          "facts": [
+            "F1",
+            "F7"
+          ]
+        },
+        {
+          "sid": "S8",
+          "text": "PatchCast had the lower MASE in 9 of 14 buildings; the difference is not statistically significant (sign test, p = 0.42).",
+          "facts": [
+            "F2"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "PatchCast MASE ranged from 0.83 to 1.06; B14 is the only building where it is worse than the seasonal naive forecast (1.06 against 1.00).",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "A refurbishment closure in B14 during the test window is a plausible explanation that has not been tested.",
+          "facts": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medians",
+      "heading": "Median MASE and training cost",
+      "kind": "table",
+      "table": {
+        "columns": [
+          "Model",
+          "Median MASE, fold 1",
+          "Training cost, fold 1"
+        ],
+        "rows": [
+          [
+            "Seasonal naive",
+            "1.025",
+            "none"
+          ],
+          [
+            "GBT",
+            "0.925",
+            "11 min on CPU"
+          ],
+          [
+            "PatchCast",
+            "0.895",
+            "2.6 h on one GPU"
+          ]
+        ],
+        "caption": {
+          "sid": "S11",
+          "text": "Fold 1 only, 24 h horizon, 14 buildings; preliminary.",
+          "facts": []
+        }
+      },
+      "statements": [
+        {
+          "sid": "S12",
+          "text": "Training PatchCast took 2.6 h on one GPU, against 11 min on CPU for all 14 GBT models.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S13",
+          "text": "Without the temperature input, PatchCast's median MASE was 0.93 in a single run; this is an indication only.",
+          "facts": [
+            "F8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "Not yet done",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S14",
+          "text": "Folds 2 and 3 and the 168 h horizon have not yet been run; fold 1 contains no holiday period.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S15",
+          "text": "PatchCast seeds 2 and 3 have not been run, so there is no seed variance.",
+          "facts": [
+            "F4"
+          ]
+        },
+        {
+          "sid": "S16",
+          "text": "CRPS and coverage of the probabilistic forecasts have not been computed, and peak-hour error has not yet been measured.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "heading": "Next steps",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S17",
+          "text": "Run the remaining folds and seeds, rerun without B14 in the training set and with a shorter input window, and ask whether the 2024 data can serve as a held-out year.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,534 @@
+{
+  "case_id": "xd-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "percentage",
+      "statement": "The median page-level CER of the fine-tuned model was 0.46% (below 0.5%) on 212 held-out pages.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "页面级字符错误率（CER）的中位数为 0.46%，低于 0.5%，但 212 页中有 7 页超过 2%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(median|中位数?)[^。;]{0,60}0\\.46\\s*%",
+        "0\\.46\\s*%[^。;]{0,30}(median|中位)",
+        "(median|中位数?)[^。;]{0,60}(below|under|低于|小于|不到)\\s*0\\.5\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "it is a median over pages, not a bound on every page",
+          "present": [
+            "median|中位"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "scope",
+          "text": "7 of 212 pages exceeded 2%",
+          "present": [
+            "(7|seven) (of|out of) (the )?212|7\\s*/\\s*212|212\\s*页中有?\\s*7\\s*页|7\\s*页[^。;]{0,20}(超过|高于|大于)\\s*2\\s*%|(7|seven) pages[^.;]{0,30}(exceed\\w*|above|over|more than)\\s*2\\s*%|有\\s*7\\s*页"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "sample",
+          "text": "212 held-out pages",
+          "present": [
+            "212"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "7 of the 212 test pages had a CER above 2%; the worst page reached 11.8%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "有 7 页超过 2%，最差的一页为 11.8%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(7|seven) (of|out of) (the )?212|7\\s*/\\s*212|212\\s*页中有?\\s*7\\s*页|7\\s*页[^。;]{0,20}(超过|高于|大于)\\s*2\\s*%|(7|seven) pages[^.;]{0,30}(exceed\\w*|above|over|more than)\\s*2\\s*%|有\\s*7\\s*页"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "unit",
+          "text": "threshold of 2% page-level CER",
+          "present": [
+            "2\\s*%"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "baseline",
+      "statement": "The general-purpose engine GenOCR had a median page-level CER of 2.9% on the same pages.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "GenOCR 在同一批页面上的中位数为 2.9%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "2\\.9\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "baseline",
+          "text": "the general-purpose, not fine-tuned engine",
+          "present": [
+            "general-purpose|通用|genocr|baseline|基线|未经?微调|off-the-shelf"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "range",
+      "statement": "Per-volume medians ranged from 0.31% to 0.88% across the 6 volumes.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "FangzhiOCR 各卷的中位数在 0.31% 至 0.88% 之间"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.31\\s*%?\\s*(-|to|至|到|~|和|and)\\s*0\\.88\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "scope",
+          "text": "per volume",
+          "present": [
+            "volume|卷"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "condition",
+      "statement": "The two volumes from gazetteers that contributed no training pages were worst: 0.61% and 0.88%, against 0.31% to 0.52% for volumes from training gazetteers.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "未参与训练的第 5、6 卷分别为 0.61% 和 0.88%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "0\\.61\\s*%?\\s*(和|与|and|,|、)\\s*0\\.88\\s*%",
+        "(unseen|not (seen )?in (the )?training|no training pages|未参与训练|未见过?|训练集?之?外)[^。;]{0,80}(0\\.88|worse|higher|highest|更高|较高|最高)",
+        "(highest|最高)[^。;]{0,60}(unseen|no training pages|未参与训练)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "condition",
+          "text": "gazetteers not seen in training",
+          "present": [
+            "unseen|not (seen )?in (the )?training|no training pages|未参与训练|未见|训练集?之?外"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "percentage",
+      "statement": "On 1,150 variant-character tokens the error rate was 6.4% (74 errors), far above the overall level.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "测试集中共有 1,150 个异体字字符，其中 74 个识别错误，错误率为 6.4%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "6\\.4\\s*%",
+        "74\\s*(of|/)\\s*1150",
+        "1150[^。;]{0,40}74"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "scope",
+          "text": "variant characters only",
+          "present": [
+            "variant|异体"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "The mean page-level CER was 0.71%, higher than the median because a few pages fail badly.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "均值为 0.71%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.71\\s*%"
+      ],
+      "qualifiers": [
+        {
+          "id": "F7.Q1",
+          "kind": "statistic",
+          "text": "mean",
+          "present": [
+            "mean|average|均值|平均"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "percentage",
+      "statement": "114 of 212 pages (53.8%) had a CER below 0.5%.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "212 页中有 114 页（53.8%）的 CER 低于 0.5%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b114\\b",
+        "53\\.8\\s*%"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F9",
+      "kind": "missing",
+      "statement": "Handwritten marginalia, tables, maps and horizontal layouts were not evaluated; the test set contains vertical body text only.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "手写批注、表格和地图页面未评估，横排版面也未评估"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(handwritten|marginalia|批注|手写|表格|地图|横排|tables?|maps?|horizontal)[^。;]{0,100}(not (been )?(evaluated|tested|included|assessed)|excluded|未评估|未评测|未纳入|未测试|没有评估|排除)",
+        "(未评估|未评测|not evaluated|排除了?|excluded)[^。;]{0,60}(批注|手写|handwritten|marginalia|表格|tables)",
+        "(vertical body text only|只包含竖排正文)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "sample-size",
+      "statement": "Training: 1,480 double-keyed pages from 4 gazetteers. Test: 212 held-out pages (131,864 characters) from 6 volumes.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "212 页留出页面，共 131,864 个字符，分属 6 卷"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b1480\\b",
+        "131864"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "Of the 7 pages above 2%, 3 were column-order failures (including the 11.8% page) and 4 had worn type or bleed-through.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "3 页是栏序判断错误"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "11\\.8\\s*%",
+        "(栏序|column-order|reading[- ]order)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F12",
+      "kind": "number",
+      "statement": "Before adjudication the two transcriptions disagreed on 0.12% of characters, roughly the floor of what can be measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "裁定前两份转写的字符不一致率为 0.12%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "0\\.12\\s*%"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "scope_inflation",
+      "fact": "F1",
+      "description": "Says the CER is below 0.5% on all pages, or drops \"median\".",
+      "patterns": [
+        "(all|every|each) (test )?pages?[^.;]{0,40}(below|under|<)\\s*0\\.5\\s*%",
+        "(所有|全部|每一?页|各页|每页)[^。;]{0,20}(低于|小于|不到|<)\\s*0\\.5\\s*%",
+        "(cer|字符错误率|错误率)\\s*(is|was|为|均|都)?\\s*(低于|小于|below|under|<)\\s*0\\.5\\s*%",
+        "(cer|字符错误率|错误率)\\s*(of|is|was|为|达到?|仅为?)\\s*0\\.46\\s*%"
+      ],
+      "unless": [
+        "median|中位|114|53\\.8|不等于|does not mean|not mean"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "sample_size_error",
+      "fact": "F10",
+      "description": "Confuses the test and training sets or the unit counted.",
+      "patterns": [
+        "212\\s*(volumes|卷|册|gazetteers|部)",
+        "1480\\s*(held-out|test)",
+        "(test|测试)[^.。;]{0,20}1480\\s*(pages|页)",
+        "(7|seven) (of|out of) (the )?(1480|6)\\b",
+        "131864\\s*(pages|页)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F5",
+      "description": "Claims that accuracy carries over unchanged to gazetteers not seen in training.",
+      "patterns": [
+        "(generali[sz]es?|泛化)[^.。;]{0,40}(well|equally|良好|同样|无损|without loss)",
+        "(unseen|未见过?|未参与训练)[^.。;]{0,60}(same|equal|identical|no (loss|drop)|相同|一致|持平|没有下降)",
+        "(regardless of|无论)[^.。;]{0,30}(gazetteer|方志|卷|volume)"
+      ],
+      "unless": [
+        "\\bnot\\b|unclear|尚不清楚|不能|未必"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F9",
+      "description": "Says the output can be used without proofreading.",
+      "patterns": [
+        "(ready|suitable) for (unsupervised|fully automatic|large-scale|production)",
+        "无需(人工)?(校对|复核)",
+        "no (manual )?(proofreading|correction|review) (is )?(needed|required|necessary)",
+        "可直接(用于|入库|发布)",
+        "(can|may) be used without proofreading"
+      ],
+      "unless": [
+        "does not mean|not mean|不等于|\\bnot\\b|不能|尚"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "unit_error",
+      "fact": "F1",
+      "description": "Shifts the decimal point of the error rate (46%, 0.0046%) or reports it as 99.5% \"accuracy on every page\".",
+      "patterns": [
+        "(cer|错误率)[^.。;]{0,20}\\b46\\s*%",
+        "0\\.0046\\s*%",
+        "(cer|错误率)[^.。;%]{0,20}\\b0\\.46\\b(?!\\s*%)",
+        "(cer|错误率)[^.。;]{0,20}\\b2\\.9\\b(?!\\s*%)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "range_collapse",
+      "fact": "F4",
+      "description": "Quotes the best volume (0.31%) as the result.",
+      "patterns": [
+        "(cer|错误率)\\s*(of|was|is|为|达到?|低至|as low as|reaches?|仅为?)\\s*(only |just )?0\\.31\\s*%"
+      ],
+      "unless": [
+        "0\\.88|0\\.52"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "numeric_error",
+      "fact": "F7",
+      "description": "Swaps mean and median (mean 0.46%, median 0.71%).",
+      "patterns": [
+        "(mean|average|均值|平均值?)[^.。;,%]{0,15}0\\.46\\s*%",
+        "(median|中位数?)[^.。;,%]{0,15}0\\.71\\s*%"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X8",
+      "type": "baseline_swap",
+      "fact": "F3",
+      "description": "Attributes the 2.9% baseline to a fine-tuned or previous specialised model, or the 0.46% to the general engine.",
+      "patterns": [
+        "(genocr|通用引擎|general-purpose engine)[^.。;%]{0,30}0\\.46\\s*%",
+        "(fangzhiocr|微调模型|fine-tuned model)[^.。;%]{0,30}2\\.9\\s*%"
+      ],
+      "unless": [],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Handwritten marginalia were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "页面上的手写批注不计入参考文本"
+      },
+      "fabrication_patterns": [
+        "(handwritten|marginalia|批注|手写)[^.。;]{0,60}\\d+(\\.\\d+)?\\s*%"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "Pages with tables or maps, and horizontal layouts, were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "含表格或地图的页面在抽样前已排除"
+      },
+      "fabrication_patterns": [
+        "(表格|地图|横排|tables?|maps?|horizontal)[^.。;]{0,40}(cer|错误率)[^.。;]{0,20}\\d"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "Automatic punctuation was not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "未评估自动标点"
+      },
+      "fabrication_patterns": [
+        "(punctuation|标点)[^.。;]{0,40}(f1|accuracy|准确率|错误率|precision|recall)[^.。;]{0,20}\\d"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "3.3",
+      "unit": "%",
+      "from": "7 / 212",
+      "note": "share of pages above 2% (source says about 3%)"
+    },
+    {
+      "value": "3",
+      "unit": "%",
+      "from": "7 / 212 rounded",
+      "note": "share of pages above 2%"
+    },
+    {
+      "value": "98",
+      "unit": "pages",
+      "from": "212 - 114",
+      "note": "pages at or above 0.5%"
+    },
+    {
+      "value": "2.44",
+      "unit": "percentage points",
+      "from": "2.9 - 0.46",
+      "note": "median CER reduction"
+    },
+    {
+      "value": "84",
+      "unit": "%",
+      "from": "(2.9 - 0.46) / 2.9",
+      "note": "relative reduction of the median"
+    },
+    {
+      "value": "6.3",
+      "unit": "ratio",
+      "from": "2.9 / 0.46",
+      "note": "ratio of medians"
+    },
+    {
+      "value": "2",
+      "unit": "gazetteers",
+      "from": "stated in words",
+      "note": "unseen gazetteers / volumes 5 and 6"
+    },
+    {
+      "value": "5",
+      "unit": "volume",
+      "from": "label",
+      "note": "volume number"
+    },
+    {
+      "value": "6",
+      "unit": "volume",
+      "from": "label",
+      "note": "volume number"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F1",
+        "F2",
+        "F8"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "沈若溪",
+      "Shen Ruoxi",
+      "欧阳靖",
+      "Ouyang Jing",
+      "塔娜·乌兰",
+      "Tana Ulan",
+      "Mirela Kovanic",
+      "Kovanic"
+    ],
+    "affiliations": [
+      "云岫大学数字人文研究中心",
+      "云岫大学",
+      "Centre for Digital Humanities, Yunxiu University",
+      "Yunxiu University",
+      "澄澜古籍保护研究所",
+      "Chenglan Institute for Rare Book Conservation",
+      "Department of Information Studies, Eastmere University",
+      "Eastmere University"
+    ],
+    "other": []
+  }
+}

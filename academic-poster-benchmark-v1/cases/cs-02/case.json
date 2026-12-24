@@ -1,0 +1,39 @@
+{
+  "case_id": "cs-02",
+  "title": "Scrubbing Without Stalling: A Seven-Configuration Evaluation of Incremental Page-Checksum Verification for Detecting Silent Data Corruption in a Replicated Transactional Storage Engine",
+  "domain": "computer science",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "multiple-experiments",
+    "tables",
+    "table-heavy",
+    "long-title",
+    "many-affiliations",
+    "scientific-notation",
+    "range",
+    "scoped-statistic",
+    "confidence-interval",
+    "conditional-result",
+    "baseline",
+    "limitation",
+    "sample-size",
+    "unit-trap",
+    "not-evaluated",
+    "negative-results"
+  ],
+  "family": "cs-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib"
+  ]
+}

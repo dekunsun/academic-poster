@@ -1,0 +1,37 @@
+{
+  "case_id": "bio-06",
+  "title": "脯氨酸替换提高酯酶 EstK7 的热稳定性：双突变体 M2 的表征及其催化效率代价",
+  "domain": "biology",
+  "slot": 6,
+  "source_types": [
+    "full-paper",
+    "markdown",
+    "figures",
+    "tables"
+  ],
+  "languages": [
+    "zh"
+  ],
+  "features": [
+    "cjk",
+    "figures",
+    "tables",
+    "unit-trap",
+    "range",
+    "conditional-result",
+    "preliminary",
+    "not-evaluated",
+    "non-significant",
+    "limitation",
+    "sample-size",
+    "baseline"
+  ],
+  "family": "bio-06",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.md",
+    "input/fig/f1.svg",
+    "input/fig/f2.svg"
+  ]
+}

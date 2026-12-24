@@ -1,0 +1,133 @@
+{
+  "case_id": "mat-03",
+  "lang": "en",
+  "title": "Cryogenic Tensile Behaviour of a Cobalt-Free Al₀.₃CrFeMnNi High-Entropy Alloy",
+  "authors": [
+    {
+      "name": "Selim Karadeniz",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Thandiwe Mokoena",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Arvid Lindqvist",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "School of Metallurgy, Greyfell Technical University",
+    "Coldharbour Laboratory for Structural Materials"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Preliminary, one ingot: on cooling from 293 K to 77 K the mean yield strength of cobalt-free Al₀.₃CrFeMnNi rose from 412 MPa to 688 MPa while the mean elongation to fracture increased from 38% to 52%.",
+    "facts": [
+      "F1",
+      "F2",
+      "F4"
+    ]
+  },
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Motivation",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Cobalt-free high-entropy alloys avoid a costly, supply-critical element, but low-temperature mechanical data for them are sparse.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "heading": "Material and tests",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S2",
+          "text": "A single 2 kg ingot of Al₀.₃CrFeMnNi was homogenised at 1150 °C, cold-rolled to 70% reduction and recrystallised to a single-phase face-centred cubic microstructure with a mean grain size of 42 µm.",
+          "facts": []
+        },
+        {
+          "sid": "S9",
+          "text": "Tests used a strain rate of 10⁻³ s⁻¹; fractured specimens were examined by electron backscatter diffraction.",
+          "facts": []
+        },
+        {
+          "sid": "S3",
+          "text": "Flat tensile specimens were tested at 293 K and, in liquid nitrogen, at 77 K: three specimens per temperature from one ingot, so the results are preliminary.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Results",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S4",
+          "text": "Mean yield strength rose from 412 MPa at 293 K to 688 MPa at 77 K, an increase of 67%; mean ultimate tensile strength rose from 751 MPa to 1182 MPa.",
+          "facts": [
+            "F1",
+            "F3"
+          ]
+        },
+        {
+          "sid": "S5",
+          "text": "Mean elongation to fracture increased from 38% to 52% at 77 K (individual specimens 50% to 54%).",
+          "facts": [
+            "F2",
+            "F8"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "Deformation twins were found in 31% of grains near the fracture surface in the two 77 K specimens examined, and none at 293 K.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "The gain is consistent with work hardening from deformation twinning, but the share of twinning in the hardening is not established.",
+          "facts": [
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "Fracture toughness, fatigue and impact behaviour were not measured, and no tests were made below 77 K.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S10",
+          "text": "Within these limits, the alloy showed no loss of tensile ductility down to 77 K; it is not yet known whether this holds for other ingots.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

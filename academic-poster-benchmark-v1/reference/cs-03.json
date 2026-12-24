@@ -1,0 +1,142 @@
+{
+  "case_id": "cs-03",
+  "lang": "en",
+  "title": "Profile-Guided Inlining in an Ahead-of-Time Bytecode Compiler: Speedups Are Real but Uneven",
+  "authors": [
+    {
+      "name": "Wiremu Tane-Harcourt",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Ekaterina Volkonskaya",
+      "affiliations": [
+        1
+      ]
+    },
+    {
+      "name": "Dawit Gebremariam",
+      "affiliations": [
+        2
+      ]
+    }
+  ],
+  "affiliations": [
+    "Programming Systems Group, Glenhollow University",
+    "Compiler Laboratory, Estuary Institute of Computing"
+  ],
+  "main_finding": {
+    "sid": "S0",
+    "text": "Profile-guided inlining gave a geometric-mean speedup of 7.4% over the same compiler at -O2, but per-program changes ranged from a 2.1% slowdown to a 19.6% speedup.",
+    "facts": [
+      "F1",
+      "F2"
+    ]
+  },
+  "sections": [
+    {
+      "id": "approach",
+      "heading": "Approach",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S1",
+          "text": "Ahead-of-time compilers for stack bytecode usually decide what to inline from the size of the callee alone.",
+          "facts": []
+        },
+        {
+          "sid": "S2",
+          "text": "We added a profile-guided inliner to the Bramble compiler for Larkspur bytecode: it ranks call sites by measured call frequency and inlines the hottest first under a code-growth budget.",
+          "facts": []
+        },
+        {
+          "sid": "S3",
+          "text": "Evaluation used the 23 single-threaded programs of the Fernbank suite, with profiles from the training inputs and timing on the separate reference inputs, 10 runs per program.",
+          "facts": [
+            "F8"
+          ]
+        },
+        {
+          "sid": "S4",
+          "text": "The baseline is the same compiler at -O2 with its size-based inliner; a just-in-time compiler was not compared.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "Results",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S5",
+          "text": "The geometric-mean speedup over the -O2 baseline was 7.4%.",
+          "facts": [
+            "F1"
+          ]
+        },
+        {
+          "sid": "S6",
+          "text": "Seventeen of the 23 programs became significantly faster (p < 0.05), four showed no significant change, and two became slower.",
+          "facts": [
+            "F3"
+          ]
+        },
+        {
+          "sid": "S7",
+          "text": "When the profile was collected on an input with a different program configuration, the geometric-mean speedup fell to 2.9%.",
+          "facts": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "heading": "Costs",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S8",
+          "text": "The median increase in code size was 11.3%, and the largest was 27.0%.",
+          "facts": [
+            "F5"
+          ]
+        },
+        {
+          "sid": "S9",
+          "text": "Compile time rose by 38% on average, not counting the profiling run.",
+          "facts": [
+            "F6"
+          ]
+        },
+        {
+          "sid": "S12",
+          "text": "The speedup is therefore bought with larger binaries and longer builds.",
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Limitations and conclusion",
+      "kind": "text",
+      "statements": [
+        {
+          "sid": "S10",
+          "text": "Results are for one 64-bit instruction set and one machine; multi-threaded programs were not evaluated and energy use was not measured.",
+          "facts": [
+            "F7"
+          ]
+        },
+        {
+          "sid": "S11",
+          "text": "Profile-guided inlining is worth offering as an option in this compiler but not as a default: the average hides regressions on individual programs, and the profile must match production inputs.",
+          "facts": []
+        }
+      ]
+    }
+  ],
+  "references": []
+}

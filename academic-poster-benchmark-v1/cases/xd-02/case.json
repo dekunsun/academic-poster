@@ -1,0 +1,41 @@
+{
+  "case_id": "xd-02",
+  "title": "Fusing Low-Cost Capacitive Soil Moisture Probes with Satellite Land Surface Temperature for Irrigation Scheduling on Smallholder Maize Plots: A Two-Season Randomized Field Evaluation in a Semi-Arid River Basin",
+  "domain": "interdisciplinary",
+  "slot": 2,
+  "source_types": [
+    "full-paper",
+    "latex",
+    "tables",
+    "figures"
+  ],
+  "languages": [
+    "en"
+  ],
+  "features": [
+    "table-heavy",
+    "tables",
+    "figures",
+    "long-title",
+    "many-affiliations",
+    "scientific-notation",
+    "multiple-experiments",
+    "confidence-interval",
+    "non-significant",
+    "baseline",
+    "unit-trap",
+    "range",
+    "limitation",
+    "not-evaluated",
+    "sample-size",
+    "conditional-result"
+  ],
+  "family": "xd-02",
+  "provenance": "synthetic",
+  "license": "CC-BY-4.0",
+  "files": [
+    "input/paper.tex",
+    "input/refs.bib",
+    "input/fig/f1.svg"
+  ]
+}

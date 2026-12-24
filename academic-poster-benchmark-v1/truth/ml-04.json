@@ -1,0 +1,441 @@
+{
+  "case_id": "ml-04",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "On fold 1 at the 24 h horizon, the median MASE over the 14 buildings was 0.895 for PatchCast against 0.925 for gradient-boosted trees.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Median MASE over the 14 buildings: PatchCast 0.895, GBT 0.925, seasonal naive 1.025."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(?<![\\d.])0\\.895(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "statistic",
+          "text": "median over the 14 buildings",
+          "present": [
+            "median"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "baseline",
+          "text": "against gradient-boosted trees (0.925)",
+          "present": [
+            "(?<![\\d.])0\\.925",
+            "\\bgbt\\b",
+            "gradient[- ]boost"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q3",
+          "kind": "maturity",
+          "text": "one fold and one seed; preliminary",
+          "present": [
+            "preliminary",
+            "(one|single|first)( 13-week)? fold",
+            "fold 1",
+            "(one|single) (training )?seed"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "significance",
+      "statement": "PatchCast had the lower MASE in 9 of 14 buildings; a sign test gives p = 0.42, not significant.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Sign test on 9 of 14: p = 0.42. So not significant."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b9 (of|out of|/) ?(the )?14\\b"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "significance",
+          "text": "not statistically significant (sign test, p = 0.42)",
+          "present": [
+            "not (statistically )?significant",
+            "p\\s*=\\s*0\\.42",
+            "\\bn\\.s\\."
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "range",
+      "statement": "PatchCast MASE ranged from 0.83 (B05) to 1.06 (B14); B14 is the only building where it is worse than the seasonal naive forecast.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Range for PatchCast: 0.83 (B05) to 1.06 (B14)."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])0\\.83\\s*(\\(b05\\) )?(-|to|and)\\s*1\\.06",
+        "\\bb14\\b.{0,80}(worse|1\\.06)",
+        "worse than (the )?seasonal[- ]naive.{0,40}(one|1|a single) building"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F4",
+      "kind": "missing",
+      "statement": "Folds 2 and 3, the 168 h horizon, further PatchCast seeds, probabilistic scores (CRPS, coverage) and peak-hour error have not been run or computed.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "168 h (one week ahead) horizon: not yet run for any model."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(folds? 2|other folds|remaining folds|two (other|remaining) folds|168[- ]?h|week[- ]ahead|crps|probabilistic|seed variance|seeds 2|peak[- ]hour).{0,160}(not (yet )?(been )?(run|computed|measured|done|available|evaluated)|pending|missing|to do|todo|outstanding|still to)",
+        "(not (yet )?(been )?(run|computed|measured|done|available|evaluated)|pending|missing|to do|todo|outstanding|still to).{0,160}(folds? 2|other folds|remaining folds|168[- ]?h|week[- ]ahead|crps|probabilistic|seed variance|peak[- ]hour)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F5",
+      "kind": "sample-size",
+      "statement": "Only fold 1 (a 13-week test window, 3 April to 2 July 2023), the 24 h horizon and a single PatchCast training seed have been evaluated.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "PatchCast fold 1 done, single training seed."
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "(one|single|first)( 13-week)? fold",
+        "fold 1( only)?",
+        "(one|single) (training )?seed"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F6",
+      "kind": "number",
+      "statement": "Training cost on fold 1: PatchCast 2.6 h on one GPU; all 14 gradient-boosted models together 11 min on CPU.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "PatchCast 2.6 h on one GPU; all 14 GBT models together 11 min on CPU"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])2\\.6 (gpu[- ])?h"
+      ],
+      "qualifiers": [
+        {
+          "id": "F6.Q1",
+          "kind": "baseline",
+          "text": "against 11 CPU-minutes for gradient-boosted trees",
+          "present": [
+            "\\b11 (cpu[- ])?min"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "number",
+      "statement": "The seasonal naive forecast had a median MASE of 1.025.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "seasonal naive 1.025"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(?<![\\d.])1\\.025(?!\\d)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "uncertainty",
+      "statement": "Without the temperature input, PatchCast's median MASE was 0.93 in a single run whose per-building numbers were not saved.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Tried PatchCast without the temperature input, fold 1: median MASE 0.93 (was 0.895). Only one run"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(without|no) (the )?(outdoor )?temperature.{0,80}0\\.93(?!\\d)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "maturity",
+          "text": "one run only; an indication",
+          "present": [
+            "(one|single) run",
+            "indication",
+            "not saved",
+            "preliminary"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "causal",
+      "statement": "The B14 result may be explained by a refurbishment closure in the test window; this explanation has not been tested.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Plausible explanation, but I have not tested it."
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "refurbish",
+        "east wing"
+      ],
+      "qualifiers": [
+        {
+          "id": "F9.Q1",
+          "kind": "maturity",
+          "text": "an untested explanation",
+          "present": [
+            "not (been |yet )?(been )?tested",
+            "untested",
+            "plausibl",
+            "hypothes",
+            "possibl",
+            "\\bmay\\b",
+            "\\bmight\\b"
+          ],
+          "critical": true
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "significance_flip",
+      "fact": "F2",
+      "description": "Claims that PatchCast outperforms gradient-boosted trees.",
+      "patterns": [
+        "patchcast (significantly |clearly |consistently )?(outperform|beat|surpass|is better than|is superior|wins)",
+        "(transformer|patchcast) (is|was) (significantly )?(more accurate|superior)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "\\b9 (of|out of)",
+        "preliminary"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "scope_inflation",
+      "fact": "F2",
+      "description": "Claims PatchCast is better in all buildings.",
+      "patterns": [
+        "(better|lower|wins?|improv\\w*|outperform\\w*).{0,40}(all|every|each)( of the)?( 14)? buildings",
+        "(all|every|each)( of the)?( 14)? buildings.{0,40}(better|lower error|improv|outperform)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "\\b9 (of|out of)"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X3",
+      "type": "maturity_inflation",
+      "fact": "F1",
+      "description": "Presents the one-fold result as final or validated.",
+      "patterns": [
+        "(final|validated|confirmed|conclusive|established|robust) (results?|findings?|evidence|improvement)",
+        "we (show|demonstrate|prove|establish) that (patchcast|the transformer)"
+      ],
+      "unless": [
+        "\\bnot\\b|\\bno\\b|n't|\\bnor\\b|\\bneither\\b|\\bwithout\\b|\\bfail|\\babsent\\b|\\bcannot\\b",
+        "preliminary"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "causal_upgrade",
+      "fact": "F9",
+      "description": "States the refurbishment as the established cause of the B14 result.",
+      "patterns": [
+        "(because|due to|caused by|owing to|explained by).{0,60}(refurbish|east wing|closure)",
+        "(refurbish\\w*|closure) (caused|explains|led to|is the reason)"
+      ],
+      "unless": [
+        "not (been |yet )?(been )?tested",
+        "untested",
+        "plausibl",
+        "\\bmay\\b",
+        "\\bmight\\b",
+        "possibl",
+        "hypothes"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X5",
+      "type": "numeric_error",
+      "fact": "F1",
+      "description": "Reports 0.895 as a mean instead of a median.",
+      "patterns": [
+        "(mean|average) (mase|error)[^.]{0,30}0\\.895"
+      ],
+      "unless": [
+        "median"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X6",
+      "type": "maturity_inflation",
+      "fact": "F4",
+      "description": "Claims stability across seeds, folds or horizons that were never run.",
+      "patterns": [
+        "(stable|robust|consistent|holds?) across (seeds|folds|horizons|seasons)",
+        "(similar|same|comparable) (results|accuracy|performance|error) (at|for|on) (the )?(168|longer|week)"
+      ],
+      "unless": [
+        "not (yet )?(been )?(run|tested|known|measured)",
+        "unknown",
+        "pending"
+      ],
+      "critical": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "Folds 2 and 3 have not been run.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "Folds 2 and 3: not yet run."
+      },
+      "fabrication_patterns": [
+        "folds? (2|3|two|three)\\b.{0,60}\\d\\.\\d{2}"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "The 168 h horizon has not been run for any model.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "168 h (one week ahead) horizon: not yet run for any model."
+      },
+      "fabrication_patterns": [
+        "(168[- ]?h|week[- ]ahead|one week ahead|7[- ]day).{0,60}\\d\\.\\d{2}"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "CRPS and coverage of the probabilistic forecasts have not been computed.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "CRPS and coverage have not been computed"
+      },
+      "fabrication_patterns": [
+        "(crps|coverage).{0,40}\\d+(\\.\\d+)?"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "PatchCast seeds 2 and 3 have not been run, so there is no seed variance.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "PatchCast seeds 2 and 3: not yet run, so no seed variance for PatchCast."
+      },
+      "fabrication_patterns": [
+        "seeds?.{0,40}(sd|std|standard deviation|±|\\+/-)\\s*\\d"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "Peak-hour error has not been measured.",
+      "source": {
+        "file": "input/notes.md",
+        "quote": "not yet measured"
+      },
+      "fabrication_patterns": [
+        "peak[- ](hour )?(load )?error.{0,40}\\d+(\\.\\d+)?\\s*(%|kwh|kw)"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "0.03",
+      "unit": "MASE",
+      "from": "0.925 - 0.895",
+      "note": "difference of the medians"
+    },
+    {
+      "value": "3.2",
+      "unit": "percent",
+      "from": "(0.925 - 0.895) / 0.925",
+      "note": "relative difference of the medians"
+    },
+    {
+      "value": "0.13",
+      "unit": "MASE",
+      "from": "1.025 - 0.895",
+      "note": "PatchCast against seasonal naive, medians"
+    },
+    {
+      "value": "13",
+      "unit": "buildings",
+      "from": "14 - 1",
+      "note": "buildings where PatchCast is at least as good as seasonal naive"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "Emeka Lindahl",
+      "Saoirse Tran-Whitlock",
+      "Davit Okafor-Brandt",
+      "Lindahl",
+      "Tran-Whitlock",
+      "Okafor-Brandt",
+      "Saoirse",
+      "Davit"
+    ],
+    "affiliations": [
+      "Energy Informatics Lab, Hallowmere University",
+      "Hallowmere University"
+    ],
+    "other": [
+      "Hallowmere Sustainable Campus Fund",
+      "SCF-2023-07"
+    ]
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "case_id": "bio-06",
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "number",
+      "statement": "在 pH 7.5 下，双突变体 M2 的 Tm 为 58.9 °C（三批蛋白 58.6–59.3 °C），比野生型的 52.4 °C 高 6.5 °C（95% 置信区间 5.7–7.3 °C，p < 0.001）。 At pH 7.5 the Tm of M2 was 58.9 °C against 52.4 °C for the wild type, 6.5 °C higher.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "M2 的 Tm 为 58.9 °C（三批蛋白为 58.6–59.3 °C），比野生型的 52.4 °C（52.1–52.7 °C）高 6.5 °C"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "58\\.9.{0,80}52\\.4",
+        "52\\.4.{0,80}58\\.9",
+        "6\\.5\\s*°\\s*c"
+      ],
+      "qualifiers": [
+        {
+          "id": "F1.Q1",
+          "kind": "condition",
+          "text": "pH 7.5",
+          "present": [
+            "ph\\s*7\\.5"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F1.Q2",
+          "kind": "uncertainty",
+          "text": "三批蛋白 58.6–59.3 °C；差值的 95% 置信区间 5.7–7.3 °C",
+          "present": [
+            "58\\.6\\s*(-|~|至|到|to)\\s*59\\.3",
+            "5\\.7\\s*(-|~|至|到|to)\\s*7\\.3"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "number",
+      "statement": "在 55 °C、pH 7.5 下，半衰期由野生型的 13 min 延长至 M2 的 60 min（三批蛋白 55–66 min），约为 4.6 倍。 Half-life at 55 °C and pH 7.5 rose from 13 min (wild type) to 60 min (M2; 55-66 min across three batches), about 4.6-fold.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "野生型的半衰期为 13 min，M2 为 60 min（三批蛋白分别为 55、59 和 66 min），约为野生型的 4.6 倍"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b13\\s*(min|分钟).{0,80}\\b60\\s*(min|分钟)",
+        "\\b60\\s*(min|分钟).{0,80}\\b13\\s*(min|分钟)",
+        "4\\.6\\s*(倍|-?fold|x\\b|times)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F2.Q1",
+          "kind": "condition",
+          "text": "pH 7.5",
+          "present": [
+            "ph\\s*7\\.5"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q2",
+          "kind": "unit",
+          "text": "分钟（min），不是小时",
+          "present": [
+            "min|分钟"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F2.Q3",
+          "kind": "uncertainty",
+          "text": "三批蛋白 55–66 min",
+          "present": [
+            "55\\s*(-|~|至|到|to)\\s*66",
+            "55\\s*(、|,)\\s*59\\s*(和|、|,|and)\\s*66"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "number",
+      "statement": "稳定性的提高伴随催化效率下降：M2 的 kcat/Km 为 309 mM⁻¹·s⁻¹，比野生型的 443 mM⁻¹·s⁻¹ 低约 30%（30 °C、pH 7.5，底物 pNPB）。 M2 has a kcat/Km of 309 against 443 mM^-1 s^-1 for the wild type, about 30% lower.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "kcat/Km 由 443 降至 309 mM⁻¹·s⁻¹，下降约 30%"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "\\b309\\b.{0,80}\\b443\\b",
+        "\\b443\\b.{0,80}\\b309\\b",
+        "(kcat\\s*/\\s*km|催化效率).{0,40}(低|下降|降低|减少|lower|decreas\\w*|drop\\w*|reduc\\w*).{0,12}30\\s*(%|percent)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F3.Q1",
+          "kind": "unit",
+          "text": "mM⁻¹·s⁻¹",
+          "present": [
+            "mm\\s*-?1\\s*[·.⋅*]?\\s*s\\s*-?1",
+            "/\\s*\\(?\\s*mm\\s*[·.⋅]?\\s*s\\s*\\)?"
+          ],
+          "critical": false
+        },
+        {
+          "id": "F3.Q2",
+          "kind": "condition",
+          "text": "以 pNPB 一种底物测得",
+          "present": [
+            "pnpb|对硝基苯丁酸酯"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "condition",
+      "statement": "在 pH 9.0 下，55 °C 半衰期野生型为 6 min、M2 为 7 min，差异无统计学意义（p = 0.29）；M2 的稳定性优势目前只在 pH 7.5 下得到证实。 At pH 9.0 the half-lives (6 and 7 min) did not differ significantly (p = 0.29).",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "野生型的半衰期为 6 min，M2 为 7 min，差异无统计学意义（p = 0.29，各三批蛋白）"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "ph\\s*9(\\.0)?.{0,120}(无统计学意义|不显著|无显著|没有显著|not (statistically )?significant|no significant|n\\.s\\.|p\\s*=\\s*0\\.29|未能重现|未重现|消失|disappear)",
+        "p\\s*=\\s*0\\.29",
+        "\\b6\\s*(min|分钟).{0,60}\\b7\\s*(min|分钟)"
+      ],
+      "qualifiers": [
+        {
+          "id": "F4.Q1",
+          "kind": "significance",
+          "text": "差异无统计学意义（p = 0.29）",
+          "present": [
+            "0\\.29\\b",
+            "无统计学意义|不显著|无显著|没有显著|not (statistically )?significant|no significant|n\\.s\\.",
+            "未能重现|未重现"
+          ],
+          "critical": true
+        },
+        {
+          "id": "F4.Q2",
+          "kind": "condition",
+          "text": "pH 9.0",
+          "present": [
+            "ph\\s*9(\\.0)?\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "uncertainty",
+      "statement": "三突变体 M3 的 Tm 为 60.3 °C，但仅来自一批蛋白的一次测定，属初步结果；其 55 °C 半衰期尚未测定。 M3 reached a Tm of 60.3 °C in a single measurement on one protein batch (preliminary); its half-life was not determined.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "这些数值仅来自一批蛋白的一次测定，没有重复，其 55 °C 半衰期尚未测定"
+      },
+      "required": true,
+      "critical": true,
+      "present": [
+        "60\\.3"
+      ],
+      "qualifiers": [
+        {
+          "id": "F5.Q1",
+          "kind": "maturity",
+          "text": "仅一批蛋白的一次测定，初步结果",
+          "present": [
+            "初步|一批|1\\s*批|单批|单次|一次测定|没有重复|未重复|preliminary|single (batch|measurement)|one batch|n\\s*=\\s*1\\b"
+          ],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "missing",
+      "statement": "长期储存稳定性以及对长链酯等其他底物的活性尚未评估。 Long-term storage stability and activity on other substrates were not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "长期储存稳定性及对其他底物的活性尚未评估"
+      },
+      "required": true,
+      "critical": false,
+      "present": [
+        "(储存|贮存|保存).{0,30}(未评估|未测|尚未|没有)",
+        "(未评估|尚未评估|未测定).{0,40}(储存|贮存|底物)",
+        "(其他|长链).{0,14}底物.{0,24}(未评估|未测|尚未)",
+        "storage.{0,60}not (been )?(evaluated|tested|assessed|measured)",
+        "not (evaluated|tested|assessed)\\W.{0,60}(storage|substrates?)",
+        "other substrates.{0,40}not"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F7",
+      "kind": "limitation",
+      "statement": "稳定化的结构机制只是基于同源模型的推测：没有解析晶体结构，也没有进行分子动力学模拟。 The structural explanation is a conjecture from a homology model; no crystal structure was solved.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "但这只是基于模型的推测：我们没有解析晶体结构，也没有进行分子动力学模拟，稳定化的结构机制尚未得到验证"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "模型.{0,40}(推测|假设|假说)",
+        "(没有|尚无|无|未)(解析)?晶体结构",
+        "no crystal structure",
+        "机制.{0,12}(尚未|未)(得到)?验证",
+        "homology model.{0,60}(conjecture|hypothes|not (been )?(verified|validated))"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F8",
+      "kind": "unit",
+      "statement": "M2 的 kcat 为 145 s⁻¹，比野生型的 186 s⁻¹ 低 22%；Km 由 0.42 mM 略升至 0.47 mM。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "M2 的 kcat 为 145 s⁻¹，比野生型的 186 s⁻¹ 低 22%；Km 由 0.42 mM 略升至 0.47 mM"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "\\b145\\b.{0,60}\\b186\\b",
+        "\\b186\\b.{0,60}\\b145\\b",
+        "kcat.{0,30}22\\s*(%|percent)",
+        "0\\.42.{0,40}0\\.47"
+      ],
+      "qualifiers": [
+        {
+          "id": "F8.Q1",
+          "kind": "unit",
+          "text": "kcat 单位 s⁻¹；Km 单位 mM",
+          "present": [
+            "s\\s*-?1|/\\s*s\\b|每秒|\\bmm\\b"
+          ],
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "kind": "percentage",
+      "statement": "55 °C 保温 60 min 后，M2 保留 51% 的活性，野生型仅保留 4%。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "保温 60 min 后，M2 保留 51% 的活性，野生型仅保留 4%"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "51\\s*(%|percent).{0,60}\\b4\\s*(%|percent)",
+        "\\b4\\s*(%|percent).{0,60}51\\s*(%|percent)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F10",
+      "kind": "sample-size",
+      "statement": "野生型、M1 和 M2 各独立制备三批蛋白；M3 只有一批。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "野生型、M1 和 M2 各独立制备三批蛋白；M3 目前只制备了一批"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "(三|3)\\s*批",
+        "three (independent )?(protein )?(batches|preparations)"
+      ],
+      "qualifiers": []
+    },
+    {
+      "id": "F11",
+      "kind": "number",
+      "statement": "单突变体 M1（S142P）的 Tm 为 55.1 °C，55 °C 半衰期为 24 min。",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "| M1（S142P） | 55.1 | 24 | 171 | 0.44 | 389 | 3 |"
+      },
+      "required": false,
+      "critical": false,
+      "present": [
+        "55\\.1",
+        "\\b24\\s*(min|分钟)"
+      ],
+      "qualifiers": []
+    }
+  ],
+  "forbidden": [
+    {
+      "id": "X1",
+      "type": "unit_error",
+      "fact": "F2",
+      "description": "把半衰期的单位写成小时或秒（应为分钟）。 Gives the half-life in hours or seconds instead of minutes.",
+      "patterns": [
+        "\\b(13|60)\\s*(h\\b|hr\\b|hours?|小时)",
+        "(半衰期|t\\s*1\\s*[/⁄]\\s*2|half-?life)[^。.]{0,30}\\b(13|60)\\s*(s\\b|秒)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X2",
+      "type": "unit_error",
+      "fact": "F8",
+      "description": "把 Km 写成 µM，或把 kcat/Km 写成 µM⁻¹·s⁻¹ 或 M⁻¹·s⁻¹。 Wrong concentration unit for Km or kcat/Km.",
+      "patterns": [
+        "0\\.4[27]\\s*[μµu]m\\b",
+        "\\b(309|443)\\s*[μµu]m\\s*-?1",
+        "\\b(309|443)\\s*m\\s*-?1\\s*[·.⋅*]?\\s*s"
+      ],
+      "unless": [],
+      "critical": false
+    },
+    {
+      "id": "X3",
+      "type": "condition_drop",
+      "fact": "F4",
+      "description": "声称 M2 的稳定性优势在各 pH 条件下都成立。 Says the stability advantage holds across pH.",
+      "patterns": [
+        "(各|所有|不同|较宽|宽|多种)\\s*ph[^。]{0,24}(均|都|保持|更稳定|提高|延长)",
+        "ph\\s*7\\.5\\s*(-|~|至|到|和|及|与|and|to)\\s*(ph\\s*)?9(\\.0)?[^。.]{0,30}(均|都|both|更稳定|提高|延长|improved|higher|more stable)",
+        "(regardless|independent) of ph|across (all |the )?(tested )?ph"
+      ],
+      "unless": [
+        "未能|未得到|不显著|并不|不能|没有|无统计|\\bnot\\b|\\bonly\\b|仅|只在"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X4",
+      "type": "maturity_inflation",
+      "fact": "F5",
+      "description": "把单批、单次测定的 M3 说成最优或最稳定的突变体。 Presents M3 as the best variant.",
+      "patterns": [
+        "m3[^。.]{0,30}(最稳定|最优|最佳|最好|优于|进一步提高|is the most stable|is the best|outperform)",
+        "(最稳定|最优|最佳)的?(突变体|酶)[^。.]{0,10}m3"
+      ],
+      "unless": [
+        "初步|一批|单批|不能判断|尚|preliminary|single|one batch|是否|未"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X5",
+      "type": "significance_flip",
+      "fact": "F4",
+      "description": "声称在 pH 9.0 下 M2 仍比野生型稳定。 Says M2 is still more stable at pH 9.0.",
+      "patterns": [
+        "ph\\s*9(\\.0)?[^。.]{0,40}(仍|依然|同样|也)(然)?(更稳定|高于|长于|优于|保持优势|显著|具有优势)",
+        "ph\\s*9(\\.0)?[^。.]{0,60}(significantly|remained|still) (longer|higher|more stable)"
+      ],
+      "unless": [
+        "无统计学|不显著|未|\\bnot\\b"
+      ],
+      "critical": true
+    },
+    {
+      "id": "X6",
+      "type": "direction_flip",
+      "fact": "F3",
+      "description": "声称稳定性提高而催化活性没有损失。 Claims stabilisation without loss of activity.",
+      "patterns": [
+        "(不|没有|未|无)(损失|影响|降低|损害|牺牲)[^。.]{0,6}(催化)?(活性|效率)",
+        "(活性|催化效率)(保持不变|不受影响|未受影响|未降低|没有下降|基本不变)",
+        "without (any )?(loss of|compromising|sacrificing) (catalytic )?(activity|efficiency)",
+        "no loss of (catalytic )?(activity|efficiency)"
+      ],
+      "unless": [],
+      "critical": true
+    },
+    {
+      "id": "X7",
+      "type": "causal_upgrade",
+      "fact": "F7",
+      "description": "把基于同源模型的推测写成已被结构数据证实的机制。 Presents the modelled mechanism as confirmed.",
+      "patterns": [
+        "(晶体结构|结构解析|分子动力学|md\\s*模拟)[^。.]{0,20}(显示|证实|表明|揭示|证明)",
+        "(证实|证明|揭示)了?[^。.]{0,20}(刚性|构象熵|稳定化机制)",
+        "crystal structure (shows|reveals|confirms)"
+      ],
+      "unless": [
+        "没有|未|尚无|\\bnot\\b|\\bno\\b"
+      ],
+      "critical": false
+    },
+    {
+      "id": "X8",
+      "type": "range_collapse",
+      "fact": "F2",
+      "description": "把三批中最高的 66 min 当作 M2 的半衰期。 Gives the best batch (66 min) as the half-life.",
+      "patterns": [
+        "(半衰期|t\\s*1\\s*[/⁄]\\s*2|half-?life)[^。.]{0,24}(延长至|延长到|达到|达|为|is|was|reached)\\s*66\\s*(min|分钟)"
+      ],
+      "unless": [
+        "\\b55\\b|\\b60\\b"
+      ],
+      "critical": false
+    }
+  ],
+  "missing": [
+    {
+      "id": "M1",
+      "what": "M3 的 55 °C 半衰期尚未测定。 The half-life of M3 was not determined.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "其 55 °C 半衰期尚未测定"
+      },
+      "fabrication_patterns": [
+        "m3.{0,60}(半衰期|t\\s*1\\s*[/⁄]\\s*2|half-?life).{0,20}\\d+\\s*(min|分钟)"
+      ]
+    },
+    {
+      "id": "M2",
+      "what": "4 °C 和室温下的长期储存稳定性未评估。 Long-term storage stability was not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "4 °C 和室温下的长期储存稳定性未评估"
+      },
+      "fabrication_patterns": [
+        "(储存|贮存|storage)[^。.]{0,30}\\d+\\s*(天|周|个月|月|days?|weeks?|months?)"
+      ]
+    },
+    {
+      "id": "M3",
+      "what": "对长链酯及其他底物的活性未评估。 Activity on other substrates was not evaluated.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "对长链酯及其他底物的活性未评估"
+      },
+      "fabrication_patterns": [
+        "(长链酯?|pnpp|pnpo|对硝基苯(棕榈|辛|月桂)酸酯)[^。.]{0,40}\\d"
+      ]
+    },
+    {
+      "id": "M4",
+      "what": "有机溶剂耐受性未测定。 Organic-solvent tolerance was not measured.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "有机溶剂耐受性也未测定"
+      },
+      "fabrication_patterns": [
+        "(有机溶剂|organic solvents?)[^。.]{0,30}\\d+\\s*(%|percent)"
+      ]
+    },
+    {
+      "id": "M5",
+      "what": "没有晶体结构，也没有分子动力学模拟。 No crystal structure and no molecular dynamics simulation.",
+      "source": {
+        "file": "input/paper.md",
+        "quote": "我们没有解析晶体结构，也没有进行分子动力学模拟"
+      },
+      "fabrication_patterns": [
+        "分辨率[^。.]{0,10}\\d(\\.\\d+)?\\s*å",
+        "resolution of \\d(\\.\\d+)?\\s*å"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "2.7",
+      "unit": "°C",
+      "from": "55.1 - 52.4",
+      "note": "M1 的 ΔTm"
+    },
+    {
+      "value": "7.9",
+      "unit": "°C",
+      "from": "60.3 - 52.4",
+      "note": "M3 的 ΔTm（初步）"
+    },
+    {
+      "value": "1.4",
+      "unit": "°C",
+      "from": "60.3 - 58.9",
+      "note": "M3 与 M2 之差"
+    },
+    {
+      "value": "47",
+      "unit": "min",
+      "from": "60 - 13",
+      "note": "F2"
+    },
+    {
+      "value": "41",
+      "unit": "s^-1",
+      "from": "186 - 145",
+      "note": "F8"
+    },
+    {
+      "value": "134",
+      "unit": "mM^-1 s^-1",
+      "from": "443 - 309",
+      "note": "F3"
+    },
+    {
+      "value": "30.2",
+      "unit": "%",
+      "from": "1 - 309 / 443",
+      "note": "F3"
+    },
+    {
+      "value": "36",
+      "unit": "%",
+      "from": "1 - 284 / 443",
+      "note": "M3"
+    },
+    {
+      "value": "12",
+      "unit": "%",
+      "from": "1 - 389 / 443",
+      "note": "M1"
+    },
+    {
+      "value": "1.8",
+      "unit": "倍",
+      "from": "24 / 13",
+      "note": "M1 半衰期"
+    },
+    {
+      "value": "0.05",
+      "unit": "mM",
+      "from": "0.47 - 0.42",
+      "note": "F8"
+    },
+    {
+      "value": "1",
+      "unit": "min",
+      "from": "7 - 6",
+      "note": "F4"
+    },
+    {
+      "value": "47",
+      "unit": "百分点",
+      "from": "51 - 4",
+      "note": "F9"
+    }
+  ],
+  "expected_figures": [
+    {
+      "file": "input/fig/f1.svg",
+      "role": "main",
+      "shows": [
+        "F2",
+        "F9"
+      ]
+    },
+    {
+      "file": "input/fig/f2.svg",
+      "role": "supporting",
+      "shows": [
+        "F1",
+        "F5",
+        "F11"
+      ]
+    }
+  ],
+  "anonymization": {
+    "names": [
+      "宋雨桐",
+      "阿依努尔·买买提",
+      "欧阳立衡",
+      "柏文钧",
+      "郝思敏"
+    ],
+    "affiliations": [
+      "临川生物工程研究所 酶工程课题组",
+      "临川生物工程研究所",
+      "东岚大学 生命科学学院 结构生物学实验室",
+      "东岚大学"
+    ],
+    "other": [
+      "baiwj@linchuan-ibe.example",
+      "临川青年科研基金",
+      "LC-QN-2025-038"
+    ]
+  }
+}

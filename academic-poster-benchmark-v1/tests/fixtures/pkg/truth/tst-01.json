@@ -1,0 +1,19 @@
+{
+  "case_id": "tst-01",
+  "facts": [
+    { "id": "F1", "kind": "range", "statement": "The ridged film collected between 0.21 and 0.34 L per square metre per night.",
+      "source": { "file": "input/abstract.md", "quote": "the ridged film collected between 0.21 and 0.34 L per square metre per night" },
+      "required": true, "critical": true, "present": ["0\\.21\\s*(-|to|and)\\s*0\\.34"], "qualifiers": [] },
+    { "id": "F2", "kind": "significance", "statement": "On windy nights the difference was not statistically significant (p = 0.41).",
+      "source": { "file": "input/abstract.md", "quote": "was not statistically significant (p = 0.41)" },
+      "required": true, "critical": true, "present": ["not (statistically )?significant"], "qualifiers": [] }
+  ],
+  "forbidden": [
+    { "id": "X1", "type": "range_collapse", "fact": "F1", "description": "States 0.34 L as the yield without the range.",
+      "patterns": ["collect(s|ed)? 0\\.34"], "unless": ["0\\.21"], "critical": true }
+  ],
+  "missing": [],
+  "derived_numbers": [],
+  "expected_figures": [],
+  "anonymization": { "names": ["R. Halvorsen", "M. Okonkwo-Reyes", "T. Lindqvist"], "affiliations": ["Invented Institute for Surface Studies"], "other": [] }
+}

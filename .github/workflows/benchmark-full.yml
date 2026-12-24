@@ -1,0 +1,50 @@
+name: full benchmark
+
+# Started by hand. Renders the reference posters and tests the checkers; calls no model. Real agent runs are not
+# possible here on purpose: they use an account's quota, so a person starts them on their own machine
+# (node evals/bench.mjs agent --yes …).
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of render scenarios (empty for all)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils fonts-dejavu fonts-stix fonts-noto-cjk
+      - working-directory: evals
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: AppArmor profile for Playwright's Chromium only
+        run: |
+          sudo tee /etc/apparmor.d/playwright-chromium >/dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile playwright-chromium $HOME/.cache/ms-playwright/chromium*/**/{chrome,headless_shell,chrome-headless-shell} flags=(unconfined) {
+            userns,
+            include if exists <local/playwright-chromium>
+          }
+          EOF
+          sudo apparmor_parser -r /etc/apparmor.d/playwright-chromium
+      - run: node evals/bench.mjs quick
+      - run: node evals/bench.mjs fidelity
+      - env:
+          LIMIT: ${{ inputs.limit }}
+        run: node evals/bench.mjs render --jobs 3 ${LIMIT:+--limit "$LIMIT"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-results
+          path: evals/.work/bench/*.jsonl
