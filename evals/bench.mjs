@@ -16,7 +16,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), PKG = "academi
 const [step, ...rest] = process.argv.slice(2);
 const node = (...args) => { console.log(`\n$ node ${args.join(" ")}`); return spawnSync(process.execPath, args, { cwd: ROOT, stdio: "inherit" }).status ?? 1; };
 const all = (...steps) => { let bad = 0; for (const s of steps) if (s() !== 0) bad = 1; return bad; };
-const quick = () => all(() => node(`${PKG}/tools/validate.mjs`), () => node(`${PKG}/tools/checksums.mjs`, "--check"), () => node("--test", ...["run", "harness.test", "stats.test"].map((t) => `${PKG}/tests/${t}.mjs`)));
+const quick = () => all(() => node(`${PKG}/tools/validate.mjs`), () => node(`${PKG}/tools/checksums.mjs`, "--check"), () => node("--test", ...["run", "harness.test", "stats.test", "geometry.test"].map((t) => `${PKG}/tests/${t}.mjs`)));
 const regression = () => node("evals/run.mjs", ...rest.filter((a) => a.startsWith("--require")));
 const fidelity = () => { mkdirSync(WORK, { recursive: true }); return all(() => node(`${PKG}/tools/mutate.mjs`, "--all", "--out", join(WORK, "rules.jsonl")), () => node("evals/benchmark/plugin-check.mjs", "--out", join(WORK, `plugin-${Date.now()}.jsonl`), "--work", join(WORK, `plugin-${Date.now()}`))); };
 const render = (args = rest) => { mkdirSync(WORK, { recursive: true }); return node("evals/benchmark/render-bench.mjs", ...(args.includes("--out") ? [] : ["--out", join(WORK, "render.jsonl")]), ...args); };

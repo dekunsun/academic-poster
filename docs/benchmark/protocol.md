@@ -321,3 +321,7 @@ kept in each line (`evidence.regraded.previous`).
 mixes columns, and the check wanted long runs of Chinese and did not decode every HTML entity, so sound posters failed. It now compares
 words, and pairs of neighbouring characters for Chinese. All runs of both models and both arms were graded again. The check still rejects a
 PDF of another poster (tested by swapping PDFs between runs).
+
+**v1.7, 2026-12-24, after the first round of decisions had been seen.** The four judges confirmed very different shares of the findings (3 of 125 to 45 of 137), and the two models' posters had gone to different judges. A fifth judge, not
+told of arms or models, decided a mixed sample: every item anyone had confirmed (54) and 70 others. Its decision is final for those; the rest stay unconfirmed. Without this step the comparison of the two models would
+measure the judges. Both rounds are in `results/audit-decisions.jsonl`. The comparison of required facts given in full, as judged by the auditors, was not planned and is exploratory.

@@ -100,22 +100,22 @@ One function, `lib/classify.mjs`:
 
 1. A harness fault (the adapter threw, or a grader threw) gives `status: "error"`, `failure_category:
    "harness_error"`. Such lines are excluded from rates and counted separately.
-2. Otherwise the first category that applies, in the order SPEC.md section 9 lists them: `no_output`,
-   `invalid_html`, `invalid_pdf`, `wrong_board`, `overflow`, `fidelity_critical`, `fidelity_minor`,
-   `anonymization_leak`, `plugin_not_loaded`, `skill_not_invoked`, `wrong_input`, `tool_error`, `timeout`,
-   `refused`, `needs_human`. `status` is `failed`.
+2. Otherwise the first category that applies, earliest cause first (the frozen protocol's order): `refused`,
+   `timeout`, `plugin_not_loaded`, `skill_not_invoked`, `needs_human`, `tool_error`, `no_output`, `invalid_html`,
+   `invalid_pdf`, `wrong_board`, `wrong_input`, `anonymization_leak`, `fidelity_critical`, `overflow`,
+   `fidelity_minor`. `status` is `failed`.
 3. No category: `status: "completed"`, `failure_category: null`.
 
 Details:
 
 - Every category that applied is kept in `evidence.failure_signals`. A run that timed out without writing a
-  poster has `failure_category: "no_output"` and `failure_signals: ["no_output", ..., "timeout"]`.
+  poster has `failure_category: "timeout"`, and `failure_signals` also lists `no_output`.
 - A category applies only on positive evidence. `null` (unknown, grader absent, check not possible on the
   platform) never fails a run.
 - `no_output`: `out/poster.html` is missing or empty. A poster without `out/poster.pdf` is `invalid_pdf`.
 - `invalid_html`, `invalid_pdf`, `wrong_board`: a `FAIL` of the artifact grader's `html_*` checks, of its
-  other `pdf_*`/`text_pdf_*` checks, or of `pdf_mediabox`. `overflow` needs a grader that reports it; the
-  artifact grader does not, so it stays unknown at this level.
+  other `pdf_*`/`text_pdf_*` checks, or of `pdf_mediabox`. `overflow` comes from
+  `graders/geometry.mjs`, which needs Playwright; without it, overflow stays unknown.
 - `fidelity_critical`: the fidelity grader's `critical_errors` is above 0. `fidelity_minor`: forbidden
   statements, fabricated values or lost qualifiers that the grader did not count as critical
   (`forbidden_count + fabrication_count + qualifier_losses - critical_errors` above 0). Unsupported numbers

@@ -254,7 +254,10 @@ evidence, limitations, started_at
 - `status`: completed, failed, error (harness fault, excluded from rates and counted separately), not_run.
 - `failure_category`: null or one of no_output, invalid_html, invalid_pdf, wrong_board, overflow,
   fidelity_critical, fidelity_minor, anonymization_leak, plugin_not_loaded, skill_not_invoked, wrong_input,
-  tool_error, timeout, refused, needs_human, harness_error.
+  tool_error, timeout, refused, needs_human, harness_error. When several apply, the earliest cause counts
+  (`runners/lib/classify.mjs` has the order).
+- Only lines of agent runs follow this schema in full. `renders.jsonl`, `checkers.jsonl`, `audits.jsonl`, `audit-decisions.jsonl`,
+  `ratings.jsonl` and `stress.jsonl` are shortened records of their experiments.
 - `checks` (L3): plugin_loaded, skill_invoked, input_read, task_completed, output_valid, human_intervention,
   tool_errors: each true, false or null with the evidence in `evidence`.
 - Unknown values are `null`, never a guess. `source_hash` is the sha256 over the sorted list of

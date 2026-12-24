@@ -20,8 +20,8 @@ if (args("agents").length) write("agents.jsonl", args("agents").flatMap(read).ma
   if (g) delete g.images;
   return noPaths(r);
 }));
-// A file may be given as path@version: renders made just before the version number in the manifest was raised.
-const readAs = (a) => { const [f, v] = a.split("@"); return read(f).map((r) => (v ? { ...r, plugin_version: v } : r)); };
+// A file may be given as path@version@commit: renders made just before the version number in the manifest was raised.
+const readAs = (a) => { const [f, v, sha] = a.split("@"); return read(f).map((r) => (v ? { ...r, plugin_version: v, commit_sha: sha || null } : r)); };
 if (args("renders").length) write("renders.jsonl", args("renders").flatMap(readAs).map((r) => {
   const m = r.metrics, g = m.geometry || {};
   if (m.render?.stability) { const st = m.render.stability; m.render.stability = { runs: st.runs.length, grid_changed: st.grid_changed, type_scale_changed: st.type_scale_changed, text_changed: st.runs.some((x) => x.pdf_text_chars_sha256 !== st.runs[0].pdf_text_chars_sha256) }; }

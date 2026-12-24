@@ -22,8 +22,10 @@ valid and scientifically faithful. The folder stands alone: copy it anywhere. It
 
 ```bash
 node tools/validate.mjs                    # files, quotes, patterns, reference posters
-node tools/checksums.mjs --check           # nothing changed since the release
+node tools/checksums.mjs --check           # nothing changed since the release (results/ and report/ are not covered)
 node --test tests/*.mjs                    # graders and runner
+node tools/mutate.mjs --all | tail -40     # the rules against the known errors
+node runners/run.mjs --platform mock --tasks AP-001 --reps 1 --results /tmp/apb-mock/r.jsonl --work /tmp/apb-mock/w   # no agent; the canned poster is marked failed, which is expected
 node runners/run.mjs --platform claude-code --tasks AP-001 --reps 1 \
   --plugin /path/to/plugin --results /tmp/apb/results.jsonl --work /tmp/apb/work
 ```

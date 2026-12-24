@@ -15,8 +15,8 @@ One entry per experiment actually run: date, command, inputs, version, result, w
 
 | Checker | Errors found | Critical errors found | Fair rewrites flagged |
 |---|---|---|---|
-| Fidelity grader 1.0, untouched | 184/336 | 146/253 | 45/210 |
-| Fidelity grader 1.2 | 189/336 | 149/253 | 27/210 |
+| Fidelity grader 1.0, untouched | 185/336 | 147/253 | 45/210 |
+| Fidelity grader 1.2 | 190/336 | 150/253 | 27/210 |
 | grader 1.2, holdout cases only | 72/112 | 59/89 | 15/70 |
 | Plugin 1.4.0 `claims.mjs`, wrong when written | 53/336 | see results | 54/210 |
 | Plugin 1.4.0 `claims.mjs`, changed afterwards | 51/336 | see results | 51/210 |
@@ -28,7 +28,8 @@ One entry per experiment actually run: date, command, inputs, version, result, w
 - `claims.mjs` traces numbers and does not claim to judge meaning. Its ledgers here were built by a script, which files no derived
   records, so its count of flagged fair rewrites (conversions, roundings) is higher than with a careful author.
 - The two models see clear-cut errors with the source beside them. The errors were written by a model of the same vendor. Subtle slants were not tested.
-- Used on the unchanged reference statements, the models pointed at eight statements of the dataset that were too loose; seven were corrected.
+- Used on the unchanged reference statements, the models pointed at eight statements of the dataset that were too loose; seven were corrected. The two grader rows
+  were computed again after that (one more error found by each); the plugin and model rows were not, and the plugin's did not change on a rerun.
 
 ## E3. Rendering, plugin 1.4.0 (L2), 2026-12-23
 

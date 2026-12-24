@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { configOf, summarize, wilson } from "./stats.mjs";
+import { configOf, mismatch, summarize, wilson } from "./stats.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const get = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? resolve(process.argv[i + 1]) : join(ROOT, d); };
 const RES = get("results", "results"), OUT = get("out", "report"), IMG = get("images", "report/images");
@@ -25,12 +25,12 @@ const triggers = existsSync(RES) ? readdirSync(RES).filter((f) => f.startsWith("
 
 const auditOf = new Map();
 for (const a of audits) { if (!auditOf.has(a.run_id)) auditOf.set(a.run_id, []); auditOf.get(a.run_id).push(a); }
-const confirmed = (id, sev) => decisions.filter((d) => d.run_id === id && d.confirmed && d.severity === sev).length;
+const confirmed = (id, sev) => new Set(decisions.filter((d) => d.run_id === id && d.confirmed && d.severity === sev).map((d) => d.problem)).size; // several findings can name one problem
 const runs = [
   ...agents.map((r) => {
     const f = r.metrics.fidelity || {}, g = r.metrics.geometry, a = auditOf.get(r.run_id) || [];
     const full = a.map((x) => x.facts.filter((y) => y.given === "full").length / x.required);
-    return { id: r.run_id, p: r.platform, v: r.evidence?.arm === "no-plugin" ? "no plugin" : r.plugin_version, m: r.model, cv: r.client_version, l: "L3", c: r.case_id, t: r.task_id, st: r.status, f: r.failure_category, sig: r.evidence?.failure_signals || [], cfg: configOf(r),
+    return { id: r.run_id, p: r.platform, v: r.evidence?.arm === "no-plugin" ? "no plugin" : r.plugin_version, m: r.model, cv: r.client_version, l: "L3", c: r.case_id, t: r.task_id, st: r.status, hm: mismatch(r) || undefined, f: r.failure_category, sig: r.evidence?.failure_signals || [], cfg: configOf(r),
       ok: r.checks.output_valid, done: r.checks.task_completed, skill: r.checks.skill_invoked, rec: f.required_fact_recall ?? null, q: f.qualifier_retention ?? null, n: f.numerical_fidelity ?? null, crit: f.critical_error ?? null, cov: f.citation_coverage ?? null,
       ov: g ? g.overflow : null, pt: g?.min_font_pt ?? null, min: r.duration_ms == null ? null : r.duration_ms / 60000, usd: r.cost_usd, h: r.human_interventions,
       acrit: a.length ? confirmed(r.run_id, "critical") : null, aminor: a.length ? confirmed(r.run_id, "minor") : null, afull: full.length ? full.reduce((x, y) => x + y, 0) / full.length : null };

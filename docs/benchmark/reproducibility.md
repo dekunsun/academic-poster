@@ -97,8 +97,8 @@ copy of it:
 2. Run `runners/run.mjs` with that platform's adapter and `--plugin` pointing at the edition under test.
 3. Send back the resulting `.jsonl` file. Nothing else is needed; artifacts stay with the team that ran them.
 4. Here, `tools/import-results.mjs` validates every line against the result schema, checks `source_hash` and
-   `prompt_hash` against this package, and refuses lines produced with a different package digest unless told
-   which version they belong to.
+   `prompt_hash` against this package. Lines made with other inputs or prompts are kept, marked `hash_mismatch`,
+   and left out of every rate. The package digest is not in the lines: send it along, so that a difference in graders is noticed.
 
 Imported lines keep their own `platform`, `client_version`, `model`, `commit_sha` and `execution_environment`.
 A platform with no imported or local lines is shown as "not evaluated".
