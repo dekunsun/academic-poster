@@ -99,12 +99,18 @@ function rangeEndsAt(s, dash) {
   return true;
 }
 // A unit written straight after the digits: 500ms, 3.2GHz, 40mAh. Case counts (mM is not mm). Left out because they
-// are also names: K, G, T, A, B, M, D, F, S, L, C, N, J (4K, 5G, 3T, 2A, 7B, 3D, 16S), k, d, m, pm and in.
+// are also names: G, T, A, B, M, D, F, S, L, C, N, J (5G, 3T, 2A, 7B, 3D, 16S), k, d, m, pm and in. For K see isKelvin.
 const UNIT_AFTER = new RegExp("^(?:" + [
   "[fpnµμum]?s|secs?|mins?|hrs?|h|yrs?", "[fnµμumck]m", "[pnµμumk]?g", "[pnµμumk]?mol", "[pnµμum]M", "[nµμumd][Ll]", "[kM]?Da",
   "[kMGT]?Hz", "[mkMG]?eV", "[mkMGh]?Pa", "[nµμumk]?V", "[nµμumkMG]?W", "[mkMGT]?Wh", "[nµμumk]A", "m?Ah", "[mkM]J", "k?cal", "[mkM]N", "[mµμun]T", "[mµμ]K", "[mkM]?[ΩΩ]",
   "[kKMGTP]i?B", "[kMG]bp?", "bp|bps|[kMGT]bps", "dB[mi]?", "pp[mbt]?", "rpm|fps|mph|dpi|ppi|px", "wt%|at%|vol%", "lbs?|oz|ft",
 ].join("|") + ")(?![\\p{L}\\d]|[_@#])", "u");
+// 300K is a temperature, 4K a screen and "ImageNet 21K" a name. A joined K counts beside a word for temperature, and
+// otherwise from two digits (or a decimal) on, unless a capitalised name stands before it.
+const KELVIN_NEAR = /[温溫]度|[低高室常][温溫]|退火|冷却|冷卻|temperature|cryogenic|cooled|heated|annealed|kelvin/i;
+const START_WORD = /(?:^|[^\p{L}])(?:At|From|To|In|Near|Below|Above|Between|Around|About|Only|Over|Under)\s$/u;
+const isKelvin = (t) => /^K(?![\p{LC}\d_@#])/u.test(t.tail)
+  && (KELVIN_NEAR.test(t.lead + " " + t.tail) || (/^-?(?:\d{2,}|\d+\.\d+)$/.test(t.value) && (!/\p{Lu}[\p{LC}\d-]*\s$/u.test(t.lead) || START_WORD.test(t.lead))));
 // The same before Chinese, Japanese or Korean text, where the unit ends at the script change.
 const hasUnit = (tail) => UNIT_AFTER.test(tail.replace(/[^\P{L}\p{LC}]/gu, " "));
 function numberParts(raw) {
@@ -131,7 +137,7 @@ function numberParts(raw) {
     const tail = s.slice(m.index + m[0].length, m.index + m[0].length + 14);
     const pct = /^\s?%/.test(tail);
     const unit = pct ? "%" : (tail.match(/^\s?([\p{LC}µ°][\p{LC}µ°/]{0,11}|\p{L}{1,12})/u) || [])[1] || ""; // "5 mg的" is in mg
-    out.push({ value: (minus ? "-" : "") + num, index: m.index + (range ? 1 : 0), length: m[0].length - (range ? 1 : 0), named, range, unitAfter: after, tail: cased.slice(m.index + m[0].length, m.index + m[0].length + 24), cmp, pct, unit });
+    out.push({ value: (minus ? "-" : "") + num, index: m.index + (range ? 1 : 0), length: m[0].length - (range ? 1 : 0), named, range, unitAfter: after, lead: cased.slice(Math.max(0, m.index - 24), m.index + (range ? 1 : 0)), tail: cased.slice(m.index + m[0].length, m.index + m[0].length + 24), cmp, pct, unit });
   }
   for (const m of s.matchAll(WORD_RE)) out.push({ value: String(WORDS[m[1]]), index: m.index, length: m[0].length, named: false, word: true, cmp: "", pct: false, unit: "" });
   return { text: s, parts: out };
@@ -145,6 +151,23 @@ const html = readFileSync(posterPath, "utf8");
 const doc = parseHtml(html);
 const bodyNode = [...walk(doc)].find((n) => n.tag === "body") || doc;
 const bound = [...walk(bodyNode)].filter((n) => n.attrs && "data-claim" in n.attrs);
+// Does the reader see this claim's number as a percentage although its tag holds the digits only? Everywhere it is
+// shown: a % right after it (or after the other end of its range, or its ±), or in the head of its table column or row.
+const PERCENT_NEXT = /^\s?(?:(?:[-–—~～±]|to\b|and\b|[至到和])\s?[-+−]?\d+(?:\.\d+)?\s?)?[%％]/;
+const textAfter = (n) => {
+  let out = "";
+  for (let p = n; p.parent && !BLOCK.has(p.tag) && out.length < 40; p = p.parent) out += p.parent.children.slice(p.parent.children.indexOf(p) + 1).map(textOf).join("");
+  return out;
+};
+const cellHeads = (n) => {
+  const cell = closest(n, (p) => p.tag === "td"), row = cell && closest(cell, (p) => p.tag === "tr"), table = row && closest(row, (p) => p.tag === "table");
+  const cells = (tr) => tr.children.filter((x) => x.tag === "td" || x.tag === "th"), first = table && [...walk(table)].find((x) => x.tag === "tr");
+  const plainRows = first && ![...cells(first), ...cells(row)].some((x) => x.attrs.colspan); // merged cells: the column is not known
+  const head = plainRows && first !== row ? cells(first)[cells(row).indexOf(cell)] : null;
+  const rowHead = row ? cells(row)[0] : null;
+  return `${head ? textOf(head) : ""} ${rowHead && rowHead !== cell ? textOf(rowHead) : ""}`;
+};
+const percentShown = (id) => { const at = bound.filter((n) => n.attrs["data-claim"] === id); return at.length > 0 && at.every((n) => PERCENT_NEXT.test(textAfter(n)) || /[%％]/.test(cellHeads(n))); };
 const statValues = [...walk(bodyNode)].filter((n) => hasClass(n, "stat-value"));
 
 const items = [];   // one row per claim or problem
@@ -240,7 +263,7 @@ if (ledger) {
               continue;
             }
             if (!same.some((q) => q.cmp === w.cmp)) problems.push(["COMPARATOR_DIFFERS", `${w.cmp || "no sign"} before ${w.value}, but the quote has ${[...new Set(same.map((q) => q.cmp || "no sign"))].join(" or ")}`]);
-            else if (!same.some((q) => q.cmp === w.cmp && q.pct === w.pct)) problems.push(["UNIT_DIFFERS", `${w.value}${w.pct ? "%" : ""} is ${w.pct ? "a percentage" : "not a percentage"} here, but ${w.pct ? "not " : ""}in the quote`]);
+            else if (!same.some((q) => q.cmp === w.cmp && q.pct === w.pct) && !(!w.pct && percentShown(c.id))) problems.push(["UNIT_DIFFERS", `${w.value}${w.pct ? "%" : ""} is ${w.pct ? "a percentage" : "not a percentage"} here, but ${w.pct ? "not " : ""}in the quote`]);
             else if (w.unit && w.unit !== "%" && !same.some((q) => q.unit === w.unit)) problems.push(["UNIT_DIFFERS", `"${w.value} ${w.unit}" is not in the quote (the quote has ${[...new Set(same.map((q) => `"${q.value} ${q.unit}"`))].join(" or ")})`]);
           }
         };
@@ -371,7 +394,7 @@ if (ledger) {
         if (/^x (?:genomics|visium|chromium|multiome|xenium)\b/i.test(t.tail) && t.value === "10") continue; // the company 10x Genomics
         if (/^[35]$/.test(t.value) && /^['’′][\s-]?(?:end|utr|cap|terminus|untranslated|overhang)/i.test(t.tail)) continue; // 5' end
         if (/^s\b/.test(t.tail) && /^[1-9]0$/.test(t.value) && /\b(?:the|their|his|her|early|late)\s$/.test(text.slice(0, t.index))) continue; // in their 70s
-        if (/^\p{LC}/u.test(t.unitAfter) && !hasUnit(t.tail) && !/^[x×]\b/i.test(t.unitAfter + text.slice(t.index + t.length + 1, t.index + t.length + 2))) continue; // 3D, 27B, 4o are names; 2x and 500ms count
+        if (/^\p{LC}/u.test(t.unitAfter) && !hasUnit(t.tail) && !isKelvin(t) && !/^[x×]\b/i.test(t.unitAfter + text.slice(t.index + t.length + 1, t.index + t.length + 2))) continue; // 3D, 27B, 4o are names; 2x and 500ms count
         const lead = text.slice(Math.max(0, t.index - 14), t.index);
         if (LABEL.test(lead) || isCjkLabel(text, t)) { labelEnd = t.index + t.length; continue; }
         if (t.range && t.index === labelEnd + 1 && /^\d+$/.test(t.value) && !t.pct) continue;

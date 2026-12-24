@@ -244,6 +244,9 @@ const UNTRACED = [
   ["both ends of a range with units", "took 71 ms-73 ms, 71x–74x, 71-72-73 splits, 10⁻⁷-10⁻⁸", "71 73 71 74 71 72 73 10^-7 10^-8"],
   ["a unit written straight after the number", "in 517ms at 77.2GHz, 77kg, 77nm, 517mAh, 77kDa, 77µm, 77mM, 77W, 77g, 77h, 77s, 517MB", "517 77.2 77 77 517 77 77 77 77 77 77 77 517"],
   ["a unit written straight after the number, in Chinese and in ranges", "延迟为517ms的模型，71-73nm，71ms–73ms，77mg/kg，77mm²", "517 71 73 71 73 77 77"],
+  ["kelvin written straight after the number", "温度为517K，在77K和97K下测量，77K至98K，77-96K，测量温度4K。Measured at 517K, from 77K to 97K, cooled to 4K, 77.4K. At 78K it fails", "517 77 97 77 98 77 96 4 517 77 97 4 77.4 78"],
+  ["a K that is part of a name", "4K视频，8K分辨率，ImageNet 21K, ImageNet-21K, GSM8K, E484K, a 4K display, WMT 32K", ""],
+  ["Chinese sentences with the common forms of a finding", "准确率达到88.3%，共纳入517名患者，提升了7.2个百分点，使用BERT模型准确率达到77.2%，ｐ值为0.043，范围为88%至97%", "88.3 517 7.2 77.2 0.043 88 97"],
   ["multipliers", "77x faster, 78× faster, 79x更快", "77 78 79"],
   ["names that look like a number and a unit", "H2O, 3D, 2D, 4K, 5G, 3T, 7B, 13B, Llama-3, B16, R2, 1st, 2nd, 16S rRNA, the 5' end, 3′-UTR, 18F, p53, 3T3, 2A, 10x Genomics, 10x Visium, 3x3 kernels, the 1990s, their 70s, 7pm, E484K, SW77mm, GPT-77ms, 77msec2vec, 77nmX", ""],
   ["dates, year ranges, names and identifiers with hyphens", "on 2024-05-12, in 2024-05, 2019-21, 2019–2021, claude-3-5-sonnet, gpt-4-0613, ViT-L/14-336, COVID-19-2, layer 3-5, Sections 2–4, doi:10.1038", ""],
@@ -252,6 +255,27 @@ for (const [what, sentence, want] of UNTRACED) test(`untraced numbers: ${what}`,
 test("untraced numbers: a tagged range with a wrong upper bound fails, the right one passes", () => {
   eq(numericCase({ source: "between 0.37-0.45 on all runs", value: "0.37-0.45" }).code, 0, "0.37-0.45");
   ok(numericCase({ source: "between 0.37-0.45 on all runs", value: "0.37-0.54" }).codes.includes("VALUE_NOT_IN_QUOTE"), "0.37-0.54 passed");
+});
+test("a kelvin value: right when it is the source's, wrong otherwise, spaced or not, in Chinese or English", () => {
+  for (const source of ["样品在 300 K 下测量。", "样品温度为300K。", "Samples were measured at 300 K."]) {
+    eq(numericCase({ source, value: "300 K" }).code, 0, source);
+    ok(numericCase({ source, value: "310 K" }).codes.includes("VALUE_NOT_IN_QUOTE"), `310 K passed for ${source}`);
+  }
+});
+test("a percentage whose sign stands outside the tag passes when the poster shows it, and fails when it does not", () => {
+  const shownIn = (html, source, value) => {
+    const d = workdir();
+    writeFileSync(join(d, "source", "extra.md"), source + "\n");
+    editClaims(d, (x) => { x.claims.push({ id: "T", value, unit: "test", status: "Verified", source: { file: "extra.md", locator: "l1", quote: source }, conditions: "", qualifiers: [] }); });
+    edit(join(d, "poster.html"), "Where does reliability break down?", `Where does reliability break down? ${html}`);
+    return codes(run("claims.mjs", [join(d, "poster.html"), "--json"]));
+  };
+  const T = '<span data-claim="T">88.3</span>', tex = "Recovery ranged from 88.3\\% to 97.1\\%.", md = "Recovery ranged from 88.3% to 97.1%.";
+  for (const source of [tex, md]) {
+    for (const good of [`${T}%`, `<b>${T}</b> %`, `回收率为${T}％`, `${T}–96%`, `${T} ± 0.9%`, `<table><tr><th>Measure</th><th>A</th></tr><tr><td>Recovery (%)</td><td>${T}</td></tr></table>`, `<table><tr><th>Lab</th><th>Recovery (%)</th></tr><tr><td>A</td><td>${T}</td></tr></table>`]) ok(!shownIn(good, source, "88.3").includes("UNIT_DIFFERS"), `false alarm: ${good} / ${source}`);
+    for (const bad of [T, `${T} mg`, `${T} of 100%`, `${T} ± 0.9 mg`, `<table><tr><th>Lab (%)</th><th>Recovery</th></tr><tr><td>A</td><td>${T}</td></tr></table>`, `${T}% and later ${T} mg`]) ok(shownIn(bad, source, "88.3").includes("UNIT_DIFFERS"), `passed: ${bad} / ${source}`);
+  }
+  ok(shownIn('<span data-claim="T">88.3</span>%', "It took 88.3 s.", "88.3%").includes("UNIT_DIFFERS"), "a % the source does not have");
 });
 const QUOTED = [
   // [what, source text (the quote is the whole line), a value that passes, near misses with their codes]
