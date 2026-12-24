@@ -83,7 +83,8 @@ One range for every board: **400–600 words per square metre**. `render.mjs` gi
 
 ## Presets
 
-`render.mjs poster.html --preset <name>` regrids the same panels, then lays them out:
+`render.mjs poster.html --preset <name>` regrids the same panels, then lays them out. Some presets move
+panels; `--keep-order` makes them shape the grid around the results panel where it stands instead:
 
 | Preset | Grid |
 |---|---|

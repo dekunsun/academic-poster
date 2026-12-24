@@ -115,7 +115,7 @@ No additional API keys, accounts or developer-operated services.
 | `docs/` | How the plugin packages for [Claude Code and Codex](docs/platforms.md), the [submission sheet](docs/submission.md) and the [product requirements](docs/prd.md) |
 | `scripts/package-openai.py` | Builds and checks the ZIP for the OpenAI plugin directory |
 
-**Status:** version 1.3.0. It started from the Antigravity edition's 1.0.2 and differs from it as
+**Status:** version 1.4.0. It started from the Antigravity edition's 1.0.2 and differs from it as
 [docs/platforms.md](docs/platforms.md) lists. The test suite runs on Ubuntu with Node.js 22, Chromium and
 Poppler. Installs and agent runs in Claude Code and Codex at this version, and macOS and Windows test results,
 are not yet documented.
@@ -127,17 +127,23 @@ ended with a usable poster; these needed a person's or the agent's hand.
 
 - **Figures from a PDF.** Automatic crops are right for most figures and wrong for some: a figure that text
   wraps around can be missed, and a crop can keep the rule of a table above it. Open each crop before using it.
-- **Automatic layout.** Laying the same poster out twice can give different grids, and a wide figure can be
-  given a narrow column. When a figure comes out small, set the rows and columns and render with
-  `--layout keep`.
-- **Presets move panels.** `story`, `results-first`, `hero` and `side-by-side` change the panel order. The
-  render says so; check that the story still reads in order.
-- **Empty space.** The whitespace check counts empty panels and empty width, but can still pass a poster with a
-  blank band beside or under a table.
+- **Automatic layout.** A layout that already fits is kept unless a new one gains at least 1% of the page, so
+  laying a poster out again seldom changes it. A very wide figure can still be given a narrow column. When a
+  figure comes out small, set the rows and columns and render with `--layout keep`.
+- **Presets move panels.** `story`, `results-first`, `hero` and `side-by-side` change the panel order unless
+  `--keep-order` is given; with it, panels keep their order but can still be regrouped into different bands, and
+  more posters fail to fit. The render says when the order changed.
+- **Tables from a PDF.** `tables.mjs` writes each table it finds as rows of cells, and names the ones it leaves
+  out (about a fifth in the test papers, mostly tables beside running text). A cell whose text wraps comes out
+  as extra rows. Read the row against the page before quoting it.
+- **Empty space.** The render measures blank blocks inside panels and advises when one is 3% of the page or
+  they total 6%. Those two thresholds are a first setting, not calibrated, and on a dense poster a blank block
+  can go unreported. Look at the preview.
 - **Changing orientation.** Re-laying a portrait poster out on a landscape board, or the reverse, often leaves
   more than 12% of the page empty; regrid by hand.
 - **Numbers.** Checks compare what is written. They do not catch a paper that disagrees with itself, a number
-  spelled as a word, or a value read from the wrong row when `pdftotext` has run table rows into the text.
+  spelled as a word, or a value read from the wrong row. An untagged number that passes only because a claim
+  has the same value is listed for a person to check, not failed.
 - **`PRINT_READY`** means the checks passed on the exported PDF. It is not a judgement that the poster reads
   well: look at the preview.
 

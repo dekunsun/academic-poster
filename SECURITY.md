@@ -70,6 +70,7 @@ External programs are started with argument lists, never through a shell.
 | `health.mjs` | Poster, evidence and figure records, the last render report (beside the poster, or named with `--report`) and the exported PDF | Prints a report. Writes nothing. |
 | `drafts.mjs` | Draft posters | Updates draft layouts and previews through the renderer. Creates a gallery. |
 | `variants.mjs` | Poster and `variants.json`, its own list of files | Regenerates looks and the gallery, removing only files on that list. Stops if a file it needs to write exists and is not its own. Selecting a look with `pick` replaces the poster and saves the previous version as `<name>.before-<letter>.html`. |
+| `tables.mjs` | A paper PDF, through Poppler's `pdftotext` | With `--out`, writes one text file of the paper's tables. |
 | `style.mjs` | Reference PDF or image | Uses temporary files and prints a style suggestion. |
 | `settings.mjs` | Saved preferences | Saves or removes the settings file on request. |
 
@@ -169,7 +170,7 @@ performance in Claude Code or Codex.
 
 | Check | Evidence and scope |
 | --- | --- |
-| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-23 at 1.3.0, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
+| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-23 at 1.4.0, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
 | **Automated regression** | The plugin code is the Antigravity edition's 1.0.2, whose 86 tests and CI history are in [that repository's workflow runs](https://github.com/dekunsun/academic-poster-antigravity/actions/workflows/ci.yml). In this repository the same suite runs with two package tests changed for Claude Code and Codex (the manifests, and `claude plugin validate` in place of `agy`); see [this repository's workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) for the result at each commit. |
 | **Mutation checks** | For the main controls (untraced numbers, the source-folder boundary, displayed-value matching, request blocking, the Content Security Policy), the maintainer removed the control and confirmed that the matching test then fails. |
 | **Clean install** | A test copies only the plugin folder to an empty location, builds a poster there from material with no paper, and confirms that no output contains a path from the development machine. |

@@ -7,7 +7,7 @@
 // Tests that need a browser or Poppler are skipped when those are missing, unless --require-* says otherwise.
 // Exit: 0 all ran tests passed · 1 a test failed, or a required tool is missing.
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -132,6 +132,15 @@ test("claims: label lists, names with a slash and affiliation marks are not find
   edit(p, "and a 95% CI.", "and a 95% CI, scores 3 and 2.");
   r = run("claims.mjs", [p, "--json"]);
   ok(codes(r).includes("UNTRACED_NUMBER"), "bare numbers after a word that is not a label must still be flagged");
+});
+test("claims: an untagged number that only matches a claim's value is listed for a person", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const before = run("claims.mjs", [p, "--json"]).json.untaggedMatches.length;
+  const value = JSON.parse(readFileSync(join(d, "claims.json"), "utf8")).claims.find((c) => /^0\.\d+$/.test(String(c.value))).value;
+  edit(p, "Where does reliability break down?", `Where does reliability break down? A stray ${value} with no tag.`);
+  const r = run("claims.mjs", [p, "--json"]);
+  ok(!codes(r).includes("UNTRACED_NUMBER"), "a number equal to a claim's value is still let through");
+  eq(r.json.untaggedMatches.length, before + 1, "untaggedMatches"); ok(r.json.untaggedMatches.some((u) => u.value === String(value) && /stray/.test(u.context)), "the stray number is not listed");
 });
 test("claims: model names with digits are not numbers", () => {
   const d = workdir();
@@ -378,6 +387,36 @@ test("render: a figure that is small on the page is advised, and is not capped u
   ok(capped.hPct <= 9.2, `data-figures="small" caps the figure: ${capped.hPct}%`);
   ok(first.hPct > capped.hPct, `uncapped by default: ${first.hPct}% against ${capped.hPct}%`);
   if (capped.areaPct < 2.5) eq(check(small, "figure-size").state, "ADVICE", "figure-size for a figure under 2.5% of the page");
+}, ["browser"]);
+test("render: laying a poster out twice gives the same layout", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const first = run("render.mjs", [p, "--layout", "auto", "--no-pdf", "--no-png", "--draft", "--json"]);
+  const second = run("render.mjs", [p, "--layout", "auto", "--no-pdf", "--no-png", "--draft", "--json"]);
+  const third = run("render.mjs", [p, "--layout", "auto", "--no-pdf", "--no-png", "--draft", "--json"]);
+  const key = (r) => JSON.stringify([r.json.layout.scale, r.json.layout.rows, r.json.layout.cols]);
+  eq(key(third), key(second), "the third layout differs from the second");
+  ok(first.json.layout && second.json.layout, "layout reported");
+}, ["browser"]);
+test("render: a blank block inside a panel is measured and named", () => {
+  const d = workdir(), p = join(d, "poster.html");
+  const base = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
+  ok(Array.isArray(base.json.facts.holes), "holes are reported");
+  // Give the last band, one text panel, far more height than its text needs.
+  writeFileSync(p, readFileSync(p, "utf8").replace(/--rows:[^;"]*/, "--rows: 1fr 1fr 1fr 2.5fr"));
+  const r = run("render.mjs", [p, "--layout", "keep", "--dry-run", "--no-png", "--json"]);
+  ok(r.json.facts.holesPct > base.json.facts.holesPct + 1.5, `blank blocks ${base.json.facts.holesPct}% before, ${r.json.facts.holesPct}% after`);
+  eq(check(r, "whitespace").state, "ADVICE", "whitespace"); ok(/blank blocks/.test(check(r, "whitespace").detail), "the advice does not name the blank blocks");
+}, ["browser"]);
+test("render: --keep-order regrids without moving a panel; without it the report says what moved", () => {
+  const order = (r) => r.json.facts.panels.map((x) => x.title).join(" > ");
+  const d0 = workdir(), start = order(run("render.mjs", [join(d0, "poster.html"), "--layout", "keep", "--dry-run", "--no-png", "--json"]));
+  for (const preset of ["results-first", "story", "hero", "side-by-side"]) {
+    const d = workdir();
+    const kept = run("render.mjs", [join(d, "poster.html"), "--preset", preset, "--keep-order", "--dry-run", "--no-png", "--json"]);
+    eq(order(kept), start, `${preset} --keep-order changed the order`); eq(kept.json.reordered, null, `${preset} --keep-order reported a reorder`);
+    const moved = run("render.mjs", [join(d, "poster.html"), "--preset", preset, "--dry-run", "--no-png", "--json"]);
+    eq(!!moved.json.reordered, order(moved) !== start, `${preset}: the report and the page disagree about the order`);
+  }
 }, ["browser"]);
 test("render: text running out of a flow node is overflow", () => {
   const d = workdir(), p = join(d, "poster.html");
@@ -659,6 +698,70 @@ test("variants: a file it did not write is never overwritten", () => {
   eq(run("variants.mjs", [join(d, "poster.html"), "--count", "2", "--out", other]).code, 2, "exit code");
   eq(readFileSync(join(other, "A.html"), "utf8"), "mine", "foreign A.html");
 }, ["browser"]);
+test("figures: a one-page PDF in a workspace becomes SVG and PNG; a longer PDF is left out with a note", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-ws-")); temps.push(d);
+  mkdirSync(join(d, "ws", "figures"), { recursive: true });
+  const pw = lib.loadPlaywright([ROOT, HERE]), b = await pw.chromium.launch();
+  try {
+    const page = await b.newPage();
+    await page.setContent('<div style="width:300px;height:200px;background:#246;color:#fff;font:40px sans-serif">figure</div>');
+    await page.pdf({ path: join(d, "ws", "figures", "one.pdf"), width: "4in", height: "3in" });
+    await page.setContent('<p>page one</p><p style="page-break-before:always">page two</p>');
+    await page.pdf({ path: join(d, "ws", "doc.pdf"), width: "4in", height: "3in" });
+  } finally { await b.close(); }
+  const r = run("figures.mjs", [join(d, "ws"), "--out", join(d, "fig"), "--dpi", "100", "--json"]);
+  eq(r.code, 0, "exit code");
+  const files = r.json.figures.map((f) => f.file);
+  ok(files.includes("figures-one.svg") && files.includes("figures-one.png"), `one-page PDF not drawn: ${files.join(", ")}`);
+  ok(!files.some((f) => /doc/.test(f)) && !files.some((f) => /\.pdf$/.test(f)), `a PDF was copied as a figure: ${files.join(", ")}`);
+  ok(JSON.stringify(r.json).includes("2-page PDF"), "the longer PDF is not explained");
+}, ["browser", "poppler"]);
+test("tables: a table comes out row by row, with a dash where a cell is empty", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-tab-")); temps.push(d);
+  const pw = lib.loadPlaywright([ROOT, HERE]), b = await pw.chromium.launch();
+  const para = "This paragraph of running text describes the evaluation of entity extraction from historical pages in some detail. ".repeat(3);
+  try {
+    const page = await b.newPage();
+    await page.setContent(`<body style="font:10pt/1.4 serif;margin:1in"><p>${para}</p>
+      <p>Table 1: Value F1 by input text on the locked test pages.</p>
+      <table style="border-collapse:collapse;width:100%"><tr><td></td><td>Precision</td><td>Recall</td><td>F1</td></tr>
+      <tr><td>Library OCR</td><td>0.61</td><td>0.58</td><td>0.60</td></tr><tr><td>Hand typed</td><td>8&nbsp;&nbsp;/&nbsp;&nbsp;4</td><td>0.90 ± 0.02</td><td>0.89</td></tr><tr><td>Modern OCR</td><td>0.96</td><td></td><td>0.95</td></tr></table>
+      <p>${para}</p></body>`);
+    await page.pdf({ path: join(d, "paper.pdf"), format: "A4" });
+  } finally { await b.close(); }
+  const r = run("tables.mjs", [join(d, "paper.pdf"), "--out", join(d, "tables.txt"), "--json"]);
+  eq(r.code, 0, "exit code"); eq(r.json.tables.length, 1, "tables found"); if (verbose) console.log(JSON.stringify(r.json.tables[0].rows));
+  const rows = r.json.tables[0].rows;
+  eq(JSON.stringify(rows[1]), JSON.stringify(["Library OCR", "0.61", "0.58", "0.60"]), "a full row");
+  eq(JSON.stringify(rows[3]), JSON.stringify(["Modern OCR", "0.96", "–", "0.95"]), "a row with an empty cell");
+  eq(rows[0][0], "–", "the header's empty corner"); eq(rows.length, 4, "no running text taken as a row");
+  eq(JSON.stringify(rows[2]), JSON.stringify(["Hand typed", "8 / 4", "0.90 ± 0.02", "0.89"]), "values written in parts stay one cell");
+  ok(readFileSync(join(d, "tables.txt"), "utf8").includes("Modern OCR | 0.96 | – | 0.95"), "the text file");
+}, ["browser", "poppler"]);
+test("tables: between two tables a caption keeps its own rows; a table beside running text is left out", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ap-eval-tab2-")); temps.push(d);
+  const pw = lib.loadPlaywright([ROOT, HERE]), b = await pw.chromium.launch();
+  const para = "This paragraph of running text describes the evaluation of entity extraction from historical pages in some detail. ".repeat(3);
+  const row = (name, a, c) => `<tr><td>${name}</td><td>${a}</td><td>${c}</td></tr>`;
+  try {
+    const page = await b.newPage();
+    await page.setContent(`<body style="font:10pt/1.4 serif;margin:1in"><p>${para}</p>
+      <p>Table 1: A long table of baselines on the locked test pages.</p>
+      <table style="width:100%">${row("", "Precision", "Recall")}${["Alpha", "Beta", "Gamma", "Delta", "Epsilon"].map((n, i) => row(n, `0.1${i}`, `0.2${i}`)).join("")}</table>
+      <p>Table 2: A short table with the two systems that matter.</p>
+      <table style="width:100%">${row("", "Precision", "Recall")}${row("Ours", "0.91", "0.92")}${row("Theirs", "0.71", "0.72")}</table>
+      <p>${para}</p>
+      <div style="display:flex;gap:16pt"><p style="flex:1">${para}</p><div style="flex:1"><p>Table 3: A table set beside a paragraph.</p>
+      <table style="width:100%">${row("", "Precision", "Recall")}${["One", "Two", "Three", "Four"].map((n, i) => row(n, `0.3${i}`, `0.4${i}`)).join("")}</table></div></div></body>`);
+    await page.pdf({ path: join(d, "paper.pdf"), format: "A4" });
+  } finally { await b.close(); }
+  const r = run("tables.mjs", [join(d, "paper.pdf"), "--json"]);
+  const t = (n) => r.json.tables.find((x) => x.number === n);
+  ok(t(1) && t(2), `tables found: ${r.json.tables.map((x) => x.number).join(", ")}`);
+  ok(t(2).rows.some((x) => x[0] === "Ours" && x[1] === "0.91") && !t(2).rows.some((x) => x[0] === "Alpha"), `Table 2 holds ${JSON.stringify(t(2).rows)}`);
+  ok(t(1).rows.some((x) => x[0] === "Alpha") && !t(1).rows.some((x) => x[0] === "Ours"), `Table 1 holds ${JSON.stringify(t(1).rows)}`);
+  ok(!t(3) && r.json.missing.includes(3), "the table beside running text was taken out, or not named as left out");
+}, ["browser", "poppler"]);
 test("figures: a folder scan does not follow links or read hidden files", () => {
   const d = workdir(), ws = join(d, "ws"), outside = join(d, "outside");
   cpSync(join(d, "fig"), join(ws, "figures"), { recursive: true }); cpSync(join(d, "fig"), outside, { recursive: true });

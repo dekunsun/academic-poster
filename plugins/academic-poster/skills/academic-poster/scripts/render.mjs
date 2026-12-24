@@ -16,6 +16,7 @@ options:
   --size <board>        A0-portrait, A1-landscape, ... or width x height with a unit: 48x36in, 140x90cm
   --layout auto|keep    auto (default) sets rows, columns and type for the least empty space; keep leaves them
   --preset <name>       columns-2, columns-3, rows, results-first, story, hero, side-by-side, or best (tries all)
+  --keep-order          with --preset: regrid without moving any panel out of the order it was written in
   --style <name>        classic, editorial, bold, minimal, scholarly, split (masthead, panels, type, page tone)
   --palette <colours>   "#band[,#accent]", or a name: navy, teal, forest, plum, ember, slate, ochre, ink
   --masthead band|plain|split|centered     --panels card|open|bar|side
@@ -109,7 +110,7 @@ const sheetIn = bleedMm
 
 const checks = [];
 const add = (id, state, detail, extra = {}) => checks.push({ id, state, detail, ...extra });
-let facts = null, layoutResult = null, reorder = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
+let facts = null, layoutResult = null, reorder = null, gridBefore = null, gridAfter = null, wrote = false, engine = null, qr = [], sandboxed = null, newHtml = null;
 
 // The layout code and the checks always come from this skill's template, never from the poster file: an old
 // or hand-edited copy of the script inside a poster must not decide whether that poster passes.
@@ -148,12 +149,13 @@ async function withPlaywright(pw) {
 
     const changed = { layout: false };
     const orderBefore = await page.evaluate(() => window.poster.check().panels.map((p) => p.title));
+    gridBefore = (await page.evaluate(() => window.poster.skeleton())).split("|")[0];
     // A named style first, then any single part given on its own.
     if (styleName) { await page.evaluate((n) => window.poster.applyStyle(n), styleName); changed.layout = true; }
     if (namesOf(styleParts).length) { await page.evaluate((p) => window.poster.applyStyle(p), styleParts); changed.layout = true; }
     if (palette) { await page.evaluate((p) => window.poster.setPalette(...p), palette); changed.layout = true; }
     if (args.get("preset")) {
-      layoutResult = await page.evaluate((n) => window.poster.applyPreset(n), args.get("preset"));
+      layoutResult = await page.evaluate(([n, keepOrder]) => window.poster.applyPreset(n, { keepOrder }), [args.get("preset"), args.has("keep-order")]);
       if (!layoutResult) fail(`unknown preset "${args.get("preset")}": ${namesOf(await page.evaluate(() => window.poster.presets)).join(", ")}`);
       changed.layout = true;
     } else if (layoutMode === "auto") {
@@ -163,6 +165,7 @@ async function withPlaywright(pw) {
     if (boardName !== boardFromHtml(source) || scriptChanged) changed.layout = true;
     facts = await page.evaluate(() => window.poster.check());
     const orderAfter = facts.panels.map((p) => p.title);
+    gridAfter = (await page.evaluate(() => window.poster.skeleton())).split("|")[0];
     if (orderAfter.join("\n") !== orderBefore.join("\n")) reorder = { before: orderBefore, after: orderAfter };
 
     // Write the layout back, so the HTML, the PDF and the preview agree.
@@ -259,10 +262,24 @@ if (noBrowser) {
   // Small by height, or small on the page whatever its shape: under 2.5% of the page area a paper figure's
   // lettering is rarely readable from a poster's distance.
   const gone = figs.filter((x) => x.hPct < 3), tiny = figs.filter((x) => x.hPct >= 3 && (x.hPct < 8 || (x.areaPct !== undefined && x.areaPct < 2.5)));
-  add("figure-size", gone.length ? "FAIL" : tiny.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
+  // A figure cropped from a paper carries the paper's lettering, about 7 pt there. How large it prints follows
+  // from the crop's resolution and the resolution it is printed at; under 12 pt it is hard to read on a poster.
+  const lettering = [];
+  for (const dir of [dirname(htmlPath), dirname(dirname(htmlPath))]) {
+    let man = null; try { man = JSON.parse(readFileSync(join(dir, "fig", "figures.json"), "utf8")); } catch { continue; }
+    const recs = new Map((man.figures || []).map((x) => [x.file, x]));
+    for (const x of figs) {
+      const rec = recs.get(String(x.src).replace(/^fig\//, "")), ppi = f.images.find((i) => i.src === x.src)?.ppi;
+      const cropDpi = rec?.origin?.page != null ? rec.origin.dpi ?? man.dpi : null; // only a crop from a PDF page has a paper size
+      if (cropDpi && ppi && 7 * cropDpi / ppi < 12) lettering.push(`${x.src} ≈${(7 * cropDpi / ppi).toFixed(0)} pt`);
+    }
+    break;
+  }
+  const letteringNote = lettering.length ? `figure lettering likely under 12 pt in print: ${lettering.join(", ")} (paper figures use about 7 pt; print them larger, crop to the part that matters, or redraw from the numbers)` : "";
+  add("figure-size", gone.length ? "FAIL" : tiny.length || lettering.length ? "ADVICE" : figs.length ? "PASS" : "PASS",
     gone.length ? `figure(s) squeezed to almost nothing: ${gone.map((x) => `${x.src} ${x.hPct}% of the page height`).join(", ")} (cut words, change preset, or drop a figure)`
       : tiny.length ? `small figure(s): ${tiny.map((x) => `${x.src} ${x.hPct < 8 ? `${x.hPct}% of the page height (aim for 8% or more)` : `${x.areaPct}% of the page area (aim for 2.5% or more)`}`).join("; ")}: give the panel more room, or crop the figure to the part that matters`
-        : figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures");
+        : letteringNote || (figs.length ? `every figure is ${Math.min(...figs.map((x) => x.hPct)).toFixed(1)}% of the page height or more` : "no figures"));
   const broken = f.images.filter((i) => !i.loaded).map((i) => i.src);
   add("images", broken.length ? "FAIL" : "PASS", broken.length ? `images not loading: ${broken.join(", ")}` : `all ${f.images.length} images load`);
   const mathOk = f.glyphs.hasMath ? mathFontAvailable() : true;
@@ -271,9 +288,14 @@ if (noBrowser) {
       : mathOk === false ? "MathML on a machine with no maths font: equations will print in mixed fonts (apt install fonts-stix)"
         : `every character has a font (${f.glyphs.checked} non-ASCII characters checked)`);
   // Advice.
-  // One panel left part empty shows, even when the page as a whole is well filled.
-  const holes = (f.panels || []).map((p) => ({ title: p.title, pct: +((p.unusedPct || 0) + (p.sideEmptyPct || 0)).toFixed(2) })).filter((p) => p.pct > 4);
-  add("whitespace", f.wastePct > 12 || holes.length ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${holes.length ? `; part empty: ${holes.map((h) => `"${h.title}" leaves ${h.pct}% of the page blank`).join(", ")} (narrow the panel, add to it, or merge it with a neighbour)` : ""}`);
+  // Blank blocks a person would see: the largest empty rectangles inside the panels. One of 3% of the page, or
+  // 6% in all, shows even when the page as a whole is well filled.
+  const blanks = (f.holes || []).slice().sort((x, y) => y.pct - x.pct);
+  const blankAll = f.holesPct || 0, blankBig = blanks.filter((h) => h.pct >= 3);
+  const blankNote = blankBig.length || blankAll >= 6
+    ? `; blank blocks take ${blankAll}% of the page: ${Object.entries((blankBig.length ? blankBig : blanks.slice(0, 3)).reduce((o, h) => ((o[h.panel] = o[h.panel] || []).push(h), o), {})).map(([panel, hs]) => `"${panel}" ${hs.length > 1 ? `${hs.length} blocks, ${+hs.reduce((t, h) => t + h.pct, 0).toFixed(2)}%` : `${hs[0].pct}% (${hs[0].wPct}% of the panel's width by ${hs[0].hPct}% of its height)`}`).join(", ")}. Give that panel less room, add to it, or let its figure or table grow`
+    : "";
+  add("whitespace", f.wastePct > 12 || blankNote ? "ADVICE" : "PASS", `${f.wastePct}% of the page carries nothing (aim for 12% or less)${blankNote}`);
   add("alignment", f.bandSpreadPct > 1 ? "ADVICE" : "PASS", `column bottoms within a row differ by ${f.bandSpreadPct}% of the page height`);
   add("density", f.wordsPerM2 > 600 ? "ADVICE" : "PASS", `${f.words} words on ${f.areaM2} m² = ${f.wordsPerM2} per m² (aim for 400 to 600)`);
   const bodyFloor = +(24 * Math.sqrt((board.mm[0] * board.mm[1]) / (841 * 1189))).toFixed(1);
@@ -281,7 +303,8 @@ if (noBrowser) {
   add("type", typeBad ? "ADVICE" : "PASS", `body ${f.bodyPt} pt (aim for ${bodyFloor} pt or more on this board); smallest ${f.minPt} pt (note size ${f.notePt} pt)`);
   add("figures", f.figuresFromWork < 2 ? "ADVICE" : "PASS", `${f.figuresFromWork} figure${f.figuresFromWork === 1 ? "" : "s"} from the work (two or more reads as a research poster)`);
   add("colours", f.hueFamilies > 2 ? "ADVICE" : "PASS", `${f.hueFamilies} main hue famil${f.hueFamilies === 1 ? "y" : "ies"} besides neutrals (aim for two or fewer)`);
-  const lowRes = f.images.filter((i) => i.role === "figure" && i.loaded && i.ppi && i.ppi < 150);
+  // A vector file has no pixels to run short of: its nominal size says nothing about how it prints.
+  const lowRes = f.images.filter((i) => i.role === "figure" && i.loaded && i.ppi && i.ppi < 150 && !/\.svg(\?|#|$)/i.test(i.src));
   add("resolution", lowRes.length ? "ADVICE" : "PASS", lowRes.length ? `under 150 ppi at print size: ${lowRes.map((i) => `${i.src} ${i.ppi} ppi`).join(", ")}` : "every figure has 150 ppi or more at print size");
   add("main-finding", !f.mainFinding.present || f.mainFinding.words > 35 ? "ADVICE" : "PASS", f.mainFinding.present ? `main finding: ${f.mainFinding.words} words (aim for 35 or fewer)` : "no main finding in the masthead (.lead)");
   const cLow = f.contrast.lowCount, cvd = f.contrast.cvdLowCount;
@@ -380,6 +403,7 @@ const report = {
   board: { name: boardName, mm: board.mm.map((v) => +v.toFixed(2)), bleedMm: bleedMm || 0, sheetIn: bleedMm ? sheetIn : null },
   round,
   reordered: reorder,
+  grid: gridBefore && gridAfter ? { before: gridBefore, after: gridAfter } : null,
   layout: layoutResult ? { mode: args.get("preset") ? `preset:${args.get("preset")}` : layoutMode, chosen: layoutResult.preset ?? null, tried: layoutResult.tried ?? undefined, fits: layoutResult.fits, scale: layoutResult.scale, rows: layoutResult.rows, cols: layoutResult.cols, wastePct: { before: layoutResult.before?.wastePct, after: layoutResult.after?.wastePct } } : { mode: layoutMode },
   wroteLayout: wrote,
   dryRun,
@@ -408,8 +432,9 @@ if (!dryRun && facts) {
 if (args.has("json")) printJson(report);
 else {
   console.log(`engine: ${report.engine} · board: ${boardName} (${report.board.mm.join(" × ")} mm)${bleedMm ? ` · bleed ${+bleedMm.toFixed(2)} mm` : ""}${round ? ` · round ${round}` : ""}`);
-  if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
-  if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or use --layout keep.`);
+  if (layoutResult) console.log(`layout: ${report.layout.mode}, empty space ${layoutResult.before?.wastePct}% → ${facts?.wastePct ?? layoutResult.after?.wastePct}%, type scale ${layoutResult.scale}${wrote ? `; written to ${basename(htmlPath)}` : args.has("dry-run") ? " (dry run, not written)" : ""}`);
+  if (gridBefore && gridAfter && gridBefore !== gridAfter) console.log(`note: the grid changed from ${gridBefore} to ${gridAfter} panels a band${reorder ? "" : "; the panels kept their order"}.`);
+  if (reorder) console.log(`note: the panels changed order: ${reorder.after.join(" → ")} (was ${reorder.before.join(" → ")}). Check that the story still reads in order, or add --keep-order.`);
   for (const k of ["pdf", "preview"]) if (report.files[k]) console.log(`wrote ${report.files[k]}`);
   if (outputs.portable) console.log(`wrote ${outputs.portable.path}`);
   for (const b of backups) console.log(`kept the file that was there as ${b}`);

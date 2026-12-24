@@ -7,6 +7,11 @@ contains. Record every file you take a number from in `claims.json`.
 - Take the text with `pdftotext -layout paper.pdf paper.txt`, saved beside `claims.json`: `claims.mjs` reads
   text, not PDF, so `paper.txt` is the file the claims cite. Wrapped lines and table rows can interleave in
   it; quote a run of words that sits on one line.
+- For numbers that sit in tables, take the tables out as well: `tables.mjs paper.pdf --out tables.txt`, saved
+  beside `claims.json`. Each row is one line with ` | ` between cells, so a claim can cite `tables.txt` and
+  pin its value to a column with `"cell": n`. Compare a table with the paper before citing it. The script
+  names the tables it did not take out: one that shares its lines with running text, two side by side, or an
+  image of a table. It leaves those out so that no row is filed under the wrong table; quote `paper.txt` for them.
 - Take the figures with `figures.mjs paper.pdf --out fig`. Open each crop before using it: a figure that
   text wraps around, or one beside a table, can come out wrong or be missed.
 - Crops are drawn at 600 dpi. For a figure printed across a large board, raise it with `--dpi 900` when the

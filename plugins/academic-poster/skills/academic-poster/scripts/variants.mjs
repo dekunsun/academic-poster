@@ -14,7 +14,8 @@ import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { ADVICE_CHIPS, SCRIPT_DIR, boardFromHtml, galleryHtml, loadPlaywright, parseArgs, parseBoard, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = `usage:
-  node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--keep-colour] [--colour "#hex"] [--chrome <path>] [--allow-unsandboxed] [--json]
+  node variants.mjs <poster.html> [--count 12] [--out variants] [--keep-grid] [--keep-colour] [--keep-order] [--colour "#hex"] [--chrome <path>] [--allow-unsandboxed] [--json]
+  --keep-order   looks regrid without moving any panel out of the order it was written in
   --keep-colour  every look keeps the poster's own colours (when the colour is settled); --keep-grid keeps its grid
   node variants.mjs pick <poster.html> <letter> [--out variants]`;
 const args = parseArgs(process.argv.slice(2), ["count", "out", "colour", "color", "chrome"]);
@@ -89,6 +90,7 @@ const runRender = (file, look) => new Promise((done) => {
   const a = [join(SCRIPT_DIR, "render.mjs"), file, "--style", look.style, "--no-pdf", "--draft", "--json", "--out", outDir];
   if (look.palette) a.push("--palette", look.palette);
   if (look.preset) a.push("--preset", look.preset);
+  if (look.preset && args.has("keep-order")) a.push("--keep-order");
   if (args.get("chrome")) a.push("--chrome", args.get("chrome"));
   if (args.has("allow-unsandboxed")) a.push("--allow-unsandboxed");
   const child = spawn(process.execPath, a, { stdio: ["ignore", "pipe", "pipe"] });

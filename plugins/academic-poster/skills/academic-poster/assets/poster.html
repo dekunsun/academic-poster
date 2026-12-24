@@ -551,6 +551,7 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
   function autoLayout({ fitType = true, minScale = 0.7, maxScale = 1.6 } = {}) {
     capSupporting();
     const before = measure();
+    const start = { scale: body.style.getPropertyValue("--scale"), rows: grid.style.getPropertyValue("--rows"), cols: bands().map((b) => b.style.getPropertyValue("--cols")) };
     let m = searchGrid();
     if (fitType) {
       // Start from normal type (never from a scale an earlier run grew to), shrink until it fits, then grow
@@ -579,9 +580,19 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
         m = searchGrid();
       }
     }
+    // The search starts from wherever the page is, so a second run can land somewhere else that is no better.
+    // When the layout that was there fits, with every figure in place, and the new one does not carry clearly
+    // more (under 1% of the page), the page stays as it was: laying a poster out twice gives the same poster.
+    let kept = false;
+    if (before.over === 0 && before.collapsed === 0 && (before.cost - m.cost) / (poster.offsetWidth * poster.offsetHeight) * 100 < 1) {
+      const put = (el, name, v) => (v ? el.style.setProperty(name, v) : el.style.removeProperty(name));
+      put(body, "--scale", start.scale); put(grid, "--rows", start.rows);
+      bands().forEach((b, i) => put(b, "--cols", start.cols[i]));
+      m = measure(); kept = true;
+    }
     renumber(); placeGrips();
     snug();
-    return { ...getLayout(), fits: m.over === 0, collapsed: m.collapsed, before: { wastePct: before.wastePct, figurePct: before.figurePct }, after: { wastePct: m.wastePct, figurePct: m.figurePct }, panels: m.panels };
+    return { ...getLayout(), kept, fits: m.over === 0, collapsed: m.collapsed, before: { wastePct: before.wastePct, figurePct: before.figurePct }, after: { wastePct: m.wastePct, figurePct: m.figurePct }, panels: m.panels };
   }
 
   /* ---------- Presets ---------- */
@@ -598,22 +609,30 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     "columns-2": { label: "Two columns", groups: (ps) => chunk(ps, 2) },
     "columns-3": { label: "Three columns", groups: (ps) => chunk(ps, 3) },
     rows: { label: "One panel per row", groups: (ps) => ps.map((p) => [p]) },
-    "results-first": { label: "Results first", groups: (ps, land, r) => [[ps[r]], ...chunk(ps.filter((_, i) => i !== r), land ? 3 : 2)] },
-    story: { label: "Story", groups: (ps, land, r) => r > 1 ? [ps.slice(0, 2), [ps[r]], ...chunk(ps.filter((_, i) => i > 1 && i !== r), land ? 3 : 2)] : chunk(ps, land ? 3 : 2) },
+    // "ordered" is the same idea with the panels left in the order the author wrote them: the results panel
+    // keeps its place and gets the band to itself, or the wide share of a band.
+    "results-first": { label: "Results first", groups: (ps, land, r) => [[ps[r]], ...chunk(ps.filter((_, i) => i !== r), land ? 3 : 2)],
+      ordered: (ps, land, r) => [...chunk(ps.slice(0, r), land ? 3 : 2), [ps[r]], ...chunk(ps.slice(r + 1), land ? 3 : 2)] },
+    story: { label: "Story", groups: (ps, land, r) => r > 1 ? [ps.slice(0, 2), [ps[r]], ...chunk(ps.filter((_, i) => i > 1 && i !== r), land ? 3 : 2)] : chunk(ps, land ? 3 : 2),
+      ordered: (ps, land, r) => r > 0 ? [...chunk(ps.slice(0, r), land ? 3 : 2), [ps[r]], ...chunk(ps.slice(r + 1), land ? 3 : 2)] : chunk(ps, land ? 3 : 2) },
     hero: { label: "Hero figure", groups: (ps, land, r) => {
       // The opener beside a large results panel, then everything else in one or two rows.
       const first = r === 0 ? 1 : 0, rest = ps.filter((_, i) => i !== r && i !== first);
       return [[ps[first], ps[r]], ...chunk(rest, land ? 4 : 3)];
+    }, ordered: (ps, land, r) => {
+      // The results panel beside the panel before it (or after it, when it comes first).
+      const mate = r === 0 ? 1 : r - 1, a = Math.min(r, mate), b = Math.max(r, mate);
+      return [...chunk(ps.slice(0, a), land ? 4 : 3), [ps[a], ps[b]].filter(Boolean), ...chunk(ps.slice(b + 1), land ? 4 : 3)];
     }, weights: (g, ps, r) => g.map((p) => (p === ps[r] ? 2.2 : 1)) },
     "side-by-side": { label: "Figure beside text", groups: (ps) => {
       const f = ps.filter(hasFigure), t = ps.filter((p) => !hasFigure(p)), out = [];
       while (f.length || t.length) { const g = [f.shift(), t.shift()].filter(Boolean); out.push(out.length % 2 ? g.reverse() : g); }
       return out;
-    } },
+    }, ordered: (ps) => chunk(ps, 2) },
   };
   // Try the presets (and the current grid) and keep the one with the least empty space and no collapsed
   // or overflowing content; bigger figures break ties.
-  function bestPreset() {
+  function bestPreset(opts = {}) {
     const start = { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" };
     const restore = (st) => { grid.innerHTML = st.grid; grid.setAttribute("style", st.gridStyle); body.setAttribute("style", st.bodyStyle); };
     // The results figures should be the largest thing on the page: reward their area, and penalise any other
@@ -631,14 +650,16 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     // The author's reading order matters: a layout that moves panels out of it pays for that.
     const order0 = panels().map(titleOf).join(">");
     const reordered = () => (panels().map(titleOf).join(">") === order0 ? 0 : 1);
-    const score = (r) => (r.fits ? 0 : 1000) + 200 * (r.collapsed || 0) + r.after.wastePct - 0.5 * r.bal.res + 3 * r.bal.over + 8 * r.moved;
+    // Empty space decides; larger results figures only break ties (worth at most 3 points of empty space).
+    // Rewarded without a limit, a grid with one huge results panel won while leaving a third of the page blank.
+    const score = (r) => (r.fits ? 0 : 1000) + 200 * (r.collapsed || 0) + r.after.wastePct - Math.min(3, 0.1 * r.bal.res) + Math.min(6, 3 * r.bal.over) + 8 * r.moved;
     const tried = [];
     const oneColumn = bands().length > 2 && bands().every((b) => b.querySelectorAll(":scope > .panel").length === 1);
     if (!(oneColumn && poster.querySelector(".fig"))) { const cur = autoLayout(); cur.bal = balance(); cur.moved = reordered(); tried.push({ name: null, r: cur, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } }); }
     // "rows" (one panel per row) is left out: it suits text-only posters and is chosen by name.
     for (const name of Object.entries(PRESETS).map(([k]) => k).filter((k) => k !== "rows" || !poster.querySelector(".fig"))) {
       restore(start);
-      const r = applyPreset(name); undoStack.pop(); r.bal = balance(); r.moved = reordered();
+      const r = applyPreset(name, opts); undoStack.pop(); r.bal = balance(); r.moved = reordered();
       tried.push({ name, r, st: { grid: grid.innerHTML, gridStyle: grid.getAttribute("style") || "", bodyStyle: body.getAttribute("style") || "" } });
     }
     tried.sort((a, b) => score(a.r) - score(b.r));
@@ -646,14 +667,14 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
     restore(tried[0].st); renumber(); placeGrips();
     return { preset: tried[0].name || "current", ...tried[0].r, tried: tried.map((t) => ({ preset: t.name || "current", wastePct: t.r.after.wastePct, figurePct: t.r.after.figurePct, fits: t.r.fits })) };
   }
-  function applyPreset(name) {
-    if (name === "best") return bestPreset();
+  function applyPreset(name, opts = {}) {
+    if (name === "best") return bestPreset(opts);
     const pr = PRESETS[name]; if (!pr) return null;
     snapshot();
     const ps = panels();
     const land = poster.offsetWidth > poster.offsetHeight;
     const resIdx = resultsIndex(ps);
-    const groups = pr.groups(ps, land, resIdx).filter((g) => g.length);
+    const groups = (opts.keepOrder && pr.ordered ? pr.ordered : pr.groups)(ps, land, resIdx).filter((g) => g.length);
     bands().forEach((b) => b.remove());
     for (const g of groups) {
       const b = doc.createElement("div"); b.className = "band";
@@ -873,13 +894,69 @@ body.ap-editing .ap-grip { background: rgba(232,179,58,.55); }
         const rec = m.panels.find((x) => x.title === titleOf(p)); if (rec) rec.sideEmptyPct = +pct.toFixed(2);
       }
     }
+    // Blank blocks: what a person sees as a hole. Each panel's content box is laid on a coarse grid; text lines,
+    // pictures as drawn, and anything with a fill or a border mark their cells; the largest empty rectangles
+    // that are big enough to notice are the holes. Measured once here, not during the layout search.
+    const holes = [];
+    for (const p of panels()) {
+      const pb = p.querySelector(":scope > .panel-body") || p;
+      const box = pb.getBoundingClientRect(), cs = getComputedStyle(pb);
+      const x0 = box.left + (parseFloat(cs.paddingLeft) || 0), x1 = box.right - (parseFloat(cs.paddingRight) || 0);
+      const y0 = box.top + (parseFloat(cs.paddingTop) || 0), y1 = box.bottom - (parseFloat(cs.paddingBottom) || 0);
+      const W = x1 - x0, H = y1 - y0;
+      if (W < 20 || H < 20) continue;
+      const cols = 48, cell = W / cols, rowsN = Math.max(1, Math.round(H / cell));
+      const occ = new Uint8Array(cols * rowsN);
+      const mark = (r, pad) => {
+        const a = Math.max(0, Math.floor((r.left - pad - x0) / cell)), b = Math.min(cols - 1, Math.floor((r.right + pad - x0) / cell));
+        const c = Math.max(0, Math.floor((r.top - pad - y0) / cell)), d = Math.min(rowsN - 1, Math.floor((r.bottom + pad - y0) / cell));
+        for (let y = c; y <= d; y++) for (let x = a; x <= b; x++) occ[y * cols + x] = 1;
+      };
+      const pad = cell * 0.6;
+      const w = document.createTreeWalker(pb, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { if (!w.currentNode.nodeValue.trim()) continue; range.selectNodeContents(w.currentNode); for (const q of range.getClientRects()) if (q.width > 0 && q.height > 0) mark(q, pad); }
+      for (const el of pb.querySelectorAll("*")) {
+        if (el.matches("img, svg")) {
+          const d = drawnSize(el), r = el.getBoundingClientRect();
+          if (d.w && d.h) { const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, hw = d.w * zoom / 2, hh = d.h * zoom / 2; mark({ left: cx - hw, right: cx + hw, top: cy - hh, bottom: cy + hh }, pad); }
+          continue;
+        }
+        if (el.closest("svg")) continue;
+        const s = getComputedStyle(el);
+        const filled = s.backgroundColor && !/rgba?\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)|transparent/.test(s.backgroundColor);
+        const bordered = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none");
+        if (el.tagName === "TABLE" || filled || bordered) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) mark(r, 0); }
+      }
+      // The largest empty rectangle, up to three times; one counts when it is at least 4 cells each way and
+      // 0.5% of the page.
+      const pageAreaPx = poster.getBoundingClientRect().width * poster.getBoundingClientRect().height;
+      for (let n = 0; n < 3; n++) {
+        const h = new Int32Array(cols); let best = null;
+        for (let y = 0; y < rowsN; y++) {
+          for (let x = 0; x < cols; x++) h[x] = occ[y * cols + x] ? 0 : h[x] + 1;
+          const st = [];
+          for (let x = 0; x <= cols; x++) {
+            const cur = x < cols ? h[x] : 0; let startX = x;
+            while (st.length && st[st.length - 1][1] > cur) { const [sx, sh] = st.pop(); const area = sh * (x - sx); if (!best || area > best.area) best = { area, x: sx, y: y - sh + 1, w: x - sx, h: sh }; startX = sx; }
+            if (!st.length || st[st.length - 1][1] < cur) st.push([startX, cur]);
+          }
+        }
+        if (!best || best.w < 4 || best.h < 4) break;
+        const pct = 100 * best.area * cell * cell / pageAreaPx;
+        if (pct < 0.5) break;
+        const pr = poster.getBoundingClientRect();
+        holes.push({ panel: titleOf(p), pct: +pct.toFixed(2), wPct: +(100 * best.w / cols).toFixed(0), hPct: +(100 * best.h / rowsN).toFixed(0), page: [(x0 + best.x * cell - pr.left) / pr.width, (y0 + best.y * cell - pr.top) / pr.height, best.w * cell / pr.width, best.h * cell / pr.height].map((v) => +(100 * v).toFixed(1)) });
+        for (let y = best.y; y < best.y + best.h; y++) for (let x = best.x; x < best.x + best.w; x++) occ[y * cols + x] = 1;
+      }
+    }
+    const holesPct = +holes.reduce((t, h) => t + h.pct, 0).toFixed(2);
     const lead = poster.querySelector(".lead");
     const leadText = lead ? lead.textContent.replace(/^\s*\w+ finding:\s*/i, "").trim() : "";
     return {
       board: { name: board.name, mm: pageMm, px: [poster.offsetWidth, poster.offsetHeight] },
       layout: getLayout(),
       overflow, gridOverflowPx: Math.round(gridOver),
-      wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
+      wastePct: +(m.wastePct + sideWaste).toFixed(2), sideEmptyPct: +sideWaste.toFixed(2), holes, holesPct, figurePct: m.figurePct, panels: m.panels, figures: m.figures, collapsed: m.collapsed, overlapPx: m.overlapPx,
       images,
       claims, untraced,
       words: Math.round(words), areaM2: +areaM2.toFixed(3), wordsPerM2: Math.round(words / areaM2),

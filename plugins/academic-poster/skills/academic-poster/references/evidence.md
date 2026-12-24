@@ -9,6 +9,10 @@ some claim, or it fails as UNTRACED_NUMBER. Not counted:
 - names with digits: GPT-4, Llama-3 70B, L2, 3D, hit@50;
 - years, subscripts, affiliation marks in the masthead, and maths in `<math>`.
 
+A number with no `data-claim` whose value equals some claim's value is let through, since a finding is often
+repeated in a sentence. Nothing ties it to that claim, though: `claims.mjs` lists these as `untaggedMatches`
+for a person to check. Tag every finding, repeats included, and the list stays empty.
+
 For anything else that is not a finding (a model called "Gemma 4", "Fix 1", an RTX 4090, a licence version),
 wrap it in `<span data-noclaim>`. Use that sparingly: a result is never a non-finding.
 
@@ -86,7 +90,8 @@ wrap it in `<span data-noclaim>`. Use that sparingly: a result is never a non-fi
   `claims.mjs --accept-edits`: the mark is cleared only if the new value passes its source check.
 - **Table rows.** A row holds several numbers, so a value from the wrong column would still be "in the
   quote". Give `"cell": n`, the 1-based position of the value among the row's non-empty cells (split by `|`
-  or by two or more spaces). The check then requires the value in that cell.
+  or by two or more spaces). The check then requires the value in that cell. Rows from `tables.mjs` are
+  written for this: one row a line, ` | ` between cells, a dash in an empty cell.
 
 ## Statuses
 
