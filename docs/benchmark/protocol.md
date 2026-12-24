@@ -300,3 +300,9 @@ shared the machine's `/tmp`, and one agent found another run's build folder unde
 number is reported. Every run now has an empty `/tmp` of its own and cannot see the repository with the answers
 (`--opt isolate`). The decision was made from the transcripts, not from the scores. Also corrected: `input_read` did not recognise
 `cd input` followed by relative names. Graders, prompts, inputs, model and plugin are the same.
+
+**v1.4, 2026-12-24, during the main L3 experiment (10 of 72 runs finished).** Two measurement faults, corrected for both arms by grading every kept workspace
+again at the end: (a) a command refused by the client's permission system counted as "needs a person" even when the agent worked
+around it and finished; by section 7 only a run that stopped or asked needs a person (refused commands are still counted). (b) The
+comparison of HTML text with PDF text took axis numbers of inline drawings for text blocks. Verdicts before and after are
+kept in each line (`evidence.regraded.previous`).

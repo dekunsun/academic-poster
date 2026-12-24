@@ -20,6 +20,8 @@ export async function probe() {
   return { available: true, client_version: v.replace(/\s*\(.*\)\s*$/, ""), detail: v };
 }
 
+export const neededHuman = ({ questions, denials, ok }) => questions > 0 || (denials > 0 && !ok);
+
 /** Parses a stream-json transcript into checks and evidence. Exported for tests. */
 export function parseTranscript(events, { workspace, pluginDir }) {
   const plugin = describePlugin(pluginDir);
@@ -118,7 +120,9 @@ export function parseTranscript(events, { workspace, pluginDir }) {
       skill_invoked: skillInvoked,
       input_read: inputRead,
       tool_errors: init ? errorResults.length > 0 : null,
-      human_intervention: result ? denials.length + questions > 0 : null,
+      // A refused command the agent worked around is counted (human_interventions: a person at the screen would have
+      // been asked) but is not a run that needed a person. Asking a question, or stopping after a refusal, is.
+      human_intervention: result ? neededHuman({ questions, denials: denials.length, ok: result.subtype === "success" && result.is_error !== true }) : null,
     },
     human_interventions: result ? denials.length + questions : null,
     evidence: {

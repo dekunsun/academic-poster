@@ -81,7 +81,7 @@ export function parseHtml(src) {
 }
 function* walk(n) { yield n; for (const c of n.children || []) if (c.tag) yield* walk(c); }
 const hidden = (n) => n.attrs && ("hidden" in n.attrs || n.attrs["aria-hidden"] === "true");
-const textOf = (n) => n.text !== undefined ? decodeEntities(n.text) : hidden(n) || DROP.has(n.tag) ? "" : n.children.map(textOf).join(n.tag === "br" ? " " : "") + (/^(p|li|td|th|div|br|h[1-6]|figcaption|dt|dd)$/.test(n.tag) ? " " : "");
+const textOf = (n) => n.text !== undefined ? decodeEntities(n.text) : hidden(n) || DROP.has(n.tag) || n.tag === "svg" ? "" : n.children.map(textOf).join(n.tag === "br" ? " " : "") + (/^(p|li|td|th|div|br|h[1-6]|figcaption|dt|dd)$/.test(n.tag) ? " " : "");
 
 // Normalized text, as SPEC.md section 5 defines it.
 export const normalize = (s) => String(s).normalize("NFKC")
@@ -271,6 +271,7 @@ export function gradeArtifact({ outDir, board = null, html = "poster.html", pdf 
         metrics.pdf_title_word_share = words.length ? +(found / words.length).toFixed(3) : null;
         set("pdf_title_text", whole || (words.length && found / words.length >= 0.9) ? "PASS" : "FAIL", whole ? "the PDF's text holds the title" : `${found} of ${words.length} title words (or runs of CJK characters) are in the PDF's text; the title is not there as one run`);
       }
+      // Text of drawings is left out: axis numbers run together in the HTML and are placed freely in the PDF.
       const long = blocks.filter((x) => x.text.length >= 20);
       if (!long.length) set("text_pdf_consistency", "NOT_VERIFIED", "the HTML has no text block of 20 characters or more");
       else {

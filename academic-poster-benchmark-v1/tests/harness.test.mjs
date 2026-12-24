@@ -349,8 +349,10 @@ test("claude-code transcript parser: plugin, skill, input, errors, denials, usag
       modelUsage: { "model-x": { costBasis: "list" } } },
   ];
   const p = parseClaude(ev, { workspace: ws, pluginDir: plug });
-  assert.deepEqual(p.checks, { plugin_loaded: true, skill_invoked: true, input_read: true, tool_errors: true, human_intervention: true });
-  assert.equal(p.human_interventions, 1);
+  assert.deepEqual(p.checks, { plugin_loaded: true, skill_invoked: true, input_read: true, tool_errors: true, human_intervention: false });
+  assert.equal(p.human_interventions, 1); // counted, but the agent went on and finished
+  ev.at(-1).subtype = "error_during_execution";
+  assert.equal(parseClaude(ev, { workspace: ws, pluginDir: plug }).checks.human_intervention, true);
   assert.equal(p.evidence.tool_error_count, 1);
   assert.deepEqual(p.evidence.input_files_read, ["input/abstract.md"]);
   assert.deepEqual(p.token_usage, { input_tokens: 10, output_tokens: 20, cache_read_input_tokens: 30, cache_creation_input_tokens: 40, reasoning_tokens: null, total_tokens: 100 });
