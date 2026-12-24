@@ -46,7 +46,7 @@ Every check ends in one of four states:
   - `NOT_VERIFIED` checks are left out of the score.
 - **Verification coverage**: required checks that ran ÷ all required checks (the 18 in the table below).
 - **Optional checks** are reported on their own line and never count towards coverage. Today there is one:
-  QR decoding, which needs `jsqr` and `pngjs` beside the poster. "Coverage 100%" therefore does not say the
+  QR decoding, which needs `jsqr` and `pngjs` (`npm install --prefix ~/.academic-poster jsqr pngjs`). "Coverage 100%" therefore does not say the
   QR code was read; the report's `summary` and `optional` fields say whether it was.
 - The report also says how the browser ran (`summary.browserSandbox`).
 

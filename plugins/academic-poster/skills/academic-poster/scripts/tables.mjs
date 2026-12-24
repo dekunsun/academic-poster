@@ -18,7 +18,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
-import { parseArgs, printJson } from "./lib.mjs";
+import { parseArgs, printJson, noLink } from "./lib.mjs";
 
 const USAGE = "usage: node tables.mjs <paper.pdf> [--out tables.txt] [--json]";
 const args = parseArgs(process.argv.slice(2), ["out"]);
@@ -154,7 +154,7 @@ const mentioned = new Set(); for (const p of pages) for (const r of p.rows) for 
 const missing = [...new Set([...mentioned, ...found.map((f) => +f.number)])].filter((n) => !tables.some((t) => t.number === n)).sort((a, b) => a - b);
 const text = tables.map((t) => `## ${t.caption.replace(/\s+/g, " ")} (page ${t.page})\n${t.rows.map((r) => r.join(" | ")).join("\n")}\n`).join("\n");
 const outPath = args.get("out") ? resolve(args.get("out")) : null;
-if (outPath && tables.length) writeFileSync(outPath, `Tables of ${basename(pdf)}, one row a line, cells separated by " | ". Compare each with the paper before citing it.\n\n${text}`);
+if (outPath && tables.length) writeFileSync(noLink(outPath), `Tables of ${basename(pdf)}, one row a line, cells separated by " | ". Compare each with the paper before citing it.\n\n${text}`);
 if (args.has("json")) printJson({ file: basename(pdf), out: outPath, captionSide: side === "below" ? "above the table" : "below the table", tables, missing, besideText: mixed });
 else {
   for (const t of tables) console.log(`✓ Table ${t.number} ← page ${t.page} · ${t.rows.length} rows · ${t.caption.slice(0, 70)}`);

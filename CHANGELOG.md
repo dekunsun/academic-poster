@@ -2,6 +2,18 @@
 
 The version is the same in both manifests, `plugins/academic-poster/.claude-plugin/plugin.json` and `plugins/academic-poster/plugin.json`.
 
+## 1.5.1 - not released yet
+
+Security fixes to 1.5.0 only. 1.5.0 and earlier are affected: update before you work on files that came from someone else. The evidence check (`claims.mjs`) is unchanged.
+
+**Security**
+- The check that refuses posters with active content reads the file the way a browser does, comments and styles included, and the security policy is always first in the head. A poster must start with doctype, `<html>` and `<head>`.
+- Playwright, `jsqr` and `pngjs` are no longer loaded from the current folder, the poster's folder or a project the plugin is installed in. **If you installed them there, install them again:** `npm install --prefix ~/.academic-poster playwright jsqr pngjs`, then `npm exec --prefix ~/.academic-poster -- playwright install chromium`. The second command is needed even if you had a browser: each Playwright version looks for its own. A `NODE_PATH` with a relative entry is refused.
+- A browser that starts with its sandbox off is refused, or reported as `browserSandbox: false` with `--allow-unsandboxed`.
+- `--portable` embeds only image files from the poster's folder. LaTeX figures outside the named folder are listed, not copied: name the folder that holds both. An image named on the command line that is a link to a file outside its folder is refused. `file:` addresses on another computer are not opened.
+- Rendering, looks, drafts, tables and figures: a link in the output folder under the name of a result is replaced, not followed, and only draft files of the same poster are cleared. Not covered: an output folder that is itself a link, and `claims.mjs --accept-edits` on a `poster.html` that is a link. Both write to the place the link points to.
+- A file with very many unclosed tags is refused instead of read for minutes.
+
 ## 1.5.0 - 2026-12-24
 
 **Evidence check**
