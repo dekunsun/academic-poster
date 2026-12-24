@@ -1,0 +1,201 @@
+% Synthetic study written for the Academic Poster Benchmark; not real research.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{authblk}
+
+\title{Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions}
+
+\author[1,$\dagger$]{Priyanka Raghunathan}
+\author[2,$\dagger$]{Mateus Calderwood}
+\author[3]{Shu-fen Hsiao}
+\author[1]{Oleksandr Tymchenko}
+\author[2]{Amara Nwachukwu-Bell}
+\author[4]{Jonas Hallgrimsson}
+\author[3]{Leilani Kahananui}
+\author[5]{Rafael Ib\'a\~nez-Montoro}
+\author[1,4]{Wen Qiaoling}
+\author[1,*]{Dorothea Kessel}
+\affil[1]{Laboratory for Food Analytical Chemistry, Northmoor University}
+\affil[2]{Department of Chemistry, Estuary State College}
+\affil[3]{Tea Science Unit, Kaolin Valley Agricultural Research Station}
+\affil[4]{Centre for Metrology in Chemistry, Sundvik Institute of Technology}
+\affil[5]{Mass Spectrometry Core Facility, Altamira Polytechnic}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent $\dagger$ These authors contributed equally. \quad * Corresponding author: d.kessel@northmoor.example
+
+\noindent\emph{Synthetic study written for the Academic Poster Benchmark; not real research.}
+
+\begin{abstract}
+Cold-brewed tea is sold with claims about its polyphenol content, but few validated methods address the cold-brew matrix. We developed a UHPLC-MS/MS method for gallic acid (GA), caffeic acid (CA), catechin (C), epicatechin (EC), epigallocatechin gallate (EGCG) and quercetin-3-glucoside (Q3G) and validated it in three laboratories. Calibration was linear from 5 to 2000 ng/mL (2 to 2000 ng/mL for Q3G) with limits of quantification between 1.3 and 4.0 ng/mL. Mean recoveries at three spike levels ranged from 91.8\% to 104.6\%. Intra-day precision (RSD) was 1.2--4.8\% and inter-day precision 2.9--7.4\%. The median matrix effect over twelve analyte--matrix combinations was $-11.5$\%, although EGCG in black tea was suppressed by 31\%. Across the 18 laboratory--analyte combinations of the inter-laboratory exercise the mean bias was $-1.9$\% (95\% confidence interval $-4.1$\% to 0.2\%); for EGCG alone it was $-9.0$\%. Extract stability was established for 48 h at 4 $^\circ$C and was not evaluated beyond that. The method was applied to 24 retail teas.
+\end{abstract}
+
+\section{Introduction}
+
+Catechins and phenolic acids are the main contributors to the astringency and the labelled ``antioxidant content'' of tea infusions \cite{harlow2018}. Cold brewing (steeping in water at 4--25 $^\circ$C for several hours) extracts these compounds more slowly and in different proportions than hot brewing \cite{mbeki2020}, and the infusions carry less caffeine but comparable amounts of sugars and pectins, which changes ion suppression in electrospray ionisation \cite{devries2017}. Methods validated for hot infusions therefore cannot be assumed to transfer.
+
+We report a method for six polyphenols in cold-brewed green and black tea, validated for linearity, limits of detection and quantification, recovery, precision, matrix effects and short-term stability following a general validation guideline for chromatographic methods \cite{guideline2015}, and tested in three laboratories on different instruments.
+
+\section{Materials and Methods}
+
+\subsection{Samples and preparation}
+
+Infusions were prepared from 5.0 g of leaf in 500 mL of deionised water at 4 $^\circ$C for 12 h, filtered (0.22 $\mu$m) and diluted 100-fold with 0.1\% formic acid in water before injection. Twenty-four retail teas (14 green, 10 black) were bought in local shops. A pooled green-tea infusion and a pooled black-tea infusion served as matrices for validation.
+
+\subsection{Chromatography and mass spectrometry}
+
+Separation used a C18 column (100 mm $\times$ 2.1 mm, 1.7 $\mu$m) at 40 $^\circ$C with a 9 min gradient of 0.1\% formic acid in water and acetonitrile at 0.35 mL/min; the injection volume was 2 $\mu$L. Detection was by negative-mode electrospray with two multiple-reaction-monitoring transitions per analyte. Ethyl gallate was the single internal standard for all six analytes; no isotope-labelled standards were used. Carry-over after the highest calibrator was below $2\times10^{-2}$\% of its peak area.
+
+\subsection{Validation design}
+
+Calibration used eight matrix-matched levels. Limits of detection (LOD) and quantification (LOQ) were taken at signal-to-noise ratios of 3 and 10. Recovery was measured in the green-tea matrix at 50, 500 and 1500 ng/mL ($n=6$ replicates per level). Intra-day precision used $n=6$ replicates on one day, inter-day precision $n=18$ (six replicates on each of three days). Matrix effects were computed by post-extraction addition at 500 ng/mL as the percentage difference between the response in matrix and in solvent \cite{devries2017}; negative values mean suppression. All concentrations in Tables \ref{tab:lin}--\ref{tab:interlab} refer to the diluted solution as injected.
+
+For the inter-laboratory exercise, Laboratory A (coordinating), B and C each analysed the same two blind pooled samples in triplicate on three days. Bias is the relative difference from the value assigned by standard addition in Laboratory A.
+
+\section{Results}
+
+\subsection{Linearity and sensitivity}
+
+Table \ref{tab:lin} lists the calibration results. All coefficients of determination exceeded 0.997. LODs were 0.4--1.2 ng/mL and LOQs 1.3--4.0 ng/mL in the injected solution; expressed in molar units the LODs lie between $8.6\times10^{-10}$ and $3.5\times10^{-9}$ mol/L. Because samples are diluted 100-fold, the LOQ in the undiluted infusion is 100 times higher, that is 0.13--0.40 $\mu$g/mL.
+
+\begin{table}[h]
+\centering
+\caption{Calibration range, coefficient of determination, LOD and LOQ (injected solution).}
+\label{tab:lin}
+\begin{tabular}{lccccc}
+\toprule
+Analyte & Range (ng/mL) & $R^2$ & LOD (ng/mL) & LOQ (ng/mL) & LOD (mol/L) \\
+\midrule
+GA   & 5--2000 & 0.9991 & 0.6 & 2.0 & $3.5\times10^{-9}$ \\
+CA   & 5--2000 & 0.9987 & 0.5 & 1.7 & $2.8\times10^{-9}$ \\
+C    & 5--2000 & 0.9994 & 0.8 & 2.7 & $2.8\times10^{-9}$ \\
+EC   & 5--2000 & 0.9993 & 0.8 & 2.7 & $2.8\times10^{-9}$ \\
+EGCG & 5--2000 & 0.9979 & 1.2 & 4.0 & $2.6\times10^{-9}$ \\
+Q3G  & 2--2000 & 0.9990 & 0.4 & 1.3 & $8.6\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Recovery and precision}
+
+Mean recoveries ranged from 91.8\% (EGCG at 50 ng/mL) to 104.6\% (Q3G at 1500 ng/mL), all within the 90--110\% acceptance window (Table \ref{tab:rec}, Figure \ref{fig:rec}). Recovery was determined in the green-tea matrix only.
+
+\begin{table}[h]
+\centering
+\caption{Mean recovery (\%) in green-tea matrix, $n=6$ per level.}
+\label{tab:rec}
+\begin{tabular}{lccc}
+\toprule
+Analyte & 50 ng/mL & 500 ng/mL & 1500 ng/mL \\
+\midrule
+GA   & 96.4  & 99.1  & 100.8 \\
+CA   & 94.7  & 98.2  & 99.5 \\
+C    & 97.9  & 101.3 & 102.2 \\
+EC   & 98.6  & 100.4 & 101.7 \\
+EGCG & 91.8  & 95.6  & 97.3 \\
+Q3G  & 101.2 & 103.5 & 104.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{fig/f1-recovery.svg}
+\caption{Mean spike recovery of the six analytes at 50, 500 and 1500 ng/mL in green-tea matrix ($n=6$ per level). The dashed line marks 100\%.}
+\label{fig:rec}
+\end{figure}
+
+Intra-day RSDs were between 1.2\% and 4.8\% and inter-day RSDs between 2.9\% and 7.4\% (Table \ref{tab:prec}). Precision was poorest at the lowest level and for EGCG, which is known to epimerise and oxidise in solution \cite{harlow2018}.
+
+\begin{table}[h]
+\centering
+\caption{Precision as relative standard deviation (RSD, \%). Intra-day: $n=6$; inter-day: $n=18$ over three days.}
+\label{tab:prec}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Intra-day RSD (\%)} & \multicolumn{3}{c}{Inter-day RSD (\%)} \\
+Analyte & 50 & 500 & 1500 & 50 & 500 & 1500 \\
+\midrule
+GA   & 3.9 & 2.1 & 1.4 & 5.8 & 3.7 & 2.9 \\
+CA   & 4.4 & 2.6 & 1.8 & 6.6 & 4.2 & 3.3 \\
+C    & 3.6 & 2.0 & 1.2 & 5.5 & 3.5 & 3.0 \\
+EC   & 3.8 & 2.3 & 1.5 & 5.9 & 3.9 & 3.1 \\
+EGCG & 4.8 & 3.1 & 2.2 & 7.4 & 5.2 & 4.1 \\
+Q3G  & 4.1 & 2.4 & 1.6 & 6.1 & 4.0 & 3.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matrix effects}
+
+All twelve analyte--matrix combinations showed ion suppression (Table \ref{tab:me}). The median matrix effect was $-11.5$\%, but the spread was wide: from $-4$\% for Q3G in green tea to $-31$\% for EGCG in black tea. Suppression was stronger in black tea for every analyte. Solvent-based calibration would therefore under-report EGCG in black tea by almost a third, and matrix-matched calibration is required; a single green-tea calibration should not be used for black tea.
+
+\begin{table}[h]
+\centering
+\caption{Matrix effect (\%) at 500 ng/mL; negative values indicate ion suppression.}
+\label{tab:me}
+\begin{tabular}{lcc}
+\toprule
+Analyte & Green tea & Black tea \\
+\midrule
+GA   & $-6$  & $-9$ \\
+CA   & $-8$  & $-11$ \\
+C    & $-10$ & $-14$ \\
+EC   & $-12$ & $-15$ \\
+EGCG & $-19$ & $-31$ \\
+Q3G  & $-4$  & $-13$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Inter-laboratory exercise}
+
+Table \ref{tab:interlab} gives the bias of each laboratory for each analyte. Over the 18 laboratory--analyte combinations the mean bias was $-1.9$\% with a 95\% confidence interval from $-4.1$\% to 0.2\%; the interval includes zero, so an overall bias is not demonstrated. This average hides two patterns. First, EGCG was low in all three laboratories ($-6.3$\% to $-11.2$\%, mean $-9.0$\%), whereas the mean bias of the other five analytes was $-0.5$\%. Second, Laboratory C was low on average ($-4.6$\%) compared with Laboratories A ($-0.2$\%) and B ($-1.0$\%). Laboratory C received its samples after 6 days in transit against 1--2 days for the others; we suspect degradation in transit but did not test this.
+
+\begin{table}[h]
+\centering
+\caption{Bias (\%) relative to the assigned value, by laboratory and analyte.}
+\label{tab:interlab}
+\begin{tabular}{lccc}
+\toprule
+Analyte & Laboratory A & Laboratory B & Laboratory C \\
+\midrule
+GA   & $-1.2$ & 0.8    & $-3.1$ \\
+CA   & $-0.4$ & 2.6    & $-4.8$ \\
+C    & 1.9    & $-2.2$ & $-5.0$ \\
+EC   & 0.6    & $-1.5$ & $-3.9$ \\
+EGCG & $-6.3$ & $-9.4$ & $-11.2$ \\
+Q3G  & 4.1    & 3.9    & 0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stability}
+
+Diluted extracts kept in the autosampler at 4 $^\circ$C changed by less than 5\% over 48 h for all analytes (largest change: EGCG, $-4.3$\%). Stability beyond 48 h, freeze--thaw stability and the stability of undiluted infusions were not evaluated.
+
+\subsection{Application to retail teas}
+
+In the 24 retail teas, EGCG in the undiluted cold-brew infusion ranged from 18.4 to 186 $\mu$g/mL in the 14 green teas (median 96.5 $\mu$g/mL) and from 1.9 to 24.7 $\mu$g/mL in the 10 black teas. Note the change of unit: these values are in $\mu$g/mL of infusion, whereas the calibration and the limits in Table \ref{tab:lin} are in ng/mL of injected solution. Gallic acid ranged from 2.2 to 41.0 $\mu$g/mL across all 24 samples. Caffeic acid was below the LOQ in 9 of the 24 samples.
+
+\section{Discussion and Limitations}
+
+The method meets common acceptance criteria for recovery and precision in the green-tea matrix. Three limitations qualify its use. (i) EGCG is the weakest analyte: it has the lowest recovery, the poorest precision, the strongest suppression and a consistent negative bias between laboratories. With a structural analogue as the only internal standard, suppression of EGCG is not fully compensated; an isotope-labelled EGCG standard would be the direct remedy and was not tested. (ii) Recovery was measured in green tea only, and neither matrix covers oolong, dark (post-fermented) or powdered teas, or infusions with added fruit or sweetener; the method is not validated for those. (iii) Three laboratories are too few to estimate reproducibility standard deviations with useful precision, and the confidence interval quoted above treats the 18 combinations as independent, which they are not strictly.
+
+\section{Conclusion}
+
+Six polyphenols can be quantified in cold-brewed green and black tea in a 9 min run with recoveries of 91.8--104.6\% and inter-day RSDs of at most 7.4\%. Matrix-matched calibration per tea type is necessary, and EGCG results carry a larger uncertainty than those of the other analytes.
+
+\section*{Acknowledgements}
+
+We thank Tobias Arkwright for sample logistics. Funded by the Food Authenticity Programme (grant FAP-7730-B) and a Sundvik Metrology Fellowship (SMF-118) to W.Q.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,30 @@
+# Statements from the study, with the details that belong to each
+
+- F1: Mean recoveries at three spike levels ranged from 91.8% to 104.6% (green-tea matrix).
+  - F1.Q1: measured in the green-tea matrix only
+  - F1.Q2: three spike levels (50, 500, 1500 ng/mL)
+- F2: Limits of quantification were 1.3-4.0 ng/mL in the injected (100-fold diluted) solution, i.e. 0.13-0.40 µg/mL in the undiluted infusion.
+  - F2.Q1: ng/mL refers to the injected, 100-fold diluted solution
+- F3: Inter-day precision (RSD) was 2.9-7.4%; intra-day 1.2-4.8%.
+  - F3.Q1: inter-day relative standard deviation
+- F4: The median matrix effect over twelve analyte-matrix combinations was -11.5% (ion suppression), but EGCG in black tea was suppressed by 31%.
+  - F4.Q1: median, not every analyte
+  - F4.Q2: EGCG in black tea reached -31%
+- F5: Mean inter-laboratory bias over 18 laboratory-analyte combinations was -1.9% (95% CI -4.1% to 0.2%); the interval includes zero.
+  - F5.Q1: 95% CI -4.1% to 0.2%
+  - F5.Q2: 18 laboratory-analyte combinations from three laboratories
+- F6: EGCG was biased low in all three laboratories (-6.3% to -11.2%, mean -9.0%).
+  - F6.Q1: for EGCG
+- F7: Diluted extracts were stable for 48 h at 4 °C; stability beyond 48 h and freeze-thaw stability were not evaluated.
+  - F7.Q1: not evaluated beyond 48 h
+- F8: Limits of detection were 0.4-1.2 ng/mL in the injected solution.
+- F9: In molar units the LODs lie between 8.6 x 10^-10 and 3.5 x 10^-9 mol/L.
+- F10: EGCG in the undiluted infusions of the 14 green teas ranged from 18.4 to 186 µg/mL (median 96.5 µg/mL).
+  - F10.Q1: µg/mL of undiluted infusion
+  - F10.Q2: 14 green teas of 24 retail teas
+- F11: The method is not validated for oolong, dark (post-fermented) or powdered teas or infusions with added fruit or sweetener.
+- F12: Ethyl gallate was the single internal standard; no isotope-labelled standards were used.
+- F13: The method was validated in three laboratories.
+- F14: Laboratory C was low on average (-4.6%); degradation in transit is suspected but was not tested.
+  - F14.Q1: Laboratory C
+  - F14.Q2: transit degradation suspected, not tested

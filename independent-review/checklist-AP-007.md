@@ -1,0 +1,27 @@
+# Statements from the study, with the details that belong to each
+
+- F1: In simulation (200 episodes) CQ-Bath had a steady-state MAE of 0.12 °C against 0.19 °C for the factory-default PID, about 37% lower.
+  - F1.Q1: in simulation only
+  - F1.Q2: degrees Celsius
+- F2: On hardware (12 paired runs on one bath) the MAE was 0.21 °C for CQ-Bath against 0.23 °C for PID; the difference was not statistically significant (p = 0.16).
+  - F2.Q1: not statistically significant (p = 0.16)
+  - F2.Q2: 12 paired runs
+  - F2.Q3: on the real bath
+- F3: With the lid open for 60 s, the mean peak deviation was larger for CQ-Bath (0.84 °C) than for PID (0.61 °C): the learned policy was worse.
+  - F3.Q1: lid-open disturbance test
+  - F3.Q2: CQ-Bath was worse than PID
+- F4: The baseline is a PID with factory-default gains; no comparison with a re-tuned PID was made.
+- F5: The paired hardware difference was -0.02 °C, 95% CI -0.049 to 0.009 °C.
+  - F5.Q1: the interval includes zero
+- F6: The hardware test used one bath and 12 paired runs and is preliminary; the simulation advantage is not yet a hardware result.
+- F7: Setpoints above 60 °C, other bath volumes, oil baths and runs longer than 2 hours were not evaluated.
+  - F7.Q1: not evaluated
+- F8: CQ-Bath had the lower error in 7 of the 12 hardware runs and the higher error in 5.
+- F9: The policy was trained offline on 310 hours of 1 Hz logs from three baths of the same model under the factory-default PID.
+- F10: Settling time in simulation fell from 418 s to 352 s; on hardware it was 371 s against 402 s (not tested for significance).
+  - F10.Q1: seconds
+  - F10.Q2: in simulation
+- F11: The training logs contained only 9 lid-open events, which may explain the worse disturbance response; this has not been verified.
+  - F11.Q1: an unverified explanation
+- F12: The steady-state MAE reduction of about 37% was obtained in simulation.
+  - F12.Q1: in simulation only

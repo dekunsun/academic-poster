@@ -1,0 +1,43 @@
+# 2026-12-24T04:36:10Z
+2.1.357 (Claude Code)
+$ claude plugin marketplace add dekunsun/academic-poster
+Adding marketplace…Cloning via HTTPS: https://github.com/dekunsun/academic-poster.git
+Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): https://github.com/dekunsun/academic-poster.git
+Clone complete, validating marketplace…
+Cleaning up old marketplace cache…
+√ Successfully added marketplace: academic-poster (declared in user settings)
+$ claude plugin install academic-poster@academic-poster
+Installing plugin "academic-poster@academic-poster"...√ Successfully installed plugin: academic-poster@academic-poster (scope: user)
+$ claude plugin list
+Installed plugins:
+
+  > academic-poster@academic-poster
+    Version: 1.5.0
+    Scope: user
+    Status: √ enabled
+
+Built-in plugins:
+
+  > cc-plugin-agents-md@builtin
+    Status: √ enabled
+
+  > cc-plugin-flag-gate@builtin
+    Status: √ enabled
+
+  > cc-plugin-flag@builtin
+    Status: √ enabled
+
+  > cc-plugin-plugin-authoring@builtin
+    Status: √ enabled
+
+  > cc-plugin-privacy@builtin
+    Status: √ enabled
+
+  > cc-plugin-telemetry@builtin
+    Status: √ enabled
+
+$ diff -r <installed copy> <main d8a0184>/plugins/academic-poster
+identical (the client's own .in_use marker ignored, if present)
+$ git rev-parse (installed commit)
+        "gitCommitSha": "d8a01840dbfb1f0d81d1d7a5a63d873b48417d3f",

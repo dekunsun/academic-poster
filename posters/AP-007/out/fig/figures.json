@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "created": "2026-12-24T04:23:29.393Z",
+  "inputs": [
+    {
+      "path": "../../input/fig/f1.svg",
+      "sha256": "1ee0e814418236811dbe696e84c6b82cb0f3a0b68a953f560edc921d2add573c"
+    },
+    {
+      "path": "../../input/fig/f2.svg",
+      "sha256": "7876dfdbe68deae989eff86e78a17d206374ccb60808824704e630984bfd4d05"
+    }
+  ],
+  "dpi": 600,
+  "figures": [
+    {
+      "id": "F1",
+      "file": "f1.svg",
+      "sha256": "1ee0e814418236811dbe696e84c6b82cb0f3a0b68a953f560edc921d2add573c",
+      "kind": "file",
+      "pixels": [
+        720,
+        480
+      ],
+      "origin": {
+        "file": "f1.svg"
+      }
+    },
+    {
+      "id": "F2",
+      "file": "f2.svg",
+      "sha256": "7876dfdbe68deae989eff86e78a17d206374ccb60808824704e630984bfd4d05",
+      "kind": "file",
+      "pixels": [
+        820,
+        460
+      ],
+      "origin": {
+        "file": "f2.svg"
+      }
+    }
+  ],
+  "warnings": []
+}

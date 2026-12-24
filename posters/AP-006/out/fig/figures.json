@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "created": "2026-12-24T04:23:27.982Z",
+  "inputs": [
+    {
+      "path": "../../input",
+      "sha256": null
+    }
+  ],
+  "dpi": 600,
+  "figures": [
+    {
+      "id": "F1",
+      "file": "f1-recovery.svg",
+      "sha256": "8e82ee5fad7eb8c9cf0a8ba6ce283e8f48e5abd8b529084ce39a55bd3547eb59",
+      "kind": "latex-file",
+      "pixels": [
+        1000,
+        520
+      ],
+      "origin": {
+        "file": "paper.tex",
+        "line": 108,
+        "include": "fig/f1-recovery.svg",
+        "label": "fig:rec",
+        "caption": "Mean spike recovery of the six analytes at 50, 500 and 1500 ng/mL in green-tea matrix ($n=6$ per level). The dashed line marks 100\\%.",
+        "source": "fig/f1-recovery.svg"
+      }
+    }
+  ],
+  "warnings": []
+}

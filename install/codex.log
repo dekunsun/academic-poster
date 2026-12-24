@@ -1,0 +1,15 @@
+# 2026-12-24T04:36:12Z
+codex-cli 0.180.0
+$ codex plugin marketplace add dekunsun/academic-poster
+Added marketplace `academic-poster` from https://github.com/dekunsun/academic-poster.git.
+Installed marketplace root: <CODEX_HOME>/.tmp/marketplaces/academic-poster
+$ codex plugin add academic-poster@academic-poster
+Added plugin `academic-poster` from marketplace `academic-poster`.
+Installed plugin root: <CODEX_HOME>/plugins/cache/academic-poster/academic-poster/1.5.0
+$ codex plugin list (this plugin)
+academic-poster@academic-poster  installed, enabled  1.5.0    <CODEX_HOME>/.tmp/marketplaces/academic-poster/plugins/academic-poster
+$ diff -r <installed copy> <main d8a0184>/plugins/academic-poster
+identical
+$ codex debug prompt-input (is the skill offered to the model?)
+academic-poster:academic-poster: (file: r1/academic-poster/1.5.0/skills/academic-poster/SKILL.md)
+# not signed in; no model was called

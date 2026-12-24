@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" font-family="Helvetica, Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img">
+<!-- Synthetic figure written for the Academic Poster Benchmark; not real research. -->
+<!-- y scale: value 0 at y=385px, value 0.3 at y=60px, linear (1083.3333 px per unit) -->
+<!-- categories: 2 equal bands of 305.0px from x=80px -->
+<title>仿真与实机的稳态平均绝对误差 / Steady-state MAE in simulation and on hardware</title>
+<rect x="0" y="0" width="720" height="480" fill="#ffffff"/>
+<text x="360.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">稳态平均绝对误差 / Steady-state mean absolute error</text>
+<line x1="80" y1="385.0" x2="690" y2="385.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="389.0" text-anchor="end" font-size="13">0.00</text>
+<line x1="80" y1="330.8" x2="690" y2="330.8" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="334.8" text-anchor="end" font-size="13">0.05</text>
+<line x1="80" y1="276.7" x2="690" y2="276.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="280.7" text-anchor="end" font-size="13">0.10</text>
+<line x1="80" y1="222.5" x2="690" y2="222.5" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="226.5" text-anchor="end" font-size="13">0.15</text>
+<line x1="80" y1="168.3" x2="690" y2="168.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="172.3" text-anchor="end" font-size="13">0.20</text>
+<line x1="80" y1="114.2" x2="690" y2="114.2" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="118.2" text-anchor="end" font-size="13">0.25</text>
+<line x1="80" y1="60.0" x2="690" y2="60.0" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="64.0" text-anchor="end" font-size="13">0.30</text>
+<text x="20" y="222.5" text-anchor="middle" font-size="14" transform="rotate(-90 20 222.5)">平均绝对误差 MAE (°C)</text>
+<text x="232.5" y="405" text-anchor="middle" font-size="13">仿真 Simulation</text>
+<text x="232.5" y="421" text-anchor="middle" font-size="12" fill="#444444">200 回合 / 200 episodes</text>
+<text x="537.5" y="405" text-anchor="middle" font-size="13">实机 Hardware</text>
+<text x="537.5" y="421" text-anchor="middle" font-size="12" fill="#444444">12 次配对运行 / 12 paired runs</text>
+<text x="385.0" y="462" text-anchor="middle" font-size="14">评测环境 / Test environment</text>
+<rect x="156.2" y="179.2" width="74.2" height="205.8" fill="#d98c1f"/>
+<text x="193.4" y="173.2" text-anchor="middle" font-size="12">0.19</text>
+<rect x="232.5" y="255.0" width="74.2" height="130.0" fill="#1f4e79"/>
+<text x="269.6" y="249.0" text-anchor="middle" font-size="12">0.12</text>
+<rect x="461.2" y="135.8" width="74.2" height="249.2" fill="#d98c1f"/>
+<text x="498.4" y="129.8" text-anchor="middle" font-size="12">0.23</text>
+<rect x="537.5" y="157.5" width="74.2" height="227.5" fill="#1f4e79"/>
+<text x="574.6" y="151.5" text-anchor="middle" font-size="12">0.21</text>
+<rect x="90" y="28" width="16" height="12" fill="#d98c1f"/>
+<text x="114" y="38" font-size="13">PID 基线 / PID baseline</text>
+<rect x="300.20000000000005" y="28" width="16" height="12" fill="#1f4e79"/>
+<text x="324.20000000000005" y="38" font-size="13">CQ-Bath（本文 / ours）</text>
+<line x1="80" y1="385" x2="690" y2="385" stroke="#333333" stroke-width="1.5"/><line x1="80" y1="385" x2="80" y2="60" stroke="#333333" stroke-width="1.5"/>
+</svg>

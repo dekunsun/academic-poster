@@ -1,0 +1,1272 @@
+{
+  "verdict": "DRAFT",
+  "note": "render.mjs checks layout and print only; run health.mjs for the full verdict and coverage",
+  "engine": "playwright",
+  "browserSandbox": false,
+  "board": {
+    "name": "36x48in",
+    "mm": [
+      914.4,
+      1219.2
+    ],
+    "bleedMm": 0,
+    "sheetIn": null
+  },
+  "round": 3,
+  "reordered": null,
+  "grid": {
+    "before": "2-2-2-3",
+    "after": "2-2-2-3"
+  },
+  "layout": {
+    "mode": "keep"
+  },
+  "wroteLayout": true,
+  "dryRun": false,
+  "savedAsDraft": false,
+  "skeleton": "2-2-2-3|cold brew needs its own validation>method: dilute, inject, compare in three laboratories>recovery stayed within the 90–110% window in green tea>low ng/ml limits; precision weakest for egcg>black tea needs its own calibration>between laboratories, egcg was consistently low>applied to 24 retail teas>limits of the validation>conclusions",
+  "style": {
+    "name": "classic",
+    "masthead": "band",
+    "panels": "card",
+    "type": "sans",
+    "paper": "white"
+  },
+  "figures": [
+    {
+      "src": "fig/f1-recovery.svg",
+      "panel": "Recovery stayed within the 90–110% window in green tea",
+      "hPct": 17.99,
+      "wPct": 46.13,
+      "areaPct": 8.3,
+      "boxPct": 83,
+      "ppi": 60
+    },
+    {
+      "src": "(inline svg)",
+      "panel": "Black tea needs its own calibration",
+      "hPct": 15.65,
+      "wPct": 35.73,
+      "areaPct": 5.59,
+      "boxPct": 90,
+      "ppi": null
+    },
+    {
+      "src": "(inline svg)",
+      "panel": "Between laboratories, EGCG was consistently low",
+      "hPct": 13.61,
+      "wPct": 47.82,
+      "areaPct": 6.51,
+      "boxPct": 92,
+      "ppi": null
+    },
+    {
+      "src": "(inline svg)",
+      "panel": "Applied to 24 retail teas",
+      "hPct": 6.06,
+      "wPct": 28.47,
+      "areaPct": 1.73,
+      "boxPct": 83,
+      "ppi": null
+    }
+  ],
+  "source": {
+    "path": "poster.html",
+    "sha256": "b7928ecf4746dfdaf4a9d28585f66df8085ee51b87c34a2a065ff2e3fb72c464"
+  },
+  "outputs": {
+    "pdf": {
+      "path": "poster.pdf",
+      "sha256": "6504247899c025336e9e576f61802a37e73eafc21c0eed4d8b96caba6e2b924c"
+    },
+    "preview": {
+      "path": "poster-preview.png",
+      "sha256": "9d2a01bccf3ac6516f497e9840d814ed81560868690f46426ba9ee0bb06cda1f"
+    }
+  },
+  "backups": [],
+  "files": {
+    "html": "poster.html",
+    "pdf": "poster.pdf",
+    "preview": "poster-preview.png"
+  },
+  "checks": [
+    {
+      "id": "overflow",
+      "state": "PASS",
+      "detail": "no text is clipped, overflows or overlaps"
+    },
+    {
+      "id": "figure-size",
+      "state": "ADVICE",
+      "detail": "small figure(s): (inline svg) 6.06% of the page height (aim for 8% or more): give the panel more room, or crop the figure to the part that matters"
+    },
+    {
+      "id": "images",
+      "state": "PASS",
+      "detail": "all 1 images load"
+    },
+    {
+      "id": "fonts",
+      "state": "PASS",
+      "detail": "every character has a font (10 non-ASCII characters checked)"
+    },
+    {
+      "id": "whitespace",
+      "state": "PASS",
+      "detail": "4.88% of the page carries nothing (aim for 12% or less)"
+    },
+    {
+      "id": "alignment",
+      "state": "ADVICE",
+      "detail": "column bottoms within a row differ by 3.24% of the page height"
+    },
+    {
+      "id": "density",
+      "state": "ADVICE",
+      "detail": "821 words on 1.115 m² = 736 per m² (aim for 400 to 600)"
+    },
+    {
+      "id": "type",
+      "state": "PASS",
+      "detail": "body 26.9 pt (aim for 25.3 pt or more on this board); smallest 21.3 pt (note size 21.3 pt)"
+    },
+    {
+      "id": "figures",
+      "state": "ADVICE",
+      "detail": "1 figure from the work (two or more reads as a research poster)"
+    },
+    {
+      "id": "colours",
+      "state": "PASS",
+      "detail": "1 main hue family besides neutrals (aim for two or fewer)"
+    },
+    {
+      "id": "resolution",
+      "state": "PASS",
+      "detail": "every figure has 150 ppi or more at print size"
+    },
+    {
+      "id": "main-finding",
+      "state": "PASS",
+      "detail": "main finding: 30 words (aim for 35 or fewer)"
+    },
+    {
+      "id": "contrast",
+      "state": "PASS",
+      "detail": "all 217 text elements meet WCAG AA, also under simulated colour blindness"
+    },
+    {
+      "id": "print-size",
+      "state": "PASS",
+      "detail": "1 page, 914.4 × 1219.2 mm; board 914.4 × 1219.2 mm"
+    },
+    {
+      "id": "evidence",
+      "state": "NOT_VERIFIED",
+      "detail": "numbers are checked against their sources by claims.mjs (health.mjs runs everything)"
+    },
+    {
+      "id": "active-content",
+      "state": "PASS",
+      "detail": "no scripts, handlers, frames or forms besides the plugin's own script"
+    }
+  ],
+  "facts": {
+    "board": {
+      "name": "36x48in",
+      "mm": [
+        914.4,
+        1219.1999999999998
+      ],
+      "px": [
+        3456,
+        4608
+      ]
+    },
+    "layout": {
+      "board": "36x48in",
+      "scale": 1,
+      "rows": "0.67fr 1.16fr 1.12fr 0.73fr",
+      "cols": [
+        "1fr 1.55fr",
+        "1.5fr 1fr",
+        "1fr 1.3fr",
+        "1.1fr 1.36fr 0.95fr"
+      ],
+      "masthead": "band",
+      "panels": "card",
+      "type": "sans",
+      "paper": "white",
+      "palette": {
+        "band": "#1d4d31",
+        "accent": "#1d4d31",
+        "tint": "#e8edea",
+        "bandInk": "#ffffff"
+      }
+    },
+    "overflow": [],
+    "textOverlaps": [],
+    "header": {
+      "pct": 19.4,
+      "titlePct": 9.2,
+      "leadPct": 2.5,
+      "bylinePct": 4.3,
+      "titleWords": 27
+    },
+    "gridOverflowPx": 0,
+    "wastePct": 4.88,
+    "sideEmptyPct": 0,
+    "holes": [
+      {
+        "panel": "Conclusions",
+        "pct": 0.74,
+        "wPct": 100,
+        "hPct": 27,
+        "page": [
+          73.2,
+          92.6,
+          24.3,
+          3
+        ]
+      }
+    ],
+    "holesPct": 0.74,
+    "figurePct": 22.12,
+    "panels": [
+      {
+        "title": "Cold brew needs its own validation",
+        "overflowPx": 0,
+        "unusedPct": 0.29,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Method: dilute, inject, compare in three laboratories",
+        "overflowPx": 0,
+        "unusedPct": 0.11,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Recovery stayed within the 90–110% window in green tea",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 1.69,
+        "figures": 1
+      },
+      {
+        "title": "Low ng/mL limits; precision weakest for EGCG",
+        "overflowPx": 0,
+        "unusedPct": 0.07,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Black tea needs its own calibration",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0.6,
+        "figures": 1
+      },
+      {
+        "title": "Between laboratories, EGCG was consistently low",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0.59,
+        "figures": 1
+      },
+      {
+        "title": "Applied to 24 retail teas",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0.36,
+        "figures": 1
+      },
+      {
+        "title": "Limits of the validation",
+        "overflowPx": 0,
+        "unusedPct": 0.32,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "Conclusions",
+        "overflowPx": 0,
+        "unusedPct": 0.86,
+        "letterboxPct": 0,
+        "figures": 0
+      }
+    ],
+    "figures": [
+      {
+        "src": "fig/f1-recovery.svg",
+        "panel": "Recovery stayed within the 90–110% window in green tea",
+        "hPct": 17.99,
+        "wPct": 46.13,
+        "areaPct": 8.3,
+        "boxPct": 83
+      },
+      {
+        "src": "(inline svg)",
+        "panel": "Black tea needs its own calibration",
+        "hPct": 15.65,
+        "wPct": 35.73,
+        "areaPct": 5.59,
+        "boxPct": 90
+      },
+      {
+        "src": "(inline svg)",
+        "panel": "Between laboratories, EGCG was consistently low",
+        "hPct": 13.61,
+        "wPct": 47.82,
+        "areaPct": 6.51,
+        "boxPct": 92
+      },
+      {
+        "src": "(inline svg)",
+        "panel": "Applied to 24 retail teas",
+        "hPct": 6.06,
+        "wPct": 28.47,
+        "areaPct": 1.73,
+        "boxPct": 83
+      }
+    ],
+    "collapsed": 0,
+    "overlapPx": 0,
+    "images": [
+      {
+        "src": "fig/f1-recovery.svg",
+        "loaded": true,
+        "ppi": 60,
+        "inFigure": true,
+        "role": "figure"
+      }
+    ],
+    "inlineSvg": [
+      {
+        "panel": "Black tea needs its own calibration",
+        "textPt": 21.6
+      },
+      {
+        "panel": "Between laboratories, EGCG was consistently low",
+        "textPt": 26.3
+      },
+      {
+        "panel": "Applied to 24 retail teas",
+        "textPt": 20
+      }
+    ],
+    "claims": [
+      {
+        "id": "run",
+        "text": "9 min",
+        "edited": false,
+        "panel": "masthead",
+        "context": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions Priyanka Raghunathan1,†, Mateus Calderwood2,†, Shu-fen Hsiao3, Oleksandr Tymchenko1, Amara Nwachukwu-Bell2, Jonas Hallgrimsson4, Leilani Kahananui3, Rafael Ibáñez-Montoro5, Wen Qiaoling1,4, Dorothea Kessel1,* 1Laboratory for Food Analytical Chemistry, Northmoor University 2Department of Chemistry, Estuary State College 3Tea Science Unit, Kaolin Valley Agricultural Research Station 4Centre for Metrology in Chemistry, Sundvik Institute of Technology 5Mass Spectrometry Core Facility, Altamira Polytechnic † These authors contributed equally. * Corresponding author: d.kessel@northmoor.example Main finding: One 9 min run quantifies six polyphenols, with green-tea recoveries of 91.8–104.6% and inter-day RSD of at most 7.4%. EGCG is the weak point: −9.0% mean bias across three laboratories."
+      },
+      {
+        "id": "rec",
+        "text": "91.8–104.6%",
+        "edited": false,
+        "panel": "masthead",
+        "context": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions Priyanka Raghunathan1,†, Mateus Calderwood2,†, Shu-fen Hsiao3, Oleksandr Tymchenko1, Amara Nwachukwu-Bell2, Jonas Hallgrimsson4, Leilani Kahananui3, Rafael Ibáñez-Montoro5, Wen Qiaoling1,4, Dorothea Kessel1,* 1Laboratory for Food Analytical Chemistry, Northmoor University 2Department of Chemistry, Estuary State College 3Tea Science Unit, Kaolin Valley Agricultural Research Station 4Centre for Metrology in Chemistry, Sundvik Institute of Technology 5Mass Spectrometry Core Facility, Altamira Polytechnic † These authors contributed equally. * Corresponding author: d.kessel@northmoor.example Main finding: One 9 min run quantifies six polyphenols, with green-tea recoveries of 91.8–104.6% and inter-day RSD of at most 7.4%. EGCG is the weak point: −9.0% mean bias across three laboratories."
+      },
+      {
+        "id": "rsd",
+        "text": "7.4%",
+        "edited": false,
+        "panel": "masthead",
+        "context": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions Priyanka Raghunathan1,†, Mateus Calderwood2,†, Shu-fen Hsiao3, Oleksandr Tymchenko1, Amara Nwachukwu-Bell2, Jonas Hallgrimsson4, Leilani Kahananui3, Rafael Ibáñez-Montoro5, Wen Qiaoling1,4, Dorothea Kessel1,* 1Laboratory for Food Analytical Chemistry, Northmoor University 2Department of Chemistry, Estuary State College 3Tea Science Unit, Kaolin Valley Agricultural Research Station 4Centre for Metrology in Chemistry, Sundvik Institute of Technology 5Mass Spectrometry Core Facility, Altamira Polytechnic † These authors contributed equally. * Corresponding author: d.kessel@northmoor.example Main finding: One 9 min run quantifies six polyphenols, with green-tea recoveries of 91.8–104.6% and inter-day RSD of at most 7.4%. EGCG is the weak point: −9.0% mean bias across three laboratories."
+      },
+      {
+        "id": "mbE",
+        "text": "−9.0%",
+        "edited": false,
+        "panel": "masthead",
+        "context": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions Priyanka Raghunathan1,†, Mateus Calderwood2,†, Shu-fen Hsiao3, Oleksandr Tymchenko1, Amara Nwachukwu-Bell2, Jonas Hallgrimsson4, Leilani Kahananui3, Rafael Ibáñez-Montoro5, Wen Qiaoling1,4, Dorothea Kessel1,* 1Laboratory for Food Analytical Chemistry, Northmoor University 2Department of Chemistry, Estuary State College 3Tea Science Unit, Kaolin Valley Agricultural Research Station 4Centre for Metrology in Chemistry, Sundvik Institute of Technology 5Mass Spectrometry Core Facility, Altamira Polytechnic † These authors contributed equally. * Corresponding author: d.kessel@northmoor.example Main finding: One 9 min run quantifies six polyphenols, with green-tea recoveries of 91.8–104.6% and inter-day RSD of at most 7.4%. EGCG is the weak point: −9.0% mean bias across three laboratories."
+      },
+      {
+        "id": "bre",
+        "text": "4–25",
+        "edited": false,
+        "panel": "Cold brew needs its own validation",
+        "context": "Methods validated for hot infusions cannot be assumed to transfer to cold brew. Cold brewing (water at 4–25 °C, several hours) extracts polyphenols more slowly and in different proportions.[1] Less caffeine but comparable sugars and pectins change ion suppression in electrospray.[2] Analytes: gallic acid (GA), caffeic acid (CA), catechin (C), epicatechin (EC), epigallocatechin gallate (EGCG), quercetin-3-glucoside (Q3G)"
+      },
+      {
+        "id": "leaf",
+        "text": "5.0 g",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "water",
+        "text": "500 mL",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "temp",
+        "text": "4",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "time",
+        "text": "12 h",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "filt",
+        "text": "0.22 µm",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "dil",
+        "text": "100-fold",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "fa",
+        "text": "0.1%",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "colL",
+        "text": "100 mm",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "colD",
+        "text": "2.1 mm",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "col",
+        "text": "1.7 µm",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "run",
+        "text": "9 min",
+        "edited": false,
+        "panel": "Method: dilute, inject, compare in three laboratories",
+        "context": "Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition."
+      },
+      {
+        "id": "win",
+        "text": "90–110%",
+        "edited": false,
+        "panel": "Recovery stayed within the 90–110% window in green tea",
+        "context": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions Priyanka Raghunathan1,†, Mateus Calderwood2,†, Shu-fen Hsiao3, Oleksandr Tymchenko1, Amara Nwachukwu-Bell2, Jonas Hallgrimsson4, Leilani Kahananui3, Rafael Ibáñez-Montoro5, Wen Qiaoling1,4, Dorothea Kessel1,* 1Laboratory for Food Analytical Chemistry, Northmoor University 2Department of Chemistry, Estuary State College 3Tea Science Unit, Kaolin Valley Agricultural Research Station 4Centre for Metrology in Chemistry, Sundvik Institute of Technology 5Mass Spectrometry Core Facility, Altamira Polytechnic † These authors contributed equally. * Corresponding author: d.kessel@northmoor.example Main finding: One 9 min run quantifies six polyphenols, with green-tea recoveries of 91.8–104.6% and inter-day RSD of at most 7.4%. EGCG is the weak point: −9.0% mean bias across three laboratories. 01Cold brew needs its own validationMethods validated for hot infusions cannot be assumed to transfer to cold brew. Cold brewing (water at 4–25 °C, several hours) extracts polyphenols more slowly and in different proportions.[1] Less caffeine but comparable sugars and pectins change ion suppression in electrospray.[2] Analytes: gallic acid (GA), caffeic acid (CA), catechin (C), epicatechin (EC), epigallocatechin gallate (EGCG), quercetin-3-glucoside (Q3G) 02Method: dilute, inject, compare in three laboratories Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition. 03Recovery stayed within the 90–110% window in green teaMean spike recovery, green-tea matrix only, n = 6 per level. Lowest: EGCG, 91.8% at 50 ng/mL. The vertical axis starts at 80%; the dashed line marks 100%. 04Low ng/mL limits; precision weakest for EGCGAnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days. 05Black tea needs its own calibrationEGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table. 06Between laboratories, EGCG was consistently lowEGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested. 07Applied to 24 retail teas050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples. 08Limits of the validationEGCG: the single internal standard does not fully compensate suppression. An isotope-labelled EGCG standard was not tested. Matrices: recovery in green tea only. Not validated for oolong, dark, powdered, fruit-added or sweetened teas. Laboratories: three are too few to estimate reproducibility precisely; the CI treats pairs as independent, which they are not strictly. Stability: diluted extracts changed by less than 5% over 48 h at 4 °C; longer storage, freeze–thaw and undiluted infusions were not evaluated. 09ConclusionsSix polyphenols can be quantified in cold-brewed green and black tea in one 9 min run. Matrix-matched calibration is necessary for each tea type. Do not use a green-tea calibration for black tea. EGCG results carry a larger uncertainty than those of the other analytes. References [1] Mbeki, Laurent & Ohashi, Food Process Lett. 9:55–63 (2020). [2] de Vries & Santoro, Anal. Methods Rev. 22:1180–1192 (2017). [3] Working Group on Method Validation, AAL-G-04, Association of Analytical Laboratories (2015). [4] Harlow & Petrescu, J. Beverage Chem. 14:201–215 (2018). Acknowledgements We thank Tobias Arkwright for sample logistics. Funded by the Food Authenticity Programme (grant FAP-7730-B) and a Sundvik Metrology Fellowship (SMF-118) to W.Q. Synthetic study written for the Academic Poster Benchmark; not real research."
+      },
+      {
+        "id": "n6",
+        "text": "6",
+        "edited": false,
+        "panel": "Recovery stayed within the 90–110% window in green tea",
+        "context": "Mean spike recovery, green-tea matrix only, n = 6 per level. Lowest: EGCG, 91.8% at 50 ng/mL. The vertical axis starts at 80%; the dashed line marks 100%."
+      },
+      {
+        "id": "recE",
+        "text": "91.8%",
+        "edited": false,
+        "panel": "Recovery stayed within the 90–110% window in green tea",
+        "context": "Mean spike recovery, green-tea matrix only, n = 6 per level. Lowest: EGCG, 91.8% at 50 ng/mL. The vertical axis starts at 80%; the dashed line marks 100%."
+      },
+      {
+        "id": "recE50",
+        "text": "50 ng/mL",
+        "edited": false,
+        "panel": "Recovery stayed within the 90–110% window in green tea",
+        "context": "Mean spike recovery, green-tea matrix only, n = 6 per level. Lowest: EGCG, 91.8% at 50 ng/mL. The vertical axis starts at 80%; the dashed line marks 100%."
+      },
+      {
+        "id": "lv50",
+        "text": "50",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lv500",
+        "text": "500",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "r2-GA",
+        "text": "0.9991",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lod-GA",
+        "text": "0.6",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loq-GA",
+        "text": "2.0",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p50-GA",
+        "text": "5.8",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p500-GA",
+        "text": "3.7",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p1500-GA",
+        "text": "2.9",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "r2-CA",
+        "text": "0.9987",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lod-CA",
+        "text": "0.5",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loq-CA",
+        "text": "1.7",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p50-CA",
+        "text": "6.6",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p500-CA",
+        "text": "4.2",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p1500-CA",
+        "text": "3.3",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "r2-C",
+        "text": "0.9994",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lod-C",
+        "text": "0.8",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loq-C",
+        "text": "2.7",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p50-C",
+        "text": "5.5",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p500-C",
+        "text": "3.5",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p1500-C",
+        "text": "3.0",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "r2-EC",
+        "text": "0.9993",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lod-EC",
+        "text": "0.8",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loq-EC",
+        "text": "2.7",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p50-EC",
+        "text": "5.9",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p500-EC",
+        "text": "3.9",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p1500-EC",
+        "text": "3.1",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "r2-EGCG",
+        "text": "0.9979",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lod-EGCG",
+        "text": "1.2",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loq-EGCG",
+        "text": "4.0",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p50-EGCG",
+        "text": "7.4",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p500-EGCG",
+        "text": "5.2",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p1500-EGCG",
+        "text": "4.1",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "r2-Q3G",
+        "text": "0.9990",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "lod-Q3G",
+        "text": "0.4",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loq-Q3G",
+        "text": "1.3",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p50-Q3G",
+        "text": "6.1",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p500-Q3G",
+        "text": "4.0",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "p1500-Q3G",
+        "text": "3.2",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "range",
+        "text": "5–2000",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "rangeQ",
+        "text": "2–2000",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "intra",
+        "text": "1.2–4.8%",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "loqinf",
+        "text": "0.13–0.40 µg/mL",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "sn3",
+        "text": "3",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "sn10",
+        "text": "10",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "n18",
+        "text": "18",
+        "edited": false,
+        "panel": "Low ng/mL limits; precision weakest for EGCG",
+        "context": "AnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days."
+      },
+      {
+        "id": "meE",
+        "text": "−31%",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "med",
+        "text": "−11.5%",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-black-GA",
+        "text": "−9",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-green-GA",
+        "text": "−6",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-black-CA",
+        "text": "−11",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-green-CA",
+        "text": "−8",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-black-C",
+        "text": "−14",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-green-C",
+        "text": "−10",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-black-EC",
+        "text": "−15",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-green-EC",
+        "text": "−12",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-black-EGCG",
+        "text": "−31",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-green-EGCG",
+        "text": "−19",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-black-Q3G",
+        "text": "−13",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me-green-Q3G",
+        "text": "−4",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "me500",
+        "text": "500 ng/mL",
+        "edited": false,
+        "panel": "Black tea needs its own calibration",
+        "context": "EGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table."
+      },
+      {
+        "id": "mbE",
+        "text": "−9.0%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "mbO",
+        "text": "−0.5%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "mA",
+        "text": "−0.2%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-A-GA",
+        "text": "−1.2",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-A-CA",
+        "text": "−0.4",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-A-C",
+        "text": "1.9",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-A-EC",
+        "text": "0.6",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-A-EGCG",
+        "text": "−6.3",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-A-Q3G",
+        "text": "4.1",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "mB",
+        "text": "−1.0%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-B-GA",
+        "text": "0.8",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-B-CA",
+        "text": "2.6",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-B-C",
+        "text": "−2.2",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-B-EC",
+        "text": "−1.5",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-B-EGCG",
+        "text": "−9.4",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-B-Q3G",
+        "text": "3.9",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "mC",
+        "text": "−4.6%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-C-GA",
+        "text": "−3.1",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-C-CA",
+        "text": "−4.8",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-C-C",
+        "text": "−5.0",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-C-EC",
+        "text": "−3.9",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-C-EGCG",
+        "text": "−11.2",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "il-C-Q3G",
+        "text": "0.4",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "mb",
+        "text": "−1.9%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "ci",
+        "text": "95%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "ciL",
+        "text": "−4.1%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "ciH",
+        "text": "0.2%",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "n18c",
+        "text": "18",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "tr6",
+        "text": "6 days",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "tr12",
+        "text": "1–2",
+        "edited": false,
+        "panel": "Between laboratories, EGCG was consistently low",
+        "context": "EGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested."
+      },
+      {
+        "id": "n24",
+        "text": "24",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "Development and Three-Laboratory Validation of an Ultra-High-Performance Liquid Chromatography Tandem Mass Spectrometry Method for the Simultaneous Quantification of Six Polyphenols in Cold-Brewed Green and Black Tea Infusions Priyanka Raghunathan1,†, Mateus Calderwood2,†, Shu-fen Hsiao3, Oleksandr Tymchenko1, Amara Nwachukwu-Bell2, Jonas Hallgrimsson4, Leilani Kahananui3, Rafael Ibáñez-Montoro5, Wen Qiaoling1,4, Dorothea Kessel1,* 1Laboratory for Food Analytical Chemistry, Northmoor University 2Department of Chemistry, Estuary State College 3Tea Science Unit, Kaolin Valley Agricultural Research Station 4Centre for Metrology in Chemistry, Sundvik Institute of Technology 5Mass Spectrometry Core Facility, Altamira Polytechnic † These authors contributed equally. * Corresponding author: d.kessel@northmoor.example Main finding: One 9 min run quantifies six polyphenols, with green-tea recoveries of 91.8–104.6% and inter-day RSD of at most 7.4%. EGCG is the weak point: −9.0% mean bias across three laboratories. 01Cold brew needs its own validationMethods validated for hot infusions cannot be assumed to transfer to cold brew. Cold brewing (water at 4–25 °C, several hours) extracts polyphenols more slowly and in different proportions.[1] Less caffeine but comparable sugars and pectins change ion suppression in electrospray.[2] Analytes: gallic acid (GA), caffeic acid (CA), catechin (C), epicatechin (EC), epigallocatechin gallate (EGCG), quercetin-3-glucoside (Q3G) 02Method: dilute, inject, compare in three laboratories Cold brew5.0 g leaf in 500 mL water, 4 °C, 12 h Filter and dilute0.22 µm; 100-fold in 0.1% formic acid UHPLCC18, 100 mm × 2.1 mm, 1.7 µm; 9 min gradient MS/MSNegative electrospray; two transitions per analyte Calibration: eight matrix-matched levels. Ethyl gallate is the only internal standard. Validation: six replicates per level; design follows a general guideline.[3] Three laboratories: the same two blind pooled samples, in triplicate on three days. Bias is relative to the value Laboratory A assigned by standard addition. 03Recovery stayed within the 90–110% window in green teaMean spike recovery, green-tea matrix only, n = 6 per level. Lowest: EGCG, 91.8% at 50 ng/mL. The vertical axis starts at 80%; the dashed line marks 100%. 04Low ng/mL limits; precision weakest for EGCGAnalyteR²LODng/mLLOQng/mLInter-day RSD (%) at ng/mL505001500GA0.99910.62.05.83.72.9CA0.99870.51.76.64.23.3C0.99940.82.75.53.53.0EC0.99930.82.75.93.93.1EGCG0.99791.24.07.45.24.1Q3G0.99900.41.36.14.03.2 Linear over 5–2000 ng/mL (2–2000 ng/mL for Q3G). Intra-day RSD was 1.2–4.8%. EGCG is known to epimerise and oxidise in solution.[4] LOQ in the undiluted infusion: 0.13–0.40 µg/mL. Limits refer to the injected solution (signal-to-noise 3 for detection, LOD; 10 for quantification, LOQ). RSD: relative standard deviation, n = 18 over three days. 05Black tea needs its own calibrationEGCG in black tea: −31% matrix effect, against a −11.5% median. black teagreen tea0−10−20−30GA−9−6CA−11−8C−14−10EC−15−12EGCG−31−19Q3G−13−4Matrix effect (%)Post-extraction addition at 500 ng/mL; negative values mean ion suppression, which was stronger in black tea for every analyte. Drawn from the paper’s matrix-effect table. 06Between laboratories, EGCG was consistently lowEGCG averaged −9.0% bias; the other five analytes averaged −0.5%. Laboratory Amean −0.2%−1.2−0.41.90.6−6.34.1Laboratory Bmean −1.0%0.82.6−2.2−1.5−9.43.9Laboratory Cmean −4.6%−3.1−4.8−5.0−3.9−11.20.4GACACECEGCGQ3GBias (%) from the assigned value, by laboratory–analyte pair. Drawn from the paper’s inter-laboratory table. Overall mean −1.9% (95% CI −4.1% to 0.2%, 18 pairs): no overall bias demonstrated. Laboratory C’s samples spent 6 days in transit (others 1–2 days); degradation suspected, not tested. 07Applied to 24 retail teas050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples. 08Limits of the validationEGCG: the single internal standard does not fully compensate suppression. An isotope-labelled EGCG standard was not tested. Matrices: recovery in green tea only. Not validated for oolong, dark, powdered, fruit-added or sweetened teas. Laboratories: three are too few to estimate reproducibility precisely; the CI treats pairs as independent, which they are not strictly. Stability: diluted extracts changed by less than 5% over 48 h at 4 °C; longer storage, freeze–thaw and undiluted infusions were not evaluated. 09ConclusionsSix polyphenols can be quantified in cold-brewed green and black tea in one 9 min run. Matrix-matched calibration is necessary for each tea type. Do not use a green-tea calibration for black tea. EGCG results carry a larger uncertainty than those of the other analytes. References [1] Mbeki, Laurent & Ohashi, Food Process Lett. 9:55–63 (2020). [2] de Vries & Santoro, Anal. Methods Rev. 22:1180–1192 (2017). [3] Working Group on Method Validation, AAL-G-04, Association of Analytical Laboratories (2015). [4] Harlow & Petrescu, J. Beverage Chem. 14:201–215 (2018). Acknowledgements We thank Tobias Arkwright for sample logistics. Funded by the Food Authenticity Programme (grant FAP-7730-B) and a Sundvik Metrology Fellowship (SMF-118) to W.Q. Synthetic study written for the Academic Poster Benchmark; not real research."
+      },
+      {
+        "id": "gL",
+        "text": "18.4",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "gH",
+        "text": "186",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "bH",
+        "text": "24.7",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "bL",
+        "text": "1.9",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "gM",
+        "text": "96.5",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "gN",
+        "text": "14",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "bN",
+        "text": "10",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "gaL",
+        "text": "2.2",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "gaH",
+        "text": "41.0 µg/mL",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "ca9",
+        "text": "9 of the 24",
+        "edited": false,
+        "panel": "Applied to 24 retail teas",
+        "context": "050100150200Green teaBlack tea18.418624.7(from 1.9)median 96.5EGCG in undiluted infusion (µg/mL)Range over 14 green and 10 black teas. Gallic acid: 2.2 to 41.0 µg/mL in the infusion. Caffeic acid: below the LOQ in 9 of the 24 samples."
+      },
+      {
+        "id": "st5",
+        "text": "5%",
+        "edited": false,
+        "panel": "Limits of the validation",
+        "context": "EGCG: the single internal standard does not fully compensate suppression. An isotope-labelled EGCG standard was not tested. Matrices: recovery in green tea only. Not validated for oolong, dark, powdered, fruit-added or sweetened teas. Laboratories: three are too few to estimate reproducibility precisely; the CI treats pairs as independent, which they are not strictly. Stability: diluted extracts changed by less than 5% over 48 h at 4 °C; longer storage, freeze–thaw and undiluted infusions were not evaluated."
+      },
+      {
+        "id": "st48",
+        "text": "48 h",
+        "edited": false,
+        "panel": "Limits of the validation",
+        "context": "EGCG: the single internal standard does not fully compensate suppression. An isotope-labelled EGCG standard was not tested. Matrices: recovery in green tea only. Not validated for oolong, dark, powdered, fruit-added or sweetened teas. Laboratories: three are too few to estimate reproducibility precisely; the CI treats pairs as independent, which they are not strictly. Stability: diluted extracts changed by less than 5% over 48 h at 4 °C; longer storage, freeze–thaw and undiluted infusions were not evaluated."
+      },
+      {
+        "id": "temp",
+        "text": "4",
+        "edited": false,
+        "panel": "Limits of the validation",
+        "context": "EGCG: the single internal standard does not fully compensate suppression. An isotope-labelled EGCG standard was not tested. Matrices: recovery in green tea only. Not validated for oolong, dark, powdered, fruit-added or sweetened teas. Laboratories: three are too few to estimate reproducibility precisely; the CI treats pairs as independent, which they are not strictly. Stability: diluted extracts changed by less than 5% over 48 h at 4 °C; longer storage, freeze–thaw and undiluted infusions were not evaluated."
+      },
+      {
+        "id": "run",
+        "text": "9 min",
+        "edited": false,
+        "panel": "Conclusions",
+        "context": "Six polyphenols can be quantified in cold-brewed green and black tea in one 9 min run. Matrix-matched calibration is necessary for each tea type. Do not use a green-tea calibration for black tea. EGCG results carry a larger uncertainty than those of the other analytes."
+      }
+    ],
+    "untraced": [],
+    "words": 821,
+    "areaM2": 1.115,
+    "wordsPerM2": 736,
+    "bodyPt": 26.9,
+    "minPt": 21.3,
+    "notePt": 21.3,
+    "contrast": {
+      "low": [],
+      "lowCount": 0,
+      "cvdLow": [],
+      "cvdLowCount": 0,
+      "checked": 217
+    },
+    "hueFamilies": 1,
+    "bandSpreadPct": 3.24,
+    "mainFinding": {
+      "present": true,
+      "words": 30
+    },
+    "glyphs": {
+      "missing": [],
+      "checked": 10,
+      "hasMath": false
+    },
+    "skeleton": "2-2-2-3|cold brew needs its own validation>method: dilute, inject, compare in three laboratories>recovery stayed within the 90–110% window in green tea>low ng/ml limits; precision weakest for egcg>black tea needs its own calibration>between laboratories, egcg was consistently low>applied to 24 retail teas>limits of the validation>conclusions",
+    "style": {
+      "name": "classic",
+      "masthead": "band",
+      "panels": "card",
+      "type": "sans",
+      "paper": "white"
+    },
+    "figuresFromWork": 1
+  }
+}

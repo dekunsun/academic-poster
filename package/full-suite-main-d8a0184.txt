@@ -1,0 +1,152 @@
+! running as root: browser tests run without Chromium's sandbox (--allow-unsandboxed)
+✓ manifests: Claude Code and Codex agree; OpenAI listing fields; local icon that exists
+✓ package: one skill, no MCP config, agents, hooks or package.json
+✓ SKILL.md: frontmatter, body under 24,000 bytes, linked files exist
+✓ scripts: all parse; none imports a network module or calls fetch
+✓ template: no external fonts, scripts, styles or images
+✓ docs: no dead local links in README, SECURITY, PRIVACY or TERMS
+✓ claims: the fixture poster passes, every number traced
+✓ claims: a number with no record in the text fails
+✓ claims: label lists, names with a slash and affiliation marks are not findings; a bare number still is
+✓ claims: an untagged number that only matches a claim's value is listed for a person
+✓ claims: model names with digits are not numbers
+✓ claims: a paraphrased quote fails
+✓ claims: a value missing from its quote fails
+✓ claims: a value from the wrong table column fails
+✓ claims: number words are checked (nine is not 22)
+✓ numbers: same value passes
+✓ numbers: a different percentage
+✓ numbers: numerator changed on the poster (0/30 shown as 10/30)
+✓ numbers: numerator changed in the record
+✓ numbers: extra digits on the poster (0.95 shown as 0.9501)
+✓ numbers: sign added (5.2 recorded as -5.2)
+✓ numbers: sign dropped (-5.2 recorded as 5.2)
+✓ numbers: sign dropped on the poster only
+✓ numbers: negative value passes
+✓ numbers: percent sign dropped (95% as 95)
+✓ numbers: percent sign added (95 as 95%)
+✓ numbers: inequality flipped (<0.05 as >0.05)
+✓ numbers: inequality dropped
+✓ numbers: approximation sign dropped (∼ 1.68 as 1.68)
+✓ numbers: inequality kept passes
+✓ numbers: exponent sign flipped (10⁻³ as 10³)
+✓ numbers: exponent kept passes, in either notation
+✓ numbers: exponent flipped in e-notation
+✓ numbers: unit changed (mg as g)
+✓ numbers: unit kept passes
+✓ numbers: sample size changed (n=30 as n=300)
+✓ numbers: rounding without saying so (0.9512 as 0.95)
+✓ numbers: declared rounding passes, and only in the stated direction
+✓ untraced numbers: Chinese text
+✓ untraced numbers: Japanese text
+✓ untraced numbers: Korean text
+✓ untraced numbers: full-width digits and signs
+✓ untraced numbers: a minus or a dash after Chinese text
+✓ untraced numbers: Latin units and counts in Chinese text
+✓ untraced numbers: Chinese words that only end like a label
+✓ untraced numbers: a round count that looks like a year
+✓ untraced numbers: Chinese labels, ordinals, dates, versions and names
+✓ untraced numbers: Chinese label lists and ranges
+✓ untraced numbers: Japanese and Korean labels
+✓ untraced numbers: both ends of a range
+✓ untraced numbers: both ends of a range with units
+✓ untraced numbers: a unit written straight after the number
+✓ untraced numbers: a unit written straight after the number, in Chinese and in ranges
+✓ untraced numbers: kelvin written straight after the number
+✓ untraced numbers: a K that is part of a name
+✓ untraced numbers: Chinese sentences with the common forms of a finding
+✓ untraced numbers: multipliers
+✓ untraced numbers: names that look like a number and a unit
+✓ untraced numbers: dates, year ranges, names and identifiers with hyphens
+✓ untraced numbers: a tagged range with a wrong upper bound fails, the right one passes
+✓ a kelvin value: right when it is the source's, wrong otherwise, spaced or not, in Chinese or English
+✓ a percentage whose sign stands outside the tag passes when the poster shows it, and fails when it does not
+✓ quoted numbers: upper bound, hyphen
+✓ quoted numbers: upper bound, en dash and percent signs
+✓ quoted numbers: upper bound, tilde
+✓ quoted numbers: upper bound, Chinese
+✓ quoted numbers: upper bound, LaTeX dash
+✓ quoted numbers: a negative upper bound keeps its sign
+✓ quoted numbers: a date is not a range
+✓ quoted numbers: a sign after Chinese text
+✓ quoted numbers: a unit before Chinese text
+✓ quoted numbers: full-width digits
+✓ quoted numbers: LaTeX percent
+✓ quoted numbers: LaTeX thousands
+✓ quoted numbers: LaTeX thousands with a thin space and unit
+✓ quoted numbers: LaTeX power of ten
+✓ quoted numbers: LaTeX negative number
+✓ quoted numbers: LaTeX \num and \SI
+✓ quoted numbers: LaTeX comparison
+✓ claims: a qualifier with its own tagged number inside is found; a wrong number in it is not
+✓ claims: a unit conversion or a rounding to tens is filed as Derived, and the messages say so
+✓ claims: a sources root outside the claims.json folder needs --sources
+✓ claims: table cells are not merged into one number
+✓ claims: quote parts out of order fail
+✓ claims: a shown value that only contains the recorded one fails (0.955 is not 0.95)
+✓ claims: a hand edit stays flagged until its record agrees, then --accept-edits clears it
+✓ claims: a wrong derived value fails
+✓ claims: a formula with anything but numbers and operators is refused
+✓ claims: a dropped qualifier fails
+✓ claims: a missing source is NOT VERIFIED, never a pass
+✓ claims: a source path outside the sources folder is not read
+✓ claims: a sibling folder with the same prefix, or a link out of the sources folder, is not read
+✓ claims: a poster with numbers and no claims.json fails
+✓ figures --check: the fixture's figures match their hashes
+✓ figures --check: a changed figure fails
+✓ figures --check: an unlisted or remote figure fails
+✓ figures: manifest paths are relative, so no local folder names leak
+✓ figures: PDF figures found by caption, with page and box; hand crop recorded; reruns merge
+✓ render: PDF is exactly A1-portrait
+✓ render: PDF is exactly 48x36in
+✓ render: PDF is exactly 140x90cm
+✓ render: bleed adds 3 mm on every side
+✓ render: type too large is caught as overflow
+✓ render: a squeezed figure fails figure-size
+✓ render: a figure that is small on the page is advised, and is not capped unless the panel asks
+✓ render: laying a poster out twice gives the same layout
+✓ render: a blank block inside a panel is measured and named
+✓ render: --keep-order regrids without moving a panel; without it the report says what moved
+✓ render: text running out of a flow node is overflow
+✓ render: a web image is never requested, and fails the images check
+✓ render: with no browser, nothing is rendered, nothing is deleted, and the result is NOT VERIFIED
+✓ render: --dry-run changes and deletes nothing, even with outputs already there
+✓ render: a file it did not write is kept as .bak; its own earlier output is replaced
+✓ render: a poster with another script, a handler or a frame is refused, not rendered
+✓ policy: a rendered poster carries a policy under which only the plugin's script runs and nothing loads from the web
+✓ portable: one HTML file, copied alone to an empty folder, opens offline, edits and saves with its images
+✓ sandbox: when not root, Chromium runs with its sandbox
+✓ sandbox: when Chromium's sandbox cannot start, nothing is rendered unless the person allows it
+✓ render: a failed check never replaces the version that passed
+✓ health: --report finds the PDF when render.mjs wrote to another folder
+✓ health: optional checks are reported apart from required coverage
+✓ render: every style and named palette renders and fits
+✓ render: --preset best keeps the author's panel order
+✓ render: round 4 is refused; bad options exit 2
+✓ health: PRINT_READY only for the exported PDF, and only while poster and PDF are unchanged
+✓ example: the committed BioEvidenceBench example is PRINT_READY as shipped
+✓ health: an unreadable source makes a DRAFT, not a pass
+✓ health: a failed gate makes NEEDS_REPAIR
+✓ variants: every look has a score, the current poster too; --keep-colour keeps the palette
+✓ variants: looks are made; unrelated files in --out survive; pick removes the base pointer
+✓ variants: no look is shown with a panel left part empty when fuller looks exist
+✓ toolbar: the Check dialog shows text as written and never parses it as HTML
+✓ variants: a file it did not write is never overwritten
+✓ figures: a one-page PDF in a workspace becomes SVG and PNG; a longer PDF is left out with a note
+✓ tables: a table comes out row by row, with a dash where a cell is empty
+✓ tables: between two tables a caption keeps its own rows; a table beside running text is left out
+✓ figures: a folder scan does not follow links or read hidden files
+✓ clean install: the plugin folder alone works, with no path from the development machine
+✓ drafts: two identical drafts fail --require-distinct
+✓ style: reads a palette from a poster image
+✓ reports: a JSON report larger than a pipe's buffer arrives whole
+✓ settings: save, show, forget, and refuse bad values
+✓ render: auto layout never leaves a figure collapsed or text overflowing when the content fits
+✓ render: rendering an unchanged poster again writes the same file
+✓ render: a very wide figure in a narrow column gets a band of its own; a named preset keeps its grid
+✓ render: a caption printed over the text below, and any text over other text, is overflow
+✓ render: a panel title cut at the panel's edge is overflow, and auto layout widens the column
+✓ render: a header over a quarter of the page is advised, with what to shorten
+✓ render: small lettering in an SVG figure is advised at its printed size, never failed
+
+149 passed, 0 failed, 0 skipped in 240.8 s

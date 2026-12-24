@@ -1,0 +1,25 @@
+# Statements from the study, with the details that belong to each
+
+- F1: With 4 KB values, Tidewater lowered write amplification by 18% to 31% across four workloads, relative to leveled compaction in the same engine.
+  - F1.Q1: with 4 KB values
+  - F1.Q2: relative to leveled compaction (LC)
+  - F1.Q3: across four workloads
+- F2: The write-amplification benefit appears only for values of 1 KB or larger.
+- F3: At 128 B and 512 B values the difference from leveled compaction was not statistically significant (p = 0.41 and p = 0.18).
+- F4: Over all 20 runs per system, the median p99 write latency was 4.25 ms for Tidewater and 6.4 ms for leveled compaction.
+  - F4.Q1: median over runs
+  - F4.Q2: 6.4 ms for leveled compaction
+- F5: Tidewater kept p99 write latency below the 5 ms target in 17 of 20 runs; the slowest run (Scan-heavy) reached 9.7 ms.
+- F6: Peak space amplification rose from 1.12 (leveled compaction) to 1.31 (Tidewater) on the Update-heavy workload.
+  - F6.Q1: 1.12 with leveled compaction
+- F7: Multi-tenant devices and crash-recovery time were not evaluated.
+- F8: All measurements come from two units of a single drive model on one server.
+- F9: Throughput on Update-heavy was 61.3 MiB/s (Tidewater) against 58.9 MiB/s (LC); the difference was not statistically significant (p = 0.09).
+  - F9.Q1: not statistically significant (p = 0.09)
+- F10: Mean write latency on Update-heavy was 212 µs with Tidewater and 198 µs with LC (about 7% higher).
+  - F10.Q1: mean, not tail, latency
+- F11: On Update-heavy with 4 KB values, write amplification was 14.62 with LC and 10.09 with Tidewater (31.0% lower).
+- F12: Every configuration was run five times.
+- F13: In the 128 B runs, 94% of compactions were triggered by the space budget rather than by an idle zone.
+  - F13.Q1: in the 128 B runs
+- F14: Tiered and universal compaction were not compared.

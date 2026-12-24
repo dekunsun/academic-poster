@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<!-- Synthetic data, case chem-02. Bar heights from Table 2 (recovery). Scale: x 0..6 maps to 80..970 px; y 80..110 maps to 450..50 px. -->
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="500" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Spike recovery at three concentration levels</text>
+<line x1="80" y1="450" x2="970" y2="450" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="455" text-anchor="end" fill="#222">80</text>
+<line x1="80" y1="383.3" x2="970" y2="383.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="388.3" text-anchor="end" fill="#222">85</text>
+<line x1="80" y1="316.7" x2="970" y2="316.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="321.7" text-anchor="end" fill="#222">90</text>
+<line x1="80" y1="250" x2="970" y2="250" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="255" text-anchor="end" fill="#222">95</text>
+<line x1="80" y1="183.3" x2="970" y2="183.3" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="188.3" text-anchor="end" fill="#222">100</text>
+<line x1="80" y1="116.7" x2="970" y2="116.7" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="121.7" text-anchor="end" fill="#222">105</text>
+<line x1="80" y1="50" x2="970" y2="50" stroke="#dddddd" stroke-width="1"/>
+<text x="72" y="55" text-anchor="end" fill="#222">110</text>
+<line x1="80" y1="50" x2="80" y2="450" stroke="#222" stroke-width="1.5"/>
+<line x1="80" y1="450" x2="970" y2="450" stroke="#222" stroke-width="1.5"/>
+<text transform="translate(22 250) rotate(-90)" text-anchor="middle" font-size="15" fill="#111">Mean recovery (%)</text>
+<text x="525" y="506" text-anchor="middle" font-size="15" fill="#111">Analyte (n = 6 replicates per level, green-tea matrix)</text>
+<rect x="98.6" y="231.3" width="37.1" height="218.7" fill="#cccccc" stroke="#222"/>
+<text x="117.1" y="225.3" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">96.4</text>
+<rect x="135.7" y="195.3" width="37.1" height="254.7" fill="#888888" stroke="#222"/>
+<text x="154.2" y="189.3" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">99.1</text>
+<rect x="172.7" y="172.7" width="37.1" height="277.3" fill="#333333" stroke="#222"/>
+<text x="191.3" y="166.7" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">100.8</text>
+<text x="154.2" y="472" text-anchor="middle" fill="#222">GA</text>
+<rect x="246.9" y="254" width="37.1" height="196" fill="#cccccc" stroke="#222"/>
+<text x="265.4" y="248" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">94.7</text>
+<rect x="284" y="207.3" width="37.1" height="242.7" fill="#888888" stroke="#222"/>
+<text x="302.5" y="201.3" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">98.2</text>
+<rect x="321" y="190" width="37.1" height="260" fill="#333333" stroke="#222"/>
+<text x="339.6" y="184" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">99.5</text>
+<text x="302.5" y="472" text-anchor="middle" fill="#222">CA</text>
+<rect x="395.2" y="211.3" width="37.1" height="238.7" fill="#cccccc" stroke="#222"/>
+<text x="413.7" y="205.3" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">97.9</text>
+<rect x="432.3" y="166" width="37.1" height="284" fill="#888888" stroke="#222"/>
+<text x="450.8" y="160" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">101.3</text>
+<rect x="469.3" y="154" width="37.1" height="296" fill="#333333" stroke="#222"/>
+<text x="487.9" y="148" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">102.2</text>
+<text x="450.8" y="472" text-anchor="middle" fill="#222">C</text>
+<rect x="543.6" y="202" width="37.1" height="248" fill="#cccccc" stroke="#222"/>
+<text x="562.1" y="196" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">98.6</text>
+<rect x="580.7" y="178" width="37.1" height="272" fill="#888888" stroke="#222"/>
+<text x="599.2" y="172" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">100.4</text>
+<rect x="617.7" y="160.7" width="37.1" height="289.3" fill="#333333" stroke="#222"/>
+<text x="636.3" y="154.7" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">101.7</text>
+<text x="599.2" y="472" text-anchor="middle" fill="#222">EC</text>
+<rect x="691.9" y="292.7" width="37.1" height="157.3" fill="#cccccc" stroke="#222"/>
+<text x="710.4" y="286.7" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">91.8</text>
+<rect x="729" y="242" width="37.1" height="208" fill="#888888" stroke="#222"/>
+<text x="747.5" y="236" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">95.6</text>
+<rect x="766" y="219.3" width="37.1" height="230.7" fill="#333333" stroke="#222"/>
+<text x="784.6" y="213.3" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">97.3</text>
+<text x="747.5" y="472" text-anchor="middle" fill="#222">EGCG</text>
+<rect x="840.2" y="167.3" width="37.1" height="282.7" fill="#cccccc" stroke="#222"/>
+<text x="858.7" y="161.3" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">101.2</text>
+<rect x="877.3" y="136.7" width="37.1" height="313.3" fill="#888888" stroke="#222"/>
+<text x="895.8" y="130.7" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">103.5</text>
+<rect x="914.3" y="122" width="37.1" height="328" fill="#333333" stroke="#222"/>
+<text x="932.9" y="116" text-anchor="middle" font-size="11" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">104.6</text>
+<text x="895.8" y="472" text-anchor="middle" fill="#222">Q3G</text>
+<line x1="80" y1="183.3" x2="970" y2="183.3" stroke="#000" stroke-dasharray="5 4"/>
+<rect x="110" y="60" width="16" height="16" fill="#cccccc" stroke="#222"/>
+<text x="132" y="73" fill="#111">50 ng/mL</text>
+<rect x="270" y="60" width="16" height="16" fill="#888888" stroke="#222"/>
+<text x="292" y="73" fill="#111">500 ng/mL</text>
+<rect x="430" y="60" width="16" height="16" fill="#333333" stroke="#222"/>
+<text x="452" y="73" fill="#111">1500 ng/mL</text>
+</svg>

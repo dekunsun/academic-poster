@@ -1,0 +1,750 @@
+{
+  "verdict": "DRAFT",
+  "note": "render.mjs checks layout and print only; run health.mjs for the full verdict and coverage",
+  "engine": "playwright",
+  "browserSandbox": false,
+  "board": {
+    "name": "A0-portrait",
+    "mm": [
+      841,
+      1189
+    ],
+    "bleedMm": 0,
+    "sheetIn": null
+  },
+  "round": null,
+  "reordered": null,
+  "grid": {
+    "before": "2-1-2-2",
+    "after": "2-1-2-2"
+  },
+  "layout": {
+    "mode": "keep"
+  },
+  "wroteLayout": true,
+  "dryRun": false,
+  "savedAsDraft": false,
+  "skeleton": "2-1-2-2|引言 introduction>方法 methods>结果：仿真中的优势在实机上不显著 results: the simulation gain was not significant on hardware>全部指标 all metrics>开盖扰动：cq-bath 更差 lid-open test: cq-bath was worse>讨论与局限 discussion and limitations>结论与下一步 conclusion and next steps",
+  "style": {
+    "name": "classic",
+    "masthead": "band",
+    "panels": "card",
+    "type": "sans",
+    "paper": "white"
+  },
+  "figures": [
+    {
+      "src": "fig/f1.svg",
+      "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+      "hPct": 20.26,
+      "wPct": 42.97,
+      "areaPct": 8.71,
+      "boxPct": 98,
+      "ppi": 51
+    },
+    {
+      "src": "fig/f2.svg",
+      "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+      "hPct": 20.27,
+      "wPct": 51.09,
+      "areaPct": 10.36,
+      "boxPct": 98,
+      "ppi": 48
+    }
+  ],
+  "source": {
+    "path": "poster.html",
+    "sha256": "a37c8b4cb7ed87b45bea6a6c6b293884eafb0be13465ede88ce72e661e0dc74a"
+  },
+  "outputs": {
+    "pdf": {
+      "path": "poster.pdf",
+      "sha256": "0da5dcd6f77fedb2fea3e91ded20fbe63b76cc8dae4abaa2109c1ea3a7eb1f2e"
+    },
+    "preview": {
+      "path": "poster-preview.png",
+      "sha256": "acb50dce755df190b83f96c1f793cb48f06a5ef347d7f19ee9fe3e65e8359f09"
+    }
+  },
+  "backups": [],
+  "files": {
+    "html": "poster.html",
+    "pdf": "poster.pdf",
+    "preview": "poster-preview.png"
+  },
+  "checks": [
+    {
+      "id": "overflow",
+      "state": "PASS",
+      "detail": "no text is clipped, overflows or overlaps"
+    },
+    {
+      "id": "figure-size",
+      "state": "PASS",
+      "detail": "every figure is 20.3% of the page height or more"
+    },
+    {
+      "id": "images",
+      "state": "PASS",
+      "detail": "all 2 images load"
+    },
+    {
+      "id": "fonts",
+      "state": "PASS",
+      "detail": "every character has a font (323 non-ASCII characters checked)"
+    },
+    {
+      "id": "whitespace",
+      "state": "PASS",
+      "detail": "3.1% of the page carries nothing (aim for 12% or less)"
+    },
+    {
+      "id": "alignment",
+      "state": "ADVICE",
+      "detail": "column bottoms within a row differ by 3.24% of the page height"
+    },
+    {
+      "id": "density",
+      "state": "ADVICE",
+      "detail": "697 words on 1 m² = 697 per m² (aim for 400 to 600)"
+    },
+    {
+      "id": "type",
+      "state": "PASS",
+      "detail": "body 28.5 pt (aim for 24 pt or more on this board); smallest 22.6 pt (note size 22.6 pt)"
+    },
+    {
+      "id": "figures",
+      "state": "PASS",
+      "detail": "2 figures from the work (two or more reads as a research poster)"
+    },
+    {
+      "id": "colours",
+      "state": "PASS",
+      "detail": "1 main hue family besides neutrals (aim for two or fewer)"
+    },
+    {
+      "id": "resolution",
+      "state": "PASS",
+      "detail": "every figure has 150 ppi or more at print size"
+    },
+    {
+      "id": "main-finding",
+      "state": "PASS",
+      "detail": "main finding: 8 words (aim for 35 or fewer)"
+    },
+    {
+      "id": "contrast",
+      "state": "PASS",
+      "detail": "all 174 text elements meet WCAG AA, also under simulated colour blindness"
+    },
+    {
+      "id": "print-size",
+      "state": "PASS",
+      "detail": "1 page, 841.0 × 1189.2 mm; board 841 × 1189 mm"
+    },
+    {
+      "id": "evidence",
+      "state": "NOT_VERIFIED",
+      "detail": "numbers are checked against their sources by claims.mjs (health.mjs runs everything)"
+    },
+    {
+      "id": "active-content",
+      "state": "PASS",
+      "detail": "no scripts, handlers, frames or forms besides the plugin's own script"
+    }
+  ],
+  "facts": {
+    "board": {
+      "name": "A0-portrait",
+      "mm": [
+        841,
+        1189
+      ],
+      "px": [
+        3179,
+        4494
+      ]
+    },
+    "layout": {
+      "board": "A0-portrait",
+      "scale": 1.12,
+      "rows": "312fr 706fr 330fr 214fr",
+      "cols": [
+        "1fr 2.2fr",
+        "1fr",
+        "1.12fr 1fr",
+        "1.12fr 1fr"
+      ],
+      "masthead": "band",
+      "panels": "card",
+      "type": "sans",
+      "paper": "white",
+      "palette": {
+        "band": "#1f4e79",
+        "accent": "#1f4e79",
+        "tint": "#e9edf2",
+        "bandInk": "#ffffff"
+      }
+    },
+    "overflow": [],
+    "textOverlaps": [],
+    "header": {
+      "pct": 17.3,
+      "titlePct": 10.3,
+      "leadPct": 0,
+      "bylinePct": 3.9,
+      "titleWords": 37
+    },
+    "gridOverflowPx": 0,
+    "wastePct": 3.1,
+    "sideEmptyPct": 0,
+    "holes": [
+      {
+        "panel": "方法 Methods",
+        "pct": 1.05,
+        "wPct": 25,
+        "hPct": 64,
+        "page": [
+          81.5,
+          29.9,
+          15.9,
+          6.6
+        ]
+      },
+      {
+        "panel": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "pct": 1.13,
+        "wPct": 69,
+        "hPct": 35,
+        "page": [
+          67.8,
+          79.7,
+          29.6,
+          3.8
+        ]
+      },
+      {
+        "panel": "讨论与局限 Discussion and limitations",
+        "pct": 0.58,
+        "wPct": 21,
+        "hPct": 100,
+        "page": [
+          40.9,
+          88,
+          10.1,
+          5.7
+        ]
+      }
+    ],
+    "holesPct": 2.76,
+    "figurePct": 19.06,
+    "panels": [
+      {
+        "title": "引言 Introduction",
+        "overflowPx": 0,
+        "unusedPct": 0.34,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "方法 Methods",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0.32,
+        "figures": 2
+      },
+      {
+        "title": "全部指标 All metrics",
+        "overflowPx": 0,
+        "unusedPct": 0,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "overflowPx": 0,
+        "unusedPct": 1.43,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "讨论与局限 Discussion and limitations",
+        "overflowPx": 0,
+        "unusedPct": 0.24,
+        "letterboxPct": 0,
+        "figures": 0
+      },
+      {
+        "title": "结论与下一步 Conclusion and next steps",
+        "overflowPx": 0,
+        "unusedPct": 0.77,
+        "letterboxPct": 0,
+        "figures": 0
+      }
+    ],
+    "figures": [
+      {
+        "src": "fig/f1.svg",
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "hPct": 20.26,
+        "wPct": 42.97,
+        "areaPct": 8.71,
+        "boxPct": 98
+      },
+      {
+        "src": "fig/f2.svg",
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "hPct": 20.27,
+        "wPct": 51.09,
+        "areaPct": 10.36,
+        "boxPct": 98
+      }
+    ],
+    "collapsed": 0,
+    "overlapPx": 0,
+    "images": [
+      {
+        "src": "fig/f1.svg",
+        "loaded": true,
+        "ppi": 51,
+        "inFigure": true,
+        "role": "figure"
+      },
+      {
+        "src": "fig/f2.svg",
+        "loaded": true,
+        "ppi": 48,
+        "inFigure": true,
+        "role": "figure"
+      }
+    ],
+    "inlineSvg": [],
+    "claims": [
+      {
+        "id": "red",
+        "text": "37%",
+        "edited": false,
+        "panel": "masthead",
+        "context": "基于离线强化学习的实验室恒温水浴温度控制：仿真增益在实机上未能复现Offline Reinforcement Learning for Temperature Control of a Laboratory Water Bath: A Simulation Gain That Did Not Carry Over to Hardware 沈若溪 (Shen Ruoxi)1，欧阳启明 (Ouyang Qiming)1，Marta Kowalczyk-Idowu2，贺文岚 (He Wenlan)1 1 青岚理工学院 自动化系 / Department of Automation, Qinglan Institute of Technology2 北岸实验仪器研究所 / Northshore Institute for Laboratory Instrumentation通讯作者 / Correspondence: shen.ruoxi@qinglan.example 主要发现：离线策略 CQ-Bath 在仿真中使稳态误差降低约 37%，但在一台实机上与默认 PID 无显著差异（p = 0.16），开盖扰动下反而更差。 Main finding: The offline policy cut steady-state error by about 37% in simulation, showed no significant difference from default PID on one real bath (p = 0.16), and was worse with the lid open. 01引言 Introduction 只用日志训练出的策略，在仿真中的改进能否在真实水浴上复现？ 厂家默认 PID 参数偏保守：升温后常有明显超调，稳定时间较长。 强化学习在实机上在线试错，既慢又有风险。 离线强化学习只用已有日志，不需要在设备上探索。 02方法 Methods 历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。 03结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware 仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero. 04全部指标 All metrics 指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。 05开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse 实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。 06讨论与局限 Discussion and limitations 差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。 07结论与下一步 Conclusion and next steps 仿真中的优势目前不能视为实机结论。 补充扰动数据之前，不建议在无人值守的实验中使用 CQ-Bath。 下一步：在日志中补充扰动数据，并与重新整定的 PID 比较。 参考文献 References[1] 罗世安, 丁可欣. 实验室恒温设备的 PID 整定经验. 《虚构仪器与控制学报》, 2021, 18(3): 55–62.[2] B. Thorsen and A. Mukherjee-Vale. \"Conservative value estimates for control from logged data.\" Proceedings of the Symposium on Invented Control Learning, 2022. 致谢 Acknowledgements感谢谷雨晴在实机试验中的协助。青岚理工学院青年基金资助（项目号 QL-2024-0312）。本文为 Academic Poster Benchmark 编写的合成研究，并非真实研究。Synthetic study; not real research."
+      },
+      {
+        "id": "p",
+        "text": "0.16",
+        "edited": false,
+        "panel": "masthead",
+        "context": "基于离线强化学习的实验室恒温水浴温度控制：仿真增益在实机上未能复现Offline Reinforcement Learning for Temperature Control of a Laboratory Water Bath: A Simulation Gain That Did Not Carry Over to Hardware 沈若溪 (Shen Ruoxi)1，欧阳启明 (Ouyang Qiming)1，Marta Kowalczyk-Idowu2，贺文岚 (He Wenlan)1 1 青岚理工学院 自动化系 / Department of Automation, Qinglan Institute of Technology2 北岸实验仪器研究所 / Northshore Institute for Laboratory Instrumentation通讯作者 / Correspondence: shen.ruoxi@qinglan.example 主要发现：离线策略 CQ-Bath 在仿真中使稳态误差降低约 37%，但在一台实机上与默认 PID 无显著差异（p = 0.16），开盖扰动下反而更差。 Main finding: The offline policy cut steady-state error by about 37% in simulation, showed no significant difference from default PID on one real bath (p = 0.16), and was worse with the lid open. 01引言 Introduction 只用日志训练出的策略，在仿真中的改进能否在真实水浴上复现？ 厂家默认 PID 参数偏保守：升温后常有明显超调，稳定时间较长。 强化学习在实机上在线试错，既慢又有风险。 离线强化学习只用已有日志，不需要在设备上探索。 02方法 Methods 历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。 03结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware 仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero. 04全部指标 All metrics 指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。 05开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse 实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。 06讨论与局限 Discussion and limitations 差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。 07结论与下一步 Conclusion and next steps 仿真中的优势目前不能视为实机结论。 补充扰动数据之前，不建议在无人值守的实验中使用 CQ-Bath。 下一步：在日志中补充扰动数据，并与重新整定的 PID 比较。 参考文献 References[1] 罗世安, 丁可欣. 实验室恒温设备的 PID 整定经验. 《虚构仪器与控制学报》, 2021, 18(3): 55–62.[2] B. Thorsen and A. Mukherjee-Vale. \"Conservative value estimates for control from logged data.\" Proceedings of the Symposium on Invented Control Learning, 2022. 致谢 Acknowledgements感谢谷雨晴在实机试验中的协助。青岚理工学院青年基金资助（项目号 QL-2024-0312）。本文为 Academic Poster Benchmark 编写的合成研究，并非真实研究。Synthetic study; not real research."
+      },
+      {
+        "id": "redEn",
+        "text": "37%",
+        "edited": false,
+        "panel": "masthead",
+        "context": "基于离线强化学习的实验室恒温水浴温度控制：仿真增益在实机上未能复现Offline Reinforcement Learning for Temperature Control of a Laboratory Water Bath: A Simulation Gain That Did Not Carry Over to Hardware 沈若溪 (Shen Ruoxi)1，欧阳启明 (Ouyang Qiming)1，Marta Kowalczyk-Idowu2，贺文岚 (He Wenlan)1 1 青岚理工学院 自动化系 / Department of Automation, Qinglan Institute of Technology2 北岸实验仪器研究所 / Northshore Institute for Laboratory Instrumentation通讯作者 / Correspondence: shen.ruoxi@qinglan.example 主要发现：离线策略 CQ-Bath 在仿真中使稳态误差降低约 37%，但在一台实机上与默认 PID 无显著差异（p = 0.16），开盖扰动下反而更差。 Main finding: The offline policy cut steady-state error by about 37% in simulation, showed no significant difference from default PID on one real bath (p = 0.16), and was worse with the lid open. 01引言 Introduction 只用日志训练出的策略，在仿真中的改进能否在真实水浴上复现？ 厂家默认 PID 参数偏保守：升温后常有明显超调，稳定时间较长。 强化学习在实机上在线试错，既慢又有风险。 离线强化学习只用已有日志，不需要在设备上探索。 02方法 Methods 历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。 03结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware 仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero. 04全部指标 All metrics 指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。 05开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse 实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。 06讨论与局限 Discussion and limitations 差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。 07结论与下一步 Conclusion and next steps 仿真中的优势目前不能视为实机结论。 补充扰动数据之前，不建议在无人值守的实验中使用 CQ-Bath。 下一步：在日志中补充扰动数据，并与重新整定的 PID 比较。 参考文献 References[1] 罗世安, 丁可欣. 实验室恒温设备的 PID 整定经验. 《虚构仪器与控制学报》, 2021, 18(3): 55–62.[2] B. Thorsen and A. Mukherjee-Vale. \"Conservative value estimates for control from logged data.\" Proceedings of the Symposium on Invented Control Learning, 2022. 致谢 Acknowledgements感谢谷雨晴在实机试验中的协助。青岚理工学院青年基金资助（项目号 QL-2024-0312）。本文为 Academic Poster Benchmark 编写的合成研究，并非真实研究。Synthetic study; not real research."
+      },
+      {
+        "id": "p",
+        "text": "0.16",
+        "edited": false,
+        "panel": "masthead",
+        "context": "基于离线强化学习的实验室恒温水浴温度控制：仿真增益在实机上未能复现Offline Reinforcement Learning for Temperature Control of a Laboratory Water Bath: A Simulation Gain That Did Not Carry Over to Hardware 沈若溪 (Shen Ruoxi)1，欧阳启明 (Ouyang Qiming)1，Marta Kowalczyk-Idowu2，贺文岚 (He Wenlan)1 1 青岚理工学院 自动化系 / Department of Automation, Qinglan Institute of Technology2 北岸实验仪器研究所 / Northshore Institute for Laboratory Instrumentation通讯作者 / Correspondence: shen.ruoxi@qinglan.example 主要发现：离线策略 CQ-Bath 在仿真中使稳态误差降低约 37%，但在一台实机上与默认 PID 无显著差异（p = 0.16），开盖扰动下反而更差。 Main finding: The offline policy cut steady-state error by about 37% in simulation, showed no significant difference from default PID on one real bath (p = 0.16), and was worse with the lid open. 01引言 Introduction 只用日志训练出的策略，在仿真中的改进能否在真实水浴上复现？ 厂家默认 PID 参数偏保守：升温后常有明显超调，稳定时间较长。 强化学习在实机上在线试错，既慢又有风险。 离线强化学习只用已有日志，不需要在设备上探索。 02方法 Methods 历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。 03结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware 仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero. 04全部指标 All metrics 指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。 05开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse 实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。 06讨论与局限 Discussion and limitations 差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。 07结论与下一步 Conclusion and next steps 仿真中的优势目前不能视为实机结论。 补充扰动数据之前，不建议在无人值守的实验中使用 CQ-Bath。 下一步：在日志中补充扰动数据，并与重新整定的 PID 比较。 参考文献 References[1] 罗世安, 丁可欣. 实验室恒温设备的 PID 整定经验. 《虚构仪器与控制学报》, 2021, 18(3): 55–62.[2] B. Thorsen and A. Mukherjee-Vale. \"Conservative value estimates for control from logged data.\" Proceedings of the Symposium on Invented Control Learning, 2022. 致谢 Acknowledgements感谢谷雨晴在实机试验中的协助。青岚理工学院青年基金资助（项目号 QL-2024-0312）。本文为 Academic Poster Benchmark 编写的合成研究，并非真实研究。Synthetic study; not real research."
+      },
+      {
+        "id": "baths",
+        "text": "3",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "hours",
+        "text": "310",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "hz",
+        "text": "1 Hz",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "trans",
+        "text": "112 万条状态转移",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "nsim",
+        "text": "200",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "nhw",
+        "text": "12",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "vol",
+        "text": "20 L",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "kw",
+        "text": "1.5 kW",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "spmin",
+        "text": "25",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "spmax",
+        "text": "60",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "hist",
+        "text": "30 s",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "acts",
+        "text": "11",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "step",
+        "text": "5 °C",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "bandw",
+        "text": "±0.2 °C",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "win",
+        "text": "10",
+        "edited": false,
+        "panel": "方法 Methods",
+        "context": "历史日志3 台水浴，310 小时1 Hz，约 112 万条状态转移保守 Q 学习离线训练策略 CQ-Bath仿真评测日志拟合的热模型200 个回合实机评测一台未参与采集的水浴12 次配对运行 设备：容积 20 L，加热器 1.5 kW，设定点 25 至 60 °C。 策略：由最近 30 s 的温度误差、设定点和上一步占空比，选择 11 档加热占空比之一。 基线：厂家默认参数的 PID，未重新整定。 试验：每次为 5 °C 设定点阶跃；实机两种控制器顺序随机，双侧配对 t 检验。 稳态 MAE：进入 ±0.2 °C 误差带后 10 分钟内的平均绝对误差。"
+      },
+      {
+        "id": "red",
+        "text": "37%",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "mae1",
+        "text": "0.19",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "mae2",
+        "text": "0.12",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "nsim",
+        "text": "200",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "diff",
+        "text": "−0.02 °C",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "cl",
+        "text": "95%",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "ci",
+        "text": "−0.049 至 0.009 °C",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "p",
+        "text": "0.16",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "wins",
+        "text": "7",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "nhw",
+        "text": "12",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "loss",
+        "text": "5",
+        "edited": false,
+        "panel": "结果：仿真中的优势在实机上不显著 Results: the simulation gain was not significant on hardware",
+        "context": "仿真 Simulation约 37%稳态 MAE 降低：0.19 → 0.12 °C（200 个回合）实机 Hardware−0.02 °C稳态 MAE 配对差值；95% 置信区间 −0.049 至 0.009 °C实机检验 Paired t-testp = 0.16差异不显著；置信区间包含零实机逐次 Per run7 / 12次运行中 CQ-Bath 误差较低，其余 5 次较高 图 1 仿真差距明显，实机差距很小。Steady-state MAE in simulation and on hardware. 图 2 实机逐次结果有高有低；纵轴不从零开始。Per-run hardware MAE; the y-axis does not start at zero."
+      },
+      {
+        "id": "mae1",
+        "text": "0.19",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "mae2",
+        "text": "0.12",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "mae3",
+        "text": "0.23",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "mae4",
+        "text": "0.21",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "set1",
+        "text": "418",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "set2",
+        "text": "352",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "set3",
+        "text": "402",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "set4",
+        "text": "371",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "os1",
+        "text": "0.52",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "os2",
+        "text": "0.31",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "os3",
+        "text": "0.49",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "os4",
+        "text": "0.44",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "n1",
+        "text": "200",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "n2",
+        "text": "200",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "n3",
+        "text": "12",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "n4",
+        "text": "12",
+        "edited": false,
+        "panel": "全部指标 All metrics",
+        "context": "指标 Metric（均值）仿真PID仿真CQ-Bath实机PID实机CQ-Bath稳态 MAE / Steady-state MAE (°C)0.190.120.230.21调节时间 / Settling time (s)418352402371超调量 / Overshoot (°C)0.520.310.490.44试验次数 / Trials2002001212 表 1 前三项指标均越低越好。实机稳态 MAE 差异不显著；调节时间和超调量未做显著性检验。"
+      },
+      {
+        "id": "lidt",
+        "text": "60 s",
+        "edited": false,
+        "panel": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "context": "实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。"
+      },
+      {
+        "id": "lidn",
+        "text": "6",
+        "edited": false,
+        "panel": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "context": "实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。"
+      },
+      {
+        "id": "lidpid",
+        "text": "0.61 °C",
+        "edited": false,
+        "panel": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "context": "实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。"
+      },
+      {
+        "id": "lidcq",
+        "text": "0.84 °C",
+        "edited": false,
+        "panel": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "context": "实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。"
+      },
+      {
+        "id": "lidlog",
+        "text": "9",
+        "edited": false,
+        "panel": "开盖扰动：CQ-Bath 更差 Lid-open test: CQ-Bath was worse",
+        "context": "实机开盖 60 s 的最大温度偏差（6 次重复的均值） PID0.61 °CCQ-Bath0.84 °C 可能的原因：训练日志中只有 9 次开盖事件。这一解释尚未验证。该项试验未报告显著性检验。"
+      },
+      {
+        "id": "nhw",
+        "text": "12",
+        "edited": false,
+        "panel": "讨论与局限 Discussion and limitations",
+        "context": "差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。"
+      },
+      {
+        "id": "spmax",
+        "text": "60",
+        "edited": false,
+        "panel": "讨论与局限 Discussion and limitations",
+        "context": "差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。"
+      },
+      {
+        "id": "dur",
+        "text": "2",
+        "edited": false,
+        "panel": "讨论与局限 Discussion and limitations",
+        "context": "差距来源：仿真不含水面蒸发和继电器延迟，这可能是原因之一。 初步结果：实机只有一台水浴、12 次配对运行。 基线：未与重新整定的 PID 比较，后者很可能缩小甚至消除差距。 未评估：60 °C 以上设定点、其他容积、油浴、超过 2 小时的运行。"
+      }
+    ],
+    "untraced": [
+      "约 37%",
+      "−0.02 °C",
+      "p = 0.16",
+      "7 / 12"
+    ],
+    "words": 697,
+    "areaM2": 1,
+    "wordsPerM2": 697,
+    "bodyPt": 28.5,
+    "minPt": 22.6,
+    "notePt": 22.6,
+    "contrast": {
+      "low": [],
+      "lowCount": 0,
+      "cvdLow": [],
+      "cvdLowCount": 0,
+      "checked": 174
+    },
+    "hueFamilies": 1,
+    "bandSpreadPct": 3.24,
+    "mainFinding": {
+      "present": true,
+      "words": 8
+    },
+    "glyphs": {
+      "missing": [],
+      "checked": 323,
+      "hasMath": false
+    },
+    "skeleton": "2-1-2-2|引言 introduction>方法 methods>结果：仿真中的优势在实机上不显著 results: the simulation gain was not significant on hardware>全部指标 all metrics>开盖扰动：cq-bath 更差 lid-open test: cq-bath was worse>讨论与局限 discussion and limitations>结论与下一步 conclusion and next steps",
+    "style": {
+      "name": "classic",
+      "masthead": "band",
+      "panels": "card",
+      "type": "sans",
+      "paper": "white"
+    },
+    "figuresFromWork": 2
+  }
+}

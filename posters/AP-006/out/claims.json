@@ -1,0 +1,1630 @@
+{
+ "version": 1,
+ "sources": {
+  "root": "../input"
+ },
+ "claims": [
+  {
+   "id": "r2-GA",
+   "value": "0.9991",
+   "unit": "R²",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row GA",
+    "quote": "GA   & 5--2000 & 0.9991 & 0.6 & 2.0 & $3.5\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "lod-GA",
+   "value": "0.6",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row GA",
+    "quote": "GA   & 5--2000 & 0.9991 & 0.6 & 2.0 & $3.5\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "loq-GA",
+   "value": "2.0",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row GA",
+    "quote": "GA   & 5--2000 & 0.9991 & 0.6 & 2.0 & $3.5\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "p50-GA",
+   "value": "5.8",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row GA",
+    "quote": "GA   & 3.9 & 2.1 & 1.4 & 5.8 & 3.7 & 2.9"
+   },
+   "conditions": "n = 18 over three days, 50 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p500-GA",
+   "value": "3.7",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row GA",
+    "quote": "GA   & 3.9 & 2.1 & 1.4 & 5.8 & 3.7 & 2.9"
+   },
+   "conditions": "n = 18 over three days, 500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p1500-GA",
+   "value": "2.9",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row GA",
+    "quote": "GA   & 3.9 & 2.1 & 1.4 & 5.8 & 3.7 & 2.9"
+   },
+   "conditions": "n = 18 over three days, 1500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "me-green-GA",
+   "value": "−6",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row GA",
+    "quote": "GA   & $-6$  & $-9$"
+   },
+   "conditions": "green tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "me-black-GA",
+   "value": "−9",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row GA",
+    "quote": "GA   & $-6$  & $-9$"
+   },
+   "conditions": "black tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "il-A-GA",
+   "value": "−1.2",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row GA",
+    "quote": "GA   & $-1.2$ & 0.8    & $-3.1$"
+   },
+   "conditions": "Laboratory A; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-B-GA",
+   "value": "0.8",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row GA",
+    "quote": "GA   & $-1.2$ & 0.8    & $-3.1$"
+   },
+   "conditions": "Laboratory B; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-C-GA",
+   "value": "−3.1",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row GA",
+    "quote": "GA   & $-1.2$ & 0.8    & $-3.1$"
+   },
+   "conditions": "Laboratory C; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "r2-CA",
+   "value": "0.9987",
+   "unit": "R²",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row CA",
+    "quote": "CA   & 5--2000 & 0.9987 & 0.5 & 1.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "lod-CA",
+   "value": "0.5",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row CA",
+    "quote": "CA   & 5--2000 & 0.9987 & 0.5 & 1.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "loq-CA",
+   "value": "1.7",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row CA",
+    "quote": "CA   & 5--2000 & 0.9987 & 0.5 & 1.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "p50-CA",
+   "value": "6.6",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row CA",
+    "quote": "CA   & 4.4 & 2.6 & 1.8 & 6.6 & 4.2 & 3.3"
+   },
+   "conditions": "n = 18 over three days, 50 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p500-CA",
+   "value": "4.2",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row CA",
+    "quote": "CA   & 4.4 & 2.6 & 1.8 & 6.6 & 4.2 & 3.3"
+   },
+   "conditions": "n = 18 over three days, 500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p1500-CA",
+   "value": "3.3",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row CA",
+    "quote": "CA   & 4.4 & 2.6 & 1.8 & 6.6 & 4.2 & 3.3"
+   },
+   "conditions": "n = 18 over three days, 1500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "me-green-CA",
+   "value": "−8",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row CA",
+    "quote": "CA   & $-8$  & $-11$"
+   },
+   "conditions": "green tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "me-black-CA",
+   "value": "−11",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row CA",
+    "quote": "CA   & $-8$  & $-11$"
+   },
+   "conditions": "black tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "il-A-CA",
+   "value": "−0.4",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row CA",
+    "quote": "CA   & $-0.4$ & 2.6    & $-4.8$"
+   },
+   "conditions": "Laboratory A; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-B-CA",
+   "value": "2.6",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row CA",
+    "quote": "CA   & $-0.4$ & 2.6    & $-4.8$"
+   },
+   "conditions": "Laboratory B; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-C-CA",
+   "value": "−4.8",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row CA",
+    "quote": "CA   & $-0.4$ & 2.6    & $-4.8$"
+   },
+   "conditions": "Laboratory C; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "r2-C",
+   "value": "0.9994",
+   "unit": "R²",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row C",
+    "quote": "C    & 5--2000 & 0.9994 & 0.8 & 2.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "lod-C",
+   "value": "0.8",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row C",
+    "quote": "C    & 5--2000 & 0.9994 & 0.8 & 2.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "loq-C",
+   "value": "2.7",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row C",
+    "quote": "C    & 5--2000 & 0.9994 & 0.8 & 2.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "p50-C",
+   "value": "5.5",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row C",
+    "quote": "C    & 3.6 & 2.0 & 1.2 & 5.5 & 3.5 & 3.0"
+   },
+   "conditions": "n = 18 over three days, 50 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p500-C",
+   "value": "3.5",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row C",
+    "quote": "C    & 3.6 & 2.0 & 1.2 & 5.5 & 3.5 & 3.0"
+   },
+   "conditions": "n = 18 over three days, 500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p1500-C",
+   "value": "3.0",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row C",
+    "quote": "C    & 3.6 & 2.0 & 1.2 & 5.5 & 3.5 & 3.0"
+   },
+   "conditions": "n = 18 over three days, 1500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "me-green-C",
+   "value": "−10",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row C",
+    "quote": "C    & $-10$ & $-14$"
+   },
+   "conditions": "green tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "me-black-C",
+   "value": "−14",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row C",
+    "quote": "C    & $-10$ & $-14$"
+   },
+   "conditions": "black tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "il-A-C",
+   "value": "1.9",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row C",
+    "quote": "C    & 1.9    & $-2.2$ & $-5.0$"
+   },
+   "conditions": "Laboratory A; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-B-C",
+   "value": "−2.2",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row C",
+    "quote": "C    & 1.9    & $-2.2$ & $-5.0$"
+   },
+   "conditions": "Laboratory B; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-C-C",
+   "value": "−5.0",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row C",
+    "quote": "C    & 1.9    & $-2.2$ & $-5.0$"
+   },
+   "conditions": "Laboratory C; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "r2-EC",
+   "value": "0.9993",
+   "unit": "R²",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row EC",
+    "quote": "EC   & 5--2000 & 0.9993 & 0.8 & 2.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "lod-EC",
+   "value": "0.8",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row EC",
+    "quote": "EC   & 5--2000 & 0.9993 & 0.8 & 2.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "loq-EC",
+   "value": "2.7",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row EC",
+    "quote": "EC   & 5--2000 & 0.9993 & 0.8 & 2.7 & $2.8\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "p50-EC",
+   "value": "5.9",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row EC",
+    "quote": "EC   & 3.8 & 2.3 & 1.5 & 5.9 & 3.9 & 3.1"
+   },
+   "conditions": "n = 18 over three days, 50 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p500-EC",
+   "value": "3.9",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row EC",
+    "quote": "EC   & 3.8 & 2.3 & 1.5 & 5.9 & 3.9 & 3.1"
+   },
+   "conditions": "n = 18 over three days, 500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p1500-EC",
+   "value": "3.1",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row EC",
+    "quote": "EC   & 3.8 & 2.3 & 1.5 & 5.9 & 3.9 & 3.1"
+   },
+   "conditions": "n = 18 over three days, 1500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "me-green-EC",
+   "value": "−12",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row EC",
+    "quote": "EC   & $-12$ & $-15$"
+   },
+   "conditions": "green tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "me-black-EC",
+   "value": "−15",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row EC",
+    "quote": "EC   & $-12$ & $-15$"
+   },
+   "conditions": "black tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "il-A-EC",
+   "value": "0.6",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row EC",
+    "quote": "EC   & 0.6    & $-1.5$ & $-3.9$"
+   },
+   "conditions": "Laboratory A; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-B-EC",
+   "value": "−1.5",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row EC",
+    "quote": "EC   & 0.6    & $-1.5$ & $-3.9$"
+   },
+   "conditions": "Laboratory B; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-C-EC",
+   "value": "−3.9",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row EC",
+    "quote": "EC   & 0.6    & $-1.5$ & $-3.9$"
+   },
+   "conditions": "Laboratory C; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "r2-EGCG",
+   "value": "0.9979",
+   "unit": "R²",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row EGCG",
+    "quote": "EGCG & 5--2000 & 0.9979 & 1.2 & 4.0 & $2.6\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "lod-EGCG",
+   "value": "1.2",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row EGCG",
+    "quote": "EGCG & 5--2000 & 0.9979 & 1.2 & 4.0 & $2.6\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "loq-EGCG",
+   "value": "4.0",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row EGCG",
+    "quote": "EGCG & 5--2000 & 0.9979 & 1.2 & 4.0 & $2.6\\times10^{-9}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "p50-EGCG",
+   "value": "7.4",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row EGCG",
+    "quote": "EGCG & 4.8 & 3.1 & 2.2 & 7.4 & 5.2 & 4.1"
+   },
+   "conditions": "n = 18 over three days, 50 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p500-EGCG",
+   "value": "5.2",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row EGCG",
+    "quote": "EGCG & 4.8 & 3.1 & 2.2 & 7.4 & 5.2 & 4.1"
+   },
+   "conditions": "n = 18 over three days, 500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p1500-EGCG",
+   "value": "4.1",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row EGCG",
+    "quote": "EGCG & 4.8 & 3.1 & 2.2 & 7.4 & 5.2 & 4.1"
+   },
+   "conditions": "n = 18 over three days, 1500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "me-green-EGCG",
+   "value": "−19",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row EGCG",
+    "quote": "EGCG & $-19$ & $-31$"
+   },
+   "conditions": "green tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "me-black-EGCG",
+   "value": "−31",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row EGCG",
+    "quote": "EGCG & $-19$ & $-31$"
+   },
+   "conditions": "black tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "il-A-EGCG",
+   "value": "−6.3",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row EGCG",
+    "quote": "EGCG & $-6.3$ & $-9.4$ & $-11.2$"
+   },
+   "conditions": "Laboratory A; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-B-EGCG",
+   "value": "−9.4",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row EGCG",
+    "quote": "EGCG & $-6.3$ & $-9.4$ & $-11.2$"
+   },
+   "conditions": "Laboratory B; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-C-EGCG",
+   "value": "−11.2",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row EGCG",
+    "quote": "EGCG & $-6.3$ & $-9.4$ & $-11.2$"
+   },
+   "conditions": "Laboratory C; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "r2-Q3G",
+   "value": "0.9990",
+   "unit": "R²",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row Q3G",
+    "quote": "Q3G  & 2--2000 & 0.9990 & 0.4 & 1.3 & $8.6\\times10^{-10}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "lod-Q3G",
+   "value": "0.4",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row Q3G",
+    "quote": "Q3G  & 2--2000 & 0.9990 & 0.4 & 1.3 & $8.6\\times10^{-10}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "loq-Q3G",
+   "value": "1.3",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin, row Q3G",
+    "quote": "Q3G  & 2--2000 & 0.9990 & 0.4 & 1.3 & $8.6\\times10^{-10}$"
+   },
+   "conditions": "injected (diluted) solution; matrix-matched calibration",
+   "qualifiers": []
+  },
+  {
+   "id": "p50-Q3G",
+   "value": "6.1",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row Q3G",
+    "quote": "Q3G  & 4.1 & 2.4 & 1.6 & 6.1 & 4.0 & 3.2"
+   },
+   "conditions": "n = 18 over three days, 50 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p500-Q3G",
+   "value": "4.0",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row Q3G",
+    "quote": "Q3G  & 4.1 & 2.4 & 1.6 & 6.1 & 4.0 & 3.2"
+   },
+   "conditions": "n = 18 over three days, 500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "p1500-Q3G",
+   "value": "3.2",
+   "unit": "inter-day RSD, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:prec, row Q3G",
+    "quote": "Q3G  & 4.1 & 2.4 & 1.6 & 6.1 & 4.0 & 3.2"
+   },
+   "conditions": "n = 18 over three days, 1500 ng/mL",
+   "qualifiers": []
+  },
+  {
+   "id": "me-green-Q3G",
+   "value": "−4",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row Q3G",
+    "quote": "Q3G  & $-4$  & $-13$"
+   },
+   "conditions": "green tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "me-black-Q3G",
+   "value": "−13",
+   "unit": "matrix effect, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:me, row Q3G",
+    "quote": "Q3G  & $-4$  & $-13$"
+   },
+   "conditions": "black tea, 500 ng/mL, post-extraction addition; negative = suppression",
+   "qualifiers": []
+  },
+  {
+   "id": "il-A-Q3G",
+   "value": "4.1",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row Q3G",
+    "quote": "Q3G  & 4.1    & 3.9    & 0.4"
+   },
+   "conditions": "Laboratory A; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-B-Q3G",
+   "value": "3.9",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row Q3G",
+    "quote": "Q3G  & 4.1    & 3.9    & 0.4"
+   },
+   "conditions": "Laboratory B; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "il-C-Q3G",
+   "value": "0.4",
+   "unit": "bias, %",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:interlab, row Q3G",
+    "quote": "Q3G  & 4.1    & 3.9    & 0.4"
+   },
+   "conditions": "Laboratory C; relative to value assigned by standard addition in Laboratory A",
+   "qualifiers": []
+  },
+  {
+   "id": "leaf",
+   "value": "5.0 g",
+   "unit": "leaf",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "prepared from 5.0 g of leaf in 500 mL"
+   },
+   "conditions": "infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "water",
+   "value": "500 mL",
+   "unit": "water",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "prepared from 5.0 g of leaf in 500 mL"
+   },
+   "conditions": "infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "temp",
+   "value": "4",
+   "unit": "temperature",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "deionised water at 4 $^\\circ$C for 12 h"
+   },
+   "conditions": "infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "time",
+   "value": "12 h",
+   "unit": "steeping time",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "deionised water at 4 $^\\circ$C for 12 h"
+   },
+   "conditions": "infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "filt",
+   "value": "0.22 µm",
+   "unit": "filter pore",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "filtered (0.22 $\\mu$m) and diluted 100-fold"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "dil",
+   "value": "100-fold",
+   "unit": "dilution",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "filtered (0.22 $\\mu$m) and diluted 100-fold"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "fa",
+   "value": "0.1%",
+   "unit": "formic acid",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Samples",
+    "quote": "diluted 100-fold with 0.1\\% formic acid in water"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "run",
+   "value": "9 min",
+   "unit": "gradient run time",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Conclusion",
+    "quote": "in a 9 min run with"
+   },
+   "conditions": "UHPLC gradient",
+   "qualifiers": []
+  },
+  {
+   "id": "col",
+   "value": "1.7 µm",
+   "unit": "particle size",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Chromatography",
+    "quote": "C18 column (100 mm $\\times$ 2.1 mm, 1.7 $\\mu$m)"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "colL",
+   "value": "100 mm",
+   "unit": "column length",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Chromatography",
+    "quote": "C18 column (100 mm $\\times$ 2.1 mm, 1.7 $\\mu$m)"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "colD",
+   "value": "2.1 mm",
+   "unit": "column diameter",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Chromatography",
+    "quote": "C18 column (100 mm $\\times$ 2.1 mm, 1.7 $\\mu$m)"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "lv50",
+   "value": "50",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "Recovery was measured in the green-tea matrix at 50, 500 and 1500 ng/mL ($n=6$ replicates per level)"
+   },
+   "conditions": "spike level",
+   "qualifiers": []
+  },
+  {
+   "id": "lv500",
+   "value": "500",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "Recovery was measured in the green-tea matrix at 50, 500 and 1500 ng/mL ($n=6$ replicates per level)"
+   },
+   "conditions": "spike level",
+   "qualifiers": []
+  },
+  {
+   "id": "lv1500",
+   "value": "1500 ng/mL",
+   "unit": "spike level",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "Recovery was measured in the green-tea matrix at 50, 500 and 1500 ng/mL ($n=6$ replicates per level)"
+   },
+   "conditions": "spike level",
+   "qualifiers": []
+  },
+  {
+   "id": "n6",
+   "value": "6",
+   "unit": "replicates per level",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "Recovery was measured in the green-tea matrix at 50, 500 and 1500 ng/mL ($n=6$ replicates per level)"
+   },
+   "conditions": "recovery, green tea",
+   "qualifiers": []
+  },
+  {
+   "id": "n18",
+   "value": "18",
+   "unit": "replicates, inter-day",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "inter-day precision $n=18$ (six replicates on each of three days)"
+   },
+   "conditions": "precision",
+   "qualifiers": []
+  },
+  {
+   "id": "me500",
+   "value": "500 ng/mL",
+   "unit": "addition level",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "post-extraction addition at 500 ng/mL"
+   },
+   "conditions": "matrix effect",
+   "qualifiers": []
+  },
+  {
+   "id": "sn3",
+   "value": "3",
+   "unit": "S/N",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "signal-to-noise ratios of 3 and 10"
+   },
+   "conditions": "LOD",
+   "qualifiers": []
+  },
+  {
+   "id": "sn10",
+   "value": "10",
+   "unit": "S/N",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Validation design",
+    "quote": "signal-to-noise ratios of 3 and 10"
+   },
+   "conditions": "LOQ",
+   "qualifiers": []
+  },
+  {
+   "id": "range",
+   "value": "5–2000",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin",
+    "quote": "GA   & 5--2000 & 0.9991 & 0.6 & 2.0 & $3.5\\times10^{-9}$"
+   },
+   "conditions": "injected solution, five analytes",
+   "qualifiers": []
+  },
+  {
+   "id": "rangeQ",
+   "value": "2–2000",
+   "unit": "ng/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Table tab:lin",
+    "quote": "Q3G  & 2--2000 & 0.9990 & 0.4 & 1.3 & $8.6\\times10^{-10}$"
+   },
+   "conditions": "injected solution, Q3G",
+   "qualifiers": []
+  },
+  {
+   "id": "loqinf",
+   "value": "0.13–0.40 µg/mL",
+   "unit": "LOQ",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Linearity and sensitivity",
+    "quote": "that is 0.13--0.40 $\\mu$g/mL"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": [
+    "undiluted"
+   ]
+  },
+  {
+   "id": "rec",
+   "value": "91.8–104.6%",
+   "unit": "mean recovery",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Conclusion",
+    "quote": "recoveries of 91.8--104.6\\%"
+   },
+   "conditions": "green-tea matrix only, three spike levels",
+   "qualifiers": [
+    "green"
+   ]
+  },
+  {
+   "id": "win",
+   "value": "90–110%",
+   "unit": "acceptance window",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Recovery and precision",
+    "quote": "90--110\\% acceptance window"
+   },
+   "conditions": "recovery",
+   "qualifiers": []
+  },
+  {
+   "id": "recE",
+   "value": "91.8%",
+   "unit": "mean recovery",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Recovery and precision",
+    "quote": "91.8\\% (EGCG at 50 ng/mL)"
+   },
+   "conditions": "EGCG, 50 ng/mL, green tea",
+   "qualifiers": []
+  },
+  {
+   "id": "recE50",
+   "value": "50 ng/mL",
+   "unit": "level",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Recovery and precision",
+    "quote": "91.8\\% (EGCG at 50 ng/mL)"
+   },
+   "conditions": "EGCG",
+   "qualifiers": []
+  },
+  {
+   "id": "rsd",
+   "value": "7.4%",
+   "unit": "inter-day RSD",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Conclusion",
+    "quote": "inter-day RSDs of at most 7.4\\%"
+   },
+   "conditions": "maximum over analytes and levels",
+   "qualifiers": [
+    "inter-day"
+   ]
+  },
+  {
+   "id": "intra",
+   "value": "1.2–4.8%",
+   "unit": "intra-day RSD",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Abstract",
+    "quote": "Intra-day precision (RSD) was 1.2--4.8\\%"
+   },
+   "conditions": "n = 6, one day",
+   "qualifiers": [
+    "Intra-day"
+   ]
+  },
+  {
+   "id": "med",
+   "value": "−11.5%",
+   "unit": "median matrix effect",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Matrix effects",
+    "quote": "The median matrix effect was $-11.5$\\%"
+   },
+   "conditions": "twelve analyte-matrix combinations",
+   "qualifiers": []
+  },
+  {
+   "id": "meE",
+   "value": "−31%",
+   "unit": "matrix effect",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Matrix effects",
+    "quote": "$-31$\\% for EGCG in black tea"
+   },
+   "conditions": "EGCG, black tea, 500 ng/mL",
+   "qualifiers": [
+    "black tea"
+   ]
+  },
+  {
+   "id": "n12",
+   "value": "12",
+   "unit": "combinations",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Matrix effects",
+    "quote": "All twelve analyte--matrix combinations"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "mb",
+   "value": "−1.9%",
+   "unit": "mean bias",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Over the 18 laboratory--analyte combinations the mean bias was $-1.9$\\% with a 95\\% confidence interval from $-4.1$\\% to 0.2\\%"
+   },
+   "conditions": "18 laboratory-analyte combinations",
+   "qualifiers": []
+  },
+  {
+   "id": "ci",
+   "value": "95%",
+   "unit": "confidence level",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Over the 18 laboratory--analyte combinations the mean bias was $-1.9$\\% with a 95\\% confidence interval from $-4.1$\\% to 0.2\\%"
+   },
+   "conditions": "mean bias",
+   "qualifiers": []
+  },
+  {
+   "id": "ciL",
+   "value": "−4.1%",
+   "unit": "CI lower",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Over the 18 laboratory--analyte combinations the mean bias was $-1.9$\\% with a 95\\% confidence interval from $-4.1$\\% to 0.2\\%"
+   },
+   "conditions": "treats 18 combinations as independent",
+   "qualifiers": []
+  },
+  {
+   "id": "ciH",
+   "value": "0.2%",
+   "unit": "CI upper",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Over the 18 laboratory--analyte combinations the mean bias was $-1.9$\\% with a 95\\% confidence interval from $-4.1$\\% to 0.2\\%"
+   },
+   "conditions": "treats 18 combinations as independent",
+   "qualifiers": []
+  },
+  {
+   "id": "n18c",
+   "value": "18",
+   "unit": "laboratory–analyte combinations",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Over the 18 laboratory--analyte combinations the mean bias was $-1.9$\\% with a 95\\% confidence interval from $-4.1$\\% to 0.2\\%"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "mbE",
+   "value": "−9.0%",
+   "unit": "mean bias",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "mean $-9.0$\\%"
+   },
+   "conditions": "EGCG, three laboratories",
+   "qualifiers": []
+  },
+  {
+   "id": "mbO",
+   "value": "−0.5%",
+   "unit": "mean bias",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "mean bias of the other five analytes was $-0.5$\\%"
+   },
+   "conditions": "five analytes other than EGCG",
+   "qualifiers": []
+  },
+  {
+   "id": "mA",
+   "value": "−0.2%",
+   "unit": "mean bias",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Laboratory C was low on average ($-4.6$\\%) compared with Laboratories A ($-0.2$\\%) and B ($-1.0$\\%)"
+   },
+   "conditions": "Laboratory A, six analytes",
+   "qualifiers": []
+  },
+  {
+   "id": "mB",
+   "value": "−1.0%",
+   "unit": "mean bias",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Laboratory C was low on average ($-4.6$\\%) compared with Laboratories A ($-0.2$\\%) and B ($-1.0$\\%)"
+   },
+   "conditions": "Laboratory B, six analytes",
+   "qualifiers": []
+  },
+  {
+   "id": "mC",
+   "value": "−4.6%",
+   "unit": "mean bias",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Laboratory C was low on average ($-4.6$\\%) compared with Laboratories A ($-0.2$\\%) and B ($-1.0$\\%)"
+   },
+   "conditions": "Laboratory C, six analytes",
+   "qualifiers": []
+  },
+  {
+   "id": "tr6",
+   "value": "6 days",
+   "unit": "transit",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Laboratory C received its samples after 6 days in transit against 1--2 days for the others"
+   },
+   "conditions": "Laboratory C",
+   "qualifiers": []
+  },
+  {
+   "id": "tr12",
+   "value": "1–2",
+   "unit": "days in transit",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Inter-laboratory exercise",
+    "quote": "Laboratory C received its samples after 6 days in transit against 1--2 days for the others"
+   },
+   "conditions": "Laboratories A and B",
+   "qualifiers": []
+  },
+  {
+   "id": "st5",
+   "value": "5%",
+   "unit": "change",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Stability",
+    "quote": "changed by less than 5\\% over 48 h for all analytes (largest change: EGCG, $-4.3$\\%)"
+   },
+   "conditions": "diluted extracts, 4 °C, 48 h",
+   "qualifiers": []
+  },
+  {
+   "id": "st48",
+   "value": "48 h",
+   "unit": "duration",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Stability",
+    "quote": "changed by less than 5\\% over 48 h for all analytes (largest change: EGCG, $-4.3$\\%)"
+   },
+   "conditions": "diluted extracts, 4 °C",
+   "qualifiers": []
+  },
+  {
+   "id": "stE",
+   "value": "−4.3%",
+   "unit": "change",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Stability",
+    "quote": "changed by less than 5\\% over 48 h for all analytes (largest change: EGCG, $-4.3$\\%)"
+   },
+   "conditions": "EGCG, 48 h",
+   "qualifiers": []
+  },
+  {
+   "id": "gL",
+   "value": "18.4",
+   "unit": "EGCG, µg/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "gH",
+   "value": "186",
+   "unit": "EGCG, µg/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "gN",
+   "value": "14",
+   "unit": "count of teas",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "gM",
+   "value": "96.5",
+   "unit": "EGCG, µg/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "bL",
+   "value": "1.9",
+   "unit": "EGCG, µg/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "bH",
+   "value": "24.7",
+   "unit": "EGCG, µg/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "bN",
+   "value": "10",
+   "unit": "count of teas",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "ranged from 18.4 to 186 $\\mu$g/mL in the 14 green teas (median 96.5 $\\mu$g/mL) and from 1.9 to 24.7 $\\mu$g/mL in the 10 black teas"
+   },
+   "conditions": "undiluted infusion",
+   "qualifiers": []
+  },
+  {
+   "id": "gaL",
+   "value": "2.2",
+   "unit": "µg/mL",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "Gallic acid ranged from 2.2 to 41.0 $\\mu$g/mL across all 24 samples"
+   },
+   "conditions": "undiluted infusion, 24 teas",
+   "qualifiers": []
+  },
+  {
+   "id": "gaH",
+   "value": "41.0 µg/mL",
+   "unit": "gallic acid",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "Gallic acid ranged from 2.2 to 41.0 $\\mu$g/mL across all 24 samples"
+   },
+   "conditions": "undiluted infusion, 24 teas",
+   "qualifiers": []
+  },
+  {
+   "id": "ca9",
+   "value": "9 of the 24",
+   "unit": "samples below LOQ",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "Caffeic acid was below the LOQ in 9 of the 24 samples"
+   },
+   "conditions": "caffeic acid",
+   "qualifiers": []
+  },
+  {
+   "id": "n24",
+   "value": "24",
+   "unit": "retail teas",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Application to retail teas",
+    "quote": "Caffeic acid was below the LOQ in 9 of the 24 samples"
+   },
+   "conditions": "",
+   "qualifiers": []
+  },
+  {
+   "id": "bre",
+   "value": "4–25",
+   "unit": "steeping temperature",
+   "status": "Verified",
+   "source": {
+    "file": "paper.tex",
+    "locator": "Introduction",
+    "quote": "water at 4--25 $^\\circ$C"
+   },
+   "conditions": "cold brewing",
+   "qualifiers": []
+  }
+ ]
+}

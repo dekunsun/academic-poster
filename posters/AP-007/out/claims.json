@@ -1,0 +1,634 @@
+{
+ "version": 1,
+ "sources": {
+  "root": "../input"
+ },
+ "claims": [
+  {
+   "id": "baths",
+   "value": "3",
+   "unit": "台水浴",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "日志来自 3 台同型号水浴"
+   },
+   "conditions": "日志来源，厂家默认 PID 下日常运行",
+   "qualifiers": []
+  },
+  {
+   "id": "hours",
+   "value": "310",
+   "unit": "小时",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "共 310 小时，采样频率 1 Hz"
+   },
+   "conditions": "训练日志总时长",
+   "qualifiers": []
+  },
+  {
+   "id": "hz",
+   "value": "1 Hz",
+   "unit": "采样频率",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "采样频率 1 Hz"
+   },
+   "conditions": "训练日志",
+   "qualifiers": []
+  },
+  {
+   "id": "trans",
+   "value": "112 万条状态转移",
+   "unit": "条状态转移",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "约 112 万条状态转移"
+   },
+   "conditions": "训练日志",
+   "qualifiers": [
+    "约"
+   ]
+  },
+  {
+   "id": "lidlog",
+   "value": "9",
+   "unit": "次开盖事件",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "日志中只有 9 次开盖事件"
+   },
+   "conditions": "训练日志",
+   "qualifiers": []
+  },
+  {
+   "id": "vol",
+   "value": "20 L",
+   "unit": "容积",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "水浴容积 20 L"
+   },
+   "conditions": "设备",
+   "qualifiers": []
+  },
+  {
+   "id": "kw",
+   "value": "1.5 kW",
+   "unit": "加热功率",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "加热器功率 1.5 kW"
+   },
+   "conditions": "继电器控制的加热器",
+   "qualifiers": []
+  },
+  {
+   "id": "spmin",
+   "value": "25",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "设定点范围 25 °C 至 60 °C"
+   },
+   "conditions": "设定点范围下限",
+   "qualifiers": []
+  },
+  {
+   "id": "spmax",
+   "value": "60",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "设定点范围 25 °C 至 60 °C"
+   },
+   "conditions": "设定点范围上限",
+   "qualifiers": []
+  },
+  {
+   "id": "hist",
+   "value": "30 s",
+   "unit": "温度误差历史",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "最近 30 s 的温度误差"
+   },
+   "conditions": "策略的状态",
+   "qualifiers": []
+  },
+  {
+   "id": "acts",
+   "value": "11",
+   "unit": "档占空比",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "离散为 11 档"
+   },
+   "conditions": "策略的动作",
+   "qualifiers": []
+  },
+  {
+   "id": "step",
+   "value": "5 °C",
+   "unit": "设定点阶跃",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "每次试验为一次 5 °C 的设定点阶跃"
+   },
+   "conditions": "评测",
+   "qualifiers": []
+  },
+  {
+   "id": "bandw",
+   "value": "±0.2 °C",
+   "unit": "误差带",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "进入 ±0.2 °C 误差带后 10 分钟内"
+   },
+   "conditions": "稳态 MAE 定义",
+   "qualifiers": []
+  },
+  {
+   "id": "win",
+   "value": "10",
+   "unit": "分钟",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "进入 ±0.2 °C 误差带后 10 分钟内"
+   },
+   "conditions": "稳态 MAE 定义",
+   "qualifiers": []
+  },
+  {
+   "id": "nsim",
+   "value": "200",
+   "unit": "个仿真回合",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "共 200 个回合"
+   },
+   "conditions": "日志拟合的二阶热模型",
+   "qualifiers": []
+  },
+  {
+   "id": "nhw",
+   "value": "12",
+   "unit": "次配对运行",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "2 方法",
+    "quote": "构成 12 次配对运行"
+   },
+   "conditions": "一台未参与日志采集的实机",
+   "qualifiers": []
+  },
+  {
+   "id": "red",
+   "value": "37%",
+   "unit": "稳态 MAE 相对降低",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 仿真",
+    "quote": "CQ-Bath 的稳态 MAE 为 0.12 °C，PID 为 0.19 °C，降低约 37%"
+   },
+   "conditions": "仿真，200 回合，相对厂家默认 PID",
+   "qualifiers": [
+    "约",
+    "仿真"
+   ]
+  },
+  {
+   "id": "redEn",
+   "value": "37%",
+   "unit": "lower steady-state MAE",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "English abstract",
+    "quote": "0.12 °C against 0.19 °C for PID, about 37% lower"
+   },
+   "conditions": "simulator, 200 episodes, against factory-default PID",
+   "qualifiers": [
+    "about",
+    "simulation"
+   ]
+  },
+  {
+   "id": "mae1",
+   "value": "0.19",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 稳态 MAE / Steady-state MAE (°C) | 0.19 | 0.12 | 0.23 | 0.21 |",
+    "cell": 2
+   },
+   "conditions": "仿真 PID，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "mae2",
+   "value": "0.12",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 稳态 MAE / Steady-state MAE (°C) | 0.19 | 0.12 | 0.23 | 0.21 |",
+    "cell": 3
+   },
+   "conditions": "仿真 CQ-Bath，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "mae3",
+   "value": "0.23",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 稳态 MAE / Steady-state MAE (°C) | 0.19 | 0.12 | 0.23 | 0.21 |",
+    "cell": 4
+   },
+   "conditions": "实机 PID，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "mae4",
+   "value": "0.21",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 稳态 MAE / Steady-state MAE (°C) | 0.19 | 0.12 | 0.23 | 0.21 |",
+    "cell": 5
+   },
+   "conditions": "实机 CQ-Bath，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "set1",
+   "value": "418",
+   "unit": "s",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 调节时间 / Settling time (s) | 418 | 352 | 402 | 371 |",
+    "cell": 2
+   },
+   "conditions": "仿真 PID，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "set2",
+   "value": "352",
+   "unit": "s",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 调节时间 / Settling time (s) | 418 | 352 | 402 | 371 |",
+    "cell": 3
+   },
+   "conditions": "仿真 CQ-Bath，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "set3",
+   "value": "402",
+   "unit": "s",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 调节时间 / Settling time (s) | 418 | 352 | 402 | 371 |",
+    "cell": 4
+   },
+   "conditions": "实机 PID，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "set4",
+   "value": "371",
+   "unit": "s",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 调节时间 / Settling time (s) | 418 | 352 | 402 | 371 |",
+    "cell": 5
+   },
+   "conditions": "实机 CQ-Bath，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "os1",
+   "value": "0.52",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 超调量 / Overshoot (°C) | 0.52 | 0.31 | 0.49 | 0.44 |",
+    "cell": 2
+   },
+   "conditions": "仿真 PID，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "os2",
+   "value": "0.31",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 超调量 / Overshoot (°C) | 0.52 | 0.31 | 0.49 | 0.44 |",
+    "cell": 3
+   },
+   "conditions": "仿真 CQ-Bath，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "os3",
+   "value": "0.49",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 超调量 / Overshoot (°C) | 0.52 | 0.31 | 0.49 | 0.44 |",
+    "cell": 4
+   },
+   "conditions": "实机 PID，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "os4",
+   "value": "0.44",
+   "unit": "°C",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 超调量 / Overshoot (°C) | 0.52 | 0.31 | 0.49 | 0.44 |",
+    "cell": 5
+   },
+   "conditions": "实机 CQ-Bath，均值",
+   "qualifiers": []
+  },
+  {
+   "id": "n1",
+   "value": "200",
+   "unit": "次试验",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 试验次数 / Trials | 200 | 200 | 12 | 12 |",
+    "cell": 2
+   },
+   "conditions": "仿真 PID",
+   "qualifiers": []
+  },
+  {
+   "id": "n2",
+   "value": "200",
+   "unit": "次试验",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 试验次数 / Trials | 200 | 200 | 12 | 12 |",
+    "cell": 3
+   },
+   "conditions": "仿真 CQ-Bath",
+   "qualifiers": []
+  },
+  {
+   "id": "n3",
+   "value": "12",
+   "unit": "次试验",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 试验次数 / Trials | 200 | 200 | 12 | 12 |",
+    "cell": 4
+   },
+   "conditions": "实机 PID",
+   "qualifiers": []
+  },
+  {
+   "id": "n4",
+   "value": "12",
+   "unit": "次试验",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "表 1",
+    "quote": "| 试验次数 / Trials | 200 | 200 | 12 | 12 |",
+    "cell": 5
+   },
+   "conditions": "实机 CQ-Bath",
+   "qualifiers": []
+  },
+  {
+   "id": "diff",
+   "value": "−0.02 °C",
+   "unit": "稳态 MAE 配对差值",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 实机",
+    "quote": "配对差值为 −0.02 °C"
+   },
+   "conditions": "实机 12 次配对运行，CQ-Bath 减 PID",
+   "qualifiers": [
+    "实机"
+   ]
+  },
+  {
+   "id": "cl",
+   "value": "95%",
+   "unit": "置信水平",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 实机",
+    "quote": "95% 置信区间 −0.049 至 0.009 °C"
+   },
+   "conditions": "配对差值",
+   "qualifiers": []
+  },
+  {
+   "id": "ci",
+   "value": "−0.049 至 0.009 °C",
+   "unit": "置信区间",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 实机",
+    "quote": "95% 置信区间 −0.049 至 0.009 °C"
+   },
+   "conditions": "配对差值，CQ-Bath 减 PID",
+   "qualifiers": []
+  },
+  {
+   "id": "p",
+   "value": "0.16",
+   "unit": "p 值",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 实机",
+    "quote": "差异无统计学显著性（p = 0.16）"
+   },
+   "conditions": "双侧配对 t 检验，12 次配对运行",
+   "qualifiers": []
+  },
+  {
+   "id": "wins",
+   "value": "7",
+   "unit": "次运行误差较低",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 实机",
+    "quote": "在 12 次运行中有 7 次误差较低，5 次较高"
+   },
+   "conditions": "CQ-Bath 相对 PID，实机稳态 MAE",
+   "qualifiers": []
+  },
+  {
+   "id": "loss",
+   "value": "5",
+   "unit": "次运行误差较高",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 实机",
+    "quote": "在 12 次运行中有 7 次误差较低，5 次较高"
+   },
+   "conditions": "CQ-Bath 相对 PID，实机稳态 MAE",
+   "qualifiers": []
+  },
+  {
+   "id": "lidt",
+   "value": "60 s",
+   "unit": "开盖时长",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 开盖扰动",
+    "quote": "将盖子打开 60 s"
+   },
+   "conditions": "实机",
+   "qualifiers": []
+  },
+  {
+   "id": "lidn",
+   "value": "6",
+   "unit": "次重复",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 开盖扰动",
+    "quote": "每种控制器重复 6 次"
+   },
+   "conditions": "实机，每种控制器",
+   "qualifiers": []
+  },
+  {
+   "id": "lidcq",
+   "value": "0.84 °C",
+   "unit": "最大温度偏差均值",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 开盖扰动",
+    "quote": "CQ-Bath 0.84 °C，PID 0.61 °C"
+   },
+   "conditions": "实机，CQ-Bath，6 次重复",
+   "qualifiers": []
+  },
+  {
+   "id": "lidpid",
+   "value": "0.61 °C",
+   "unit": "最大温度偏差均值",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "3 结果 开盖扰动",
+    "quote": "CQ-Bath 0.84 °C，PID 0.61 °C"
+   },
+   "conditions": "实机，PID，6 次重复",
+   "qualifiers": []
+  },
+  {
+   "id": "shrink",
+   "value": "0.02 °C",
+   "unit": "稳态 MAE 差值大小",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "4 讨论与局限",
+    "quote": "在实机上缩小为 0.02 °C，且不显著"
+   },
+   "conditions": "实机，12 次配对运行",
+   "qualifiers": [
+    "不显著"
+   ]
+  },
+  {
+   "id": "dur",
+   "value": "2",
+   "unit": "小时",
+   "status": "Verified",
+   "source": {
+    "file": "paper.md",
+    "locator": "4 讨论与局限",
+    "quote": "没有评估超过 2 小时的长时间运行"
+   },
+   "conditions": "未评估的运行时长",
+   "qualifiers": []
+  }
+ ]
+}
