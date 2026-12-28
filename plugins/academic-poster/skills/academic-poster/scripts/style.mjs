@@ -8,7 +8,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
-import { loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
+import { INSTALL_HINT, loadPlaywright, parseArgs, offline, launchBrowser, printJson } from "./lib.mjs";
 
 const USAGE = "usage: node style.mjs <old-poster.pdf|png|jpg> [--page 1] [--chrome <path>] [--allow-unsandboxed] [--json]";
 const args = parseArgs(process.argv.slice(2), ["page", "chrome"]);
@@ -34,7 +34,7 @@ const dataUrl = `data:${MIME[extname(imgPath).toLowerCase()] || "image/png"};bas
 if (scratch) rmSync(scratch, { recursive: true, force: true });
 
 const pw = loadPlaywright();
-if (!pw) { console.error("style.mjs needs Playwright (npm i playwright)."); process.exit(3); }
+if (!pw) { console.error(`style.mjs needs Playwright: ${INSTALL_HINT}`); process.exit(3); }
 let browser;
 try { browser = await launchBrowser(pw, args.get("chrome"), args.has("allow-unsandboxed")); } catch (e) { console.error(e.message); process.exit(3); }
 const page = await offline(await browser.newPage());

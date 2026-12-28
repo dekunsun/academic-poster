@@ -46,8 +46,13 @@ and evidence files intact.
 
 ## Execution and dependencies
 
-The [helper scripts](plugins/academic-poster/skills/academic-poster/scripts/) use Node.js 18 or later and only
-its built-in modules. They do not install software. The agent may suggest installing a missing dependency.
+The [helper scripts](plugins/academic-poster/skills/academic-poster/scripts/) use Node.js 18 or later and its
+built-in modules. Three packages the person installs are loaded when present: Playwright, and `jsqr` with `pngjs`
+to read QR codes. They are taken only from the skill's own folder, Node's global places (`NODE_PATH`
+included) and `~/.academic-poster`, never from the current folder, the poster's folder or a folder above the skill. A relative entry in `NODE_PATH` means the current
+folder, so with one set no package is loaded. Do not put a poster you received straight into your home folder: Node lets an
+incomplete Playwright installation look for its missing parts there. The scripts do not
+install software. The agent may suggest installing a missing dependency.
 Review any installation separately.
 
 | Capability | Local requirement | If unavailable |
@@ -57,16 +62,17 @@ Review any installation separately.
 | PDF input and figure extraction | Poppler: `pdftotext`, `pdftoppm` and `pdftocairo` | Supply accessible text or figures, or install the required tools. The exported PDF's page size is read from the PDF file directly and needs no tool. |
 | Discovery and font checks | Platform utilities such as `which`, `where` and Linux `fc-list` | Review any unverified checks in the report. |
 
-External programs are started with argument lists, never through a shell.
+External programs are started with argument lists, never through a shell. Chromium's sandbox covers the browser
+only: Poppler and the Node.js scripts run with the permissions of the person's account.
 
 <details>
 <summary><strong>File access and changes by script</strong></summary>
 
 | Script | Reads | Writes and side effects |
 | --- | --- | --- |
-| `render.mjs` | Poster HTML and referenced images | Builds the PDF and preview in a hidden temporary folder inside the output folder and moves them beside the poster (or under `--out`) only when its checks pass, then updates the poster's layout and writes the report. `--dry-run` changes nothing. `--portable` also writes `<name>-portable.html` with the images inside. Uses hidden temporary HTML copies beside the poster while it measures. |
+| `render.mjs` | Poster HTML and referenced images | Builds the PDF and preview in a hidden temporary folder inside the output folder and moves them beside the poster (or under `--out`) only when its checks pass, then updates the poster's layout and writes the report. `--dry-run` changes nothing. `--portable` also writes `<name>-portable.html` with the images inside: only image files that lie in the poster's folder, symbolic links followed. Uses hidden temporary HTML copies beside the poster while it measures. |
 | `claims.mjs` | Poster, claim records and referenced sources inside the sources folder | Prints a report. With `--accept-edits`, removes the hand-edit mark from numbers whose record now agrees with the source. |
-| `figures.mjs` | PDF, LaTeX folder or image files. Folder scans skip symbolic links and hidden files. | Extraction writes images and `figures.json` to the output directory. |
+| `figures.mjs` | PDF, LaTeX folder or image files. Folder scans skip symbolic links and hidden files, and figures a LaTeX source names outside that folder are listed, not copied. A named image that is a link out of its own folder is refused. | Extraction writes images and `figures.json` to the output directory. |
 | `health.mjs` | Poster, evidence and figure records, the last render report (beside the poster, or named with `--report`) and the exported PDF | Prints a report. Writes nothing. |
 | `drafts.mjs` | Draft posters | Updates draft layouts and previews through the renderer. Creates a gallery. |
 | `variants.mjs` | Poster and `variants.json`, its own list of files | Regenerates looks and the gallery, removing only files on that list. Stops if a file it needs to write exists and is not its own. Selecting a look with `pick` replaces the poster and saves the previous version as `<name>.before-<letter>.html`. |
@@ -87,6 +93,10 @@ External programs are started with argument lists, never through a shell.
 - **The plugin replaces only its own outputs silently.** The render report records the SHA-256 of each file it
   wrote. A file at the output path that does not match that record is copied to `<name>.bak` (then `.bak-2`,
   and so on) before it is replaced, and the report lists the backups.
+- **A link under the name of a result is replaced, not followed**, by rendering, looks, drafts, tables and figures.
+  Two cases are not covered: an output folder that is itself a link, and `claims.mjs --accept-edits` on a
+  `poster.html` that is a link. Both write to the place the link points to. `variants.mjs pick` also reads a look
+  through a link. In a folder you received from someone else, check for links first.
 - **`--dry-run` writes and deletes nothing.**
 - **Reports hold paths relative to the poster**, so an output folder can be shared without machine paths.
 
@@ -114,18 +124,21 @@ A poster is HTML, and HTML can carry code. The renderer applies three controls b
 
 1. **Refusal of active content.** Before a browser starts, the renderer scans the poster for scripts other than
    the plugin's own, inline event handlers, `javascript:` links, frames, embedded objects, forms, page
-   refreshes and web links in the head. If it finds any, it does not render and reports `active-content` as
-   failed, naming what it found.
-2. **Content Security Policy.** Every poster the plugin writes carries a policy that allows one script only,
-   identified by its SHA-256, and allows images and fonts only from local files and inline data. An automated
+   refreshes and web links in the head. Markup inside comments and
+   styles counts too. The scan reads the text the browser will get, and again before a changed poster is saved. If it
+   finds any, or the file does not start with doctype, `<html>` and `<head>`, it does not render and reports
+   `active-content` as failed, naming what it found.
+2. **Content Security Policy.** Every poster the plugin writes carries, first in its head, a policy that allows one script only,
+   the plugin's own template script, identified by its SHA-256, and allows images and fonts only from local files and inline data. An automated
    test injects a second script and confirms that it does not run.
 3. **Request blocking.** [The routing helper](plugins/academic-poster/skills/academic-poster/scripts/lib.mjs)
-   permits `file:`, `data:`, `blob:` and `about:` URLs and aborts all others. An automated test points a poster
+   permits `file:`, `data:`, `blob:` and `about:` URLs and aborts all others, `file:` addresses on another computer
+   included. An automated test points a poster
    at a local web server and confirms that no request arrives.
 
 | Topic | Controls and limitations |
 | --- | --- |
-| **Chromium sandbox** | Required. The helper asks for Chromium's own sandbox, and when it cannot start (the process is root, or the system refuses it) nothing is rendered: the poster HTML is kept and the checks are `NOT_VERIFIED`. There is no automatic fallback. A person can choose to render without it by passing `--allow-unsandboxed`, meant for an environment that is already isolated, such as a disposable container; the skill tells the agent not to add it. Every report records how the browser ran (`browserSandbox`), and the full report prints it. An automated test uses a stand-in browser that refuses its sandbox and confirms that nothing is written. |
+| **Chromium sandbox** | Required. The helper asks for Chromium's own sandbox, and when it cannot start (the process is root, or the system refuses it) nothing is rendered: the poster HTML is kept and the checks are `NOT_VERIFIED`. The running browser's command line is read back, and a browser started with a switch that turns its sandbox off counts as refused. This reads the browser's own list of switches; it cannot vouch for a modified browser. There is no automatic fallback. A person can choose to render without it by passing `--allow-unsandboxed`, meant for an environment that is already isolated, such as a disposable container; the skill tells the agent not to add it. Every report records how the browser ran (`browserSandbox`), and the full report prints it. An automated test uses a stand-in browser that refuses its sandbox and confirms that nothing is written. |
 | **Systems that restrict the sandbox** | Some Linux systems (Ubuntu 23.10 and later) stop unpackaged browsers from creating the namespaces the sandbox needs. The plugin does not ask users to lower a system-wide setting. Use a browser installed from the system's packages through `--chrome`, or grant that one browser binary the permission with an AppArmor profile, as the [CI workflow](.github/workflows/ci.yml) does. |
 | **No other rendering path** | The plugin does not start a browser any other way. `--chrome <path>` only tells Playwright which Chromium-family browser to drive. |
 | **Local files** | The policy and the request rules allow local files, because a poster's figures are local files. A hostile poster could therefore show a local image it names. Render only posters from sources you trust, and review externally modified HTML first. |
@@ -170,8 +183,8 @@ performance in Claude Code or Codex.
 
 | Check | Evidence and scope |
 | --- | --- |
-| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-24 at 1.5.0, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
-| **Automated regression** | The plugin code is the Antigravity edition's 1.0.2, whose 86 tests and CI history are in [that repository's workflow runs](https://github.com/dekunsun/academic-poster-antigravity/actions/workflows/ci.yml). In this repository the same suite runs with two package tests changed for Claude Code and Codex (the manifests, and `claude plugin validate` in place of `agy`); see [this repository's workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) for the result at each commit. |
+| **Plugin validation** | `claude plugin validate plugins/academic-poster` passes, and `plugins/academic-poster/plugin.json` validates against the Agent Plugins 1.0.0 schema (checked 2026-12-24 at 1.5.1, with `--profile directory --strict`; this does not include the directory's own safety scan). Codex has no documented validator; OpenAI's upload checks run when the package is submitted. Re-run against each release candidate. |
+| **Automated regression** | [The suite](evals/run.mjs) runs on every pull request and every push to `main`, with the browser, Poppler and Chromium's sandbox required. See [this repository's workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) for the result, and the number of tests, at each commit. |
 | **Mutation checks** | For the main controls (untraced numbers, the source-folder boundary, displayed-value matching, request blocking, the Content Security Policy), the maintainer removed the control and confirmed that the matching test then fails. |
 | **Clean install** | A test copies only the plugin folder to an empty location, builds a poster there from material with no paper, and confirms that no output contains a path from the development machine. |
 | **Worked example** | [examples/bioevidencebench](examples/bioevidencebench/) holds a poster with its sources, evidence records, PDF and reports. A test re-checks it on every run. |

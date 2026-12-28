@@ -37,7 +37,8 @@
   - every measured check is reported **NOT VERIFIED**;
   - the exit code is 3.
 
-  Tell the person, and suggest `npm i -D playwright && npx playwright install chromium`.
+  Tell the person, and suggest `npm install --prefix ~/.academic-poster playwright && npm exec --prefix ~/.academic-poster -- playwright install chromium`.
+  Packages are never loaded from the current folder or the poster's folder, so installing them there has no effect.
 
 ## Fonts
 

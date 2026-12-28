@@ -7,7 +7,7 @@ submitted; the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.5.0 |
+| Version | 1.5.1 (not submitted, not released) |
 | Description | Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources. |
 | Short description (OpenAI, at most 30 characters) | Research to print-ready poster |
 | Long description (OpenAI) | in `plugins/academic-poster/plugin.json`, `extensions."com.openai".interface.longDescription` |
@@ -47,13 +47,13 @@ submitted; the author submits.
 
 | Check | Result |
 |---|---|
-| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-24, 1.5.0, CLI 2.1.357) |
-| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 to 1.5.0; only the portal can run it |
+| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-24, 1.5.1, CLI 2.1.358) |
+| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 to 1.5.1; only the portal can run it |
 | `plugins/academic-poster/plugin.json` against the Agent Plugins 1.0.0 schema | valid (2026-12-19) |
 | Offline test suite (`node evals/run.mjs`) | see [workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) |
-| Agent runs in Claude Code | 72 runs with 1.4.0 loaded from a folder ([report](benchmark/REPORT.md)); 3 runs with 1.5.0 loaded from a folder (2026-12-24, one each of three tasks) |
-| Install from the marketplace in Claude Code | done (2026-12-24, CLI 2.1.357): 1.5.0, files identical to `main` at `d8a0184` |
-| Install from the marketplace in Codex | done with the CLI (2026-12-24, codex-cli 0.180.0, not signed in): 1.5.0, files identical to `main` at `d8a0184`, skill offered to the model; the desktop app is not tested |
+| Agent runs in Claude Code | 72 runs with 1.4.0 loaded from a folder ([report](benchmark/REPORT.md)); 3 runs with 1.5.0 loaded from a folder (2026-12-24, one each of three tasks); not repeated at 1.5.1 |
+| Install from the marketplace in Claude Code | done (2026-12-24, CLI 2.1.357): 1.5.0, files identical to `main` at `d8a0184`. 1.5.1: from a local copy of its branch only (CLI 2.1.358), files identical; to repeat from the public repository after merging |
+| Install from the marketplace in Codex | done with the CLI (2026-12-24, codex-cli 0.180.0, not signed in): 1.5.0, files identical to `main` at `d8a0184`, skill offered to the model; the desktop app is not tested; to repeat at 1.5.1 |
 | Agent run in Codex | not yet done |
 | `requires_local_executor` | kept from 1.1.0; OpenAI's submission pages read on 2026-12-17 do not list it, so check it against the upload's findings |
 
@@ -64,10 +64,10 @@ one. What it flagged, and what 1.3.0 and later do about each:
 
 | Flagged | Since 1.3.0 |
 |---|---|
-| Environment variable reads | none: `--chrome`, `--file` and `--allow-unsandboxed` are command-line options |
+| Environment variable reads | none: `--chrome`, `--file` and `--allow-unsandboxed` are command-line options. Since 1.5.1 `lib.mjs` sets three for the programs it starts (`WS_NO_BUFFER_UTIL`, `WS_NO_UTF_8_VALIDATE`, `NoDefaultCurrentDirectoryInExePath`) and reads none; the scan may still ask about them |
 | `#!/usr/bin/env node` first lines | removed; the skill runs every script with `node` |
 | `os.tmpdir()` | not used; scratch folders are hidden folders beside the output or the reference |
-| `os.homedir()` | used once, in `settings.mjs`, for the default settings file |
+| `os.homedir()` | used once, in `lib.mjs`, for the default settings file and the folder the person installs Playwright into |
 | Loop variables named `pass`, names such as `key` and `tokens`, `Object.keys` | renamed; "key finding" is now "main finding" (check id `main-finding`, class `.node.main`). The word is left only in the manifests' `keywords` field |
 
 The scan itself cannot be run outside the portal, so whether this version clears it is not known until Validate is
