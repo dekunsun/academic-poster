@@ -730,6 +730,23 @@ test("sandbox: other switches that take the sandbox away are seen too", async ()
   for (const flag of ["-no-sandbox", "--disable-seccomp-filter-sandbox", "--single-process"]) try { await lib.launchBrowser(pw(["chrome", flag])); missed.push(flag); } catch {}
   eq(missed.join(), "", "reported as sandboxed");
 });
+test("render: the closing line never says that checks passed when they did not run", () => {
+  const last = (r) => r.out.trim().split("\n").pop(), d = workdir(), at = [join(d, "poster.html"), "--layout", "keep"];
+  for (const extra of [[], ["--dry-run"], ["--draft"]]) {
+    const r = run("render.mjs", [...at, "--no-playwright", ...extra]), j = run("render.mjs", [...at, "--no-playwright", ...extra, "--json"]).json;
+    eq(r.code, 3, "exit code"); ok(!/PASS/.test(last(r)), `nothing was rendered, yet: ${last(r)}`);
+    ok(/^NOT VERIFIED/.test(last(r)) && /no PDF/.test(last(r)), `does not say what is missing: ${last(r)}`);
+    const n = j.checks.filter((c) => c.state === "NOT_VERIFIED" && !["evidence", "qr"].includes(c.id)).length;
+    ok(n > 5 && last(r).includes(`${n} layout and print checks did not run`), `wrong count, expected ${n}: ${last(r)}`);
+    ok(/did not run/.test(j.note), `the JSON report's note does not say it: ${j.note}`); eq(j.verdict, "DRAFT", "verdict");
+  }
+});
+test("render: the closing line names a check that was left out, and still says so when all of them passed", () => {
+  const last = (r) => r.out.trim().split("\n").pop(), d = workdir(), at = [join(d, "poster.html"), "--layout", "keep", "--dry-run", "--no-png"];
+  const part = run("render.mjs", [...at, "--no-pdf"]); eq(part.code, 0, "exit code");
+  ok(!/LAYOUT AND PRINT CHECKS PASS/.test(last(part)) && /did not run: print-size/.test(last(part)), last(part));
+  const full = run("render.mjs", at); eq(full.code, 0, "exit code"); ok(/^LAYOUT AND PRINT CHECKS PASS/.test(last(full)), last(full));
+}, ["browser"]);
 test("messages: every install command is the one that works", () => {
   for (const f of readdirSync(SCRIPTS).filter((n) => n.endsWith(".mjs"))) ok(!/npm i(?:nstall)? (?:-D )?(?:playwright|jsqr)/.test(readFileSync(join(SCRIPTS, f), "utf8")), `${f} tells the person to install into the current folder`);
 });
