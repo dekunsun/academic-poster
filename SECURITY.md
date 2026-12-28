@@ -246,9 +246,9 @@ published tags fixed. Use a commit SHA when reproducing an earlier review.
 
 ### Reporting a security concern
 
-Until a dedicated private reporting channel is available, open a GitHub issue titled
-`Private security contact requested`. The issue is public. Include only the affected version and a request for
-a private channel. Wait for the maintainer to arrange private follow-up before sharing details.
+Report it privately: open the repository's **Security** tab and choose
+[Report a vulnerability](https://github.com/dekunsun/academic-poster/security/advisories/new). Do not open a public
+issue for it. Include the affected version and the steps to see the problem.
 
 Do not post proof-of-concept files, unpublished research, credentials, source excerpts or sensitive logs in a
 public issue. For ordinary bugs, use a minimal synthetic example.

@@ -6,6 +6,7 @@ The version is the same in both manifests, `plugins/academic-poster/.claude-plug
 
 - Fixed: when nothing could be rendered (no browser, or its sandbox refused), `render.mjs` still ended with "LAYOUT AND PRINT CHECKS PASS". It now says `NOT VERIFIED`, how many checks did not run, and that no PDF was made. When single checks are left out, such as the print size with `--no-pdf`, it names them. The list above that line and the exit code were right before, and are unchanged. This affects every earlier version.
 - The plugin's own README says where to install Playwright.
+- Security problems can be reported privately on GitHub; `SECURITY.md` says how.
 
 ## 1.5.1 - 2026-12-28
 
