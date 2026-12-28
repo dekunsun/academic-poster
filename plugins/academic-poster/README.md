@@ -30,7 +30,14 @@ Instructions are in `skills/academic-poster/SKILL.md` and the scripts are in
 `skills/academic-poster/scripts/`.
 
 - **Requirements:** Node 18 or later; Playwright with Chromium for rendering, PDF export and layout checks;
-  Poppler only for PDF inputs. No extra accounts or sign-ups.
+  Poppler only for PDF inputs. No extra accounts or sign-ups. The plugin installs none of them. It looks for
+  Playwright in your home folder, not in your project. Install it once with both commands:
+
+  ```bash
+  npm install --prefix ~/.academic-poster playwright
+  npm exec --prefix ~/.academic-poster -- playwright install chromium
+  ```
+
 - **Privacy:** no developer-operated service and no telemetry. Rendering blocks web requests. Whatever you
   share in a session is still processed by your agent (Claude Code or Codex) and its model provider.
 

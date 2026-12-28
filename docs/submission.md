@@ -7,7 +7,7 @@ submitted; the author submits.
 |---|---|
 | Name (id) | `academic-poster` |
 | Display name | Academic Poster |
-| Version | 1.5.1 (not submitted, not released) |
+| Version | 1.5.2 (not submitted, not released) |
 | Description | Turn research into print-ready posters you can edit, from a paper, a draft or results, with numbers traced to their sources. |
 | Short description (OpenAI, at most 30 characters) | Research to print-ready poster |
 | Long description (OpenAI) | in `plugins/academic-poster/plugin.json`, `extensions."com.openai".interface.longDescription` |
@@ -47,13 +47,13 @@ submitted; the author submits.
 
 | Check | Result |
 |---|---|
-| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-24, 1.5.1, CLI 2.1.358) |
-| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 to 1.5.1; only the portal can run it |
+| `claude plugin validate plugins/academic-poster --profile directory --strict` and `claude plugin validate .` | pass (2026-12-28, 1.5.2) |
+| The Claude directory's safety scan (portal, Validate) | not run at 1.3.0 to 1.5.2; only the portal can run it |
 | `plugins/academic-poster/plugin.json` against the Agent Plugins 1.0.0 schema | valid (2026-12-19) |
 | Offline test suite (`node evals/run.mjs`) | see [workflow runs](https://github.com/dekunsun/academic-poster/actions/workflows/ci.yml) |
-| Agent runs in Claude Code | 72 runs with 1.4.0 loaded from a folder ([report](benchmark/REPORT.md)); 3 runs with 1.5.0 loaded from a folder (2026-12-24, one each of three tasks); not repeated at 1.5.1 |
-| Install from the marketplace in Claude Code | done (2026-12-24, CLI 2.1.357): 1.5.0, files identical to `main` at `d8a0184`. 1.5.1: from a local copy of its branch only (CLI 2.1.358), files identical; to repeat from the public repository after merging |
-| Install from the marketplace in Codex | done with the CLI (2026-12-24, codex-cli 0.180.0, not signed in): 1.5.0, files identical to `main` at `d8a0184`, skill offered to the model; the desktop app is not tested; to repeat at 1.5.1 |
+| Agent runs in Claude Code | 72 runs with 1.4.0 loaded from a folder ([report](benchmark/REPORT.md)); 3 runs with 1.5.0 loaded from a folder (2026-12-24, one each of three tasks); not repeated since |
+| Install from the marketplace in Claude Code | done from the public repository for 1.5.0 (2026-12-24) and 1.5.1 (2026-12-28): files identical to `main`; to repeat at 1.5.2 after merging |
+| Install from the marketplace in Codex | done with the CLI (codex-cli 0.180.0, not signed in) from the public repository for 1.5.0 (2026-12-24) and 1.5.1 (2026-12-28): files identical to `main`; the desktop app is not tested; to repeat at 1.5.2 after merging |
 | Agent run in Codex | not yet done |
 | `requires_local_executor` | kept from 1.1.0; OpenAI's submission pages read on 2026-12-17 do not list it, so check it against the upload's findings |
 

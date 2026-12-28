@@ -425,6 +425,8 @@ if (!dryRun && facts && args.has("portable")) {
 
 const failed = checks.filter((c) => c.state === "FAIL");
 const verdict = failed.length ? "NEEDS_REPAIR" : "DRAFT";
+// Layout and print checks that did not run (the evidence is health.mjs's part, and QR decoding is optional).
+const notRun = checks.filter((c) => c.state === "NOT_VERIFIED" && !["evidence", "qr"].includes(c.id)).map((c) => c.id);
 // A failed version goes to "-draft" names unless this run is itself a working draft.
 const asDraft = failed.length > 0 && !args.has("draft");
 const tag = asDraft ? "-draft" : "";
@@ -449,7 +451,7 @@ if (!dryRun && facts) {
 }
 const report = {
   verdict,
-  note: "render.mjs checks layout and print only; run health.mjs for the full verdict and coverage",
+  note: `${notRun.length ? `${notRun.length} layout and print check(s) did not run: ${notRun.join(", ")}. ` : ""}render.mjs checks layout and print only; run health.mjs for the full verdict and coverage`,
   engine: engine || "none",
   browserSandbox: sandboxed,
   board: { name: boardName, mm: board.mm.map((v) => +v.toFixed(2)), bleedMm: bleedMm || 0, sheetIn: bleedMm ? sheetIn : null },
@@ -492,7 +494,12 @@ else {
   for (const b of backups) console.log(`kept the file that was there as ${b}`);
   if (report.savedAsDraft) console.log(`a check failed: ${basename(htmlPath)} and its earlier PDF and preview were left as they were; this version is saved under "-draft" names`);
   printChecks(checks);
-  // This script checks layout and print only, so its own verdict is never more than DRAFT. Say what that means.
-  console.log(`${verdict === "DRAFT" ? "LAYOUT AND PRINT CHECKS PASS · no verdict yet: run health.mjs, which also checks the evidence" : verdict}${report.stop ? ` · ${report.stop}` : ""}${!dryRun && facts ? ` (report: ${writtenReportPath})` : dryRun ? " (dry run: nothing written)" : ""}`);
+  // This script checks layout and print only, so its own verdict is never more than DRAFT. Say what that means, and
+  // never that checks passed when they did not run.
+  const closing = verdict !== "DRAFT" ? verdict
+    : !facts ? `NOT VERIFIED · nothing was rendered: ${notRun.length} layout and print checks did not run, and no PDF was made`
+    : notRun.length ? `THE CHECKS THAT RAN PASS · did not run: ${notRun.join(", ")} · no verdict yet: run health.mjs, which also checks the evidence`
+    : "LAYOUT AND PRINT CHECKS PASS · no verdict yet: run health.mjs, which also checks the evidence";
+  console.log(`${closing}${report.stop ? ` · ${report.stop}` : ""}${!dryRun && facts ? ` (report: ${writtenReportPath})` : dryRun ? " (dry run: nothing written)" : ""}`);
 }
 process.exit(!facts ? 3 : failed.length ? 1 : 0);
